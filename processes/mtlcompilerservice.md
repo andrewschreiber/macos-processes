@@ -18,31 +18,46 @@ researched: 2026-12-30
 
 Compiles Metal shaders, small GPU programs, at run time for apps, in a helper process separate from the app.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | root, logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Metal graphics, Games and game engines, 3D and rendering apps such as Rhino |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about MTLCompilerService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22MTLCompilerService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=MTLCompilerService%3A%20&process=MTLCompilerService) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as root or logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/mtlcompilerservice)
 
-It is an XPC service inside Apple's Metal framework. On macOS 27.3 it carries Apple's hardened process and hardened heap entitlements.
+## Why is MTLCompilerService using so much CPU?
 
-**History.** It existed by July 2015, when a developer posted its iOS 8.4 crash log. A user reported it crashing during shader compilation on macOS 10.13.6 in 2018.
+- An app compiles many GPU programs. A Rhino 8 user saw about 70 to 75% CPU per instance and more than 3 GB of memory while Rhino built its Cycles render kernels. ([discourse.mcneel.com](https://discourse.mcneel.com/t/rhinocycles-kernel-compiler-keeps-running-after-closing-high-cpu-usage/214212), reported)
+- The GPU driver changed, for example after a macOS update, which a Rhino developer says makes Rhino recompile its render kernels. ([discourse.mcneel.com](https://discourse.mcneel.com/t/rhinocycles-kernel-compiler-keeps-running-after-closing-high-cpu-usage/214212), reported)
+- A user in Apple's community forum reported memory use up to about 2 GB on macOS 26.0.1. No confirmed cause was found. ([discussions-jp-prz.apple.com](https://web.archive.org/web/20261119071134/https://discussions.apple.com/thread/256157610), reported, not rechecked)
 
-## Is this the real one?
+**Normal or not?** For Rhino, long work that ends by itself is expected: one user saw about 8 to 12 minutes, and a Rhino developer says its kernel compiler stops itself after 30 minutes. No general limit for other apps was found.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If Rhino started the work, let the kernel compile finish. The user who reported the load saw it end after about 8 to 12 minutes, following a reinstall and update of Rhino. **Risk:** CPU and memory use stay high until it ends. Killing the process helped that user only briefly, as it restarted at once. ([discourse.mcneel.com](https://discourse.mcneel.com/t/rhinocycles-kernel-compiler-keeps-running-after-closing-high-cpu-usage/214212), reported)
+- If it crashes, take a sysdiagnose right away and send it with the MTLCompilerService crash logs through Feedback Assistant. Developers should add the shader source. **Risk:** Does not fix the crash. A sysdiagnose holds detailed system logs, so check it before sharing it with anyone but Apple. ([developer.apple.com](https://developer.apple.com/forums/thread/772346), documented)
+
+## Is MTLCompilerService a virus?
+
+The genuine MTLCompilerService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.MTLCompilerService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService`.
+
+## Can I disable MTLCompilerService?
+
+- Shader compilation in the app can fail when the service crashes. In a Dolphin emulator report on macOS 10.13.6, the game then drew without shaders. ([bugs.dolphin-emu.org](https://bugs.dolphin-emu.org/issues/11502), reported)
+
+## What does MTLCompilerService do?
+
+It is an XPC service inside Apple's Metal framework. On macOS 27.3 it carries Apple's hardened process and hardened heap entitlements.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Metal graphics, Games and game engines, 3D and rendering apps such as Rhino.
+
+**History.** It existed by July 2015, when a developer posted its iOS 8.4 crash log. A user reported it crashing during shader compilation on macOS 10.13.6 in 2018.
 
 ## What it costs
 
@@ -55,30 +70,21 @@ Apple's file is at `/System/Library/Frameworks/Metal.framework/Versions/A/XPCSer
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Shader compilation in the app can fail when the service crashes. In a Dolphin emulator report on macOS 10.13.6, the game then drew without shaders. ([reported](https://bugs.dolphin-emu.org/issues/11502))
-
-## Why it gets busy
-
-- An app compiles many GPU programs. A Rhino 8 user saw about 70 to 75% CPU per instance and more than 3 GB of memory while Rhino built its Cycles render kernels. ([reported](https://discourse.mcneel.com/t/rhinocycles-kernel-compiler-keeps-running-after-closing-high-cpu-usage/214212))
-- The GPU driver changed, for example after a macOS update, which a Rhino developer says makes Rhino recompile its render kernels. ([reported](https://discourse.mcneel.com/t/rhinocycles-kernel-compiler-keeps-running-after-closing-high-cpu-usage/214212))
-- A user in Apple's community forum reported memory use up to about 2 GB on macOS 26.0.1. No confirmed cause was found. ([reported](https://web.archive.org/web/20261119071134/https://discussions.apple.com/thread/256157610), not rechecked)
-
-**Normal or not?** For Rhino, long work that ends by itself is expected: one user saw about 8 to 12 minutes, and a Rhino developer says its kernel compiler stops itself after 30 minutes. No general limit for other apps was found.
-
-## What you can do
-
-- If Rhino started the work, let the kernel compile finish. The user who reported the load saw it end after about 8 to 12 minutes, following a reinstall and update of Rhino. **Risk:** CPU and memory use stay high until it ends. Killing the process helped that user only briefly, as it restarted at once. ([reported](https://discourse.mcneel.com/t/rhinocycles-kernel-compiler-keeps-running-after-closing-high-cpu-usage/214212))
-- If it crashes, take a sysdiagnose right away and send it with the MTLCompilerService crash logs through Feedback Assistant. Developers should add the shader source. **Risk:** Does not fix the crash. A sysdiagnose holds detailed system logs, so check it before sharing it with anyone but Apple. ([documented](https://developer.apple.com/forums/thread/772346))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 2. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 2 entitlements</summary>
 
-**Other:** `com.apple.developer.hardened-process`, `com.apple.security.hardened-process.hardened-heap`
+**Other**
+
+- `com.apple.developer.hardened-process`
+- `com.apple.security.hardened-process.hardened-heap`
 
 </details>
 
@@ -88,20 +94,15 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [RhinoCycles kernel compiler keeps running after closing -\> high CPU usage](https://discourse.mcneel.com/t/rhinocycles-kernel-compiler-keeps-running-after-closing-high-cpu-usage/214212) (McNeel Forum, 2026-01-05): A Rhino developer explains what starts and stops the compile.
 2. [Shader compiler crash on MacOS Sequoia+Radeon](https://developer.apple.com/forums/thread/772346) (Apple Developer Forums, 2025): An Apple engineer lists what to attach to a shader compiler crash report.
 3. [Runtime shader compiler crash & compiler connection failed error](https://developer.apple.com/forums/thread/8450) (Apple Developer Forums, 2015-07): Has an iOS 8.4 crash log of the service, with parent process and stack.
 4. [Emulator Issues \#11502](https://bugs.dolphin-emu.org/issues/11502) (Dolphin Emulator Issue Tracker, 2018-12-27): Shows how a game looks when the service crashes on macOS 10.13.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
-- Its files on disk
+A supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss MTLCompilerService
+Do you know more, or did you see it misbehave? [Open an issue about MTLCompilerService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=MTLCompilerService%3A%20&process=MTLCompilerService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22MTLCompilerService%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about MTLCompilerService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=MTLCompilerService%3A%20&process=MTLCompilerService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22MTLCompilerService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/mtlcompilerservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

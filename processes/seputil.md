@@ -18,28 +18,25 @@ researched: 2026-12-30
 
 Probably a helper that talks to the Secure Enclave's kernel driver. The launchd job com.apple.prngseedd also runs it as root.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about seputil](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22seputil%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=seputil%3A%20&process=seputil) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/seputil)
 
-Its entitlements cover Apple's private Secure Enclave manager (applesepmanager) and information about loaded kernel extensions. A developer working with iOS 16 and 17 virtual machines reports that the iOS tool of the same name asks the kernel to load the Secure Enclave firmware during startup, unless the boot loader already has; no source found confirms this on a Mac, or explains the job, whose label suggests a link to random number seeding.
+## Is seputil a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine seputil is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.seputil"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/seputil`.
+
+## What does seputil do?
+
+Its entitlements cover Apple's private Secure Enclave manager (applesepmanager) and information about loaded kernel extensions. A developer working with iOS 16 and 17 virtual machines reports that the iOS tool of the same name asks the kernel to load the Secure Enclave firmware during startup, unless the boot loader already has; no source found confirms this on a Mac, or explains the job, whose label suggests a link to random number seeding.
+
+**Starts.** On demand.
 
 ## What it costs
 
@@ -50,15 +47,25 @@ Apple's file is at `/usr/libexec/seputil`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** 3, among them kernel and hardware (2). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Kernel and hardware:** `com.apple.private.kernel.get-kext-info`, `com.apple.security.iokit-user-client-class`
+**Kernel and hardware**
 
-**Other:** `com.apple.private.applesepmanager.allow`
+- `com.apple.private.kernel.get-kext-info`
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.private.applesepmanager.allow`
 
 </details>
 
@@ -70,21 +77,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about seputil](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=seputil%3A%20&process=seputil) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22seputil%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss seputil
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about seputil](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=seputil%3A%20&process=seputil) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22seputil%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/seputil.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

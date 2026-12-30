@@ -18,31 +18,33 @@ researched: 2026-12-30
 
 Opens a terminal line, shows a login prompt and passes the user name to the login program.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Kept running by launchd |
-| Connected with | Text-mode login, Serial console login |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about getty](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22getty%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=getty%3A%20&process=getty) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/getty)
 
-It uses built-in defaults if /etc/gettytab is missing, and can clear the screen and time out if nobody enters a name. On macOS 27.3 its own launchd job, com.apple.getty, runs as root and is kept alive.
+## Is getty a virus?
 
-**History.** The man page says getty first appeared in Version 3 AT&T UNIX.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine getty is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.getty"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/getty`.
+
+## Can I disable getty?
+
+- The text login prompt on getty's terminal line would probably not appear. (inferred)
+
+## What does getty do?
+
+It uses built-in defaults if /etc/gettytab is missing, and can clear the screen and time out if nobody enters a name. On macOS 27.3 its own launchd job, com.apple.getty, runs as root and is kept alive.
+
+**Starts.** Kept running by launchd.
+
+**Connected with.** Text-mode login, Serial console login.
+
+**History.** The man page says getty first appeared in Version 3 AT&T UNIX.
 
 ## What it costs
 
@@ -52,9 +54,10 @@ Apple's file is at `/usr/libexec/getty`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- The text login prompt on getty's terminal line would probably not appear. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -75,19 +78,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [TTYS(5) File Formats Manual](https://leancrew.com/all-this/man/man5/ttys.html) (leancrew.com): Copy of the macOS ttys man page, with fields and on/off flags.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss getty
+Do you know more, or did you see it misbehave? [Open an issue about getty](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=getty%3A%20&process=getty) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22getty%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about getty](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=getty%3A%20&process=getty) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22getty%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/getty.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

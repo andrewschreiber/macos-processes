@@ -18,28 +18,25 @@ researched: 2026-12-30
 
 Probably a root helper that starts disk image work for other parts of macOS; no Apple documentation or public description was found.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about diskimagespawner](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22diskimagespawner%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=diskimagespawner%3A%20&process=diskimagespawner) |
+macOS 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/diskimagespawner)
 
-launchd runs it from /usr/libexec, and other processes, not known exactly, can reach it through the Mach services com.apple.diskimagespawner and com.apple.diskimagespawner.xpc. Its private entitlement com.apple.diskimages.creator-uc suggests that it can ask the disk image system to create disk image devices.
+## Is diskimagespawner a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine diskimagespawner is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.diskimagespawner"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/diskimagespawner`.
+
+## What does diskimagespawner do?
+
+launchd runs it from /usr/libexec, and other processes, not known exactly, can reach it through the Mach services com.apple.diskimagespawner and com.apple.diskimagespawner.xpc. Its private entitlement com.apple.diskimages.creator-uc suggests that it can ask the disk image system to create disk image devices.
+
+**Starts.** On demand.
 
 ## What it costs
 
@@ -49,14 +46,22 @@ Apple's file is at `/usr/libexec/diskimagespawner`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Not seen running yet
+
 ## What it can reach
 
 - **Entitlements:** 2. They show what it may do, not what it does.
 - **Mach services:** `com.apple.diskimagespawner`, `com.apple.diskimagespawner.xpc`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 2 entitlements</summary>
 
-**Other:** `com.apple.diskimages.creator-uc`, `platform-application`
+**Other**
+
+- `com.apple.diskimages.creator-uc`
+- `platform-application`
 
 </details>
 
@@ -68,21 +73,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about diskimagespawner](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=diskimagespawner%3A%20&process=diskimagespawner) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22diskimagespawner%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss diskimagespawner
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about diskimagespawner](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=diskimagespawner%3A%20&process=diskimagespawner) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22diskimagespawner%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/diskimagespawner.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

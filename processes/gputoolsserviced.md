@@ -18,31 +18,40 @@ researched: 2026-12-30
 
 Advertises services that Apple's GPU Debugger and developer tools use to capture and inspect an app's Metal graphics work.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | mobile |
-| Starts | On demand |
-| Connected with | Xcode Metal debugger, GPU Frame Capture in Xcode, gpucapture command line tool |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about gputoolsserviced](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22gputoolsserviced%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=gputoolsserviced%3A%20&process=gputoolsserviced) |
+macOS 14, 15, 26, 27 · Not seen running yet · agent, runs as mobile
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/gputoolsserviced)
 
-Its man page calls it a user agent that takes no arguments and should not be launched by hand. When capture is enabled for a process, its GPUToolsCapture framework tries to connect once a Metal device is created, and the launchd job also advertises a separate service whose name ends in "simulator".
+## Why it gets busy
 
-**History.** First appeared in macOS 14.0 and iOS 17.0, per the man page.
+- Probably a GPU capture started from Xcode or gpucapture. ([keith.github.io](https://keith.github.io/xcode-man-pages/gpucapture.1.html), inferred)
 
-## Is this the real one?
+## Is gputoolsserviced a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine gputoolsserviced is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.gputoolsserviced"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/gputoolsserviced`.
+
+## Can I disable gputoolsserviced?
+
+- Probably GPU trace capture with gpucapture, which needs the target process to connect to this agent. ([keith.github.io](https://keith.github.io/xcode-man-pages/gpucapture.1.html), inferred)
+- Probably the parts of the Xcode Metal debugger that rely on its services. (inferred)
+
+**Supported way to turn it off.** In Xcode: Edit Scheme \> Run \> Options \> GPU Frame Capture \> Disabled. This affects that scheme only, and Apple does not say that it stops this agent.
+
+## What does gputoolsserviced do?
+
+Its man page calls it a user agent that takes no arguments and should not be launched by hand. When capture is enabled for a process, its GPUToolsCapture framework tries to connect once a Metal device is created, and the launchd job also advertises a separate service whose name ends in "simulator".
+
+**Starts.** On demand.
+
+**Connected with.** Xcode Metal debugger, GPU Frame Capture in Xcode, gpucapture command line tool.
+
+**History.** First appeared in macOS 14.0 and iOS 17.0, per the man page.
 
 ## What it costs
 
@@ -52,25 +61,27 @@ Apple's file is at `/usr/libexec/gputoolsserviced`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably GPU trace capture with gpucapture, which needs the target process to connect to this agent. ([inferred](https://keith.github.io/xcode-man-pages/gpucapture.1.html))
-- Probably the parts of the Xcode Metal debugger that rely on its services. (inferred)
-
-**Supported way to turn it off.** In Xcode: Edit Scheme \> Run \> Options \> GPU Frame Capture \> Disabled. This affects that scheme only, and Apple does not say that it stops this agent.
-
-## Why it gets busy
-
-- Probably a GPU capture started from Xcode or gpucapture. ([inferred](https://keith.github.io/xcode-man-pages/gpucapture.1.html))
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 7. They show what it may do, not what it does.
 - **Mach services:** `com.apple.gputools.service`, `com.apple.gputools.service.simulator`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 7 entitlements</summary>
 
-**Other:** `com.apple.launchservices.allowedlaunchenvironmentvariables`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.cs.debugger`, `com.apple.private.gputools.client`, `com.apple.private.gputoolstransportd.local`, `com.apple.private.launchservices.allowedtolaunchwithenvironmentvariables`, `com.apple.springboard.debugapplications`
+**Other**
+
+- `com.apple.launchservices.allowedlaunchenvironmentvariables`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.cs.debugger`
+- `com.apple.private.gputools.client`
+- `com.apple.private.gputoolstransportd.local`
+- `com.apple.private.launchservices.allowedtolaunchwithenvironmentvariables`
+- `com.apple.springboard.debugapplications`
 
 </details>
 
@@ -86,18 +97,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [gpucapture(1) General Commands Manual](https://keith.github.io/xcode-man-pages/gpucapture.1.html) (keith.github.io): Copy of the Xcode man page, with how processes connect and which environment variables enable capture.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+How to tell normal work from a problem, fixes specific to this process, result of removing it, what it connects to, its files on disk.
 
-## Discuss gputoolsserviced
+Do you know more, or did you see it misbehave? [Open an issue about gputoolsserviced](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=gputoolsserviced%3A%20&process=gputoolsserviced) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22gputoolsserviced%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about gputoolsserviced](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=gputoolsserviced%3A%20&process=gputoolsserviced) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22gputoolsserviced%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/gputoolsserviced.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

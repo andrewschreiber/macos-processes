@@ -18,31 +18,48 @@ researched: 2026-12-30
 
 Runs single sign-on extensions for the logged-in user and registers Platform SSO, which links a Mac account to a work or school identity provider.
 
-| | |
-|---|---|
-| Kind | daemon and agent |
-| Runs as | the logged-in user, \_securityagent |
-| Starts | On demand |
-| Connected with | Platform SSO, Extensible SSO extensions, Microsoft Company Portal SSO extension, System Settings \> Users & Groups \> Network Account Server |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about AppSSOAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppSSOAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppSSOAgent%3A%20&process=AppSSOAgent) |
+macOS 13 to 27 · Macs and VMs · daemon and agent, runs as the logged-in user or \_securityagent
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/appssoagent)
 
-It runs as a per-user agent, and a second launchd job, com.apple.AppSSOAgent.login, runs it as \_securityagent with a Platform SSO login service. Microsoft says it and a companion process, AppSSODaemon, both update the Platform SSO device configuration.
+## Why it gets busy
 
-**History.** Apple lists Extensible SSO for macOS 10.15 and later, Platform SSO for macOS 13 and later; its status in System Settings needs macOS 14. No source found says when AppSSOAgent first appeared.
+- An app or website sign-in is handed to an SSO extension, as logs show. ([intuneirl.com](https://intuneirl.com/implementing-platform-sso-for-macos-a-deep-dive-into-configuration-troubleshooting/), reported)
+- Platform SSO registration is incomplete; a developer saw repeated registration cycles and duplicate notifications. ([developer.apple.com](https://developer.apple.com/forums/tags/ssoextensions), reported)
 
-## Is this the real one?
+**Normal or not?** With Platform SSO, run app-sso platform -s in Terminal to see the current state. On macOS 15.0 to 15.2, repeated registration prompts with the log error \\"Error deserializing device config\\" point to a known bug.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- For unexpected registration prompts on macOS 15, update to 15.3 or later, where Microsoft says Apple confirmed the fix. **Risk:** The prompts may continue; Microsoft then says to contact Apple support and share the logs. ([learn.microsoft.com](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension), reported)
+- On macOS 14, repair the device registration: in System Settings \> Users & Groups, click Edit next to Network Account Server, then Repair. **Risk:** Requires registering again, with working organization credentials and a connection to the identity provider. ([learn.microsoft.com](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension), reported)
+- On macOS 27, admins should keep only one SSO extension payload per extension in scope, then repair the registration. Jamf says duplicates stop Platform SSO from working. **Risk:** Removing the wrong profile can remove the working SSO configuration. ([concepts.jamf.com](https://concepts.jamf.com/en/guides/device-trust-identity-and-deployment/platform-single-sign-on/troubleshooting/), reported)
+- After exempting the sign-in domains from TLS inspection, Microsoft's steps clear the cache: pkill -9 swcd, sudo swcutil reset, pkill -9 AppSSOAgent. Then test SSO again. **Risk:** May interrupt a sign-in or token refresh; Microsoft notes the reset does not always work. ([github.com](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/identity/devices/troubleshoot-mac-sso-extension-plugin.md), reported)
+
+## Is AppSSOAgent a virus?
+
+The genuine AppSSOAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AppSSOAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSOAgent.app/Contents/MacOS/AppSSOAgent`.
+
+## Can I disable AppSSOAgent?
+
+- Apps and websites that rely on an SSO extension would probably lose single sign-on. (inferred)
+- Platform SSO registration, notifications and repair would probably stop working. (inferred)
+
+## What does AppSSOAgent do?
+
+It runs as a per-user agent, and a second launchd job, com.apple.AppSSOAgent.login, runs it as \_securityagent with a Platform SSO login service. Microsoft says it and a companion process, AppSSODaemon, both update the Platform SSO device configuration.
+
+**Starts.** On demand.
+
+**Connected with.** Platform SSO, Extensible SSO extensions, Microsoft Company Portal SSO extension, System Settings \> Users & Groups \> Network Account Server.
+
+**History.** Apple lists Extensible SSO for macOS 10.15 and later, Platform SSO for macOS 13 and later; its status in System Settings needs macOS 14. No source found says when AppSSOAgent first appeared.
 
 ## What it costs
 
@@ -54,24 +71,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/AppSSO.framework/Support/A
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apps and websites that rely on an SSO extension would probably lose single sign-on. (inferred)
-- Platform SSO registration, notifications and repair would probably stop working. (inferred)
-
-## Why it gets busy
-
-- An app or website sign-in is handed to an SSO extension, as logs show. ([reported](https://intuneirl.com/implementing-platform-sso-for-macos-a-deep-dive-into-configuration-troubleshooting/))
-- Platform SSO registration is incomplete; a developer saw repeated registration cycles and duplicate notifications. ([reported](https://developer.apple.com/forums/tags/ssoextensions))
-
-**Normal or not?** With Platform SSO, run app-sso platform -s in Terminal to see the current state. On macOS 15.0 to 15.2, repeated registration prompts with the log error \\"Error deserializing device config\\" point to a known bug.
-
-## What you can do
-
-- For unexpected registration prompts on macOS 15, update to 15.3 or later, where Microsoft says Apple confirmed the fix. **Risk:** The prompts may continue; Microsoft then says to contact Apple support and share the logs. ([reported](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension))
-- On macOS 14, repair the device registration: in System Settings \> Users & Groups, click Edit next to Network Account Server, then Repair. **Risk:** Requires registering again, with working organization credentials and a connection to the identity provider. ([reported](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension))
-- On macOS 27, admins should keep only one SSO extension payload per extension in scope, then repair the registration. Jamf says duplicates stop Platform SSO from working. **Risk:** Removing the wrong profile can remove the working SSO configuration. ([reported](https://concepts.jamf.com/en/guides/device-trust-identity-and-deployment/platform-single-sign-on/troubleshooting/))
-- After exempting the sign-in domains from TLS inspection, Microsoft's steps clear the cache: pkill -9 swcd, sudo swcutil reset, pkill -9 AppSSOAgent. Then test SSO again. **Risk:** May interrupt a sign-in or token refresh; Microsoft notes the reset does not always work. ([reported](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/identity/devices/troubleshoot-mac-sso-extension-plugin.md))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -80,19 +83,64 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** 7, for example `com.apple.AppSSO.ddm-configuration-xpc`, `com.apple.AppSSO.service-xpc`, `com.apple.PlatformSSO.service-login-manager-xpc`.
 - **Network:** It has the network client entitlement. Platform SSO contacts the organization's identity provider for registration and sign-in, but sources do not say which connections come from this process.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 39 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.rootless.storage.ExtensibleSSO`
+- `com.apple.private.tcc.allow`
 
-**Credentials and keys:** `com.apple.keystore.access-keychain-keys`, `com.apple.keystore.device.smart-card`, `com.apple.private.LocalAuthentication.CallerAuditToken`, `com.apple.private.LocalAuthentication.CallerName`, `com.apple.private.LocalAuthentication.ContextData.ExtendedMaxAge`, `com.apple.private.LocalAuthentication.ExtractCredential`, `com.apple.private.LocalAuthentication.SaveExtractableCredential`, `com.apple.private.LocalAuthentication.Storage`, `com.apple.private.LocalAuthentication.Storage.PSSO`, `com.apple.private.applecredentialmanager.allow`, `com.apple.private.ctk.configuration-allowed-for-bundles`, `com.apple.private.securityd.keychain-master-key-extraction`, `com.apple.private.system-keychain`, `keychain-access-groups`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.camera.iokit-user-access`, `com.apple.security.iokit-user-client-class`
+- `com.apple.rootless.storage.ExtensibleSSO`
 
-**Network and iCloud:** `com.apple.security.network.client`
+**Credentials and keys**
 
-**Other:** `com.apple.ahp`, `com.apple.application-identifier`, `com.apple.authentication-services.allow-authentication-request-any-rpid`, `com.apple.authkit.client.private`, `com.apple.authorization.extract-password`, `com.apple.devicecheck.private.device`, `com.apple.mkb.usersession.info`, `com.apple.private.CoreAuthentication.SPI`, `com.apple.private.admin.writeconfig`, `com.apple.private.associated-domains`, `com.apple.private.authentication-services.internal-authorization-requests`, `com.apple.private.coreservices.canmaplsdatabase`, `com.apple.private.platformsso.agent`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.private.xpc.launchd.per-user-lookup`, `com.apple.security.application-groups`, `com.apple.security.device.camera`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.smartcard`
+- `com.apple.keystore.access-keychain-keys`
+- `com.apple.keystore.device.smart-card`
+- `com.apple.private.LocalAuthentication.CallerAuditToken`
+- `com.apple.private.LocalAuthentication.CallerName`
+- `com.apple.private.LocalAuthentication.ContextData.ExtendedMaxAge`
+- `com.apple.private.LocalAuthentication.ExtractCredential`
+- `com.apple.private.LocalAuthentication.SaveExtractableCredential`
+- `com.apple.private.LocalAuthentication.Storage`
+- `com.apple.private.LocalAuthentication.Storage.PSSO`
+- `com.apple.private.applecredentialmanager.allow`
+- `com.apple.private.ctk.configuration-allowed-for-bundles`
+- `com.apple.private.securityd.keychain-master-key-extraction`
+- `com.apple.private.system-keychain`
+- `keychain-access-groups`
+
+**Kernel and hardware**
+
+- `com.apple.camera.iokit-user-access`
+- `com.apple.security.iokit-user-client-class`
+
+**Network and iCloud**
+
+- `com.apple.security.network.client`
+
+**Other**
+
+- `com.apple.ahp`
+- `com.apple.application-identifier`
+- `com.apple.authentication-services.allow-authentication-request-any-rpid`
+- `com.apple.authkit.client.private`
+- `com.apple.authorization.extract-password`
+- `com.apple.devicecheck.private.device`
+- `com.apple.mkb.usersession.info`
+- `com.apple.private.CoreAuthentication.SPI`
+- `com.apple.private.admin.writeconfig`
+- `com.apple.private.associated-domains`
+- `com.apple.private.authentication-services.internal-authorization-requests`
+- `com.apple.private.coreservices.canmaplsdatabase`
+- `com.apple.private.platformsso.agent`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.private.xpc.launchd.per-user-lookup`
+- `com.apple.security.application-groups`
+- `com.apple.security.device.camera`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.smartcard`
 
 </details>
 
@@ -112,20 +160,16 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [macOS Platform single sign-on known issues and troubleshooting](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension) (Microsoft Learn, 2026-12-08): Gives the full macOS 15 log error, domains to exempt from TLS inspection, and log capture steps.
 2. [Platform SSO for macOS: A Deep Dive into Configuration & Troubleshooting](https://intuneirl.com/implementing-platform-sso-for-macos-a-deep-dive-into-configuration-troubleshooting/) (Intune - In Real Life, 2024-10-06): Shows real AppSSOAgent log lines for registration, extension loading and authorization to compare with your own.
 3. [Empty initiatorOrigin in Redirect SSO extension authorization options on macOS 27](https://developer.apple.com/forums/thread/857146) (Apple Developer Forums, 2026-11): Shows a macOS 27 authorization log; Apple staff pointed a duplicate thread here.
 4. [Platform SSO duplicate registration notifications after cancelled user registration during Setup Assistant / after login](https://developer.apple.com/forums/thread/827496) (Apple Developer Forums, 2026-05): A developer asks whether the agent's repeated registration cycles are expected.
 5. [Troubleshooting the Microsoft Enterprise SSO Extension plugin on Apple devices](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/identity/devices/troubleshoot-mac-sso-extension-plugin.md) (GitHub (MicrosoftDocs), 2026-02-23): Covers network checks and TLS inspection problems that stop the SSO extension.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Its files on disk
+A supported way to turn it off, result of removing it, its files on disk.
 
-## Discuss AppSSOAgent
+Do you know more, or did you see it misbehave? [Open an issue about AppSSOAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppSSOAgent%3A%20&process=AppSSOAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppSSOAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about AppSSOAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppSSOAgent%3A%20&process=AppSSOAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppSSOAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/appssoagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

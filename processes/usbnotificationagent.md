@@ -18,31 +18,37 @@ researched: 2026-12-30
 
 Notifies the active user about problems with connected accessories.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Notifications about connected accessories |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about usbnotificationagent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22usbnotificationagent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=usbnotificationagent%3A%20&process=usbnotificationagent) |
+macOS 26, 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/usbnotificationagent)
 
-This launchd agent runs as the logged-in user, not as root. Its man page does not list which accessory issues it detects or the text of its notifications.
+## What you can do
 
-**History.** The man page is dated July 24, 2024. No source found says which macOS version first included the process.
+- If a suppressed accessory notification no longer appears, run "defaults read com.apple.usbnotificationagent" to see what is stored, then use defaults to modify that domain. **Risk:** Suppressed notifications can appear again. The man page does not name the individual keys, so note the current values before you change them. ([keith.github.io](https://keith.github.io/xcode-man-pages/usbnotificationagent.8.html), documented)
 
-## Is this the real one?
+## Is usbnotificationagent a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine usbnotificationagent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.usbnotificationagent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/usbnotificationagent`.
+
+## Can I disable usbnotificationagent?
+
+- Accessory issue notifications would probably not appear. (inferred)
+
+## What does usbnotificationagent do?
+
+This launchd agent runs as the logged-in user, not as root. Its man page does not list which accessory issues it detects or the text of its notifications.
+
+**Starts.** On demand.
+
+**Connected with.** Notifications about connected accessories.
+
+**History.** The man page is dated July 24, 2024. No source found says which macOS version first included the process.
 
 ## What it costs
 
@@ -52,22 +58,21 @@ Apple's file is at `/usr/libexec/usbnotificationagent`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Accessory issue notifications would probably not appear. (inferred)
-
-## What you can do
-
-- If a suppressed accessory notification no longer appears, run "defaults read com.apple.usbnotificationagent" to see what is stored, then use defaults to modify that domain. **Risk:** Suppressed notifications can appear again. The man page does not name the individual keys, so note the current values before you change them. ([documented](https://keith.github.io/xcode-man-pages/usbnotificationagent.8.html))
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 1. They show what it may do, not what it does.
 - **Mach services:** `com.apple.usernotifications.delegate.com.apple.usbnotificationagent`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 1 entitlement</summary>
 
-**Other:** `com.apple.private.usernotifications.bundle-identifiers`
+**Other**
+
+- `com.apple.private.usernotifications.bundle-identifiers`
 
 </details>
 
@@ -84,18 +89,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about usbnotificationagent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=usbnotificationagent%3A%20&process=usbnotificationagent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22usbnotificationagent%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- What it connects to
-
-## Discuss usbnotificationagent
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about usbnotificationagent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=usbnotificationagent%3A%20&process=usbnotificationagent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22usbnotificationagent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/usbnotificationagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

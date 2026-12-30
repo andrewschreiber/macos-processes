@@ -18,28 +18,37 @@ researched: 2026-12-30
 
 Probably collects logs, performance traces and other diagnostic data when macOS detects a problem, and handles Apple's diagnostic requests.
 
-| | |
-|---|---|
-| Kind | daemon and agent |
-| Runs as | the logged-in user, root |
-| Starts | On demand |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about symptomsd-diag](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22symptomsd-diag%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=symptomsd-diag%3A%20&process=symptomsd-diag) |
+macOS 13 to 27 · Macs and VMs · daemon and agent, runs as the logged-in user or root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/symptomsd-diag)
 
-It runs as a root launchd daemon, which offers Mach services for symptom diagnostics and a diagnostic pipeline with tasking, and as an agent under the logged-in user. It links the private frameworks AutoBugCaptureCore and DiagnosticRequestService and is entitled to host diagnostic extensions; no man page or public Apple description was found.
+## Why it gets busy
 
-## Is this the real one?
+- Probably when it gathers logs or a tailspin trace after a detected problem. Its entitlements cover logging administration and tailspin output, but no source confirms the load. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is symptomsd-diag a virus?
+
+The genuine symptomsd-diag is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.symptomsd-diag"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/symptomsd-diag`.
+
+## Can I disable symptomsd-diag?
+
+- Probably automatic diagnostic collection for detected problems and handling of diagnostic pipeline requests. (inferred)
+
+**`launchctl disable`** (`com.apple.symptomsd-diag`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it was still loaded after a restart. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed only some of its launchd jobs, in a group of 140. The image, a VM without a display, booted, stayed up and passed our checks. We did not test removing it alone or in full.
+
+## What does symptomsd-diag do?
+
+It runs as a root launchd daemon, which offers Mach services for symptom diagnostics and a diagnostic pipeline with tasking, and as an agent under the logged-in user. It links the private frameworks AutoBugCaptureCore and DiagnosticRequestService and is entitled to host diagnostic extensions; no man page or public Apple description was found.
+
+**Starts.** On demand.
 
 ## What it costs
 
@@ -53,17 +62,10 @@ Apple's file is at `/usr/libexec/symptomsd-diag`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed only some of its launchd jobs, in a group of 140. The image, a VM without a display, booted, stayed up and passed our checks. We did not test removing it alone or in full.
-
-**`launchctl disable`** (`com.apple.symptomsd-diag`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it was still loaded after a restart. [Tested with 80 others](../METHOD.md).
-
-- Probably automatic diagnostic collection for detected problems and handling of diagnostic pipeline requests. (inferred)
-
-## Why it gets busy
-
-- Probably when it gathers logs or a tailspin trace after a detected problem. Its entitlements cover logging administration and tailspin output, but no source confirms the load. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -72,15 +74,44 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** 6, for example `com.apple.symptom_diagnostics_collection`, `com.apple.aps.diagnosticpipeline.tasking`, `com.apple.diagnosticpipeline.service`.
 - **Network:** Probably Apple's CloudKit and push notification services: it holds entitlements for both, and one Mach service is named for push tasking. No source lists its hosts or what it sends.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 25 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.AppDataContainers`
+- `com.apple.private.tcc.allow`
 
-**Network and iCloud:** `com.apple.developer.icloud-services`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cloudkit.buddyAccess`, `com.apple.private.cloudkit.setEnvironment`, `com.apple.private.cloudkit.spi`, `com.apple.private.cloudkit.systemLaunchDaemonAccess`, `com.apple.private.cloudkit.systemService`
+**Protected system storage**
 
-**Other:** `application-identifier`, `com.apple.CommCenter.fine-grained`, `com.apple.DiagnosticExtensions.extensionHost`, `com.apple.application-identifier`, `com.apple.awdd.manager-access`, `com.apple.diagnosticpipeline.admin`, `com.apple.diagnosticpipeline.request`, `com.apple.private.CacheDelete`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.accounts.allaccounts`, `com.apple.private.logging.admin`, `com.apple.private.osanalytics.defaults.allow`, `com.apple.private.xpc.launchd.per-user-lookup`, `com.apple.security.system-groups`, `com.apple.symptom_diagnostics.collect`, `com.apple.tailspin.dump-output`
+- `com.apple.private.security.storage.AppDataContainers`
+
+**Network and iCloud**
+
+- `com.apple.developer.icloud-services`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cloudkit.buddyAccess`
+- `com.apple.private.cloudkit.setEnvironment`
+- `com.apple.private.cloudkit.spi`
+- `com.apple.private.cloudkit.systemLaunchDaemonAccess`
+- `com.apple.private.cloudkit.systemService`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.DiagnosticExtensions.extensionHost`
+- `com.apple.application-identifier`
+- `com.apple.awdd.manager-access`
+- `com.apple.diagnosticpipeline.admin`
+- `com.apple.diagnosticpipeline.request`
+- `com.apple.private.CacheDelete`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.logging.admin`
+- `com.apple.private.osanalytics.defaults.allow`
+- `com.apple.private.xpc.launchd.per-user-lookup`
+- `com.apple.security.system-groups`
+- `com.apple.symptom_diagnostics.collect`
+- `com.apple.tailspin.dump-output`
 
 </details>
 
@@ -93,17 +124,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about symptomsd-diag](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=symptomsd-diag%3A%20&process=symptomsd-diag) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22symptomsd-diag%22).
 
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss symptomsd-diag
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about symptomsd-diag](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=symptomsd-diag%3A%20&process=symptomsd-diag) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22symptomsd-diag%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/symptomsd-diag.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

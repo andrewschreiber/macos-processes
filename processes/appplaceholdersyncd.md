@@ -18,31 +18,34 @@ researched: 2026-12-30
 
 Syncs basic app information between your devices so your Mac can show icons of apps installed on the others.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | At login |
-| Connected with | Icons of apps installed on your other devices |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about appplaceholdersyncd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22appplaceholdersyncd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=appplaceholdersyncd%3A%20&process=appplaceholdersyncd) |
+macOS 15, 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/appplaceholdersyncd)
 
-Apple's man page says it syncs a minimally sized "placeholder" for each app, not the app itself, with enough information to register it with LaunchServices and draw its icon. It is a launchd agent for the logged-in user, starts at load, and its entitlements show it is a data provider for Apple's private replicator system.
+## Is appplaceholdersyncd a virus?
 
-**History.** The man page is dated February 1, 2024.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine appplaceholdersyncd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.appplaceholdersyncd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/appplaceholdersyncd`.
+
+## Can I disable appplaceholdersyncd?
+
+- Icons of apps on your other devices may be missing or out of date. (inferred)
+- The list of iPhone apps in the Mac's notification settings may be empty. One user on macOS 27.3 linked this to the agent holding no app placeholders. Apple has not confirmed the cause. ([forums.macrumors.com](https://forums.macrumors.com/threads/iphone-notification-app-list-keeps-disappearing-even-after-factory-resets-and-updating-both-devices-to-27-3.2496712/), reported, not rechecked)
+
+## What does appplaceholdersyncd do?
+
+Apple's man page says it syncs a minimally sized "placeholder" for each app, not the app itself, with enough information to register it with LaunchServices and draw its icon. It is a launchd agent for the logged-in user, starts at load, and its entitlements show it is a data provider for Apple's private replicator system.
+
+**Starts.** At login.
+
+**Connected with.** Icons of apps installed on your other devices.
+
+**History.** The man page is dated February 1, 2024.
 
 ## What it costs
 
@@ -55,21 +58,34 @@ Apple's file is at `/System/Library/CoreServices/appplaceholdersyncd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Icons of apps on your other devices may be missing or out of date. (inferred)
-- The list of iPhone apps in the Mac's notification settings may be empty. One user on macOS 27.3 linked this to the agent holding no app placeholders. Apple has not confirmed the cause. ([reported](https://forums.macrumors.com/threads/iphone-notification-app-list-keeps-disappearing-even-after-factory-resets-and-updating-both-devices-to-27-3.2496712/), not rechecked)
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 11, among them protected system storage (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.appplaceholdersync`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 11 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.os_eligibility.readonly`
+**Protected system storage**
 
-**Other:** `com.apple.appplaceholdersyncd.replicatorclient`, `com.apple.private.mobileinstall.allowedSPI`, `com.apple.private.replicator.dataProvider`, `com.apple.private.replicator.stateCapturer`, `com.apple.private.security.daemon-container`, `com.apple.private.sharing.unlock-manager`, `com.apple.security.application-groups`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.exception.mach-lookup.global-name`, `platform-application`
+- `com.apple.private.security.storage.os_eligibility.readonly`
+
+**Other**
+
+- `com.apple.appplaceholdersyncd.replicatorclient`
+- `com.apple.private.mobileinstall.allowedSPI`
+- `com.apple.private.replicator.dataProvider`
+- `com.apple.private.replicator.stateCapturer`
+- `com.apple.private.security.daemon-container`
+- `com.apple.private.sharing.unlock-manager`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `platform-application`
 
 </details>
 
@@ -81,20 +97,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about appplaceholdersyncd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=appplaceholdersyncd%3A%20&process=appplaceholdersyncd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22appplaceholdersyncd%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss appplaceholdersyncd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about appplaceholdersyncd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=appplaceholdersyncd%3A%20&process=appplaceholdersyncd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22appplaceholdersyncd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/appplaceholdersyncd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

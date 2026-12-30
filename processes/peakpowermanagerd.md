@@ -18,28 +18,29 @@ researched: 2026-12-30
 
 Probably helps manage short peaks in the Mac's power draw and reports power telemetry. Apple does not describe it publicly.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | At startup, on a schedule |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about peakpowermanagerd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22peakpowermanagerd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=peakpowermanagerd%3A%20&process=peakpowermanagerd) |
+macOS 26, 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/peakpowermanagerd)
 
-This root daemon starts when its launchd job loads, registers a Mach service for telemetry notifications, links the PowerLog framework, and probably passes power data to PerfPowerServices, for which it holds a data donation entitlement. Its IOKit entitlement suggests that it also talks to a hardware driver, but the available facts do not show which one.
+## Is peakpowermanagerd a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine peakpowermanagerd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.peakpowermanagerd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/peakpowermanagerd`.
+
+## Can I disable peakpowermanagerd?
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does peakpowermanagerd do?
+
+This root daemon starts when its launchd job loads, registers a Mach service for telemetry notifications, links the PowerLog framework, and probably passes power data to PerfPowerServices, for which it holds a data donation entitlement. Its IOKit entitlement suggests that it also talks to a hardware driver, but the available facts do not show which one.
+
+**Starts.** At startup, on a schedule.
 
 ## What it costs
 
@@ -50,20 +51,27 @@ Apple's file is at `/usr/libexec/peakpowermanagerd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 4, among them kernel and hardware (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.peakpowermanagerd.telemetry-notification`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+**Kernel and hardware**
 
-**Other:** `com.apple.PerfPowerServices.data-donation`, `com.apple.private.ppm.superclient`, `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.PerfPowerServices.data-donation`
+- `com.apple.private.ppm.superclient`
+- `com.apple.security.exception.mach-lookup.global-name`
 
 </details>
 
@@ -75,20 +83,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about peakpowermanagerd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=peakpowermanagerd%3A%20&process=peakpowermanagerd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22peakpowermanagerd%22).
 
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss peakpowermanagerd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about peakpowermanagerd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=peakpowermanagerd%3A%20&process=peakpowermanagerd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22peakpowermanagerd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/peakpowermanagerd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

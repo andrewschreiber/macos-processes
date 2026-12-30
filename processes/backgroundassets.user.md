@@ -18,31 +18,45 @@ researched: 2026-12-30
 
 Probably the per-user service behind Apple's Background Assets framework, which downloads and updates extra app and game content.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Extra content for App Store apps and games, Background Assets framework, Apple-hosted asset packs, App Store setting: Automatically download in-app content |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about backgroundassets.user](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22backgroundassets.user%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=backgroundassets.user%3A%20&process=backgroundassets.user) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/backgroundassets.user)
 
-This launchd agent offers the Mach services com.apple.backgroundassets.user and com.apple.backgroundassets.system, links ManagedBackgroundAssets, ExtensionKit, CloudKit and StreamingExtractor, and has entitlements to launch app extensions, which fits Apple's description of the system running a closed app's downloader extension. It has no man page, and no Apple documentation that we read names it, but developers do on Apple's developer forums.
+## Why it gets busy
 
-**History.** Apple lists the framework as available from macOS 13; we found no source for when this process first appeared.
+- An app that uses Background Assets was just installed or updated, and the system fetches its content before first launch. This process's part is inferred. ([developer.apple.com](https://developer.apple.com/documentation/backgroundassets/configuring-an-unmanaged-background-assets-project.md), inferred)
+- The system periodically checks for new content while the app is closed. This process's part is inferred. ([developer.apple.com](https://developer.apple.com/documentation/backgroundassets/configuring-an-unmanaged-background-assets-project.md), inferred)
+- An app requests a large asset pack on demand; one developer describes about 6.2 GB, on iOS 27. ([developer.apple.com](https://www.developer.apple.com/forums/tags/background-assets), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- To reduce unwanted downloads, open the App Store app, choose App Store \> Settings, and turn off "Automatically download in-app content". This may help. **Risk:** Apps and games may have to download extra content after opening, delaying some features. ([support.apple.com](https://support.apple.com/en-gb/guide/app-store/mchlp2257/mac), inferred)
+
+## Is backgroundassets.user a virus?
+
+The genuine backgroundassets.user is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.backgroundassets.user"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/backgroundassets.user`.
+
+## Can I disable backgroundassets.user?
+
+- Apps and games that use Background Assets would probably not get extra content or updates to it in the background. ([developer.apple.com](https://developer.apple.com/documentation/backgroundassets.md), inferred)
+
+**Supported way to turn it off.** App Store app \> App Store \> Settings \> Automatically download in-app content. This limits background downloads but does not turn off Background Assets entirely.
+
+## What does backgroundassets.user do?
+
+This launchd agent offers the Mach services com.apple.backgroundassets.user and com.apple.backgroundassets.system, links ManagedBackgroundAssets, ExtensionKit, CloudKit and StreamingExtractor, and has entitlements to launch app extensions, which fits Apple's description of the system running a closed app's downloader extension. It has no man page, and no Apple documentation that we read names it, but developers do on Apple's developer forums.
+
+**Starts.** On demand.
+
+**Connected with.** Extra content for App Store apps and games, Background Assets framework, Apple-hosted asset packs, App Store setting: Automatically download in-app content.
+
+**History.** Apple lists the framework as available from macOS 13; we found no source for when this process first appeared.
 
 ## What it costs
 
@@ -55,21 +69,10 @@ Apple's file is at `/usr/libexec/backgroundassets.user`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apps and games that use Background Assets would probably not get extra content or updates to it in the background. ([inferred](https://developer.apple.com/documentation/backgroundassets.md))
-
-**Supported way to turn it off.** App Store app \> App Store \> Settings \> Automatically download in-app content. This limits background downloads but does not turn off Background Assets entirely.
-
-## Why it gets busy
-
-- An app that uses Background Assets was just installed or updated, and the system fetches its content before first launch. This process's part is inferred. ([inferred](https://developer.apple.com/documentation/backgroundassets/configuring-an-unmanaged-background-assets-project.md))
-- The system periodically checks for new content while the app is closed. This process's part is inferred. ([inferred](https://developer.apple.com/documentation/backgroundassets/configuring-an-unmanaged-background-assets-project.md))
-- An app requests a large asset pack on demand; one developer describes about 6.2 GB, on iOS 27. ([reported](https://www.developer.apple.com/forums/tags/background-assets))
-
-## What you can do
-
-- To reduce unwanted downloads, open the App Store app, choose App Store \> Settings, and turn off "Automatically download in-app content". This may help. **Risk:** Apps and games may have to download extra content after opening, delaying some features. ([inferred](https://support.apple.com/en-gb/guide/app-store/mchlp2257/mac))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -77,11 +80,31 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.backgroundassets.system`, `com.apple.backgroundassets.user`.
 - **Network:** Not documented for this process. Background Assets content comes from Apple's servers for Apple-hosted packs, or from servers the developer chooses.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 18 entitlements</summary>
 
-**Network and iCloud:** `com.apple.developer.icloud-services`, `com.apple.private.cloudkit.masquerade`, `com.apple.private.network.socket-delegate`
+**Network and iCloud**
 
-**Other:** `application-identifier`, `com.apple.CommCenter.fine-grained`, `com.apple.QuartzCore.secure-mode`, `com.apple.application-identifier`, `com.apple.private.MobileContainerManager.otherIdLookup`, `com.apple.private.STRemoteExtractor.privileged`, `com.apple.private.appstored`, `com.apple.private.coreservices.canmaplsdatabase`, `com.apple.private.nsurlsession.impersonate`, `com.apple.private.xpc.domain-extension.proxy`, `com.apple.runningboard.launch_extensions`, `com.apple.runningboard.process-state`, `com.apple.runningboard.terminateprocess`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.springboard.CFUserNotification`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.cloudkit.masquerade`
+- `com.apple.private.network.socket-delegate`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.QuartzCore.secure-mode`
+- `com.apple.application-identifier`
+- `com.apple.private.MobileContainerManager.otherIdLookup`
+- `com.apple.private.STRemoteExtractor.privileged`
+- `com.apple.private.appstored`
+- `com.apple.private.coreservices.canmaplsdatabase`
+- `com.apple.private.nsurlsession.impersonate`
+- `com.apple.private.xpc.domain-extension.proxy`
+- `com.apple.runningboard.launch_extensions`
+- `com.apple.runningboard.process-state`
+- `com.apple.runningboard.terminateprocess`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.springboard.CFUserNotification`
 
 </details>
 
@@ -95,16 +118,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Managed asset pack download fails with \`PipelineNotFound\` at 100 % after the app is backgrounded (iOS 27)](https://developer.apple.com/forums/thread/848686) (Apple Developer Forums, 2026): Developer report on iOS 27 with log details from this process. We read only the forum listing's excerpt.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- Its files on disk
+How to tell normal work from a problem, result of removing it, its files on disk.
 
-## Discuss backgroundassets.user
+Do you know more, or did you see it misbehave? [Open an issue about backgroundassets.user](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=backgroundassets.user%3A%20&process=backgroundassets.user) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22backgroundassets.user%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about backgroundassets.user](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=backgroundassets.user%3A%20&process=backgroundassets.user) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22backgroundassets.user%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/backgroundassets.user.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

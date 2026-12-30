@@ -18,29 +18,45 @@ researched: 2026-12-30
 
 Manages energy preferences and is involved in sleep, scheduled wake events, battery status and power modes.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Kept running by launchd |
-| Connected with | Battery settings, Energy settings on desktop Macs, Low Power Mode, Sleep and scheduled wake, pmset command |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about powerd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22powerd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=powerd%3A%20&process=powerd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/powerd)
 
-launchd runs it as root and keeps it alive, and its Mach services cover power management control and Low Power Mode. In pmset output, powerd can appear as the process preventing sleep while the display is on, even when another app keeps the display awake.
+## Why is powerd using so much CPU?
 
-## Is this the real one?
+- Wake schedule entries. Users in a Big Sur beta thread saw constant high CPU use. One log showed com.apple.powermanagement.wakeschedule. One user said removing three scheduled entries had fixed it so far. ([developer.apple.com](https://developer.apple.com/forums/thread/659747), reported)
+- A connected UPS. One 2020 log study found that UPS polling, which involves powerd, continues during sleep. ([eclecticlight.co](https://eclecticlight.co/2020/06/20/how-your-mac-may-talk-in-its-sleep-thanks-to-hid/), reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** "Sleep prevented by powerd" while the display is on is not a fault by itself. If the display never sleeps, run pmset -g assertions to find the app responsible.
+
+## What you can do
+
+- If the Mac will not sleep, run pmset -g assertions and quit the app that prevents display sleep, not powerd. **Risk:** Ends the app's current work, such as a call, playback or a download. ([batsov.com](https://batsov.com/articles/2026/12/15/why-wont-my-mac-go-to-sleep/), reported)
+- If powerd uses high CPU constantly, clear scheduled power events with sudo pmset schedule cancelall. One user said this brought CPU use back to normal. **Risk:** Removes all scheduled power events, including needed ones. ([developer.apple.com](https://developer.apple.com/forums/thread/659747), reported)
+- If a repeating schedule is involved, clear it with sudo pmset repeat cancel. **Risk:** Cancels repeating sleep, shutdown, wake and power on events, so note them first. ([developer.apple.com](https://developer.apple.com/forums/thread/659747), reported, not rechecked)
+
+## Is powerd a virus?
+
+The genuine powerd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.powerd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/powerd.bundle/powerd`.
+
+## Can I disable powerd?
+
+- Sleep timers, power modes and other energy preferences would probably not be applied or updated. (inferred)
+- Apps and tools using its power management services would probably lose contact until launchd restarts it. (inferred)
+
+## What does powerd do?
+
+launchd runs it as root and keeps it alive, and its Mach services cover power management control and Low Power Mode. In pmset output, powerd can appear as the process preventing sleep while the display is on, even when another app keeps the display awake.
+
+**Starts.** Kept running by launchd.
+
+**Connected with.** Battery settings, Energy settings on desktop Macs, Low Power Mode, Sleep and scheduled wake, pmset command.
 
 ## What it costs
 
@@ -54,38 +70,50 @@ Apple's file is at `/System/Library/CoreServices/powerd.bundle/powerd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Sleep timers, power modes and other energy preferences would probably not be applied or updated. (inferred)
-- Apps and tools using its power management services would probably lose contact until launchd restarts it. (inferred)
-
-## Why it gets busy
-
-- Wake schedule entries. Users in a Big Sur beta thread saw constant high CPU use. One log showed com.apple.powermanagement.wakeschedule. One user said removing three scheduled entries had fixed it so far. ([reported](https://developer.apple.com/forums/thread/659747))
-- A connected UPS. One 2020 log study found that UPS polling, which involves powerd, continues during sleep. ([reported](https://eclecticlight.co/2020/06/20/how-your-mac-may-talk-in-its-sleep-thanks-to-hid/))
-
-**Normal or not?** "Sleep prevented by powerd" while the display is on is not a fault by itself. If the display never sleeps, run pmset -g assertions to find the app responsible.
-
-## What you can do
-
-- If the Mac will not sleep, run pmset -g assertions and quit the app that prevents display sleep, not powerd. **Risk:** Ends the app's current work, such as a call, playback or a download. ([reported](https://batsov.com/articles/2026/12/15/why-wont-my-mac-go-to-sleep/))
-- If powerd uses high CPU constantly, clear scheduled power events with sudo pmset schedule cancelall. One user said this brought CPU use back to normal. **Risk:** Removes all scheduled power events, including needed ones. ([reported](https://developer.apple.com/forums/thread/659747))
-- If a repeating schedule is involved, clear it with sudo pmset repeat cancel. **Risk:** Cancels repeating sleep, shutdown, wake and power on events, so note them first. ([reported](https://developer.apple.com/forums/thread/659747), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 21, among them protected system storage (1), security controls (1), kernel and hardware (4). They show what it may do, not what it does.
 - **Mach services:** `com.apple.PowerManagement.control`, `com.apple.iokit.powerdxpc`, `com.apple.powerd.lowpowermode`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 21 entitlements</summary>
 
-**Protected system storage:** `com.apple.rootless.volume.VM`
+**Protected system storage**
 
-**Security controls:** `com.apple.private.security.bootpolicy`
+- `com.apple.rootless.volume.VM`
 
-**Kernel and hardware:** `com.apple.private.hid.client.event-monitor`, `com.apple.private.iokit.rootdomain-set-property`, `com.apple.private.iokit.soc-limit`, `com.apple.private.iokit.system-nvram-allow`
+**Security controls**
 
-**Other:** `com.apple.PerfPowerServices.data-donation`, `com.apple.PerfPowerTelemetry.data-donation`, `com.apple.coreduetd.allow`, `com.apple.coreduetd.context`, `com.apple.mobileactivationd.spi`, `com.apple.osintelligence.inactivity`, `com.apple.powerui.bdcdata`, `com.apple.private.SkyLight.displaypowercontrol`, `com.apple.private.applesmc.user-access`, `com.apple.private.powersource-read`, `com.apple.private.powersource-write-all`, `com.apple.private.ppm.superclient`, `com.apple.private.vfs.setsize`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.timed`
+- `com.apple.private.security.bootpolicy`
+
+**Kernel and hardware**
+
+- `com.apple.private.hid.client.event-monitor`
+- `com.apple.private.iokit.rootdomain-set-property`
+- `com.apple.private.iokit.soc-limit`
+- `com.apple.private.iokit.system-nvram-allow`
+
+**Other**
+
+- `com.apple.PerfPowerServices.data-donation`
+- `com.apple.PerfPowerTelemetry.data-donation`
+- `com.apple.coreduetd.allow`
+- `com.apple.coreduetd.context`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.osintelligence.inactivity`
+- `com.apple.powerui.bdcdata`
+- `com.apple.private.SkyLight.displaypowercontrol`
+- `com.apple.private.applesmc.user-access`
+- `com.apple.private.powersource-read`
+- `com.apple.private.powersource-write-all`
+- `com.apple.private.ppm.superclient`
+- `com.apple.private.vfs.setsize`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.timed`
 
 </details>
 
@@ -110,19 +138,15 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Apple macOS powerd Uninitialized Memory Information Disclosure Vulnerability](https://zerodayinitiative.com/advisories/ZDI-20-1395) (Zero Day Initiative, 2020-12-04): Ties CVE-2020-10007 to powerd, which Apple's advisory lists only as Power Management.
 2. [Big Sur powerd process constant CPU 100%](https://developer.apple.com/forums/thread/659747) (Apple Developer Forums, 2020-09): Thread about constant CPU use, with a Console log and user workarounds.
 3. [Why Won't My Mac Go to Sleep](https://batsov.com/articles/2026/12/15/why-wont-my-mac-go-to-sleep/) (batsov.com, 2026-12-15): Traces a sleep block naming powerd to a stuck assertion in the Phone app.
 4. [How your Mac may talk in its sleep thanks to HID](https://eclecticlight.co/2020/06/20/how-your-mac-may-talk-in-its-sleep-thanks-to-hid/) (The Eclectic Light Company, 2020-06-20): Shows powerd and ioupsd log entries on a sleeping Mac with a UPS.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss powerd
+Do you know more, or did you see it misbehave? [Open an issue about powerd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=powerd%3A%20&process=powerd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22powerd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about powerd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=powerd%3A%20&process=powerd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22powerd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/powerd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

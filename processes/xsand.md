@@ -18,31 +18,38 @@ researched: 2026-12-30
 
 The management daemon for Xsan, Apple's file system for sharing storage volumes between Macs on a storage area network.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Kept running by launchd |
-| Connected with | Xsan shared volumes, Quantum StorNext volumes mounted on a Mac, The xsanctl command |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about xsand](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22xsand%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=xsand%3A%20&process=xsand) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/xsand)
 
-launchd runs it as root through the com.apple.xsan job and keeps it alive; the man page says it has no configuration options and should not be run manually. The related admin tool xsanctl creates and administers Xsan networks and mounts volumes.
+## What you can do
 
-**History.** An Apple article about OS X Lion already names xsand. macOS Server 5.12 removed the Xsan interface, and since macOS Big Sur the command-line management tools are built into macOS, without macOS Server.
+- If an Xsan volume did not mount at startup, an administrator can run: xsanctl mount VolumeName. Apple's article covers El Capitan and Sierra. **Risk:** Does not fix the cause of the startup failure. ([support.apple.com](https://support.apple.com/en-us/HT205706), documented)
+- If Xsan Admin still shows "fsmpm not running" after a restart and a reload of com.apple.xsan, check in Terminal for the hidden file .auth\_secret in /Library/Preferences/Xsan. If it is missing, Apple's archived article for Lion and Mountain Lion says to copy it from a working client or controller, then restart. **Risk:** The file is a SAN secret, so copy it only over a trusted path. The advice may not match current macOS. ([support.apple.com](https://support.apple.com/en-ae/101152), documented)
 
-## Is this the real one?
+## Is xsand a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine xsand is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.xsand"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Filesystems/acfs.fs/Contents/bin/xsand`.
+
+## Can I disable xsand?
+
+- Probably mounting and SAN management of Xsan and StorNext volumes on this Mac. Ordinary local disks do not use Xsan. (inferred)
+
+## What does xsand do?
+
+launchd runs it as root through the com.apple.xsan job and keeps it alive; the man page says it has no configuration options and should not be run manually. The related admin tool xsanctl creates and administers Xsan networks and mounts volumes.
+
+**Starts.** Kept running by launchd.
+
+**Connected with.** Xsan shared volumes, Quantum StorNext volumes mounted on a Mac, The xsanctl command.
+
+**History.** An Apple article about OS X Lion already names xsand. macOS Server 5.12 removed the Xsan interface, and since macOS Big Sur the command-line management tools are built into macOS, without macOS Server.
 
 ## What it costs
 
@@ -52,14 +59,10 @@ Apple's file is at `/System/Library/Filesystems/acfs.fs/Contents/bin/xsand`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably mounting and SAN management of Xsan and StorNext volumes on this Mac. Ordinary local disks do not use Xsan. (inferred)
-
-## What you can do
-
-- If an Xsan volume did not mount at startup, an administrator can run: xsanctl mount VolumeName. Apple's article covers El Capitan and Sierra. **Risk:** Does not fix the cause of the startup failure. ([documented](https://support.apple.com/en-us/HT205706))
-- If Xsan Admin still shows "fsmpm not running" after a restart and a reload of com.apple.xsan, check in Terminal for the hidden file .auth\_secret in /Library/Preferences/Xsan. If it is missing, Apple's archived article for Lion and Mountain Lion says to copy it from a working client or controller, then restart. **Risk:** The file is a SAN secret, so copy it only over a trusted path. The advice may not match current macOS. ([documented](https://support.apple.com/en-ae/101152))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -67,11 +70,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 3, among them private user data (1). They show what it may do, not what it does.
 - **Network:** Apple describes traffic for Xsan as a whole, not xsand alone: clients exchange metadata with metadata controllers over Ethernet and move file data over Fibre Channel, or over Ethernet with Distributed LAN Client.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Other:** `com.apple.private.vfs.fsevents-watcher`, `com.apple.security.allow-coredump`
+- `com.apple.private.tcc.allow`
+
+**Other**
+
+- `com.apple.private.vfs.fsevents-watcher`
+- `com.apple.security.allow-coredump`
 
 </details>
 
@@ -96,20 +104,15 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [If your Xsan volume doesn't automatically mount at startup](https://support.apple.com/en-us/HT205706) (support.apple.com, 2023-10-19): Covers startup mount failures on El Capitan and Sierra, including how to delay Xsan startup.
 2. [Xsan volume may not mount, fsmpm may not run after migrating from Mac OS X v10.6 to OS X Lion](https://support.apple.com/en-la/101025) (support.apple.com, 2023-08-10): Apple's archived article that names xsand and gives the steps to enable Xsan after a migration to Lion.
 3. [About Xsan configuration profiles](https://support.apple.com/HT205333) (support.apple.com, 2023-10-19): Describes every key in the two Xsan payloads.
 4. [About Xsan in macOS Server 5.11.1 and macOS Server 5.12](https://support.apple.com/en-ca/101843) (support.apple.com, 2025-03-21): Explains the move from macOS Server to built-in xsanctl, and StorNext 7 compatibility.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
+Why it gets busy, how to tell normal work from a problem, a supported way to turn it off, result of removing it.
 
-## Discuss xsand
+Do you know more, or did you see it misbehave? [Open an issue about xsand](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=xsand%3A%20&process=xsand) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22xsand%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about xsand](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=xsand%3A%20&process=xsand) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22xsand%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/xsand.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

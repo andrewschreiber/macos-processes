@@ -18,29 +18,38 @@ researched: 2026-12-30
 
 Background daemon of Apple's Seeding framework that reads and sets whether this Mac is enrolled in an Apple beta software program.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Beta updates in Software Update settings, Apple Beta Software Program, AppleSeed for IT |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about betaenrollmentd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22betaenrollmentd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=betaenrollmentd%3A%20&process=betaenrollmentd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/betaenrollmentd)
 
-It runs as root, offers the Mach service com.apple.seeding.enrollment-helper to other software, and has entitlements for software update preferences and assets. Apple's man page says it has no configuration options and that users should not run it manually.
+## Why it gets busy
 
-## Is this the real one?
+- Probably when someone turns beta updates on or off, or picks another beta program. (inferred)
+- Probably when a device management service enrolls the Mac in a beta program or removes it. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is betaenrollmentd a virus?
+
+The genuine betaenrollmentd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.betaenrollmentd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/betaenrollmentd`.
+
+## Can I disable betaenrollmentd?
+
+- Reading or changing beta enrollment would probably fail, including the Beta updates choice in Software Update settings. (inferred)
+
+**Supported way to turn it off.** System Settings \> General \> Software Update \> Info button next to Beta updates \> Off. This stops beta updates. No source says that it stops the daemon.
+
+## What does betaenrollmentd do?
+
+It runs as root, offers the Mach service com.apple.seeding.enrollment-helper to other software, and has entitlements for software update preferences and assets. Apple's man page says it has no configuration options and that users should not run it manually.
+
+**Starts.** On demand.
+
+**Connected with.** Beta updates in Software Update settings, Apple Beta Software Program, AppleSeed for IT.
 
 ## What it costs
 
@@ -53,16 +62,10 @@ Apple's file is at `/usr/libexec/betaenrollmentd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Reading or changing beta enrollment would probably fail, including the Beta updates choice in Software Update settings. (inferred)
-
-**Supported way to turn it off.** System Settings \> General \> Software Update \> Info button next to Beta updates \> Off. This stops beta updates. No source says that it stops the daemon.
-
-## Why it gets busy
-
-- Probably when someone turns beta updates on or off, or picks another beta program. (inferred)
-- Probably when a device management service enrolls the Mac in a beta program or removes it. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -70,11 +73,21 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.seeding.enrollment-helper`.
 - **Network:** It has the entitlement for outgoing connections. Apple says a managed device checks its beta token with the Apple Seeding Server and receives an updated software update configuration; this daemon probably takes part, but Apple does not name it.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 8 entitlements</summary>
 
-**Network and iCloud:** `com.apple.security.network.client`
+**Network and iCloud**
 
-**Other:** `application-identifier`, `com.apple.MobileAsset.SoftwareUpdate`, `com.apple.developer.device-information.user-assigned-device-name`, `com.apple.private.allow-nsurlsession-proxy`, `com.apple.private.assets.change-daemon-config`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.softwareupdate.preferences`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.MobileAsset.SoftwareUpdate`
+- `com.apple.developer.device-information.user-assigned-device-name`
+- `com.apple.private.allow-nsurlsession-proxy`
+- `com.apple.private.assets.change-daemon-config`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.softwareupdate.preferences`
 
 </details>
 
@@ -92,17 +105,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about betaenrollmentd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=betaenrollmentd%3A%20&process=betaenrollmentd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22betaenrollmentd%22).
 
-- Result of removing it
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss betaenrollmentd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about betaenrollmentd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=betaenrollmentd%3A%20&process=betaenrollmentd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22betaenrollmentd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/betaenrollmentd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

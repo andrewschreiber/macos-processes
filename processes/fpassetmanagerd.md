@@ -18,30 +18,33 @@ researched: 2026-12-30
 
 Probably fetches and stores signed asset bundles, including certificate information, for FairPlay, Apple's copy protection system for media and apps.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_fpsd |
-| Starts | On demand |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about fpassetmanagerd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22fpassetmanagerd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=fpassetmanagerd%3A%20&process=fpassetmanagerd) |
+macOS 27 · Macs and VMs · daemon, runs as \_fpsd
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/fpassetmanagerd)
 
-It runs as \_fpsd and stores data under /private/var/db/fpsd. Strings in a macOS 27.0 beta build show that it checks signatures before reading an asset and answers asset requests over XPC; Apple has no man page for it.
+## Why it gets busy
 
-**History.** Its version went from 1.5 to 2.0 between macOS 27.0 beta builds 26A5378n and 26A5388g, replacing a single index with several asset bundles.
+- Retrieval of certificate information at boot, a background task named in the binary. ([github.com](https://github.com/blacktop/ipsw-diffs/blob/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md), reported)
+- A periodic refresh of its asset bundles, which the system can end when its time expires. ([raw.githubusercontent.com](https://raw.githubusercontent.com/blacktop/ipsw-diffs/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md), reported)
+- A first download when no bundle is installed. ([raw.githubusercontent.com](https://raw.githubusercontent.com/blacktop/ipsw-diffs/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md), reported)
 
-## Is this the real one?
+## Is fpassetmanagerd a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine fpassetmanagerd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.fpassetmanagerd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/fpassetmanagerd`.
+
+## What does fpassetmanagerd do?
+
+It runs as \_fpsd and stores data under /private/var/db/fpsd. Strings in a macOS 27.0 beta build show that it checks signatures before reading an asset and answers asset requests over XPC; Apple has no man page for it.
+
+**Starts.** On demand.
+
+**History.** Its version went from 1.5 to 2.0 between macOS 27.0 beta builds 26A5378n and 26A5388g, replacing a single index with several asset bundles.
 
 ## What it costs
 
@@ -54,11 +57,10 @@ Apple's file is at `/usr/libexec/fpassetmanagerd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## Why it gets busy
+## Where it runs
 
-- Retrieval of certificate information at boot, a background task named in the binary. ([reported](https://github.com/blacktop/ipsw-diffs/blob/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md))
-- A periodic refresh of its asset bundles, which the system can end when its time expires. ([reported](https://raw.githubusercontent.com/blacktop/ipsw-diffs/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md))
-- A first download when no bundle is installed. ([reported](https://raw.githubusercontent.com/blacktop/ipsw-diffs/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md))
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -66,13 +68,20 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.fpassetmanagerd`.
 - **Network:** A macOS 27.0 beta build contains separate production and internal HTTPS addresses for certificate information, on silverbullet-external.itunes.apple.com and silverbullet-itms7.itunes.apple.com. Which host a released Mac contacts is not confirmed.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Protected system storage:** `com.apple.rootless.storage.fpsd`
+**Protected system storage**
 
-**Network and iCloud:** `com.apple.security.network.client`
+- `com.apple.rootless.storage.fpsd`
 
-**Other:** `application-identifier`, `com.apple.duet.activityscheduler.allow`
+**Network and iCloud**
+
+- `com.apple.security.network.client`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.duet.activityscheduler.allow`
 
 </details>
 
@@ -92,19 +101,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [fpassetmanagerd.md, macOS 27.0 26A5378n vs 26A5388g](https://github.com/blacktop/ipsw-diffs/blob/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md) (GitHub (blacktop/ipsw-diffs)): Shows log messages, file paths, server addresses and XPC methods that changed between two beta builds.
 2. [fpassetmanagerd.md sandbox profile, iOS 27.0 24A5380h vs 24A5390f](https://raw.githubusercontent.com/blacktop/ipsw-diffs/main/iOS/27_0_24A5380h_vs_27_0_24A5390f/SANDBOX/Protobox-Autobox/fpassetmanagerd.md) (GitHub (blacktop/ipsw-diffs)): Shows sandbox rule changes for the iOS version, not the macOS profile.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
+How to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it.
 
-## Discuss fpassetmanagerd
+Do you know more, or did you see it misbehave? [Open an issue about fpassetmanagerd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=fpassetmanagerd%3A%20&process=fpassetmanagerd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22fpassetmanagerd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about fpassetmanagerd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=fpassetmanagerd%3A%20&process=fpassetmanagerd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22fpassetmanagerd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/fpassetmanagerd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

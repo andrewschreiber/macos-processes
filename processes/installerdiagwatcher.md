@@ -18,28 +18,35 @@ researched: 2026-12-30
 
 Probably watches for macOS installation or update problems, as part of Apple's private InstallerDiagnostics framework. Apple does not document it.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about installerdiagwatcher](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22installerdiagwatcher%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=installerdiagwatcher%3A%20&process=installerdiagwatcher) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/installerdiagwatcher)
 
-This launchd daemon runs as root, and its job lists no Mach services. It links the private RTCReporting and Seeding frameworks and holds an entitlement for rtcreportingd, so it probably can send reports to Apple and check beta enrollment, though both uses are inferred from names, not confirmed.
+## Normal or not?
 
-## Is this the real one?
+A public osquery rule that flags unexpected long-running root processes allowlists this exact path as expected: /System/Library/PrivateFrameworks/InstallerDiagnostics.framework/Versions/A/Resources/installerdiagwatcher. The same name at another path does not match.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is installerdiagwatcher a virus?
+
+The genuine installerdiagwatcher is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.installerdiagwatcher"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/InstallerDiagnostics.framework/Versions/A/Resources/installerdiagwatcher`.
+
+## Can I disable installerdiagwatcher?
+
+**`launchctl disable`** (`com.apple.InstallerDiagnostics.installerdiagwatcher`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does installerdiagwatcher do?
+
+This launchd daemon runs as root, and its job lists no Mach services. It links the private RTCReporting and Seeding frameworks and holds an entitlement for rtcreportingd, so it probably can send reports to Apple and check beta enrollment, though both uses are inferred from names, not confirmed.
+
+**Starts.** On demand.
 
 ## What it costs
 
@@ -49,23 +56,22 @@ Apple's file is at `/System/Library/PrivateFrameworks/InstallerDiagnostics.frame
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.InstallerDiagnostics.installerdiagwatcher`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-## Why it gets busy
-
-**Normal or not?** A public osquery rule that flags unexpected long-running root processes allowlists this exact path as expected: /System/Library/PrivateFrameworks/InstallerDiagnostics.framework/Versions/A/Resources/installerdiagwatcher. The same name at another path does not match.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 3. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Other:** `com.apple.InstallerDiagnostics.PermittedClient`, `com.apple.private.gpuwrangler`, `com.apple.private.rtcreportingd`
+**Other**
+
+- `com.apple.InstallerDiagnostics.PermittedClient`
+- `com.apple.private.gpuwrangler`
+- `com.apple.private.rtcreportingd`
 
 </details>
 
@@ -81,18 +87,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, fixes specific to this process, what stops working without it, a supported way to turn it off, what it connects to, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about installerdiagwatcher](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=installerdiagwatcher%3A%20&process=installerdiagwatcher) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22installerdiagwatcher%22).
 
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- Fixes specific to this process
-- What it connects to
-
-## Discuss installerdiagwatcher
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about installerdiagwatcher](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=installerdiagwatcher%3A%20&process=installerdiagwatcher) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22installerdiagwatcher%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/installerdiagwatcher.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,43 @@ researched: 2026-12-30
 
 Registers fonts and makes them available to the system and apps.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Font Book, Fonts in apps, Third-party font managers, Adobe Creative Cloud fonts |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about fontd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22fontd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=fontd%3A%20&process=fontd) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/fontd)
 
-launchd starts it from the job com.apple.xtyped as the logged-in user, and it offers the Mach service com.apple.fonts. It has no configuration options, and Apple says users should not run it by hand.
+## Why is fontd using so much CPU?
 
-**History.** Its manual page says fontd first appeared in Mac OS X 10.6, replacing the ATSServer daemon.
+- One macOS Sequoia user saw fontd reach 100% CPU within seconds of opening an Adobe Creative Cloud app; no cause is confirmed. ([community.adobe.com](https://community.adobe.com/questions-606/fontd-application-taking-excessive-cpu-usage-on-macos-when-using-any-creative-cloud-app-581045), reported)
+- Users report Firefox hangs and fontd CPU spikes when Creative Cloud loads its fonts; a flood of font-change notifications is suspected, not confirmed. ([bugzilla.mozilla.org](https://bugzilla.mozilla.org/show_bug.cgi?id=2000406), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If the load starts with Creative Cloud, uninstall the fonts under Manage fonts, Uploaded fonts in the Creative Cloud app. One user suggests this; nobody in the thread confirmed it. **Risk:** Documents miss those fonts until you add them again. ([community.adobe.com](https://community.adobe.com/questions-606/fontd-application-taking-excessive-cpu-usage-on-macos-when-using-any-creative-cloud-app-581045), reported)
+- To reset your user's fontd databases, run "atsutil databases -removeUser" in Terminal, then log out or restart. They are rebuilt from the standard font folders. **Risk:** You can lose fonts activated outside the standard folders, the list of disabled font faces, and font libraries. ([unix.com](https://www.unix.com/man-page/mojave/8/atsutil), documented)
+
+## Is fontd a virus?
+
+The genuine fontd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.fontd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Support/fontd`.
+
+## Can I disable fontd?
+
+- The atsutil manual page warns that shutting down the font server can cause wrongly drawn text and app crashes. A new fontd starts afterward. ([unix.com](https://www.unix.com/man-page/mojave/8/atsutil), documented)
+
+## What does fontd do?
+
+launchd starts it from the job com.apple.xtyped as the logged-in user, and it offers the Mach service com.apple.fonts. It has no configuration options, and Apple says users should not run it by hand.
+
+**Starts.** On demand.
+
+**Connected with.** Font Book, Fonts in apps, Third-party font managers, Adobe Creative Cloud fonts.
+
+**History.** Its manual page says fontd first appeared in Mac OS X 10.6, replacing the ATSServer daemon.
 
 ## What it costs
 
@@ -55,19 +67,10 @@ Apple's file is at `/System/Library/Frameworks/ApplicationServices.framework/Fra
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- The atsutil manual page warns that shutting down the font server can cause wrongly drawn text and app crashes. A new fontd starts afterward. ([documented](https://www.unix.com/man-page/mojave/8/atsutil))
-
-## Why it gets busy
-
-- One macOS Sequoia user saw fontd reach 100% CPU within seconds of opening an Adobe Creative Cloud app; no cause is confirmed. ([reported](https://community.adobe.com/questions-606/fontd-application-taking-excessive-cpu-usage-on-macos-when-using-any-creative-cloud-app-581045))
-- Users report Firefox hangs and fontd CPU spikes when Creative Cloud loads its fonts; a flood of font-change notifications is suspected, not confirmed. ([reported](https://bugzilla.mozilla.org/show_bug.cgi?id=2000406))
-
-## What you can do
-
-- If the load starts with Creative Cloud, uninstall the fonts under Manage fonts, Uploaded fonts in the Creative Cloud app. One user suggests this; nobody in the thread confirmed it. **Risk:** Documents miss those fonts until you add them again. ([reported](https://community.adobe.com/questions-606/fontd-application-taking-excessive-cpu-usage-on-macos-when-using-any-creative-cloud-app-581045))
-- To reset your user's fontd databases, run "atsutil databases -removeUser" in Terminal, then log out or restart. They are rebuilt from the standard font folders. **Risk:** You can lose fonts activated outside the standard folders, the list of disabled font faces, and font libraries. ([documented](https://www.unix.com/man-page/mojave/8/atsutil))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -75,11 +78,15 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 2, among them private user data (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.fonts`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 2 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Other:** `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.tcc.allow`
+
+**Other**
+
+- `com.apple.private.assets.accessible-asset-types`
 
 </details>
 
@@ -97,20 +104,15 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [(Pwn2Own) Apple OS X fontd Sandbox Escape Vulnerability](https://zerodayinitiative.com/advisories/ZDI-16-360) (Zero Day Initiative, 2016-05-27): Ties CVE-2016-1797 to fontd and gives the disclosure dates.
 2. [Creative Cloud font loading causes very long hang](https://bugzilla.mozilla.org/show_bug.cgi?id=2000406) (Mozilla Bugzilla): Hang and CPU reports from macOS 27.2.1, with a possible cause; the bug is open and unconfirmed.
 3. [fontd application taking excessive CPU usage on macOS when using any Creative Cloud app](https://community.adobe.com/questions-606/fontd-application-taking-excessive-cpu-usage-on-macos-when-using-any-creative-cloud-app-581045) (Adobe Community, 2025-05-04): Lists what did not help: cache removal, Font Book resets and a macOS Sequoia reinstall.
 4. [atsutil(8) mojave man page](https://www.unix.com/man-page/mojave/8/atsutil) (unix.com): Copy of the manual page for the command that checks fontd and removes its databases, with warnings.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- What it connects to
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss fontd
+Do you know more, or did you see it misbehave? [Open an issue about fontd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=fontd%3A%20&process=fontd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22fontd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about fontd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=fontd%3A%20&process=fontd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22fontd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/fontd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

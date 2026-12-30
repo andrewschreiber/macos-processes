@@ -18,29 +18,36 @@ researched: 2026-12-30
 
 Starts and manages Apple's N1 chip, which handles Wi-Fi, Bluetooth and Thread, and sends it firmware during startup.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Restarted under conditions |
-| Connected with | Wi-Fi, Bluetooth, Thread |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about centaurid](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22centaurid%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=centaurid%3A%20&process=centaurid) |
+macOS 26, 27 · Seen on a Mac, not yet in a VM · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/centaurid)
 
-Independent researchers logged an M6 Mac mini on macOS 27.0.1 and saw the chip go from a ROM state to running after the firmware was sent; they found that centaurid does not check the firmware manifest's signature itself, and concluded that the chip does. Its frameworks and entitlements suggest that it also decodes chip crash logs and writes diagnostic reports.
+## Why it gets busy
 
-## Is this the real one?
+- Mac startup, when it sends the firmware package (about 30 MB on the M6 Mac mini studied). ([almamatertech.com](https://almamatertech.com/notes/n1-1-meet-n1/), reported)
+- Probably a wireless chip crash, because it links a crash log decoder and may write diagnostic logs. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is centaurid a virus?
+
+The genuine centaurid is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.centaurid"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/centaurid`.
+
+## Can I disable centaurid?
+
+- On a Mac with the N1 chip, Wi-Fi, Bluetooth and Thread would probably not come up after a startup. (inferred)
+
+## What does centaurid do?
+
+Independent researchers logged an M6 Mac mini on macOS 27.0.1 and saw the chip go from a ROM state to running after the firmware was sent; they found that centaurid does not check the firmware manifest's signature itself, and concluded that the chip does. Its frameworks and entitlements suggest that it also decodes chip crash logs and writes diagnostic reports.
+
+**Starts.** Restarted under conditions.
+
+**Connected with.** Wi-Fi, Bluetooth, Thread.
 
 ## What it costs
 
@@ -50,27 +57,37 @@ Apple's file is at `/usr/libexec/centaurid`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- On a Mac with the N1 chip, Wi-Fi, Bluetooth and Thread would probably not come up after a startup. (inferred)
-
-## Why it gets busy
-
-- Mac startup, when it sends the firmware package (about 30 MB on the M6 Mac mini studied). ([reported](https://almamatertech.com/notes/n1-1-meet-n1/))
-- Probably a wireless chip crash, because it links a crash log decoder and may write diagnostic logs. (inferred)
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 11, among them credentials and keys (1), kernel and hardware (3). They show what it may do, not what it does.
 - **Mach services:** `com.apple.centaurid.xpc`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 11 entitlements</summary>
 
-**Credentials and keys:** `com.apple.keystore.sik.access`
+**Credentials and keys**
 
-**Kernel and hardware:** `com.apple.developer.driverkit.userclient-access`, `com.apple.private.kernel.global-proc-info`, `com.apple.security.iokit-user-client-class`
+- `com.apple.keystore.sik.access`
 
-**Other:** `com.apple.TapToRadarKit.service-access`, `com.apple.bluetooth.system`, `com.apple.developer.hardened-process`, `com.apple.duet.activityscheduler.allow`, `com.apple.private.applecentaurimanager.user-access`, `com.apple.private.osanalytics.write-logs.allow`, `com.apple.private.usernotifications.bundle-identifiers`
+**Kernel and hardware**
+
+- `com.apple.developer.driverkit.userclient-access`
+- `com.apple.private.kernel.global-proc-info`
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.bluetooth.system`
+- `com.apple.developer.hardened-process`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.private.applecentaurimanager.user-access`
+- `com.apple.private.osanalytics.write-logs.allow`
+- `com.apple.private.usernotifications.bundle-identifiers`
 
 </details>
 
@@ -90,19 +107,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Meet N1: Apple's wireless chip](https://almamatertech.com/notes/n1-1-meet-n1/) (Almamater Technologies, 2026-10-21): Shows the N1 startup log, firmware package layout and how macOS talks to the chip.
 2. [How bluetoothd boots and owns the N1, and what a transport override does to it](https://github.com/themmm/geekbridge-phone/issues/3) (GitHub, 2026-11-27): Separates the jobs of centaurid and bluetoothd, from a static reading of the binaries.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss centaurid
+Do you know more, or did you see it misbehave? [Open an issue about centaurid](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=centaurid%3A%20&process=centaurid) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22centaurid%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about centaurid](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=centaurid%3A%20&process=centaurid) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22centaurid%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/centaurid.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,29 +18,42 @@ researched: 2026-12-30
 
 Routes Apple Intelligence model requests to on-device models or to Apple's Private Cloud Compute servers.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_modelmanagerd |
-| Starts | On demand |
-| Connected with | Apple Intelligence, Writing Tools, Genmoji, Apps that use the Foundation Models framework |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about modelmanagerd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22modelmanagerd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=modelmanagerd%3A%20&process=modelmanagerd) |
+macOS 15, 26, 27 · Macs and VMs · daemon, runs as \_modelmanagerd
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/modelmanagerd)
 
-Apple describes it as part of the on-device orchestration layer, deciding how to prewarm and run requests based on user activity and device context. It gives related requests a shared session ID, and Apple says the mapping to the IDs that Private Cloud Compute sees is not shared with Apple.
+## Why it gets busy
 
-## Is this the real one?
+- The user invokes an Apple Intelligence feature. ([security.apple.com](https://security.apple.com/documentation/private-cloud-compute/requestflow), documented)
+- It prewarms on-device models or connections to server-based models. ([security.apple.com](https://security.apple.com/documentation/private-cloud-compute/requestflow), documented)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is modelmanagerd a virus?
+
+The genuine modelmanagerd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.modelmanagerd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/modelmanagerd`.
+
+## Can I disable modelmanagerd?
+
+- On-device features such as Writing Tools, summaries, notification prioritization and Genmoji. ([gist.github.com](https://gist.github.com/vardumper/dc4aec5e90736c7bf837b9b891769bf0), reported)
+- Third-party apps that use the Foundation Models framework. They are said to get an unavailable result. ([gist.github.com](https://gist.github.com/vardumper/dc4aec5e90736c7bf837b9b891769bf0), reported)
+- Probably also Apple Intelligence requests to Private Cloud Compute, which this daemon routes. ([security.apple.com](https://security.apple.com/documentation/private-cloud-compute/requestflow), inferred)
+
+**`launchctl disable`** (`com.apple.modelmanagerd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does modelmanagerd do?
+
+Apple describes it as part of the on-device orchestration layer, deciding how to prewarm and run requests based on user activity and device context. It gives related requests a shared session ID, and Apple says the mapping to the IDs that Private Cloud Compute sees is not shared with Apple.
+
+**Starts.** On demand.
+
+**Connected with.** Apple Intelligence, Writing Tools, Genmoji, Apps that use the Foundation Models framework.
 
 ## What it costs
 
@@ -53,20 +66,10 @@ Apple's file is at `/usr/libexec/modelmanagerd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.modelmanagerd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- On-device features such as Writing Tools, summaries, notification prioritization and Genmoji. ([reported](https://gist.github.com/vardumper/dc4aec5e90736c7bf837b9b891769bf0))
-- Third-party apps that use the Foundation Models framework. They are said to get an unavailable result. ([reported](https://gist.github.com/vardumper/dc4aec5e90736c7bf837b9b891769bf0))
-- Probably also Apple Intelligence requests to Private Cloud Compute, which this daemon routes. ([inferred](https://security.apple.com/documentation/private-cloud-compute/requestflow))
-
-## Why it gets busy
-
-- The user invokes an Apple Intelligence feature. ([documented](https://security.apple.com/documentation/private-cloud-compute/requestflow))
-- It prewarms on-device models or connections to server-based models. ([documented](https://security.apple.com/documentation/private-cloud-compute/requestflow))
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -74,13 +77,47 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.modelmanager`, `com.apple.modelmanager.simulator`.
 - **Network:** It routes server-based requests to the PrivateMLClientInferenceProviderService extension, which passes them to a separate daemon, privatecloudcomputed, for Private Cloud Compute authentication.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 31 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.MobileAssetGenerativeModels`, `com.apple.private.security.storage.os_eligibility.readonly`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+- `com.apple.private.security.storage.MobileAssetGenerativeModels`
+- `com.apple.private.security.storage.os_eligibility.readonly`
 
-**Other:** `application-identifier`, `com.apple.PerfPowerServices.data-donation`, `com.apple.aned.private.allow`, `com.apple.developer.ane.increased-model-size-limit`, `com.apple.modelcatalog.full-access`, `com.apple.modelmanager.inferenceprovidermanager`, `com.apple.private.ane.allow-set-client-hints`, `com.apple.private.ane.allow-share-coalition-hints`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.biome.client-identifier`, `com.apple.private.biome.read-write`, `com.apple.private.extensionkit.host.unsandboxed-extensions-for-extension-points`, `com.apple.private.intelligenceplatform.client-identifier`, `com.apple.private.intelligenceplatform.use-cases`, `com.apple.private.memorystatus`, `com.apple.private.sandbox.profile:embedded`, `com.apple.private.xpc.launchd.per-user-lookup`, `com.apple.runningboard.assertions.modelmanager`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.exception.files.home-relative-path.read-only`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.process-info`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.ts.ane-client`, `com.apple.security.ts.asset-access`, `com.apple.trial.client`, `platform-application`, `vm-pressure-level`
+**Kernel and hardware**
+
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.PerfPowerServices.data-donation`
+- `com.apple.aned.private.allow`
+- `com.apple.developer.ane.increased-model-size-limit`
+- `com.apple.modelcatalog.full-access`
+- `com.apple.modelmanager.inferenceprovidermanager`
+- `com.apple.private.ane.allow-set-client-hints`
+- `com.apple.private.ane.allow-share-coalition-hints`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.biome.client-identifier`
+- `com.apple.private.biome.read-write`
+- `com.apple.private.extensionkit.host.unsandboxed-extensions-for-extension-points`
+- `com.apple.private.intelligenceplatform.client-identifier`
+- `com.apple.private.intelligenceplatform.use-cases`
+- `com.apple.private.memorystatus`
+- `com.apple.private.sandbox.profile:embedded`
+- `com.apple.private.xpc.launchd.per-user-lookup`
+- `com.apple.runningboard.assertions.modelmanager`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.exception.files.home-relative-path.read-only`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.process-info`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.ts.ane-client`
+- `com.apple.security.ts.asset-access`
+- `com.apple.trial.client`
+- `platform-application`
+- `vm-pressure-level`
 
 </details>
 
@@ -94,17 +131,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Anonymous Request Routing](https://security.apple.com/documentation/private-cloud-compute/requestflow) (Apple Security Research): Apple's account of how a request reaches Private Cloud Compute.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, its files on disk.
 
-## Discuss modelmanagerd
+Do you know more, or did you see it misbehave? [Open an issue about modelmanagerd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=modelmanagerd%3A%20&process=modelmanagerd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22modelmanagerd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about modelmanagerd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=modelmanagerd%3A%20&process=modelmanagerd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22modelmanagerd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/modelmanagerd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably sends and receives invitations to shared password groups in the Passwords app, using Apple's identity and messaging service (IDS).
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Passwords app, Shared password and passkey groups |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about keychainsharingmessagingd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22keychainsharingmessagingd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=keychainsharingmessagingd%3A%20&process=keychainsharingmessagingd) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/keychainsharingmessagingd)
 
-This launchd agent runs as the logged-in user, and its entitlements let it send urgent messages and act as the invitation notifier for keychain sharing (kcsharing). Apple has no man page for it, no page opened for this entry describes its job, and the link to shared password groups is inferred from the entitlements.
+## Is keychainsharingmessagingd a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine keychainsharingmessagingd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.keychainsharingmessagingd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/keychainsharingmessagingd`.
+
+## Can I disable keychainsharingmessagingd?
+
+- Shared password group invitations would probably not be sent or announced on this Mac. (inferred)
+
+## What does keychainsharingmessagingd do?
+
+This launchd agent runs as the logged-in user, and its entitlements let it send urgent messages and act as the invitation notifier for keychain sharing (kcsharing). Apple has no man page for it, no page opened for this entry describes its job, and the link to shared password groups is inferred from the entitlements.
+
+**Starts.** On demand.
+
+**Connected with.** Passwords app, Shared password and passkey groups.
 
 ## What it costs
 
@@ -50,9 +52,10 @@ Apple's file is at `/usr/libexec/keychainsharingmessagingd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Shared password group invitations would probably not be sent or announced on this Mac. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
 
 ## What it can reach
 
@@ -60,13 +63,21 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.keychainsharingmessagingd`.
 - **Network:** Probably exchanges messages through IDS, as it holds IDS registration and messaging entitlements; the exact hosts are not known.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 5 entitlements</summary>
 
-**Credentials and keys:** `com.apple.private.keychain.kcsharing.invitation.notifier`
+**Credentials and keys**
 
-**Network and iCloud:** `com.apple.private.ids.messaging`, `com.apple.private.ids.messaging.urgent-priority`, `com.apple.private.ids.registration`
+- `com.apple.private.keychain.kcsharing.invitation.notifier`
 
-**Other:** `com.apple.developer.hardened-process`
+**Network and iCloud**
+
+- `com.apple.private.ids.messaging`
+- `com.apple.private.ids.messaging.urgent-priority`
+- `com.apple.private.ids.registration`
+
+**Other**
+
+- `com.apple.developer.hardened-process`
 
 </details>
 
@@ -78,19 +89,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about keychainsharingmessagingd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=keychainsharingmessagingd%3A%20&process=keychainsharingmessagingd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22keychainsharingmessagingd%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss keychainsharingmessagingd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about keychainsharingmessagingd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=keychainsharingmessagingd%3A%20&process=keychainsharingmessagingd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22keychainsharingmessagingd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/keychainsharingmessagingd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

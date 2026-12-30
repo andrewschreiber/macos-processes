@@ -18,28 +18,25 @@ researched: 2026-12-30
 
 Probably handles usage analytics for GeoServices, Apple's framework behind maps and place lookups. We found no public Apple description.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On a schedule |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about geoanalyticsd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22geoanalyticsd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=geoanalyticsd%3A%20&process=geoanalyticsd) |
+macOS 15, 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/geoanalyticsd)
 
-It is a launchd agent that runs as the logged-in user and offers one Mach service, com.apple.geoanalyticsd. It sits inside the private GeoAnalytics framework and links GeoServices, Network and ProtocolBuffer. One of its entitlements is named for reading GeoServices analytic data. Others cover scheduled background activity and network delegation, which suggests deferred work and some network use, but we found no source that confirms what it sends or when.
+## Is geoanalyticsd a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine geoanalyticsd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.geoanalyticsd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/GeoAnalytics.framework/geoanalyticsd`.
+
+## What does geoanalyticsd do?
+
+It is a launchd agent that runs as the logged-in user and offers one Mach service, com.apple.geoanalyticsd. It sits inside the private GeoAnalytics framework and links GeoServices, Network and ProtocolBuffer. One of its entitlements is named for reading GeoServices analytic data. Others cover scheduled background activity and network delegation, which suggests deferred work and some network use, but we found no source that confirms what it sends or when.
+
+**Starts.** On a schedule.
 
 ## What it costs
 
@@ -52,18 +49,43 @@ Apple's file is at `/System/Library/PrivateFrameworks/GeoAnalytics.framework/geo
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** 17, among them protected system storage (1), Network and iCloud (2). They show what it may do, not what it does.
 - **Mach services:** `com.apple.geoanalyticsd`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 17 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.geoanalyticsd`
+**Protected system storage**
 
-**Network and iCloud:** `com.apple.private.network.delegation-whitelist`, `com.apple.private.network.socket-delegate`
+- `com.apple.private.security.storage.geoanalyticsd`
 
-**Other:** `com.apple.CommCenter.fine-grained`, `com.apple.application-identifier`, `com.apple.duet.activityscheduler.allow`, `com.apple.geoservices.analyticdata.read`, `com.apple.geoservices.setanydefault`, `com.apple.multitasking.unlimitedassertions`, `com.apple.private.accounts.allaccounts`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.attribution.implicitly-assumed-identity`, `com.apple.security.system-container`, `com.apple.security.system-groups`, `com.apple.telephony.cupolicy-monitor-access`, `com.apple.telephony.cupolicy-rw-access`, `com.apple.timed`
+**Network and iCloud**
+
+- `com.apple.private.network.delegation-whitelist`
+- `com.apple.private.network.socket-delegate`
+
+**Other**
+
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.application-identifier`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.geoservices.analyticdata.read`
+- `com.apple.geoservices.setanydefault`
+- `com.apple.multitasking.unlimitedassertions`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.attribution.implicitly-assumed-identity`
+- `com.apple.security.system-container`
+- `com.apple.security.system-groups`
+- `com.apple.telephony.cupolicy-monitor-access`
+- `com.apple.telephony.cupolicy-rw-access`
+- `com.apple.timed`
 
 </details>
 
@@ -75,21 +97,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about geoanalyticsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=geoanalyticsd%3A%20&process=geoanalyticsd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22geoanalyticsd%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss geoanalyticsd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about geoanalyticsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=geoanalyticsd%3A%20&process=geoanalyticsd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22geoanalyticsd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/geoanalyticsd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,47 @@ researched: 2026-12-30
 
 The Mac's built-in screen reader speaks and brailles the screen and lets people control the Mac with keyboard commands and gestures.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | System Settings \> Accessibility \> VoiceOver, VoiceOver Utility, Command-F5 shortcut, Braille displays, Image descriptions |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about VoiceOver](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VoiceOver%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VoiceOver%3A%20&process=VoiceOver) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/voiceover)
 
-It runs as a launchd agent for the logged-in user, not as root, and can also describe images in apps and on websites. Its entitlements cover protected accessibility content and screen capture without a prompt, so broad screen access is by design.
+## Why is VoiceOver using so much CPU?
 
-**History.** A developer forum user reports that macOS 15 moved the settings file into a group container. A WebKit engineer says macOS 26 fixed a bug that skipped text before some marked-up web content.
+- Safari stops responding while VoiceOver is on; AppleVis users report that VoiceOver's own energy, CPU or memory use jumps during these freezes. ([applevis.com](https://www.applevis.com/bugs/mac/safari-webkit-applications-can-become-unresponsive-when-using-voiceover), reported, not rechecked)
+- On-Device Mode for image descriptions is first turned on and downloads supporting files. ([support.apple.com](https://support.apple.com/guide/voiceover/vocbaf20181f/mac), documented)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If Safari hangs while VoiceOver is on, press Command-F5 to turn VoiceOver off, then again to turn it on. AppleVis users report that this can end the freeze. **Risk:** No speech or braille output while off; the freeze can come back. ([applevis.com](https://www.applevis.com/bugs/mac/safari-webkit-applications-can-become-unresponsive-when-using-voiceover), reported, not rechecked)
+- If a setting causes trouble, open VoiceOver Utility, choose File \> Export Preferences, then use the File menu to reset basic, custom or all preferences. **Risk:** Customizations are lost; after a basic or full reset, a portable preferences drive must be set up again. ([support.apple.com](https://support.apple.com/en-au/guide/voiceover/vo27926/10/mac/27), documented)
+- If you cannot undo a setting, turn VoiceOver on and hold Shift for at least 5 seconds to start Recovery Mode. Choose File \> Reset All VoiceOver Preferences in VoiceOver Utility, then turn VoiceOver off and on. **Risk:** All preferences return to defaults; export them first if you can. ([support.apple.com](https://support.apple.com/en-au/guide/voiceover/vo27926/10/mac/27), documented)
+
+## Is VoiceOver a virus?
+
+The genuine VoiceOver is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.VoiceOver"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/VoiceOver.app/Contents/MacOS/VoiceOver`.
+
+## Can I disable VoiceOver?
+
+- Spoken and brailled screen descriptions stop, and a blind user may be unable to use the Mac. ([support.apple.com](https://support.apple.com/en-ca/guide/deployment/depe3493u8ap/web), inferred)
+- Its keyboard commands and gestures probably stop working. ([support.apple.com](https://support.apple.com/en-ca/guide/deployment/depe3493u8ap/web), inferred)
+
+**Supported way to turn it off.** System Settings \> Accessibility \> VoiceOver, or press Command-F5
+
+## What does VoiceOver do?
+
+It runs as a launchd agent for the logged-in user, not as root, and can also describe images in apps and on websites. Its entitlements cover protected accessibility content and screen capture without a prompt, so broad screen access is by design.
+
+**Starts.** On demand.
+
+**Connected with.** System Settings \> Accessibility \> VoiceOver, VoiceOver Utility, Command-F5 shortcut, Braille displays, Image descriptions.
+
+**History.** A developer forum user reports that macOS 15 moved the settings file into a group container. A WebKit engineer says macOS 26 fixed a bug that skipped text before some marked-up web content.
 
 ## What it costs
 
@@ -52,23 +68,10 @@ Apple's file is at `/System/Library/CoreServices/VoiceOver.app/Contents/MacOS/Vo
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Spoken and brailled screen descriptions stop, and a blind user may be unable to use the Mac. ([inferred](https://support.apple.com/en-ca/guide/deployment/depe3493u8ap/web))
-- Its keyboard commands and gestures probably stop working. ([inferred](https://support.apple.com/en-ca/guide/deployment/depe3493u8ap/web))
-
-**Supported way to turn it off.** System Settings \> Accessibility \> VoiceOver, or press Command-F5
-
-## Why it gets busy
-
-- Safari stops responding while VoiceOver is on; AppleVis users report that VoiceOver's own energy, CPU or memory use jumps during these freezes. ([reported](https://www.applevis.com/bugs/mac/safari-webkit-applications-can-become-unresponsive-when-using-voiceover), not rechecked)
-- On-Device Mode for image descriptions is first turned on and downloads supporting files. ([documented](https://support.apple.com/guide/voiceover/vocbaf20181f/mac))
-
-## What you can do
-
-- If Safari hangs while VoiceOver is on, press Command-F5 to turn VoiceOver off, then again to turn it on. AppleVis users report that this can end the freeze. **Risk:** No speech or braille output while off; the freeze can come back. ([reported](https://www.applevis.com/bugs/mac/safari-webkit-applications-can-become-unresponsive-when-using-voiceover), not rechecked)
-- If a setting causes trouble, open VoiceOver Utility, choose File \> Export Preferences, then use the File menu to reset basic, custom or all preferences. **Risk:** Customizations are lost; after a basic or full reset, a portable preferences drive must be set up again. ([documented](https://support.apple.com/en-au/guide/voiceover/vo27926/10/mac/27))
-- If you cannot undo a setting, turn VoiceOver on and hold Shift for at least 5 seconds to start Recovery Mode. Choose File \> Reset All VoiceOver Preferences in VoiceOver Utility, then turn VoiceOver off and on. **Risk:** All preferences return to defaults; export them first if you can. ([documented](https://support.apple.com/en-au/guide/voiceover/vo27926/10/mac/27))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -77,19 +80,74 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.VoiceOver.running`, `com.apple.VoiceOver.startup`.
 - **Network:** Image descriptions use Apple Intelligence by default. On-Device Mode keeps image processing entirely on the Mac but needs an internet connection once, to download supporting files. The entitlements also include iCloud and Apple push notification access, but no source found explains their use.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 49 entitlements</summary>
 
-**Private user data:** `com.apple.private.contacts`, `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.universalaccess`
+- `com.apple.private.contacts`
+- `com.apple.private.tcc.allow`
 
-**Credentials and keys:** `com.apple.private.applecredentialmanager.allow`, `com.apple.private.applecredentialmanager.devicerestrictedmode.allow`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.private.hid.client.event-dispatch`, `com.apple.private.hid.client.event-monitor`
+- `com.apple.private.security.storage.universalaccess`
 
-**Network and iCloud:** `aps-connection-initiate`, `aps-environment`, `com.apple.developer.aps-environment`, `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-container-identifiers`, `com.apple.developer.icloud-services`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cloudkit.serviceNameForContainerMap`, `com.apple.private.device-configuration.effective-configuration-ids.read`
+**Credentials and keys**
 
-**Other:** `com.apple.accessibility.AccessibilityPersonalVoiceUsageOverride`, `com.apple.accessibility.image-explorer.client`, `com.apple.application-identifier`, `com.apple.generativeexperiences.generativeexperiencessession`, `com.apple.private.SkyLight.accessibility.ui`, `com.apple.private.accessibility.accessProtectedContent`, `com.apple.private.accessibility.constResponsiblePid`, `com.apple.private.accessibility.forceBundleLoad`, `com.apple.private.accessibility.inspection`, `com.apple.private.accessibility.remoteDeviceContent`, `com.apple.private.accessibility.scrod`, `com.apple.private.accessibility.visuals`, `com.apple.private.admin.writeconfig.voiceover`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.assets.change-daemon-config`, `com.apple.private.corewifi.readonly`, `com.apple.private.photoanalysisd.access`, `com.apple.private.screencapturekit.noprompt`, `com.apple.private.security.container-required`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.skylight.event-tap.direct-touch`, `com.apple.private.skylight.unconditional-activation`, `com.apple.private.sociallayer.accessibility`, `com.apple.private.sociallayer.highlights`, `com.apple.private.speech.synthesis.custom.voices.allow`, `com.apple.private.translation`, `com.apple.private.windowmanager`, `com.apple.security.application-groups`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-write`, `com.apple.security.system-container`, `com.apple.security.temporary-exception.audio-unit-host`, `com.apple.security.temporary-exception.files.home-relative-path.read-write`
+- `com.apple.private.applecredentialmanager.allow`
+- `com.apple.private.applecredentialmanager.devicerestrictedmode.allow`
+
+**Kernel and hardware**
+
+- `com.apple.private.hid.client.event-dispatch`
+- `com.apple.private.hid.client.event-monitor`
+
+**Network and iCloud**
+
+- `aps-connection-initiate`
+- `aps-environment`
+- `com.apple.developer.aps-environment`
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-container-identifiers`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cloudkit.serviceNameForContainerMap`
+- `com.apple.private.device-configuration.effective-configuration-ids.read`
+
+**Other**
+
+- `com.apple.accessibility.AccessibilityPersonalVoiceUsageOverride`
+- `com.apple.accessibility.image-explorer.client`
+- `com.apple.application-identifier`
+- `com.apple.generativeexperiences.generativeexperiencessession`
+- `com.apple.private.SkyLight.accessibility.ui`
+- `com.apple.private.accessibility.accessProtectedContent`
+- `com.apple.private.accessibility.constResponsiblePid`
+- `com.apple.private.accessibility.forceBundleLoad`
+- `com.apple.private.accessibility.inspection`
+- `com.apple.private.accessibility.remoteDeviceContent`
+- `com.apple.private.accessibility.scrod`
+- `com.apple.private.accessibility.visuals`
+- `com.apple.private.admin.writeconfig.voiceover`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.assets.change-daemon-config`
+- `com.apple.private.corewifi.readonly`
+- `com.apple.private.photoanalysisd.access`
+- `com.apple.private.screencapturekit.noprompt`
+- `com.apple.private.security.container-required`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.skylight.event-tap.direct-touch`
+- `com.apple.private.skylight.unconditional-activation`
+- `com.apple.private.sociallayer.accessibility`
+- `com.apple.private.sociallayer.highlights`
+- `com.apple.private.speech.synthesis.custom.voices.allow`
+- `com.apple.private.translation`
+- `com.apple.private.windowmanager`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-write`
+- `com.apple.security.system-container`
+- `com.apple.security.temporary-exception.audio-unit-host`
+- `com.apple.security.temporary-exception.files.home-relative-path.read-write`
 
 </details>
 
@@ -112,17 +170,14 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [AX: VoiceOver does not announce text preceding some phrasing elements](https://bugs.webkit.org/show_bug.cgi?id=286267) (WebKit Bugzilla, 2025-01-20): Shows which web markup made VoiceOver skip text, and that macOS 26, not Safari, brought the fix.
 2. [MacOS Sequoia support for VoiceOver AppleScript automation](https://developer.apple.com/forums/thread/790283) (Apple Developer Forums): For people who automate VoiceOver testing: the settings file's location change in macOS 15.
 3. [Safari and WebKit Applications Can Become Unresponsive When Using VoiceOver](https://www.applevis.com/bugs/mac/safari-webkit-applications-can-become-unresponsive-when-using-voiceover) (AppleVis): Community bug tracker page on the long-running Safari freezes, with user reports and workarounds.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
+How to tell normal work from a problem, result of removing it.
 
-## Discuss VoiceOver
+Do you know more, or did you see it misbehave? [Open an issue about VoiceOver](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VoiceOver%3A%20&process=VoiceOver) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VoiceOver%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about VoiceOver](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VoiceOver%3A%20&process=VoiceOver) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VoiceOver%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/voiceover.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

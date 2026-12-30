@@ -18,31 +18,53 @@ researched: 2026-12-30
 
 Keeps lists of recent and favorite items: Recent Items in the Apple menu, Open Recent in apps, and part of the Finder sidebar.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Apple menu \> Recent Items, File \> Open Recent in apps, Finder sidebar |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about sharedfilelistd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sharedfilelistd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sharedfilelistd%3A%20&process=sharedfilelistd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/sharedfilelistd)
 
-The lists also cover volumes, and its entitlements include access to their protected storage and adding security scope to bookmarks. The man page points to sfltool as the related command.
+## Why is sharedfilelistd using so much CPU?
 
-**History.** The lists used the .sfl extension in macOS Sierra (2017 article), .sfl2 in a script for macOS 10.13, and .sfl3 on macOS Sequoia, as one user found. The man page is dated May 10, 2018.
+- One user reported Finder hangs with this process near 100% CPU, mostly after using an Open or Save dialog with a network share. ([discussions.apple.com](https://web.archive.org/web/20261120154647/https://discussions.apple.com/thread/7263693), reported, not rechecked)
+- Very slow startup on macOS Catalina with this process above 100% CPU. The user saw it only in the main account, not in a new one. ([discussions.apple.com](https://web.archive.org/web/20261118105619/https://discussions.apple.com/thread/253789049), reported, not rechecked)
+- Finder freezes for about 30 seconds at login on High Sierra, with this process above 100% CPU until its use drops. ([discussions.apple.com](https://web.archive.org/web/20261120122226/https://discussions.apple.com/thread/8491257), reported, not rechecked)
 
-## Is this the real one?
+**Normal or not?** Two copies, one for the logged-in user and one for root, are expected. An article on macOS Sierra notes that a copy can keep running but misbehave, which left Recent Items empty in open apps.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If Recent Items stay empty or stop updating, run: killall sharedfilelistd. launchd restarts it. **Risk:** It may not repair the list files, so the fault can return. The source article prefers a full restart of the Mac. ([eclecticlight.co](https://eclecticlight.co/2017/08/10/recent-items-launch-services-and-sharedfilelists/), reported)
+- If one app keeps showing old recent files, quit it, delete only its list file in the com.apple.sharedfilelist folder, then run: killall sharedfilelistd. **Risk:** That app loses its recent documents list. Without killall, the file reportedly came back. Do not delete the whole folder, which holds other lists. ([forum.sublimetext.com](https://forum.sublimetext.com/t/hide-remove-list-of-recent-files-on-right-click-on-dock-icon-mac/65920), reported)
+- To empty the global list, choose Apple menu \> Recent Items \> Clear Menu. **Risk:** Removes the Recent Items entries. ([support.apple.com](https://support.apple.com/guide/mac-help/open-recently-used-items-on-mac-mchlp2724/27/mac/27), documented)
+- To change how many items are kept, set the number next to "Recent documents, applications, and servers" in System Settings \> Menu Bar. **Risk:** A lower number drops older entries. ([support.apple.com](https://support.apple.com/guide/mac-help/open-recently-used-items-on-mac-mchlp2724/27/mac/27), documented)
+
+## Is sharedfilelistd a virus?
+
+The genuine sharedfilelistd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.sharedfilelistd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/sharedfilelistd`.
+
+## Can I disable sharedfilelistd?
+
+- Recent Items and Open Recent would probably stop updating or appear empty. (inferred)
+- Its parts of the Finder sidebar would probably not load or save changes. (inferred)
+
+**`launchctl disable`** (`com.apple.coreservices.sharedfilelistd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does sharedfilelistd do?
+
+The lists also cover volumes, and its entitlements include access to their protected storage and adding security scope to bookmarks. The man page points to sfltool as the related command.
+
+**Starts.** On demand.
+
+**Connected with.** Apple menu \> Recent Items, File \> Open Recent in apps, Finder sidebar.
+
+**History.** The lists used the .sfl extension in macOS Sierra (2017 article), .sfl2 in a script for macOS 10.13, and .sfl3 on macOS Sequoia, as one user found. The man page is dated May 10, 2018.
 
 ## What it costs
 
@@ -56,29 +78,10 @@ Apple's file is at `/System/Library/CoreServices/sharedfilelistd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.coreservices.sharedfilelistd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- Recent Items and Open Recent would probably stop updating or appear empty. (inferred)
-- Its parts of the Finder sidebar would probably not load or save changes. (inferred)
-
-## Why it gets busy
-
-- One user reported Finder hangs with this process near 100% CPU, mostly after using an Open or Save dialog with a network share. ([reported](https://web.archive.org/web/20261120154647/https://discussions.apple.com/thread/7263693), not rechecked)
-- Very slow startup on macOS Catalina with this process above 100% CPU. The user saw it only in the main account, not in a new one. ([reported](https://web.archive.org/web/20261118105619/https://discussions.apple.com/thread/253789049), not rechecked)
-- Finder freezes for about 30 seconds at login on High Sierra, with this process above 100% CPU until its use drops. ([reported](https://web.archive.org/web/20261120122226/https://discussions.apple.com/thread/8491257), not rechecked)
-
-**Normal or not?** Two copies, one for the logged-in user and one for root, are expected. An article on macOS Sierra notes that a copy can keep running but misbehave, which left Recent Items empty in open apps.
-
-## What you can do
-
-- If Recent Items stay empty or stop updating, run: killall sharedfilelistd. launchd restarts it. **Risk:** It may not repair the list files, so the fault can return. The source article prefers a full restart of the Mac. ([reported](https://eclecticlight.co/2017/08/10/recent-items-launch-services-and-sharedfilelists/))
-- If one app keeps showing old recent files, quit it, delete only its list file in the com.apple.sharedfilelist folder, then run: killall sharedfilelistd. **Risk:** That app loses its recent documents list. Without killall, the file reportedly came back. Do not delete the whole folder, which holds other lists. ([reported](https://forum.sublimetext.com/t/hide-remove-list-of-recent-files-on-right-click-on-dock-icon-mac/65920))
-- To empty the global list, choose Apple menu \> Recent Items \> Clear Menu. **Risk:** Removes the Recent Items entries. ([documented](https://support.apple.com/guide/mac-help/open-recently-used-items-on-mac-mchlp2724/27/mac/27))
-- To change how many items are kept, set the number next to "Recent documents, applications, and servers" in System Settings \> Menu Bar. **Risk:** A lower number drops older entries. ([documented](https://support.apple.com/guide/mac-help/open-recently-used-items-on-mac-mchlp2724/27/mac/27))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -86,13 +89,20 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 4, among them private user data (1), protected system storage (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.coreservices.sharedfilelistd.xpc`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.sharedfilelist`
+- `com.apple.private.tcc.allow`
 
-**Other:** `com.apple.private.coreservices.add-bookmark-security-scope`, `com.apple.private.launchservices.allowedtosetlauncheraudittoken`
+**Protected system storage**
+
+- `com.apple.private.security.storage.sharedfilelist`
+
+**Other**
+
+- `com.apple.private.coreservices.add-bookmark-security-scope`
+- `com.apple.private.launchservices.allowedtosetlauncheraudittoken`
 
 </details>
 
@@ -116,19 +126,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Hide/remove list of recent files on right click on dock icon MAC](https://forum.sublimetext.com/t/hide-remove-list-of-recent-files-on-right-click-on-dock-icon-mac/65920) (Sublime Forum, 2022-11-10): Full steps to clear one app's recent files, with later confirmations, including one on macOS Sequoia.
 2. [Recent Items, Launch Services, and SharedFileLists](https://eclecticlight.co/2017/08/10/recent-items-launch-services-and-sharedfilelists/) (The Eclectic Light Company, 2017-08-10): How lists are updated and trimmed, how to find their log entries, and one failure case.
 3. [Modify 10.13 (SFL2) Server Favorites list](https://gist.github.com/korylprince/be2e09e049d2fd721ce769770d983850) (GitHub Gist): Admin scripts that edit the server favorites list, with user reports on which macOS versions they work.
 4. [sharedfilelistd freezes Finder](https://web.archive.org/web/20261120154647/https://discussions.apple.com/thread/7263693) (Apple Community, archived copy): Report linking Finder hangs to Open and Save dialogs on network shares.
 5. [Sharedfilelistd is recently causing 7 minute startup time](https://web.archive.org/web/20261118105619/https://discussions.apple.com/thread/253789049) (Apple Community, archived copy): Report of high CPU use at startup on Catalina, narrowed to one user account.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, what it connects to.
 
-## Discuss sharedfilelistd
+Do you know more, or did you see it misbehave? [Open an issue about sharedfilelistd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sharedfilelistd%3A%20&process=sharedfilelistd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sharedfilelistd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about sharedfilelistd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sharedfilelistd%3A%20&process=sharedfilelistd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sharedfilelistd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/sharedfilelistd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

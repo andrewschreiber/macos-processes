@@ -18,30 +18,31 @@ researched: 2026-12-30
 
 Answers some hardware and system property queries for Apple's private MobileGestalt library, on behalf of other processes.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about MobileGestaltHelper](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22MobileGestaltHelper%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=MobileGestaltHelper%3A%20&process=MobileGestaltHelper) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/mobilegestalthelper)
 
-launchd runs it as root with the Mach service com.apple.mobilegestalt.xpc. On this Mac, its entitlements name the Secure Enclave manager, the camera, NFC and Wi-Fi, so it probably reads properties from those parts.
+## Is MobileGestaltHelper a virus?
 
-**History.** The helper already existed on iOS 8, where a 2015 analysis found it running as the user mobile. No source found says when it first appeared on macOS.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine MobileGestaltHelper is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.MobileGestaltHelper"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/MobileGestaltHelper`.
+
+## Can I disable MobileGestaltHelper?
+
+- Device property queries that need it would probably fail or hang. WebKit developers report failed queries on iOS when a process cannot reach the daemon and the cache is invalid. ([bugs.webkit.org](https://bugs.webkit.org/show_bug.cgi?id=214965), inferred)
+
+## What does MobileGestaltHelper do?
+
+launchd runs it as root with the Mach service com.apple.mobilegestalt.xpc. On this Mac, its entitlements name the Secure Enclave manager, the camera, NFC and Wi-Fi, so it probably reads properties from those parts.
+
+**Starts.** On demand.
+
+**History.** The helper already existed on iOS 8, where a 2015 analysis found it running as the user mobile. No source found says when it first appeared on macOS.
 
 ## What it costs
 
@@ -51,24 +52,45 @@ Apple's file is at `/usr/libexec/MobileGestaltHelper`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Device property queries that need it would probably fail or hang. WebKit developers report failed queries on iOS when a process cannot reach the daemon and the cache is invalid. ([inferred](https://bugs.webkit.org/show_bug.cgi?id=214965))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 16, among them protected system storage (1), credentials and keys (1), kernel and hardware (4). They show what it may do, not what it does.
 - **Mach services:** `com.apple.mobilegestalt.xpc`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 16 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.MobileGestaltCache`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.keystore.sik.access`
+- `com.apple.private.security.storage.MobileGestaltCache`
 
-**Kernel and hardware:** `com.apple.camera.iokit-user-access`, `com.apple.pearl.iokit-user-access`, `com.apple.private.hid.client.event-monitor`, `com.apple.security.iokit-user-client-class`
+**Credentials and keys**
 
-**Other:** `com.apple.AppleNVMeEAN.allow`, `com.apple.CommCenter.fine-grained`, `com.apple.nfcd.hwmanager`, `com.apple.nfcd.info`, `com.apple.osanalytics.otatasking-service-access`, `com.apple.private.ZhuGeSupport.CopyValue`, `com.apple.private.applesepmanager.allow`, `com.apple.private.lockdown.finegrained-get`, `com.apple.security.system-groups`, `com.apple.wifi.manager-access`
+- `com.apple.keystore.sik.access`
+
+**Kernel and hardware**
+
+- `com.apple.camera.iokit-user-access`
+- `com.apple.pearl.iokit-user-access`
+- `com.apple.private.hid.client.event-monitor`
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.AppleNVMeEAN.allow`
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.nfcd.hwmanager`
+- `com.apple.nfcd.info`
+- `com.apple.osanalytics.otatasking-service-access`
+- `com.apple.private.ZhuGeSupport.CopyValue`
+- `com.apple.private.applesepmanager.allow`
+- `com.apple.private.lockdown.finegrained-get`
+- `com.apple.security.system-groups`
+- `com.apple.wifi.manager-access`
 
 </details>
 
@@ -82,22 +104,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [\[iOS\] Issue a temporary extension to the MobileGestalt daemon when the MobileGestalt cache is invalid](https://bugs.webkit.org/show_bug.cgi?id=214965) (WebKit Bugzilla, 2020-07-30): Explains what fails on iOS when a sandboxed process cannot reach the daemon.
 2. [Guess-Talt: Reversing iOS's system property provider](https://newosxbook.com/articles/guesstalt.html) (newosxbook.com, 2015-05-23): Shows how the library, its cache and this helper interacted on iOS 8.
 3. [Is there a way to use libMobileGestalt.tbd in an Apple-approved manner?](https://developer.apple.com/forums/thread/793602) (Apple Developer Forums, 2025-07): An Apple engineer explains that the library behind this helper is not an API for developers.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss MobileGestaltHelper
+Do you know more, or did you see it misbehave? [Open an issue about MobileGestaltHelper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=MobileGestaltHelper%3A%20&process=MobileGestaltHelper) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22MobileGestaltHelper%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about MobileGestaltHelper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=MobileGestaltHelper%3A%20&process=MobileGestaltHelper) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22MobileGestaltHelper%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/mobilegestalthelper.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,48 @@ researched: 2026-12-30
 
 Updates the malware rules of XProtect, macOS's built-in malware protection, from iCloud or from a copy that Software Update installed.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | root |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | XProtect malware protection, The xprotect command in Terminal, Automatic security data updates |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about XProtectUpdateService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22XProtectUpdateService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=XProtectUpdateService%3A%20&process=XProtectUpdateService) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/xprotectupdateservice)
 
-Since macOS Sequoia, XProtect reads its rules from a bundle in /private/var/protected/xprotect. This service updates that copy. It asks Apple's iCloud servers for a newer version through CloudKit, and it can also copy in a newer bundle from the older location that Software Update maintains. The xprotect command-line tool is a front end to it.
+## Why it gets busy
 
-**History.** macOS Sequoia introduced XProtect updates over iCloud, a new data location and the xprotect command. From macOS 15.2, a manual xprotect update could no longer install Software Update's copy.
+- The scheduled iCloud check, which runs at least once a day. ([eclecticlight.co](https://eclecticlight.co/2026/12/24/yule-log-xprotect-updates-and-macls/), reported)
+- Installing a new XProtect bundle from iCloud or the older location. ([eclecticlight.co](https://eclecticlight.co/2025/10/11/explainer-how-is-xprotects-data-updated/), reported)
+- Someone checks for or installs an update with the xprotect command. ([eclecticlight.co](https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/), reported)
 
-## Is this the real one?
+**Normal or not?** Expect a short run about once a day. In one published log, an update took about one second and the next run was 24 hours later.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- Run "xprotect version" to see the installed version, then "sudo xprotect check" to see iCloud's version. **Risk:** Neither installs anything. The check can return an error when the fault is on the iCloud side. ([eclecticlight.co](https://eclecticlight.co/2026/11/04/why-your-mac-may-struggle-to-update-xprotect/), reported)
+- If iCloud's version is newer, run "sudo xprotect update" to install it. **Risk:** Cannot help if Apple has not released the new version in iCloud. ([eclecticlight.co](https://eclecticlight.co/2026/12/24/yule-log-xprotect-updates-and-macls/), reported)
+- If iCloud has no update, install the one offered by the softwareupdate command. The service should then update the new location within 24 hours. **Risk:** Works only if the old location has been updated first. ([eclecticlight.co](https://eclecticlight.co/2026/12/24/yule-log-xprotect-updates-and-macls/), reported)
+
+## Is XProtectUpdateService a virus?
+
+The genuine XProtectUpdateService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.XProtectFramework.UpdateService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XProtectUpdateService.xpc/Contents/MacOS/XProtectUpdateService`.
+
+## Can I disable XProtectUpdateService?
+
+- The XProtect rules in /private/var/protected/xprotect would probably stay at an old version, so newer known malware could be missed. (inferred)
+- The xprotect check and xprotect update commands would probably fail, because they use this service. ([eclecticlight.co](https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/), inferred)
+
+## What does XProtectUpdateService do?
+
+Since macOS Sequoia, XProtect reads its rules from a bundle in /private/var/protected/xprotect. This service updates that copy. It asks Apple's iCloud servers for a newer version through CloudKit, and it can also copy in a newer bundle from the older location that Software Update maintains. The xprotect command-line tool is a front end to it.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** XProtect malware protection, The xprotect command in Terminal, Automatic security data updates.
+
+**History.** macOS Sequoia introduced XProtect updates over iCloud, a new data location and the xprotect command. From macOS 15.2, a manual xprotect update could no longer install Software Update's copy.
 
 ## What it costs
 
@@ -55,24 +72,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/XprotectFramework.framewor
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- The XProtect rules in /private/var/protected/xprotect would probably stay at an old version, so newer known malware could be missed. (inferred)
-- The xprotect check and xprotect update commands would probably fail, because they use this service. ([inferred](https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/))
-
-## Why it gets busy
-
-- The scheduled iCloud check, which runs at least once a day. ([reported](https://eclecticlight.co/2026/12/24/yule-log-xprotect-updates-and-macls/))
-- Installing a new XProtect bundle from iCloud or the older location. ([reported](https://eclecticlight.co/2025/10/11/explainer-how-is-xprotects-data-updated/))
-- Someone checks for or installs an update with the xprotect command. ([reported](https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/))
-
-**Normal or not?** Expect a short run about once a day. In one published log, an update took about one second and the next run was 24 hours later.
-
-## What you can do
-
-- Run "xprotect version" to see the installed version, then "sudo xprotect check" to see iCloud's version. **Risk:** Neither installs anything. The check can return an error when the fault is on the iCloud side. ([reported](https://eclecticlight.co/2026/11/04/why-your-mac-may-struggle-to-update-xprotect/))
-- If iCloud's version is newer, run "sudo xprotect update" to install it. **Risk:** Cannot help if Apple has not released the new version in iCloud. ([reported](https://eclecticlight.co/2026/12/24/yule-log-xprotect-updates-and-macls/))
-- If iCloud has no update, install the one offered by the softwareupdate command. The service should then update the new location within 24 hours. **Risk:** Works only if the old location has been updated first. ([reported](https://eclecticlight.co/2026/12/24/yule-log-xprotect-updates-and-macls/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -80,15 +83,31 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 12, among them private user data (1), protected system storage (1), Network and iCloud (8). They show what it may do, not what it does.
 - **Network:** Connects to Apple's iCloud servers through CloudKit to find and download updates. The Mac does not need to be signed in to an Apple Account.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 12 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.xprotect`
+- `com.apple.private.tcc.allow`
 
-**Network and iCloud:** `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-services`, `com.apple.private.appleaccount.app-hidden-from-icloud-settings`, `com.apple.private.cloudkit.buddyAccess`, `com.apple.private.cloudkit.masquerade`, `com.apple.private.cloudkit.setEnvironment`, `com.apple.private.cloudkit.systemLaunchDaemonAccess`, `com.apple.private.cloudkit.systemService`
+**Protected system storage**
 
-**Other:** `com.apple.application-identifier`, `com.apple.symptom_diagnostics.report`
+- `com.apple.private.security.storage.xprotect`
+
+**Network and iCloud**
+
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.appleaccount.app-hidden-from-icloud-settings`
+- `com.apple.private.cloudkit.buddyAccess`
+- `com.apple.private.cloudkit.masquerade`
+- `com.apple.private.cloudkit.setEnvironment`
+- `com.apple.private.cloudkit.systemLaunchDaemonAccess`
+- `com.apple.private.cloudkit.systemService`
+
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.symptom_diagnostics.report`
 
 </details>
 
@@ -103,19 +122,16 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Yule log: XProtect updates and MACLs](https://eclecticlight.co/2026/12/24/yule-log-xprotect-updates-and-macls/) (The Eclectic Light Company, 2026-12-24): Follows one complete run through the log, from iCloud check to finished update.
 2. [Why your Mac may struggle to update XProtect](https://eclecticlight.co/2026/11/04/why-your-mac-may-struggle-to-update-xprotect/) (The Eclectic Light Company, 2026-11-04): Shows the iCloud errors that blocked updates on Sequoia 15.8, and the macOS versions affected.
 3. [How XProtect is updated](https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/) (The Eclectic Light Company, 2026-08-20): Compares the Software Update and iCloud routes and explains the xprotect command's options.
 4. [Explainer: How is XProtect's data updated?](https://eclecticlight.co/2025/10/11/explainer-how-is-xprotects-data-updated/) (The Eclectic Light Company, 2025-10-11): Explains how updating changed from Sequoia to Tahoe.
 5. [XProtect has changed again in macOS Sequoia 15.2](https://eclecticlight.co/2024/12/19/xprotect-has-changed-again-in-macos-sequoia-15-2/) (The Eclectic Light Company, 2024-12-19): Records the macOS 15.2 changes, describing the iCloud service without naming the process.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
+A supported way to turn it off, result of removing it.
 
-## Discuss XProtectUpdateService
+Do you know more, or did you see it misbehave? [Open an issue about XProtectUpdateService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=XProtectUpdateService%3A%20&process=XProtectUpdateService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22XProtectUpdateService%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about XProtectUpdateService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=XProtectUpdateService%3A%20&process=XProtectUpdateService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22XProtectUpdateService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/xprotectupdateservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

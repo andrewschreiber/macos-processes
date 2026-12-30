@@ -18,29 +18,40 @@ researched: 2026-12-30
 
 Probably tells the logged-in user about a graphics processor (GPU) restart after the system has saved a diagnostic report.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Graphics and display, Crash and diagnostic reports |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about ReportGPURestart](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ReportGPURestart%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ReportGPURestart%3A%20&process=ReportGPURestart) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/reportgpurestart)
 
-It is a launchd agent that runs as the logged-in user. An older copy of its job, posted on Apple Community, shows it watching the folder /var/db/GPURestartReporter and starting when something appears there. A separate job, DumpGPURestart, was tied to GPU restart reports from the kernel and logged the gpuRestart report. Apple has no man page for it, and these details come from old systems, so macOS 27 may differ.
+## Why it gets busy
 
-## Is this the real one?
+- A GPU restart puts an item in /var/db/GPURestartReporter, which the job watched in an older configuration. ([discussions.apple.com](https://web.archive.org/web/20261116224157/https://discussions.apple.com/thread/6414852), reported, not rechecked)
+- On OS X Yosemite, one user saw it triggered repeatedly by a leftover link in that folder to a missing report. ([discussions.apple.com](https://web.archive.org/web/20261116190321/https://discussions.apple.com/thread/6596475), reported, not rechecked)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If a graphics alert keeps returning, look for .gpuRestart files in /Library/Logs/DiagnosticReports and a stale link in /var/db/GPURestartReporter; one Yosemite user stopped it by moving both away. **Risk:** Reported in 2014, not confirmed on current macOS, and did not help everyone. Keep a copy of the reports as evidence of a possible GPU failure. ([discussions.apple.com](https://web.archive.org/web/20261116190321/https://discussions.apple.com/thread/6596475), reported, not rechecked)
+
+## Is ReportGPURestart a virus?
+
+The genuine ReportGPURestart is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.ReportGPURestart"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/ReportGPURestart`.
+
+## Can I disable ReportGPURestart?
+
+- Probably the user is no longer told about a GPU restart, but stopping this process would not prevent graphics faults. (inferred)
+
+## What does ReportGPURestart do?
+
+It is a launchd agent that runs as the logged-in user. An older copy of its job, posted on Apple Community, shows it watching the folder /var/db/GPURestartReporter and starting when something appears there. A separate job, DumpGPURestart, was tied to GPU restart reports from the kernel and logged the gpuRestart report. Apple has no man page for it, and these details come from old systems, so macOS 27 may differ.
+
+**Starts.** On demand.
+
+**Connected with.** Graphics and display, Crash and diagnostic reports.
 
 ## What it costs
 
@@ -50,18 +61,10 @@ Apple's file is at `/System/Library/Frameworks/OpenGL.framework/Versions/A/Libra
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably the user is no longer told about a GPU restart, but stopping this process would not prevent graphics faults. (inferred)
-
-## Why it gets busy
-
-- A GPU restart puts an item in /var/db/GPURestartReporter, which the job watched in an older configuration. ([reported](https://web.archive.org/web/20261116224157/https://discussions.apple.com/thread/6414852), not rechecked)
-- On OS X Yosemite, one user saw it triggered repeatedly by a leftover link in that folder to a missing report. ([reported](https://web.archive.org/web/20261116190321/https://discussions.apple.com/thread/6596475), not rechecked)
-
-## What you can do
-
-- If a graphics alert keeps returning, look for .gpuRestart files in /Library/Logs/DiagnosticReports and a stale link in /var/db/GPURestartReporter; one Yosemite user stopped it by moving both away. **Risk:** Reported in 2014, not confirmed on current macOS, and did not help everyone. Keep a copy of the reports as evidence of a possible GPU failure. ([reported](https://web.archive.org/web/20261116190321/https://discussions.apple.com/thread/6596475), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -82,17 +85,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Recurring error: A graphics problem has been detected](https://web.archive.org/web/20261116190321/https://discussions.apple.com/thread/6596475) (Apple Community, 2014-10, archived copy): Yosemite users compare causes of a repeating graphics alert, including the stale link.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- What it connects to
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss ReportGPURestart
+Do you know more, or did you see it misbehave? [Open an issue about ReportGPURestart](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ReportGPURestart%3A%20&process=ReportGPURestart) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ReportGPURestart%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about ReportGPURestart](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ReportGPURestart%3A%20&process=ReportGPURestart) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ReportGPURestart%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/reportgpurestart.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

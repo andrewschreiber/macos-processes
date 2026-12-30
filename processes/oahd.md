@@ -18,31 +18,48 @@ researched: 2026-12-30
 
 Rosetta 2 background service that manages translated copies of Intel code so Intel apps run on Apple silicon Macs.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_oahd |
-| Starts | On demand |
-| Connected with | Rosetta 2, Intel-based apps on Apple silicon, Open using Rosetta option in an app's Get Info window, Intel plug-ins and command-line tools |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 27) |
-| Discuss | [GitHub issues about oahd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22oahd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=oahd%3A%20&process=oahd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as \_oahd
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/oahd)
 
-oahd checks its cache for an ahead-of-time (AOT) translation and, if none exists, runs oahd-helper to create one. This comes from researchers and Mac admins; Apple documents Rosetta, but no Apple description of oahd was found.
+## Why is oahd using so much CPU?
 
-**History.** Admins reported in July 2021 that, from macOS 11.5, com.apple.oahd.plist no longer showed whether Rosetta was installed, so they checked for a running oahd. Apple says Rosetta is available through macOS 27; from macOS 28 it will support only certain older games.
+- An Intel program starts without a cached translation, so oahd runs oahd-helper. ([ffri.github.io](https://ffri.github.io/ProjectChampollion/part1), reported)
+- Intel programs launch for the first time after a macOS update, which Mandiant found deletes the old cache. ([cloud.google.com](https://cloud.google.com/blog/topics/threat-intelligence/rosetta2-artifacts-macos-intrusions/), reported)
+- Apps not built for Apple silicon are used. One M1 user saw high CPU use in oahd-helper. ([gori.me](https://gori.me/macosx/macos-tips/135485), reported)
 
-## Is this the real one?
+**Normal or not?** Translation work when an Intel app has no cached copy is expected. The log shows \\"Aot lookup request\\", then either \\"Using cached aot\\" or \\"Translating image\\" and \\"Translation finished\\".
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- On macOS 27 or later, view the Intel-based Apps details in System Settings \> General \> About, then install Apple silicon versions where they exist. **Risk:** Third-party plug-ins and add-ons may need separate updates. The list covers only recently used apps and those in common locations. ([support.apple.com](https://support.apple.com/en-ae/102527), documented)
+- For a Universal app, choose Get Info in Finder and turn off "Open using Rosetta". **Risk:** Intel-only plug-ins and add-ons will not load. ([support.apple.com](https://support.apple.com/en-ae/102527), documented)
+- After upgrading to macOS 27, check that Rosetta is still installed; upgrades before macOS 27.2 removed it. **Risk:** Intel apps still need replacing: macOS 27 is the final release with full Rosetta support. ([macrumors.com](https://www.macrumors.com/2026/10/27/macos-27-2-stops-removing-rosetta/), reported)
+
+## Is oahd a virus?
+
+The genuine oahd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.oahd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/rosetta/oahd`.
+
+## Can I disable oahd?
+
+- Intel-only apps and command-line tools would probably fail to start on Apple silicon, because translations and cache lookups need oahd. (inferred)
+- Admin scripts that test for Rosetta with pgrep oahd would report it as not installed. ([community.jamf.com](https://community.jamf.com/t5/jamf-pro/how-to-check-if-rosetta2-is-installed-macos-11-5/m-p/253078), reported)
+
+## What does oahd do?
+
+oahd checks its cache for an ahead-of-time (AOT) translation and, if none exists, runs oahd-helper to create one. This comes from researchers and Mac admins; Apple documents Rosetta, but no Apple description of oahd was found.
+
+**Starts.** On demand.
+
+**Connected with.** Rosetta 2, Intel-based apps on Apple silicon, Open using Rosetta option in an app's Get Info window, Intel plug-ins and command-line tools.
+
+**History.** Admins reported in July 2021 that, from macOS 11.5, com.apple.oahd.plist no longer showed whether Rosetta was installed, so they checked for a running oahd. Apple says Rosetta is available through macOS 27; from macOS 28 it will support only certain older games.
 
 ## What it costs
 
@@ -53,37 +70,32 @@ Apple's file is at `/usr/libexec/rosetta/oahd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Intel-only apps and command-line tools would probably fail to start on Apple silicon, because translations and cache lookups need oahd. (inferred)
-- Admin scripts that test for Rosetta with pgrep oahd would report it as not installed. ([reported](https://community.jamf.com/t5/jamf-pro/how-to-check-if-rosetta2-is-installed-macos-11-5/m-p/253078))
-
-## Why it gets busy
-
-- An Intel program starts without a cached translation, so oahd runs oahd-helper. ([reported](https://ffri.github.io/ProjectChampollion/part1))
-- Intel programs launch for the first time after a macOS update, which Mandiant found deletes the old cache. ([reported](https://cloud.google.com/blog/topics/threat-intelligence/rosetta2-artifacts-macos-intrusions/))
-- Apps not built for Apple silicon are used. One M1 user saw high CPU use in oahd-helper. ([reported](https://gori.me/macosx/macos-tips/135485))
-
-**Normal or not?** Translation work when an Intel app has no cached copy is expected. The log shows \\"Aot lookup request\\", then either \\"Using cached aot\\" or \\"Translating image\\" and \\"Translation finished\\".
-
-## What you can do
-
-- On macOS 27 or later, view the Intel-based Apps details in System Settings \> General \> About, then install Apple silicon versions where they exist. **Risk:** Third-party plug-ins and add-ons may need separate updates. The list covers only recently used apps and those in common locations. ([documented](https://support.apple.com/en-ae/102527))
-- For a Universal app, choose Get Info in Finder and turn off "Open using Rosetta". **Risk:** Intel-only plug-ins and add-ons will not load. ([documented](https://support.apple.com/en-ae/102527))
-- After upgrading to macOS 27, check that Rosetta is still installed; upgrades before macOS 27.2 removed it. **Risk:** Intel apps still need replacing: macOS 27 is the final release with full Rosetta support. ([reported](https://www.macrumors.com/2026/10/27/macos-27-2-stops-removing-rosetta/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 6, among them protected system storage (1), kernel and hardware (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.oahd`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 6 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.oahd`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.private.kernel.global-proc-info`
+- `com.apple.private.security.storage.oahd`
 
-**Other:** `com.apple.private.coalition-spawn`, `com.apple.private.ecosystemanalytics.rosetta`, `com.apple.private.oahd`, `com.apple.private.sandbox.profile`
+**Kernel and hardware**
+
+- `com.apple.private.kernel.global-proc-info`
+
+**Other**
+
+- `com.apple.private.coalition-spawn`
+- `com.apple.private.ecosystemanalytics.rosetta`
+- `com.apple.private.oahd`
+- `com.apple.private.sandbox.profile`
 
 </details>
 
@@ -106,20 +118,16 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Rosetta 2 on Apple silicon](https://computingforgeeks.com/rosetta-2-apple-silicon/) (ComputingForGeeks, 2026-11-26): Tests on macOS 27.2.1 what is present before and after Rosetta is installed.
 2. [Rosetta 2 artifacts in macOS intrusions](https://cloud.google.com/blog/topics/threat-intelligence/rosetta2-artifacts-macos-intrusions/) (Google Cloud Blog (Mandiant), 2025-03-03): Shows defenders how the cache, file events and logs reveal past runs of Intel binaries.
 3. [Project Champollion: Reverse-engineering Rosetta 2, part 1](https://ffri.github.io/ProjectChampollion/part1) (FFRI Security, 2021-02-19): Explains how oahd and oahd-helper divide work and how cache folders are named.
 4. [Running Intel code on your M1 Mac: Rosetta 2 and OAH](https://eclecticlight.co/2021/01/22/running-intel-code-on-your-m1-mac-rosetta-2-and-oah/) (The Eclectic Light Company, 2021-01-22): Shows a translation's log entries and timing; comments discuss cache size.
 5. [How to check if Rosetta2 is installed macOS 11.5](https://community.jamf.com/t5/jamf-pro/how-to-check-if-rosetta2-is-installed-macos-11-5/m-p/253078) (Jamf Nation, 2021-07-26): Gives admins a script that checks for Rosetta by its running process.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss oahd
+Do you know more, or did you see it misbehave? [Open an issue about oahd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=oahd%3A%20&process=oahd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22oahd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about oahd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=oahd%3A%20&process=oahd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22oahd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/oahd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

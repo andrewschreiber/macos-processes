@@ -18,29 +18,36 @@ researched: 2026-12-30
 
 Probably helps Apple's app installer stage iPhone and iPad style app bundles and set their ownership before installation.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | root |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | iOS Simulator in Xcode |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about com.apple.MobileInstallationHelperService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.MobileInstallationHelperService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.MobileInstallationHelperService%3A%20&process=com.apple.MobileInstallationHelperService) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/com.apple.mobileinstallationhelperservice)
 
-This XPC service sits inside Apple's private MobileInstallation framework, with no launchd job found on this system; a tvOS 13 header, which may differ from macOS 27.3, also lists methods to wipe the staging folder, migrate content and snapshot an app. Its entitlements here cover app containers and the protected storage of appinstalld and installcoordinationd.
+## Why it gets busy
 
-## Is this the real one?
+- Probably an app install or update through the MobileInstallation framework. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is com.apple.MobileInstallationHelperService a virus?
+
+The genuine com.apple.MobileInstallationHelperService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.MobileInstallationHelperService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/MobileInstallation.framework/XPCServices/com.apple.MobileInstallationHelperService.xpc/Contents/MacOS/com.apple.MobileInstallationHelperService`.
+
+## Can I disable com.apple.MobileInstallationHelperService?
+
+- App installs into an iOS Simulator can fail. A developer's log paired a failed ownership transfer with "Couldn't communicate with a helper application". ([developer.apple.com](https://developer.apple.com/forums/thread/123550), reported)
+- In x86sim, an unofficial simulator project, every app install failed on the iOS 27.2 runtime when launchd could not start it. ([github.com](https://github.com/x86sim/x86sim/issues/279), reported)
+
+## What does com.apple.MobileInstallationHelperService do?
+
+This XPC service sits inside Apple's private MobileInstallation framework, with no launchd job found on this system; a tvOS 13 header, which may differ from macOS 27.3, also lists methods to wipe the staging folder, migrate content and snapshot an app. Its entitlements here cover app containers and the protected storage of appinstalld and installcoordinationd.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** iOS Simulator in Xcode.
 
 ## What it costs
 
@@ -53,27 +60,32 @@ Apple's file is at `/System/Library/PrivateFrameworks/MobileInstallation.framewo
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- App installs into an iOS Simulator can fail. A developer's log paired a failed ownership transfer with "Couldn't communicate with a helper application". ([reported](https://developer.apple.com/forums/thread/123550))
-- In x86sim, an unofficial simulator project, every app install failed on the iOS 27.2 runtime when launchd could not start it. ([reported](https://github.com/x86sim/x86sim/issues/279))
-
-## Why it gets busy
-
-- Probably an app install or update through the MobileInstallation framework. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Privacy:** Apple lets it use without asking you: `kTCCServiceSystemPolicyAppBundles`, `kTCCServiceSystemPolicyDesktopFolder`, `kTCCServiceSystemPolicyRemovableVolumes`.
 - **Entitlements:** 6, among them private user data (1), protected system storage (2). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 6 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.appinstalld`, `com.apple.private.security.storage.installcoordinationd`
+- `com.apple.private.tcc.allow`
 
-**Other:** `com.apple.private.MobileContainerManager.allowed`, `com.apple.private.fpsd.client`, `com.apple.private.launchservices.cansetapplicationstrusted`
+**Protected system storage**
+
+- `com.apple.private.security.storage.appinstalld`
+- `com.apple.private.security.storage.installcoordinationd`
+
+**Other**
+
+- `com.apple.private.MobileContainerManager.allowed`
+- `com.apple.private.fpsd.client`
+- `com.apple.private.launchservices.cansetapplicationstrusted`
 
 </details>
 
@@ -83,21 +95,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [install: every app fails with IXPlaceholder (IXErrorDomain code=2): MobileInstallationHelperService has no on-disk framework executable](https://github.com/x86sim/x86sim/issues/279) (GitHub, 2026-12-11): Logs and a cause for failed installs in an unofficial simulator project, not macOS itself.
 2. [MobileInstallationHelperService.h](https://github.com/lechium/tvOS130Headers/blob/master/System/Library/PrivateFrameworks/MobileInstallation.framework/XPCServices/com.apple.MobileInstallationHelperService.xpc/MobileInstallationHelperService.h) (GitHub): Method names extracted from tvOS 13.
 3. [Error installing into simulator: \_takeOwnershipOfInstallableContainingSymlink](https://developer.apple.com/forums/thread/123550) (Apple Developer Forums): Simulator install error log from macOS 10.14.6 with Xcode 11, and steps that did not help.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss com.apple.MobileInstallationHelperService
+Do you know more, or did you see it misbehave? [Open an issue about com.apple.MobileInstallationHelperService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.MobileInstallationHelperService%3A%20&process=com.apple.MobileInstallationHelperService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.MobileInstallationHelperService%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about com.apple.MobileInstallationHelperService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.MobileInstallationHelperService%3A%20&process=com.apple.MobileInstallationHelperService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.MobileInstallationHelperService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/com.apple.mobileinstallationhelperservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

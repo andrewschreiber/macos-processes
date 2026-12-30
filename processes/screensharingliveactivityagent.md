@@ -18,31 +18,39 @@ researched: 2026-12-30
 
 Shows the logged-in user one or more Live Activities when the screen is being observed through screen sharing.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Screen Sharing, Live Activities |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about ScreenSharingLiveActivityAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ScreenSharingLiveActivityAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ScreenSharingLiveActivityAgent%3A%20&process=ScreenSharingLiveActivityAgent) |
+macOS 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/screensharingliveactivityagent)
 
-Its man page does not describe it as the service that carries the session, and says not to run the command directly. It is a sandboxed per-user launchd agent, com.apple.screensharing.liveactivityextra, in the RemoteManagement folder of CoreServices, and uses the ActivityKit framework.
+## Normal or not?
 
-**History.** The macOS 27.3 man page is dated October 28, 2025; no source was found for the first macOS release that included it.
+The man page does not say whether it also runs when nobody is observing, so its presence alone does not prove an active session.
 
-## Is this the real one?
+## Is ScreenSharingLiveActivityAgent a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine ScreenSharingLiveActivityAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.screensharing.ScreenSharingLiveActivityAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/RemoteManagement/ScreenSharingLiveActivityAgent.app/Contents/MacOS/ScreenSharingLiveActivityAgent`.
+
+## Can I disable ScreenSharingLiveActivityAgent?
+
+- The Live Activity showing that the screen is being observed would probably not appear. The effect on the session itself is not known. (inferred)
+
+**Supported way to turn it off.** System Settings \> General \> Sharing \> Screen Sharing. Turning this off stops other computers from connecting through Screen Sharing; no switch for the indicator alone was found.
+
+## What does ScreenSharingLiveActivityAgent do?
+
+Its man page does not describe it as the service that carries the session, and says not to run the command directly. It is a sandboxed per-user launchd agent, com.apple.screensharing.liveactivityextra, in the RemoteManagement folder of CoreServices, and uses the ActivityKit framework.
+
+**Starts.** On demand.
+
+**Connected with.** Screen Sharing, Live Activities.
+
+**History.** The macOS 27.3 man page is dated October 28, 2025; no source was found for the first macOS release that included it.
 
 ## What it costs
 
@@ -52,15 +60,10 @@ Apple's file is at `/System/Library/CoreServices/RemoteManagement/ScreenSharingL
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- The Live Activity showing that the screen is being observed would probably not appear. The effect on the session itself is not known. (inferred)
-
-**Supported way to turn it off.** System Settings \> General \> Sharing \> Screen Sharing. Turning this off stops other computers from connecting through Screen Sharing; no switch for the indicator alone was found.
-
-## Why it gets busy
-
-**Normal or not?** The man page does not say whether it also runs when nobody is observing, so its presence alone does not prove an active session.
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -68,13 +71,36 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.screensharing.liveactivityextra`.
 - **Network:** Its sandbox entitlements allow outgoing and incoming connections, but no source was found that says what it connects to.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 20 entitlements</summary>
 
-**Private user data:** `com.apple.private.contactsui`
+**Private user data**
 
-**Network and iCloud:** `com.apple.security.network.client`, `com.apple.security.network.server`
+- `com.apple.private.contactsui`
 
-**Other:** `application-identifier`, `com.apple.developer.ActivityKit.pushToStart`, `com.apple.private.activitykit.ephemeralActivityRequester`, `com.apple.private.activitykit.unboundedActivityRequester`, `com.apple.private.menubar.disable-user-hiding`, `com.apple.private.sessionkit.bypassAuthorizationUI`, `com.apple.private.sessionkit.custom-platter-target`, `com.apple.private.sessionkit.listener`, `com.apple.private.sessionkit.permitMultipleProcessInputs`, `com.apple.private.sessionkit.presentationAssertionRequester`, `com.apple.private.sessionkit.remoteActivityAccessor`, `com.apple.private.sessionkit.sessionRequest`, `com.apple.private.suggestions.contacts`, `com.apple.security.app-sandbox`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.files.absolute-path.read-only`, `com.apple.security.temporary-exception.mach-lookup.global-name`
+**Network and iCloud**
+
+- `com.apple.security.network.client`
+- `com.apple.security.network.server`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.developer.ActivityKit.pushToStart`
+- `com.apple.private.activitykit.ephemeralActivityRequester`
+- `com.apple.private.activitykit.unboundedActivityRequester`
+- `com.apple.private.menubar.disable-user-hiding`
+- `com.apple.private.sessionkit.bypassAuthorizationUI`
+- `com.apple.private.sessionkit.custom-platter-target`
+- `com.apple.private.sessionkit.listener`
+- `com.apple.private.sessionkit.permitMultipleProcessInputs`
+- `com.apple.private.sessionkit.presentationAssertionRequester`
+- `com.apple.private.sessionkit.remoteActivityAccessor`
+- `com.apple.private.sessionkit.sessionRequest`
+- `com.apple.private.suggestions.contacts`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.files.absolute-path.read-only`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
 
 </details>
 
@@ -86,17 +112,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, fixes specific to this process, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about ScreenSharingLiveActivityAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ScreenSharingLiveActivityAgent%3A%20&process=ScreenSharingLiveActivityAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ScreenSharingLiveActivityAgent%22).
 
-- Result of removing it
-- Why it gets busy
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss ScreenSharingLiveActivityAgent
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about ScreenSharingLiveActivityAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ScreenSharingLiveActivityAgent%3A%20&process=ScreenSharingLiveActivityAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ScreenSharingLiveActivityAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/screensharingliveactivityagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

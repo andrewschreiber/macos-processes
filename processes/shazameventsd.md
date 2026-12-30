@@ -18,31 +18,29 @@ researched: 2026-12-30
 
 Manages Shazam Events services, according to its man page; Apple does not explain what those services are.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Shazam |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about shazameventsd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22shazameventsd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=shazameventsd%3A%20&process=shazameventsd) |
+macOS 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/shazameventsd)
 
-It is a launchd agent that runs as the logged-in user, reached through the Mach service com.apple.shazameventsd; the man page says users cannot use it directly. Its entitlements include private access to Apple's media services, which suggests that it exchanges data with Apple's servers.
+## Is shazameventsd a virus?
 
-**History.** The third-party mac-os-debloat project lists its launchd job among services that macOS 27 has and macOS 26 does not; Apple has not confirmed this. The man page is dated November 9, 2020.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine shazameventsd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.shazameventsd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/ShazamEvents.framework/shazameventsd`.
+
+## What does shazameventsd do?
+
+It is a launchd agent that runs as the logged-in user, reached through the Mach service com.apple.shazameventsd; the man page says users cannot use it directly. Its entitlements include private access to Apple's media services, which suggests that it exchanges data with Apple's servers.
+
+**Starts.** On demand.
+
+**Connected with.** Shazam.
+
+**History.** The third-party mac-os-debloat project lists its launchd job among services that macOS 27 has and macOS 26 does not; Apple has not confirmed this. The man page is dated November 9, 2020.
 
 ## What it costs
 
@@ -55,17 +53,30 @@ Apple's file is at `/System/Library/PrivateFrameworks/ShazamEvents.framework/sha
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** 6, among them Network and iCloud (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.shazameventsd`.
 - **Network:** Its entitlements allow outgoing connections. One firewall project's log shows it asking for apple-relay.cloudflare.com, which the project calls a relay, three times from November 6, 2026. The purpose is not known.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 6 entitlements</summary>
 
-**Network and iCloud:** `com.apple.security.network.client`
+**Network and iCloud**
 
-**Other:** `adi-client`, `application-identifier`, `com.apple.private.applemediaservices`, `com.apple.security.exception.mach-lookup.global-name`, `fairplay-client`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `adi-client`
+- `application-identifier`
+- `com.apple.private.applemediaservices`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `fairplay-client`
 
 </details>
 
@@ -77,20 +88,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about shazameventsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=shazameventsd%3A%20&process=shazameventsd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22shazameventsd%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss shazameventsd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about shazameventsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=shazameventsd%3A%20&process=shazameventsd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22shazameventsd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/shazameventsd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,29 +18,38 @@ researched: 2026-12-30
 
 Probably draws the Clock app's world clock widgets on the desktop or in Notification Center.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Clock app, City and World Clock widgets, Desktop widgets, Notification Center |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about WorldClockWidget](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22WorldClockWidget%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=WorldClockWidget%3A%20&process=WorldClockWidget) |
+macOS 13 to 27 · Macs and VMs · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/worldclockwidget)
 
-This sandboxed widget extension inside Clock.app uses WidgetKit and SwiftUI and has no launchd job of its own. A private entitlement refers to mobiletimerd, the background service Clock uses for timers.
+## What you can do
 
-## Is this the real one?
+- If a clock widget shows the wrong city, Control-click it, choose Edit "Clock", click the city name, then choose another. **Risk:** Changes only that widget's city. ([support.apple.com](https://support.apple.com/guide/clock-mac/apdw7dec11e7/mac), documented)
+- To remove a clock widget from Notification Center, Control-click it and choose Remove Widget. On the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button. **Risk:** The widget is gone until you add it again. ([support.apple.com](https://support.apple.com/108996), documented)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is WorldClockWidget a virus?
+
+The genuine WorldClockWidget is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.clock.WorldClockWidget"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Applications/Clock.app/Contents/PlugIns/WorldClockWidget.appex/Contents/MacOS/WorldClockWidget`.
+
+## Can I disable WorldClockWidget?
+
+- World clock widgets would probably stop updating or appear blank. (inferred)
+
+**Supported way to turn it off.** System Settings \> Desktop & Dock \> Widgets \> Show Widgets turns all widgets, not only Clock, on or off for the desktop and Stage Manager. Notification Center widgets are removed one by one.
+
+## What does WorldClockWidget do?
+
+This sandboxed widget extension inside Clock.app uses WidgetKit and SwiftUI and has no launchd job of its own. A private entitlement refers to mobiletimerd, the background service Clock uses for timers.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Clock app, City and World Clock widgets, Desktop widgets, Notification Center.
 
 ## What it costs
 
@@ -53,27 +62,29 @@ Apple's file is at `/System/Applications/Clock.app/Contents/PlugIns/WorldClockWi
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- World clock widgets would probably stop updating or appear blank. (inferred)
-
-**Supported way to turn it off.** System Settings \> Desktop & Dock \> Widgets \> Show Widgets turns all widgets, not only Clock, on or off for the desktop and Stage Manager. Notification Center widgets are removed one by one.
-
-## What you can do
-
-- If a clock widget shows the wrong city, Control-click it, choose Edit "Clock", click the city name, then choose another. **Risk:** Changes only that widget's city. ([documented](https://support.apple.com/guide/clock-mac/apdw7dec11e7/mac))
-- To remove a clock widget from Notification Center, Control-click it and choose Remove Widget. On the desktop, click the wallpaper, choose Edit Widgets, then click the widget's Remove button. **Risk:** The widget is gone until you add it again. ([documented](https://support.apple.com/108996))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 6, among them Network and iCloud (1). They show what it may do, not what it does.
 - **Network:** Its sandbox entitlements allow outgoing connections, but no source found says to what or why.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 6 entitlements</summary>
 
-**Network and iCloud:** `com.apple.security.network.client`
+**Network and iCloud**
 
-**Other:** `com.apple.chrono.open-urls-direct`, `com.apple.private.mobiletimerd`, `com.apple.security.app-sandbox`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-write`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `com.apple.chrono.open-urls-direct`
+- `com.apple.private.mobiletimerd`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
 
 </details>
 
@@ -83,17 +94,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Clock User Guide for Mac: World Clock](https://support.apple.com/guide/clock-mac/apdw7dec11e7/mac) (support.apple.com): Apple's steps for adding, changing, and reordering cities in a World Clock widget.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Why it gets busy
-- How to tell normal work from a problem
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, result of removing it, its files on disk.
 
-## Discuss WorldClockWidget
+Do you know more, or did you see it misbehave? [Open an issue about WorldClockWidget](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=WorldClockWidget%3A%20&process=WorldClockWidget) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22WorldClockWidget%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about WorldClockWidget](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=WorldClockWidget%3A%20&process=WorldClockWidget) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22WorldClockWidget%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/worldclockwidget.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

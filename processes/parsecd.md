@@ -18,31 +18,46 @@ researched: 2026-12-30
 
 Manages the data behind Siri, Spotlight and Safari Suggestions, Lookup, \#images and Apple News article search.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Spotlight Suggestions, Safari Suggestions, Siri Suggestions, Lookup and \#images, Apple News article search |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about parsecd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22parsecd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=parsecd%3A%20&process=parsecd) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/parsecd)
 
-It is a launchd agent for the logged-in user, inside the private CoreParsec framework, and unrelated to the Parsec remote desktop app. Apple's man page says it has no configuration options and that users should not run it manually.
+## Why is parsecd using so much CPU?
 
-**History.** The macOS Mojave man page, dated November 2, 2016, names only Siri Suggestions; the current one, dated July 12, 2020, names the other features too.
+- Probably searches in Spotlight, Safari or Lookup, which get suggestions from Apple's servers. ([support.apple.com](https://support.apple.com/en-us/101555), inferred)
+- On macOS 10.14, users reported CPU spikes of 60% or more; for one, they returned only when Safari was reopened. ([forums.macrumors.com](https://forums.macrumors.com/threads/parsecd-process-gone-crazy.2123025), reported, not rechecked)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If CPU use climbs while Safari is open, deselect Safari \> Settings \> Search \> Include Safari Suggestions, then check parsecd again. **Risk:** Safari Suggestions no longer appear. Lower CPU use is an inference, not a confirmed fix. ([support.apple.com](https://support.apple.com/guide/safari/sfria1042d31/mac), inferred)
+- If CPU use climbs during Spotlight searches, turn off System Settings \> Spotlight \> Show Related Content. **Risk:** Searches and Lookup lose partner content. The effect on CPU use is not confirmed. ([support.apple.com](https://support.apple.com/guide/mac-help/mchl54d95e8a/mac), inferred)
+
+## Is parsecd a virus?
+
+The genuine parsecd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.parsecd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CoreParsec.framework/parsecd`.
+
+## Can I disable parsecd?
+
+- Probably online suggestions in Spotlight, Safari and Siri. (inferred)
+- Probably Lookup, \#images search and Apple News article search. (inferred)
+
+**Supported way to turn it off.** No single switch covers all of it. Partial switches: System Settings \> Spotlight \> Show Related Content, and Safari \> Settings \> Search \> Include Safari Suggestions.
+
+## What does parsecd do?
+
+It is a launchd agent for the logged-in user, inside the private CoreParsec framework, and unrelated to the Parsec remote desktop app. Apple's man page says it has no configuration options and that users should not run it manually.
+
+**Starts.** On demand.
+
+**Connected with.** Spotlight Suggestions, Safari Suggestions, Siri Suggestions, Lookup and \#images, Apple News article search.
+
+**History.** The macOS Mojave man page, dated November 2, 2016, names only Siri Suggestions; the current one, dated July 12, 2020, names the other features too.
 
 ## What it costs
 
@@ -54,22 +69,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/CoreParsec.framework/parse
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably online suggestions in Spotlight, Safari and Siri. (inferred)
-- Probably Lookup, \#images search and Apple News article search. (inferred)
-
-**Supported way to turn it off.** No single switch covers all of it. Partial switches: System Settings \> Spotlight \> Show Related Content, and Safari \> Settings \> Search \> Include Safari Suggestions.
-
-## Why it gets busy
-
-- Probably searches in Spotlight, Safari or Lookup, which get suggestions from Apple's servers. ([inferred](https://support.apple.com/en-us/101555))
-- On macOS 10.14, users reported CPU spikes of 60% or more; for one, they returned only when Safari was reopened. ([reported](https://forums.macrumors.com/threads/parsecd-process-gone-crazy.2123025), not rechecked)
-
-## What you can do
-
-- If CPU use climbs while Safari is open, deselect Safari \> Settings \> Search \> Include Safari Suggestions, then check parsecd again. **Risk:** Safari Suggestions no longer appear. Lower CPU use is an inference, not a confirmed fix. ([inferred](https://support.apple.com/guide/safari/sfria1042d31/mac))
-- If CPU use climbs during Spotlight searches, turn off System Settings \> Spotlight \> Show Related Content. **Risk:** Searches and Lookup lose partner content. The effect on CPU use is not confirmed. ([inferred](https://support.apple.com/guide/mac-help/mchl54d95e8a/mac))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -77,15 +80,57 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.parsecd`.
 - **Network:** Probably connects to \*.smoot.apple.com on TCP port 443. Apple lists those hosts for search services, including Siri, Spotlight, Lookup, Safari, News, Messages and Music, without naming parsecd.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 38 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.os_eligibility.readonly`, `com.apple.rootless.storage.coreparsec_feedbacks`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.private.kernel.override-cpumon`, `com.apple.security.exception.iokit-user-client-class`
+- `com.apple.private.security.storage.os_eligibility.readonly`
+- `com.apple.rootless.storage.coreparsec_feedbacks`
 
-**Network and iCloud:** `aps-connection-initiate`, `com.apple.private.network.system-token-fetch`
+**Kernel and hardware**
 
-**Other:** `application-identifier`, `com.apple.CoreRoutine.LocationOfInterest`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.app-distribution.private`, `com.apple.application-identifier`, `com.apple.coreduetd.allow`, `com.apple.datadetectors.source-write.system`, `com.apple.locationd.activity`, `com.apple.locationd.effective_bundle`, `com.apple.managedconfiguration.profiled-access`, `com.apple.nano.nanoregistry.generalaccess`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.applemediaservices`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.dprivacyd.allow`, `com.apple.private.power.notifications`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.subscriptionservice.all-sources.read-only`, `com.apple.proactive.PersonalizationPortrait.NamedEntity.readWrite`, `com.apple.proactive.PersonalizationPortrait.Topic.readWrite`, `com.apple.security.application-groups`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.exception.shared-preference.read-write`, `com.apple.security.system-group-containers`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.symptom_diagnostics.report`, `com.apple.trial.client`, `com.apple.trial.status.deployment-environment.allow`, `com.apple.trial.status.namespace-name.allow`, `seatbelt-profiles`
+- `com.apple.private.kernel.override-cpumon`
+- `com.apple.security.exception.iokit-user-client-class`
+
+**Network and iCloud**
+
+- `aps-connection-initiate`
+- `com.apple.private.network.system-token-fetch`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.CoreRoutine.LocationOfInterest`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.app-distribution.private`
+- `com.apple.application-identifier`
+- `com.apple.coreduetd.allow`
+- `com.apple.datadetectors.source-write.system`
+- `com.apple.locationd.activity`
+- `com.apple.locationd.effective_bundle`
+- `com.apple.managedconfiguration.profiled-access`
+- `com.apple.nano.nanoregistry.generalaccess`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.dprivacyd.allow`
+- `com.apple.private.power.notifications`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.subscriptionservice.all-sources.read-only`
+- `com.apple.proactive.PersonalizationPortrait.NamedEntity.readWrite`
+- `com.apple.proactive.PersonalizationPortrait.Topic.readWrite`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.exception.shared-preference.read-write`
+- `com.apple.security.system-group-containers`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.symptom_diagnostics.report`
+- `com.apple.trial.client`
+- `com.apple.trial.status.deployment-environment.allow`
+- `com.apple.trial.status.namespace-name.allow`
+- `seatbelt-profiles`
 
 </details>
 
@@ -105,17 +150,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Touristd and paresecd want to use your confidential information](https://community.jamf.com/t5/jamf-pro/touristd-and-paresecd-want-to-use-your-confidential-information/m-p/201105) (Jamf Nation Community, 2018-05-04): Admins trace repeated keychain prompts on High Sierra. One workaround weakens a keychain item's protection by opening it to all programs.
 2. [parsecd process gone crazy](https://forums.macrumors.com/threads/parsecd-process-gone-crazy.2123025) (MacRumors Forums): Users link high CPU use on macOS 10.14 to Safari.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- Its files on disk
+How to tell normal work from a problem, result of removing it, its files on disk.
 
-## Discuss parsecd
+Do you know more, or did you see it misbehave? [Open an issue about parsecd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=parsecd%3A%20&process=parsecd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22parsecd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about parsecd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=parsecd%3A%20&process=parsecd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22parsecd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/parsecd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

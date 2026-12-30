@@ -18,31 +18,45 @@ researched: 2026-12-30
 
 Draws Apple's aerial video wallpapers: the moving landscape, cityscape, underwater and Earth scenes in Wallpaper settings.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Aerial wallpapers, Aerial screen savers, System Settings \> Wallpaper |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about WallpaperAerialsExtension](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22WallpaperAerialsExtension%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=WallpaperAerialsExtension%3A%20&process=WallpaperAerialsExtension) |
+macOS 26, 27 · Macs and VMs · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/wallpaperaerialsextension)
 
-It is a sandboxed system extension, not a launchd job, and a developer who watched its open files found that it plays the selected aerial. Its entitlements also allow location access and work with the system's cache cleanup, and Apple has no man page for it.
+## Why is WallpaperAerialsExtension using so much CPU?
 
-**History.** A September 2025 article about macOS 26 Tahoe names it as the aerial wallpaper renderer. No source found says when it first appeared.
+- An aerial starts to move, which Apple says happens as you lock or unlock the Mac. ([support.apple.com](https://support.apple.com/guide/mac-help/mchlp3013/mac), documented)
+- Memory can grow in VTDecoderXPCService, a separate process that decodes its video. One user measured a 44 GB footprint there in November 2026. ([github.com](https://github.com/kiskodzsek/marveen/pull/116), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If VTDecoderXPCService keeps growing while an aerial is set, choose a still picture in System Settings \> Wallpaper and a screen saver that is not an aerial. **Risk:** You lose the moving wallpaper and matching screen saver. Not proven alone: the one report behind this step also stopped the extension by hand. ([github.com](https://github.com/kiskodzsek/marveen/pull/116), inferred)
+
+## Is WallpaperAerialsExtension a virus?
+
+The genuine WallpaperAerialsExtension is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.wallpaper.extension.aerials"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/ExtensionKit/Extensions/WallpaperAerialsExtension.appex/Contents/MacOS/WallpaperAerialsExtension`.
+
+## Can I disable WallpaperAerialsExtension?
+
+- Aerial wallpapers would probably freeze or not appear. (inferred)
+- The matching aerial screen saver would probably not play. (inferred)
+
+**Supported way to turn it off.** System Settings \> Wallpaper: choose a picture or color that is not an aerial. Check the screen saver too, as it uses the same aerial by default.
+
+## What does WallpaperAerialsExtension do?
+
+It is a sandboxed system extension, not a launchd job, and a developer who watched its open files found that it plays the selected aerial. Its entitlements also allow location access and work with the system's cache cleanup, and Apple has no man page for it.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Aerial wallpapers, Aerial screen savers, System Settings \> Wallpaper.
+
+**History.** A September 2025 article about macOS 26 Tahoe names it as the aerial wallpaper renderer. No source found says when it first appeared.
 
 ## What it costs
 
@@ -55,34 +69,37 @@ Apple's file is at `/System/Library/ExtensionKit/Extensions/WallpaperAerialsExte
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Aerial wallpapers would probably freeze or not appear. (inferred)
-- The matching aerial screen saver would probably not play. (inferred)
-
-**Supported way to turn it off.** System Settings \> Wallpaper: choose a picture or color that is not an aerial. Check the screen saver too, as it uses the same aerial by default.
-
-## Why it gets busy
-
-- An aerial starts to move, which Apple says happens as you lock or unlock the Mac. ([documented](https://support.apple.com/guide/mac-help/mchlp3013/mac))
-- Memory can grow in VTDecoderXPCService, a separate process that decodes its video. One user measured a 44 GB footprint there in November 2026. ([reported](https://github.com/kiskodzsek/marveen/pull/116))
-
-## What you can do
-
-- If VTDecoderXPCService keeps growing while an aerial is set, choose a still picture in System Settings \> Wallpaper and a screen saver that is not an aerial. **Risk:** You lose the moving wallpaper and matching screen saver. Not proven alone: the one report behind this step also stopped the extension by hand. ([inferred](https://github.com/kiskodzsek/marveen/pull/116))
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 11, among them private user data (1), Network and iCloud (1). They show what it may do, not what it does.
 - **Network:** Its entitlements allow outgoing connections, probably to download aerial videos or their catalog, but no source found names the servers or confirms that it does the download.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 11 entitlements</summary>
 
-**Private user data:** `com.apple.security.personal-information.location`
+**Private user data**
 
-**Network and iCloud:** `com.apple.security.network.client`
+- `com.apple.security.personal-information.location`
 
-**Other:** `com.apple.locationd.effective_bundle`, `com.apple.private.CacheDelete`, `com.apple.security.app-sandbox`, `com.apple.security.temporary-exception.files.absolute-path.read-only`, `com.apple.security.temporary-exception.files.absolute-path.read-write`, `com.apple.security.temporary-exception.files.home-relative-path.read-write`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-only`, `com.apple.security.temporary-exception.shared-preference.read-write`
+**Network and iCloud**
+
+- `com.apple.security.network.client`
+
+**Other**
+
+- `com.apple.locationd.effective_bundle`
+- `com.apple.private.CacheDelete`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.temporary-exception.files.absolute-path.read-only`
+- `com.apple.security.temporary-exception.files.absolute-path.read-write`
+- `com.apple.security.temporary-exception.files.home-relative-path.read-write`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-only`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
 
 </details>
 
@@ -97,17 +114,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [fix(mem-relief): stop the macOS video-decoder leak, name large processes, swap bands in GB](https://github.com/kiskodzsek/marveen/pull/116) (github.com, 2026-11-04): Timed memory and swap measurements tying a growing video decoder to this extension.
 2. [Tahoe dynamic video wallpapers](https://blog.hloth.dev/tahoe-dynamic-video-wallpapers) (blog.hloth.dev, 2025-09-17): How the author identified the process and its video files.
 3. [WallpaperVideoExtension High CPU on macOS 26 Tahoe](https://macplus.pro/wallpapervideoextension-high-cpu-macos-tahoe.html) (macplus.pro, 2026-12-11): Compares it with WallpaperVideoExtension and covers leftover video folders. The site sells a wallpaper app.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
+How to tell normal work from a problem, result of removing it.
 
-## Discuss WallpaperAerialsExtension
+Do you know more, or did you see it misbehave? [Open an issue about WallpaperAerialsExtension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=WallpaperAerialsExtension%3A%20&process=WallpaperAerialsExtension) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22WallpaperAerialsExtension%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about WallpaperAerialsExtension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=WallpaperAerialsExtension%3A%20&process=WallpaperAerialsExtension) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22WallpaperAerialsExtension%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/wallpaperaerialsextension.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

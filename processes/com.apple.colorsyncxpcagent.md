@@ -18,30 +18,27 @@ researched: 2026-12-30
 
 Probably a helper of ColorSync, Apple's color management system, that appears to do some color work; its exact task is undocumented.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | root |
-| Starts | No launchd job of its own: another program or the system starts it |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about com.apple.ColorSyncXPCAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.ColorSyncXPCAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.ColorSyncXPCAgent%3A%20&process=com.apple.ColorSyncXPCAgent) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/com.apple.colorsyncxpcagent)
 
-This XPC service inside the ColorSync framework has no launchd job of its own and no entitlements. Most apps use ColorSync automatically through Core Graphics and Core Image, but no Apple page found describes this helper.
+## Is com.apple.ColorSyncXPCAgent a virus?
 
-**History.** A process listing posted to GitHub in September 2018 already shows it running under a user account; the release that introduced it is not known.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine com.apple.ColorSyncXPCAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.ColorSyncXPCAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/ColorSync.framework/Versions/A/XPCServices/com.apple.ColorSyncXPCAgent.xpc/Contents/MacOS/com.apple.ColorSyncXPCAgent`.
+
+## What does com.apple.ColorSyncXPCAgent do?
+
+This XPC service inside the ColorSync framework has no launchd job of its own and no entitlements. Most apps use ColorSync automatically through Core Graphics and Core Image, but no Apple page found describes this helper.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**History.** A process listing posted to GitHub in September 2018 already shows it running under a user account; the release that introduced it is not known.
 
 ## What it costs
 
@@ -54,6 +51,11 @@ Apple's file is at `/System/Library/Frameworks/ColorSync.framework/Versions/A/XP
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
+
 ## What it can reach
 
 - **Entitlements:** none.
@@ -62,21 +64,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about com.apple.ColorSyncXPCAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.ColorSyncXPCAgent%3A%20&process=com.apple.ColorSyncXPCAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.ColorSyncXPCAgent%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss com.apple.ColorSyncXPCAgent
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about com.apple.ColorSyncXPCAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.ColorSyncXPCAgent%3A%20&process=com.apple.ColorSyncXPCAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.ColorSyncXPCAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/com.apple.colorsyncxpcagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

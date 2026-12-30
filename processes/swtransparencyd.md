@@ -18,31 +18,33 @@ researched: 2026-12-30
 
 Verifies software transparency information for Apple Intelligence and other clients, according to its man page.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Apple Intelligence, Private Cloud Compute |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about swtransparencyd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22swtransparencyd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=swtransparencyd%3A%20&process=swtransparencyd) |
+macOS 15, 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/swtransparencyd)
 
-Its man page calls it a system daemon, but on this system launchd runs it as an agent for the logged-in user. It links Apple's Transparency and PrivateCloudCompute frameworks, which suggests that it helps check Private Cloud Compute servers, but the Apple pages checked do not say which part of that check it does.
+## Is swtransparencyd a virus?
 
-**History.** Its man page is dated January 7, 2025. No source found says which macOS version first included it.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine swtransparencyd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.swtransparencyd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/swtransparencyd`.
+
+## Can I disable swtransparencyd?
+
+- Apple Intelligence requests that need Private Cloud Compute may fail, because the device must first match a server's software to Apple's public transparency log. ([security.apple.com](https://security.apple.com/blog/private-cloud-compute/), inferred)
+
+## What does swtransparencyd do?
+
+Its man page calls it a system daemon, but on this system launchd runs it as an agent for the logged-in user. It links Apple's Transparency and PrivateCloudCompute frameworks, which suggests that it helps check Private Cloud Compute servers, but the Apple pages checked do not say which part of that check it does.
+
+**Starts.** On demand.
+
+**Connected with.** Apple Intelligence, Private Cloud Compute.
+
+**History.** Its man page is dated January 7, 2025. No source found says which macOS version first included it.
 
 ## What it costs
 
@@ -55,20 +57,35 @@ Apple's file is at `/usr/libexec/swtransparencyd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apple Intelligence requests that need Private Cloud Compute may fail, because the device must first match a server's software to Apple's public transparency log. ([inferred](https://security.apple.com/blog/private-cloud-compute/))
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 12, among them protected system storage (2). They show what it may do, not what it does.
 - **Mach services:** `com.apple.swtransparencyd`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 12 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.SFAnalytics`, `com.apple.private.security.storage.os_eligibility.readonly`
+**Protected system storage**
 
-**Other:** `application-identifier`, `com.apple.TapToRadarKit.service-access`, `com.apple.application-identifier`, `com.apple.private.cloudtelemetry`, `com.apple.private.followup`, `com.apple.private.osanalytics.defaults.allow`, `com.apple.private.security.restricted-application-groups`, `com.apple.privatecloudcompute.serverEnvironment`, `com.apple.security.application-groups`, `com.apple.security.system-groups`
+- `com.apple.private.security.storage.SFAnalytics`
+- `com.apple.private.security.storage.os_eligibility.readonly`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.application-identifier`
+- `com.apple.private.cloudtelemetry`
+- `com.apple.private.followup`
+- `com.apple.private.osanalytics.defaults.allow`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.privatecloudcompute.serverEnvironment`
+- `com.apple.security.application-groups`
+- `com.apple.security.system-groups`
 
 </details>
 
@@ -80,20 +97,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about swtransparencyd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=swtransparencyd%3A%20&process=swtransparencyd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22swtransparencyd%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss swtransparencyd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about swtransparencyd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=swtransparencyd%3A%20&process=swtransparencyd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22swtransparencyd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/swtransparencyd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

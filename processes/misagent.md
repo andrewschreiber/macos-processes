@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably installs, lists and removes provisioning profiles, the signed files that authorize developer-signed apps and their restricted entitlements.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Provisioning profiles, Developer-signed apps |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about misagent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22misagent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=misagent%3A%20&process=misagent) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/misagent)
 
-This root launchd daemon offers the Mach service com.apple.misagent and holds private entitlements to write profiles (com.apple.private.mis.profiles.write) and for MobileIdentityService storage. No source found describes the macOS copy, so its role is inferred from these entitlements and the iOS service of the same name, which open source tools use to manage profiles.
+## Is misagent a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine misagent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.misagent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/misagent`.
+
+## Can I disable misagent?
+
+- Installing or removing provisioning profiles Mac-wide would probably fail; the effect on apps with their own embedded profile is not known. (inferred)
+
+## What does misagent do?
+
+This root launchd daemon offers the Mach service com.apple.misagent and holds private entitlements to write profiles (com.apple.private.mis.profiles.write) and for MobileIdentityService storage. No source found describes the macOS copy, so its role is inferred from these entitlements and the iOS service of the same name, which open source tools use to manage profiles.
+
+**Starts.** On demand.
+
+**Connected with.** Provisioning profiles, Developer-signed apps.
 
 ## What it costs
 
@@ -50,24 +52,33 @@ Apple's file is at `/usr/libexec/misagent`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Installing or removing provisioning profiles Mac-wide would probably fail; the effect on apps with their own embedded profile is not known. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 4, among them protected system storage (1), credentials and keys (1), kernel and hardware (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.misagent`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.MobileIdentityService`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.keystore.keybag.load`
+- `com.apple.private.security.storage.MobileIdentityService`
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+**Credentials and keys**
 
-**Other:** `com.apple.private.mis.profiles.write`
+- `com.apple.keystore.keybag.load`
+
+**Kernel and hardware**
+
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.private.mis.profiles.write`
 
 </details>
 
@@ -81,21 +92,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [misagent.h File Reference](https://libimobiledevice.org/docs/libimobiledevice/latest/misagent_8h.html) (libimobiledevice.org): Lists the operations the iOS service accepts, but does not cover the macOS daemon.
 2. [pymobiledevice3/services/misagent.py](https://github.com/doronz88/pymobiledevice3/blob/master/pymobiledevice3/services/misagent.py) (github.com): Client code for the iOS service, with its service names and install, remove and list calls.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss misagent
+Do you know more, or did you see it misbehave? [Open an issue about misagent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=misagent%3A%20&process=misagent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22misagent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about misagent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=misagent%3A%20&process=misagent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22misagent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/misagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably lets Shortcuts, widgets or other system features read and change Desktop & Dock settings, such as Stage Manager.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Desktop & Dock settings, Stage Manager, Default web browser, Shortcuts |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about DesktopSettingsIntents](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22DesktopSettingsIntents%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=DesktopSettingsIntents%3A%20&process=DesktopSettingsIntents) |
+macOS 15, 26, 27 · Macs and VMs · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/desktopsettingsintents)
 
-This sandboxed app extension in the system ExtensionKit folder, not a launchd job, links Apple's AppIntents, WidgetKit and WindowManager frameworks. Its entitlements include private window manager access and permission to change default handlers, probably for the default web browser choice; no Apple page or independent write-up naming it was found.
+## Is DesktopSettingsIntents a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine DesktopSettingsIntents is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.desktopsettings.DesktopSettingsIntents"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/ExtensionKit/Extensions/DesktopSettingsIntents.appex/Contents/MacOS/DesktopSettingsIntents`.
+
+## Can I disable DesktopSettingsIntents?
+
+- Shortcuts actions or controls for these settings would probably fail. (inferred)
+
+## What does DesktopSettingsIntents do?
+
+This sandboxed app extension in the system ExtensionKit folder, not a launchd job, links Apple's AppIntents, WidgetKit and WindowManager frameworks. Its entitlements include private window manager access and permission to change default handlers, probably for the default web browser choice; no Apple page or independent write-up naming it was found.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Desktop & Dock settings, Stage Manager, Default web browser, Shortcuts.
 
 ## What it costs
 
@@ -53,17 +55,28 @@ Apple's file is at `/System/Library/ExtensionKit/Extensions/DesktopSettingsInten
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Shortcuts actions or controls for these settings would probably fail. (inferred)
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 9. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 9 entitlements</summary>
 
-**Other:** `com.apple.chrono.effectiveContainerBundleIdentifier`, `com.apple.chronoservices`, `com.apple.private.appintents.attribution.bundle-identifier`, `com.apple.private.launchservices.changedefaulthandlers`, `com.apple.private.replicator.controller`, `com.apple.private.windowmanager`, `com.apple.security.app-sandbox`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-write`
+**Other**
+
+- `com.apple.chrono.effectiveContainerBundleIdentifier`
+- `com.apple.chronoservices`
+- `com.apple.private.appintents.attribution.bundle-identifier`
+- `com.apple.private.launchservices.changedefaulthandlers`
+- `com.apple.private.replicator.controller`
+- `com.apple.private.windowmanager`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
 
 </details>
 
@@ -71,20 +84,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about DesktopSettingsIntents](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=DesktopSettingsIntents%3A%20&process=DesktopSettingsIntents) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22DesktopSettingsIntents%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss DesktopSettingsIntents
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about DesktopSettingsIntents](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=DesktopSettingsIntents%3A%20&process=DesktopSettingsIntents) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22DesktopSettingsIntents%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/desktopsettingsintents.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,45 @@ researched: 2026-12-30
 
 The Apple System Log server stores messages from the kernel and the older syslog and asl interfaces, or writes them to log files.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Kept running by launchd |
-| Connected with | Console app, syslog command, system.log, Apple System Log (ASL) |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about syslogd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22syslogd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=syslogd%3A%20&process=syslogd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/syslogd)
 
-launchd starts syslogd as root and keeps it running. It takes messages from UNIX domain sockets, the kernel and, if configured, a UDP socket. Rules in /etc/asl.conf decide what goes into the data store or into text files. Most macOS logging moved to the separate unified log in macOS Sierra, so syslogd now belongs to the older logging system.
+## Why it gets busy
 
-**History.** The manual says syslogd first appeared in 4.3BSD and the Apple System Log facility in Mac OS X 10.4. In 2016, macOS Sierra replaced most traditional text logs with the unified log.
+- Another process sends a flood of log messages. (inferred)
+- The data store is being cleaned up. The manual says syslogd runs aslmanager shortly after startup, at local midnight, and when a store file reaches its size limit. ([leancrew.com](https://leancrew.com/all-this/man/man8/syslogd.html), documented)
+- In a 2008 report, from before the unified log, messages piled up in memory while syslogd searched, deleted and compressed its data store. ([lists.apple.com](https://lists.apple.com/archives/darwin-dev/2008/Oct/msg00099.html), reported, not rechecked)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- In Console, including system.log, look for one process that repeats the same message, then update or fix it. **Risk:** None from reading logs; otherwise depends on what you change in the noisy app. (inferred)
+- On macOS 27 before 27.3, update to 27.3 or later to fix a syslog flaw that could let an app gain root privileges. **Risk:** Full system update; back up and check software compatibility first. ([support.apple.com](https://support.apple.com/en-us/150143), documented)
+
+## Is syslogd a virus?
+
+The genuine syslogd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.syslogd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/sbin/syslogd`.
+
+## Can I disable syslogd?
+
+- Messages sent through the older syslog and asl interfaces would not be received or saved. (inferred)
+- Text logs that syslogd writes, such as system.log, would stop getting new entries. (inferred)
+
+## What does syslogd do?
+
+launchd starts syslogd as root and keeps it running. It takes messages from UNIX domain sockets, the kernel and, if configured, a UDP socket. Rules in /etc/asl.conf decide what goes into the data store or into text files. Most macOS logging moved to the separate unified log in macOS Sierra, so syslogd now belongs to the older logging system.
+
+**Starts.** Kept running by launchd.
+
+**Connected with.** Console app, syslog command, system.log, Apple System Log (ASL).
+
+**History.** The manual says syslogd first appeared in 4.3BSD and the Apple System Log facility in Mac OS X 10.4. In 2016, macOS Sierra replaced most traditional text logs with the unified log.
 
 ## What it costs
 
@@ -56,21 +70,10 @@ Apple's file is at `/usr/sbin/syslogd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Messages sent through the older syslog and asl interfaces would not be received or saved. (inferred)
-- Text logs that syslogd writes, such as system.log, would stop getting new entries. (inferred)
-
-## Why it gets busy
-
-- Another process sends a flood of log messages. (inferred)
-- The data store is being cleaned up. The manual says syslogd runs aslmanager shortly after startup, at local midnight, and when a store file reaches its size limit. ([documented](https://leancrew.com/all-this/man/man8/syslogd.html))
-- In a 2008 report, from before the unified log, messages piled up in memory while syslogd searched, deleted and compressed its data store. ([reported](https://lists.apple.com/archives/darwin-dev/2008/Oct/msg00099.html), not rechecked)
-
-## What you can do
-
-- In Console, including system.log, look for one process that repeats the same message, then update or fix it. **Risk:** None from reading logs; otherwise depends on what you change in the noisy app. (inferred)
-- On macOS 27 before 27.3, update to 27.3 or later to fix a syslog flaw that could let an app gain root privileges. **Risk:** Full system update; back up and check software compatibility first. ([documented](https://support.apple.com/en-us/150143))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -95,18 +98,14 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [macOS syslogd Vulnerability CVE-2026-113929 Allows Local Apps to Gain Root Privileges](https://cybersecuritynews.com/macos-syslogd-vulnerability/) (Cyber Security News, 2026-12-21): Explains the cause of the flaw fixed in macOS 27.3, with update advice for managed Macs.
 2. [ASL.CONF(5) File Formats Manual](https://keith.github.io/xcode-man-pages/asl.conf.5.html) (keith.github.io, 2008-09-19): Full syntax of the storage and routing rules.
 3. [SYSLOGD(8) System Manager's Manual](https://leancrew.com/all-this/man/man8/syslogd.html) (leancrew.com): Web copy of Apple's manual page, with the modules, network input, files and expiry rules.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
+How to tell normal work from a problem, a supported way to turn it off, result of removing it.
 
-## Discuss syslogd
+Do you know more, or did you see it misbehave? [Open an issue about syslogd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=syslogd%3A%20&process=syslogd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22syslogd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about syslogd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=syslogd%3A%20&process=syslogd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22syslogd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/syslogd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,28 +18,25 @@ researched: 2026-12-30
 
 Probably a background helper for Apple's private SecureMessaging framework that appears to register with Apple services and receive push messages.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about SecureMessagingAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SecureMessagingAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SecureMessagingAgent%3A%20&process=SecureMessagingAgent) |
+macOS 26, 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/securemessagingagent)
 
-launchd runs it as a sandboxed, hardened agent for the logged-in user, with three Mach services: a main one, one ending in "aps" and one ending in "registration". Its entitlements also cover keychain items, and no public source found names the app or feature that uses it.
+## Is SecureMessagingAgent a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine SecureMessagingAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.SecureMessagingAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/SecureMessaging.framework/SecureMessagingAgent`.
+
+## What does SecureMessagingAgent do?
+
+launchd runs it as a sandboxed, hardened agent for the logged-in user, with three Mach services: a main one, one ending in "aps" and one ending in "registration". Its entitlements also cover keychain items, and no public source found names the app or feature that uses it.
+
+**Starts.** On demand.
 
 ## What it costs
 
@@ -49,19 +46,38 @@ Apple's file is at `/System/Library/PrivateFrameworks/SecureMessaging.framework/
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Not seen running yet
+
 ## What it can reach
 
 - **Entitlements:** 11, among them credentials and keys (2), Network and iCloud (3). They show what it may do, not what it does.
 - **Mach services:** `com.apple.securemessagingagent`, `com.apple.securemessagingagent.aps`, `com.apple.securemessagingagent.registration`.
 - **Network:** Its entitlements allow outgoing connections, Apple push connections and requests through Apple's identity service (IDS); the servers and data sent are not documented.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 11 entitlements</summary>
 
-**Credentials and keys:** `com.apple.private.system-keychain`, `keychain-access-groups`
+**Credentials and keys**
 
-**Network and iCloud:** `com.apple.private.aps-connection-initiate`, `com.apple.private.ids.remoteurlconnection`, `com.apple.security.network.client`
+- `com.apple.private.system-keychain`
+- `keychain-access-groups`
 
-**Other:** `application-identifier`, `com.apple.duet.activityscheduler.allow`, `com.apple.security.app-sandbox`, `com.apple.security.hardened-process`, `com.apple.security.hardened-process.checked-allocations`, `com.apple.symptom_diagnostics.report`
+**Network and iCloud**
+
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.ids.remoteurlconnection`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.hardened-process`
+- `com.apple.security.hardened-process.checked-allocations`
+- `com.apple.symptom_diagnostics.report`
 
 </details>
 
@@ -73,20 +89,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about SecureMessagingAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SecureMessagingAgent%3A%20&process=SecureMessagingAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SecureMessagingAgent%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss SecureMessagingAgent
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about SecureMessagingAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SecureMessagingAgent%3A%20&process=SecureMessagingAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SecureMessagingAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/securemessagingagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

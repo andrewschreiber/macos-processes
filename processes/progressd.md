@@ -18,31 +18,39 @@ researched: 2026-12-30
 
 Syncs ClassKit school data (classes, members, student handouts, progress) between student and teacher Managed Apple Accounts.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Schoolwork, ClassKit-enabled educational apps, Managed Apple Accounts, Apple School Manager |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about progressd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22progressd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=progressd%3A%20&process=progressd) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/progressd)
 
-ClassKit lets educational apps publish activities that teachers can assign in Apple's Schoolwork app, and report student progress on them. The process is a launchd agent that runs as the logged-in user, not as root.
+## Why it gets busy
 
-**History.** The man page is dated September 24, 2018. Apple lists the ClassKit framework as available to Mac developers from macOS 11.0.
+- Probably syncing school data for a Managed Apple Account. No public report of high resource use was found. (inferred)
 
-## Is this the real one?
+## Is progressd a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine progressd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.progressd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/ClassKit.framework/Versions/A/progressd`.
+
+## Can I disable progressd?
+
+- ClassKit sync on this Mac would probably stop, because the man page gives this job to progressd. (inferred)
+
+**Supported way to turn it off.** Schools only, for progress data only: Apple School Manager \> Access Management \> Apple Services \> Privacy & Security \> Student Progress Data in Schoolwork. Apple does not say this stops the process.
+
+## What does progressd do?
+
+ClassKit lets educational apps publish activities that teachers can assign in Apple's Schoolwork app, and report student progress on them. The process is a launchd agent that runs as the logged-in user, not as root.
+
+**Starts.** On demand.
+
+**Connected with.** Schoolwork, ClassKit-enabled educational apps, Managed Apple Accounts, Apple School Manager.
+
+**History.** The man page is dated September 24, 2018. Apple lists the ClassKit framework as available to Mac developers from macOS 11.0.
 
 ## What it costs
 
@@ -52,15 +60,10 @@ Apple's file is at `/System/Library/Frameworks/ClassKit.framework/Versions/A/pro
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- ClassKit sync on this Mac would probably stop, because the man page gives this job to progressd. (inferred)
-
-**Supported way to turn it off.** Schools only, for progress data only: Apple School Manager \> Access Management \> Apple Services \> Privacy & Security \> Student Progress Data in Schoolwork. Apple does not say this stops the process.
-
-## Why it gets busy
-
-- Probably syncing school data for a Managed Apple Account. No public report of high resource use was found. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
 
 ## What it can reach
 
@@ -69,17 +72,63 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.progressd`, `com.apple.progressd.aps`.
 - **Network:** Apple says ClassKit devices communicate through iCloud. CloudKit and Apple push entitlements suggest it probably syncs through CloudKit and gets push notifications. No source found lists its exact hosts.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 41 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.rootless.storage.ClassKit`
+- `com.apple.private.tcc.allow`
 
-**Kernel and hardware:** `com.apple.private.iokit.interactive-push`
+**Protected system storage**
 
-**Network and iCloud:** `com.apple.developer.aps-environment`, `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-container-identifiers`, `com.apple.developer.icloud-services`, `com.apple.private.aps-client-cert-access`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cloudkit.customAccounts`, `com.apple.private.cloudkit.explicitCodeOperationURL`, `com.apple.private.cloudkit.masquerade`, `com.apple.private.cloudkit.spi`, `com.apple.private.cloudkit.systemService`, `com.apple.private.network.socket-delegate`
+- `com.apple.rootless.storage.ClassKit`
 
-**Other:** `com.apple.accounts.appleaccount.fullaccess`, `com.apple.application-identifier`, `com.apple.authkit.client.private`, `com.apple.developer.default-data-protection`, `com.apple.developer.ubiquity-container-identifiers`, `com.apple.duet.activityscheduler.allow`, `com.apple.managedconfiguration.profiled-access`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.accounts.allaccounts`, `com.apple.private.applemediaservices`, `com.apple.private.biome.read-only`, `com.apple.private.clouddocs.sharing-proxy`, `com.apple.private.clouddocs.sharing.private-interface`, `com.apple.private.coreservices.canmaplsdatabase`, `com.apple.private.critical-wake-push`, `com.apple.private.dark-wake-push`, `com.apple.private.push-to-wake`, `com.apple.private.secure-apsclientv2`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.private.xpc.domain-extension.proxy`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.usermanagerd.persona.background`, `com.apple.usermanagerd.persona.fetch`, `fairplay-client`, `platform-application`, `seatbelt-profiles`
+**Kernel and hardware**
+
+- `com.apple.private.iokit.interactive-push`
+
+**Network and iCloud**
+
+- `com.apple.developer.aps-environment`
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-container-identifiers`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.aps-client-cert-access`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cloudkit.customAccounts`
+- `com.apple.private.cloudkit.explicitCodeOperationURL`
+- `com.apple.private.cloudkit.masquerade`
+- `com.apple.private.cloudkit.spi`
+- `com.apple.private.cloudkit.systemService`
+- `com.apple.private.network.socket-delegate`
+
+**Other**
+
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.application-identifier`
+- `com.apple.authkit.client.private`
+- `com.apple.developer.default-data-protection`
+- `com.apple.developer.ubiquity-container-identifiers`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.managedconfiguration.profiled-access`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.biome.read-only`
+- `com.apple.private.clouddocs.sharing-proxy`
+- `com.apple.private.clouddocs.sharing.private-interface`
+- `com.apple.private.coreservices.canmaplsdatabase`
+- `com.apple.private.critical-wake-push`
+- `com.apple.private.dark-wake-push`
+- `com.apple.private.push-to-wake`
+- `com.apple.private.secure-apsclientv2`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.private.xpc.domain-extension.proxy`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.usermanagerd.persona.background`
+- `com.apple.usermanagerd.persona.fetch`
+- `fairplay-client`
+- `platform-application`
+- `seatbelt-profiles`
 
 </details>
 
@@ -93,17 +142,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [fix(delivery): exempt sealed macOS system daemons from the worker-stall process guard](https://github.com/maba-pag/owlbear/pull/411) (GitHub, 2026-10-07): Shows a developer tool stalled because progressd refuses open-file inspection, even by its owner, and launchd relaunches it on demand.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
+How to tell normal work from a problem, fixes specific to this process, result of removing it, its files on disk.
 
-## Discuss progressd
+Do you know more, or did you see it misbehave? [Open an issue about progressd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=progressd%3A%20&process=progressd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22progressd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about progressd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=progressd%3A%20&process=progressd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22progressd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/progressd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

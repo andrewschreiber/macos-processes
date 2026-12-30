@@ -18,31 +18,51 @@ researched: 2026-12-30
 
 Runs Content Caching, which keeps local copies of Apple-distributed software and content for faster downloads by other devices on the network.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Restarted under conditions |
-| Connected with | Content Caching in Sharing settings, Software updates for devices on the local network, App Store downloads, iCloud photos and documents, Caches tab in Activity Monitor |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about AssetCache](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AssetCache%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AssetCache%3A%20&process=AssetCache) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/assetcache)
 
-The launchd job com.apple.AssetCache.builtin runs it as root and keeps it alive, so its presence probably does not prove that Content Caching is on; check the Sharing settings. It can store Apple software updates, apps, and iCloud data such as photos and documents, and work with peer and parent caches.
+## Why it gets busy
 
-**History.** Content caching began in OS X Server in 2012 and moved to every Mac's Sharing settings in macOS 10.13 High Sierra (2017). macOS 27 added a declarative configuration.
+- Many clients request content at once. Apple says to check this process in Activity Monitor and add caches if the processor stays heavily loaded. ([support.apple.com](https://support.apple.com/guide/deployment/dep0504346e1), documented)
+- The cache can grow large: CacheLimit defaults to 0 (unlimited), and only 2 GB of free space is kept. ([support.apple.com](https://support.apple.com/bn-in/guide/deployment/depc8f669b20/web), documented)
+- It adds a row to its metrics database every minute while the cache runs. ([support.apple.com](https://support.apple.com/guide/deployment/dep0504346e1), documented)
 
-## Is this the real one?
+**Normal or not?** Load that rises while clients download is expected; Apple treats constant heavy processor use as a sign that more caches are needed. In Activity Monitor's Caches tab, lower cache pressure is better, and 100 percent means the cache has rejected requests for lack of space.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If this Mac does not need to serve other devices, turn off Content Caching in System Settings \> General \> Sharing. **Risk:** Devices that used this cache may download more from the internet. ([support.apple.com](https://support.apple.com/guide/mac-help/mchl3b6c3720), documented)
+- If the cache takes too much disk space, set a cache size in the Content Caching options in Sharing settings. **Risk:** Clients may download more from the internet. ([support.apple.com](https://support.apple.com/guide/mac-help/mchleaf1e61d), documented)
+- If many clients overload one Mac, add another content cache. **Risk:** Needs another Mac, probably with enough free storage. ([support.apple.com](https://support.apple.com/guide/deployment/dep0504346e1), documented)
+- If caching does not work, read the unified log with the predicate subsystem == "com.apple.AssetCache". Registration entries show the public IP address and other known caches. **Risk:** Changes nothing, but check the output for network addresses before you share it. ([eclecticlight.co](https://eclecticlight.co/2021/06/15/inside-the-content-caching-server-performance-and-troubleshooting/), reported)
+
+## Is AssetCache a virus?
+
+The genuine AssetCache is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AssetCache"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/AssetCache/AssetCache`.
+
+## Can I disable AssetCache?
+
+- This Mac stops serving cached Apple updates, apps and iCloud content. The service also works only while the Mac is awake. ([support.apple.com](https://support.apple.com/guide/mac-help/mchleaf1e61d), documented)
+- Clients probably download from another cache or directly from Apple. (inferred)
+
+**Supported way to turn it off.** System Settings \> General \> Sharing \> Content Caching
+
+## What does AssetCache do?
+
+The launchd job com.apple.AssetCache.builtin runs it as root and keeps it alive, so its presence probably does not prove that Content Caching is on; check the Sharing settings. It can store Apple software updates, apps, and iCloud data such as photos and documents, and work with peer and parent caches.
+
+**Starts.** Restarted under conditions.
+
+**Connected with.** Content Caching in Sharing settings, Software updates for devices on the local network, App Store downloads, iCloud photos and documents, Caches tab in Activity Monitor.
+
+**History.** Content caching began in OS X Server in 2012 and moved to every Mac's Sharing settings in macOS 10.13 High Sierra (2017). macOS 27 added a declarative configuration.
 
 ## What it costs
 
@@ -55,27 +75,10 @@ Apple's file is at `/usr/libexec/AssetCache/AssetCache`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- This Mac stops serving cached Apple updates, apps and iCloud content. The service also works only while the Mac is awake. ([documented](https://support.apple.com/guide/mac-help/mchleaf1e61d))
-- Clients probably download from another cache or directly from Apple. (inferred)
-
-**Supported way to turn it off.** System Settings \> General \> Sharing \> Content Caching
-
-## Why it gets busy
-
-- Many clients request content at once. Apple says to check this process in Activity Monitor and add caches if the processor stays heavily loaded. ([documented](https://support.apple.com/guide/deployment/dep0504346e1))
-- The cache can grow large: CacheLimit defaults to 0 (unlimited), and only 2 GB of free space is kept. ([documented](https://support.apple.com/bn-in/guide/deployment/depc8f669b20/web))
-- It adds a row to its metrics database every minute while the cache runs. ([documented](https://support.apple.com/guide/deployment/dep0504346e1))
-
-**Normal or not?** Load that rises while clients download is expected; Apple treats constant heavy processor use as a sign that more caches are needed. In Activity Monitor's Caches tab, lower cache pressure is better, and 100 percent means the cache has rejected requests for lack of space.
-
-## What you can do
-
-- If this Mac does not need to serve other devices, turn off Content Caching in System Settings \> General \> Sharing. **Risk:** Devices that used this cache may download more from the internet. ([documented](https://support.apple.com/guide/mac-help/mchl3b6c3720))
-- If the cache takes too much disk space, set a cache size in the Content Caching options in Sharing settings. **Risk:** Clients may download more from the internet. ([documented](https://support.apple.com/guide/mac-help/mchleaf1e61d))
-- If many clients overload one Mac, add another content cache. **Risk:** Needs another Mac, probably with enough free storage. ([documented](https://support.apple.com/guide/deployment/dep0504346e1))
-- If caching does not work, read the unified log with the predicate subsystem == "com.apple.AssetCache". Registration entries show the public IP address and other known caches. **Risk:** Changes nothing, but check the output for network addresses before you share it. ([reported](https://eclecticlight.co/2021/06/15/inside-the-content-caching-server-performance-and-troubleshooting/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -84,19 +87,37 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.AssetCache.builtin`, `com.apple.AssetCache.builtin.CacheDelete`, `com.apple.AssetCacheC.builtin`.
 - **Network:** It registers at lcdn-registration.apple.com (TCP 443), gets its configuration from suconfig.apple.com (TCP 80), sends usage reports to xp-cdn.apple.com (TCP 443), and contacts Apple's content hosts. It listens for local clients on a TCP port that is random by default.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 12 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.containers`
+- `com.apple.private.tcc.allow`
 
-**Credentials and keys:** `com.apple.private.system-keychain`, `keychain-access-groups`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+- `com.apple.private.security.storage.containers`
 
-**Network and iCloud:** `com.apple.private.aps-connection-initiate`
+**Credentials and keys**
 
-**Other:** `AvpFairPlayUserClient.access`, `com.apple.application-identifier`, `com.apple.private.AssetCacheServices.Manager`, `com.apple.private.AssetCacheServices.Tetherator`, `com.apple.private.container.access`, `com.apple.private.security.protected-system-container`
+- `com.apple.private.system-keychain`
+- `keychain-access-groups`
+
+**Kernel and hardware**
+
+- `com.apple.security.iokit-user-client-class`
+
+**Network and iCloud**
+
+- `com.apple.private.aps-connection-initiate`
+
+**Other**
+
+- `AvpFairPlayUserClient.access`
+- `com.apple.application-identifier`
+- `com.apple.private.AssetCacheServices.Manager`
+- `com.apple.private.AssetCacheServices.Tetherator`
+- `com.apple.private.container.access`
+- `com.apple.private.security.protected-system-container`
 
 </details>
 
@@ -122,16 +143,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Content caching metrics (Apple Platform Deployment)](https://support.apple.com/guide/deployment/dep0504346e1) (support.apple.com): Apple's guide to measuring cache load, clients, storage and network use, with thresholds for adding caches.
 2. [Inside the Content Caching server: performance and troubleshooting](https://eclecticlight.co/2021/06/15/inside-the-content-caching-server-performance-and-troubleshooting/) (eclecticlight.co, 2021-06-15): Explains the service's log entries, including client requests, registration and periodic status summaries.
 3. [A brief history of content caching services](https://eclecticlight.co/2025/09/27/a-brief-history-of-content-caching-services/) (eclecticlight.co, 2025-09-27): Traces content caching from Mac OS X Server onward, including 2022 problems with XProtect updates.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
+Result of removing it.
 
-## Discuss AssetCache
+Do you know more, or did you see it misbehave? [Open an issue about AssetCache](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AssetCache%3A%20&process=AssetCache) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AssetCache%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about AssetCache](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AssetCache%3A%20&process=AssetCache) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AssetCache%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/assetcache.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

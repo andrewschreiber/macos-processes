@@ -18,29 +18,46 @@ researched: 2026-12-30
 
 Stores, renews and controls session access to the sign-in credentials that apps use through GSS-API, such as Kerberos tickets.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Kerberos tickets (kinit, klist, kdestroy), Ticket Viewer, Kerberos Single Sign-on extension, Apps that sign in through GSS.framework |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about GSSCred](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22GSSCred%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=GSSCred%3A%20&process=GSSCred) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/gsscred)
 
-Part of Apple's version of Heimdal, a Kerberos implementation, it also handles NTLM and SCRAM credentials in Apple's published source. By default, access follows the audit session, so a sudo session can use the same credentials, and a login session's credentials are removed when it ends.
+## Why it gets busy
 
-## Is this the real one?
+- Credential renewal, every 2 hours by default. ([keith.github.io](https://keith.github.io/xcode-man-pages/GSSCred.8.html), documented)
+- Apps that query, create or delete credentials. ([raw.githubusercontent.com](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/lib/heimcred/gsscred.m), documented)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** More than one process can be normal, as Apple's published launchd job allows multiple instances. In the published source, a helper instance exits when its connection closes, and a new one starts later.
+
+## What you can do
+
+- If a user cannot see their tickets from another session, run: sudo defaults write /Library/Preferences/com.apple.Heimdal.GSSCred use-uid-matching -bool true **Risk:** Weakens session separation: every session of that user can then use the credentials. ([keith.github.io](https://keith.github.io/xcode-man-pages/GSSCred.8.html), documented)
+- To change the renewal interval, run this with your own number of seconds: sudo defaults write /Library/Preferences/com.apple.Heimdal.GSSCred renew-interval -int 7200 **Risk:** Shorter probably means more Kerberos server requests; longer than the ticket lifetime could let tickets expire. ([keith.github.io](https://keith.github.io/xcode-man-pages/GSSCred.8.html), documented)
+
+## Is GSSCred a virus?
+
+The genuine GSSCred is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.GSSCred"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/GSS.framework/Helpers/GSSCred`.
+
+## Can I disable GSSCred?
+
+- Apps and commands that use the system credential store would probably not find, save or renew Kerberos tickets. (inferred)
+- Single sign-on to company websites and file servers using those tickets would probably fail or ask for a password. (inferred)
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does GSSCred do?
+
+Part of Apple's version of Heimdal, a Kerberos implementation, it also handles NTLM and SCRAM credentials in Apple's published source. By default, access follows the audit session, so a sudo session can use the same credentials, and a login session's credentials are removed when it ends.
+
+**Starts.** On demand.
+
+**Connected with.** Kerberos tickets (kinit, klist, kdestroy), Ticket Viewer, Kerberos Single Sign-on extension, Apps that sign in through GSS.framework.
 
 ## What it costs
 
@@ -54,24 +71,10 @@ Apple's file is at `/System/Library/Frameworks/GSS.framework/Helpers/GSSCred`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-- Apps and commands that use the system credential store would probably not find, save or renew Kerberos tickets. (inferred)
-- Single sign-on to company websites and file servers using those tickets would probably fail or ask for a password. (inferred)
-
-## Why it gets busy
-
-- Credential renewal, every 2 hours by default. ([documented](https://keith.github.io/xcode-man-pages/GSSCred.8.html))
-- Apps that query, create or delete credentials. ([documented](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/lib/heimcred/gsscred.m))
-
-**Normal or not?** More than one process can be normal, as Apple's published launchd job allows multiple instances. In the published source, a helper instance exits when its connection closes, and a new one starts later.
-
-## What you can do
-
-- If a user cannot see their tickets from another session, run: sudo defaults write /Library/Preferences/com.apple.Heimdal.GSSCred use-uid-matching -bool true **Risk:** Weakens session separation: every session of that user can then use the credentials. ([documented](https://keith.github.io/xcode-man-pages/GSSCred.8.html))
-- To change the renewal interval, run this with your own number of seconds: sudo defaults write /Library/Preferences/com.apple.Heimdal.GSSCred renew-interval -int 7200 **Risk:** Shorter probably means more Kerberos server requests; longer than the ticket lifetime could let tickets expire. ([documented](https://keith.github.io/xcode-man-pages/GSSCred.8.html))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -96,14 +99,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Heimdal lib/heimcred/server.m](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/lib/heimcred/server.m) (GitHub (apple-oss-distributions)): Apple's daemon source, showing its sandbox, preferences, credential types and session cleanup.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
+A supported way to turn it off.
 
-## Discuss GSSCred
+Do you know more, or did you see it misbehave? [Open an issue about GSSCred](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=GSSCred%3A%20&process=GSSCred) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22GSSCred%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about GSSCred](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=GSSCred%3A%20&process=GSSCred) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22GSSCred%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/gsscred.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

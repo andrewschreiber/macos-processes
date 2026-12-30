@@ -18,30 +18,31 @@ researched: 2026-12-30
 
 Probably shows windows and prompts for Rapport, Apple's private framework for communication between nearby devices, such as during pairing.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about RapportUIAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22RapportUIAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=RapportUIAgent%3A%20&process=RapportUIAgent) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/rapportuiagent)
 
-This launchd agent runs as the logged-in user, offers the Mach service com.apple.RapportUIAgent, and links AppKit and RapportUI, which suggests it can show an interface. Its entitlements cover reading, writing and removing pairing records, being a Rapport client, and device discovery and sessions in Apple's Sharing system; no Apple description was found.
+## Is RapportUIAgent a virus?
 
-**History.** A list of launchd jobs generated on macOS 10.15 Catalina includes it; when it first appeared is not known.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine RapportUIAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.RapportUIAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/RapportUIAgent.app/Contents/MacOS/RapportUIAgent`.
+
+## Can I disable RapportUIAgent?
+
+- Probably Rapport's device pairing prompts or windows; no source confirms which features depend on it. (inferred)
+
+## What does RapportUIAgent do?
+
+This launchd agent runs as the logged-in user, offers the Mach service com.apple.RapportUIAgent, and links AppKit and RapportUI, which suggests it can show an interface. Its entitlements cover reading, writing and removing pairing records, being a Rapport client, and device discovery and sessions in Apple's Sharing system; no Apple description was found.
+
+**Starts.** On demand.
+
+**History.** A list of launchd jobs generated on macOS 10.15 Catalina includes it; when it first appeared is not known.
 
 ## What it costs
 
@@ -51,20 +52,30 @@ Apple's file is at `/System/Library/CoreServices/RapportUIAgent.app/Contents/Mac
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably Rapport's device pairing prompts or windows; no source confirms which features depend on it. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 7, among them credentials and keys (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.RapportUIAgent`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 7 entitlements</summary>
 
-**Credentials and keys:** `keychain-access-groups`
+**Credentials and keys**
 
-**Other:** `com.apple.PairingManager.Read`, `com.apple.PairingManager.RemovePeer`, `com.apple.PairingManager.Write`, `com.apple.rapport.Client`, `com.apple.sharing.DeviceDiscovery`, `com.apple.sharing.Session`
+- `keychain-access-groups`
+
+**Other**
+
+- `com.apple.PairingManager.Read`
+- `com.apple.PairingManager.RemovePeer`
+- `com.apple.PairingManager.Write`
+- `com.apple.rapport.Client`
+- `com.apple.sharing.DeviceDiscovery`
+- `com.apple.sharing.Session`
 
 </details>
 
@@ -76,20 +87,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about RapportUIAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=RapportUIAgent%3A%20&process=RapportUIAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22RapportUIAgent%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss RapportUIAgent
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about RapportUIAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=RapportUIAgent%3A%20&process=RapportUIAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22RapportUIAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/rapportuiagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

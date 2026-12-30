@@ -18,29 +18,46 @@ researched: 2026-12-30
 
 Records process activity over a short time and writes a report, when an unresponsive app is force quit or by hand.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Force Quit, Activity Monitor (Spindump option), Hang reports in /Library/Logs/DiagnosticReports, Problem reports sent to Apple |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 27) |
-| Discuss | [GitHub issues about spindump](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22spindump%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=spindump%3A%20&process=spindump) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/spindump)
 
-For normal app force quits, it can show a dialog that offers more details or sends a report to Apple. Run by hand, it samples user and kernel call stacks for every process, by default for 10 seconds at 10 millisecond intervals, and can reformat saved spindump, tailspin and stackshot files.
+## Why it gets busy
 
-## Is this the real one?
+- It is creating a report after an unresponsive app was force quit. ([keith.github.io](https://keith.github.io/xcode-man-pages/spindump.8.html), documented)
+- Someone chose Spindump in Activity Monitor or ran the command, which MathWorks warns can take several minutes. ([au.mathworks.com](https://au.mathworks.com/matlabcentral/answers/2108701-what-files-should-i-provide-if-matlab-freezes-on-a-mac), reported)
+- A 2018 bug report says spindump and tailspind ran constantly on a macOS 10.14 beta, using at least one core each. ([openradar.me](http://www.openradar.me/42803599), reported, not rechecked)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- See which app the newest reports in /Library/Logs/DiagnosticReports/ name. If one keeps appearing, update it or report the hang to its developer. **Risk:** Reading changes nothing. Reports list processes on the Mac, so review them before sharing. (inferred)
+
+## Is spindump a virus?
+
+The genuine spindump is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.spindump"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/sbin/spindump`.
+
+## Can I disable spindump?
+
+- Reports for force-quit unresponsive apps would probably not be created. (inferred)
+- Activity Monitor's Spindump option would probably fail. (inferred)
+
+**`launchctl disable`** (`com.apple.spindump`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does spindump do?
+
+For normal app force quits, it can show a dialog that offers more details or sends a report to Apple. Run by hand, it samples user and kernel call stacks for every process, by default for 10 seconds at 10 millisecond intervals, and can reformat saved spindump, tailspin and stackshot files.
+
+**Starts.** On demand.
+
+**Connected with.** Force Quit, Activity Monitor (Spindump option), Hang reports in /Library/Logs/DiagnosticReports, Problem reports sent to Apple.
 
 ## What it costs
 
@@ -54,37 +71,52 @@ Apple's file is at `/usr/sbin/spindump`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.spindump`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- Reports for force-quit unresponsive apps would probably not be created. (inferred)
-- Activity Monitor's Spindump option would probably fail. (inferred)
-
-## Why it gets busy
-
-- It is creating a report after an unresponsive app was force quit. ([documented](https://keith.github.io/xcode-man-pages/spindump.8.html))
-- Someone chose Spindump in Activity Monitor or ran the command, which MathWorks warns can take several minutes. ([reported](https://au.mathworks.com/matlabcentral/answers/2108701-what-files-should-i-provide-if-matlab-freezes-on-a-mac))
-- A 2018 bug report says spindump and tailspind ran constantly on a macOS 10.14 beta, using at least one core each. ([reported](http://www.openradar.me/42803599), not rechecked)
-
-## What you can do
-
-- See which app the newest reports in /Library/Logs/DiagnosticReports/ name. If one keeps appearing, update it or report the hang to its developer. **Risk:** Reading changes nothing. Reports list processes on the Mac, so review them before sharing. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 26, among them protected system storage (2), kernel and hardware (2). They show what it may do, not what it does.
 - **Mach services:** `com.apple.libquitd`, `com.apple.spindump`, `com.apple.spinreporterd`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 26 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.os_eligibility.readonly`, `com.apple.private.security.storage.spindump`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.private.kernel.get-kext-info`, `com.apple.security.exception.iokit-user-client-class`
+- `com.apple.private.security.storage.os_eligibility.readonly`
+- `com.apple.private.security.storage.spindump`
 
-**Other:** `com.apple.diagnosticpipeline.request`, `com.apple.duet.activityscheduler.allow`, `com.apple.lsapplicationproxy.deviceidentifierforvendor`, `com.apple.modelmanager.query`, `com.apple.private.applesmc.user-access`, `com.apple.private.biome.client-identifier`, `com.apple.private.biome.read-only`, `com.apple.private.intelligenceplatform.use-cases`, `com.apple.private.logging.diagnostic`, `com.apple.private.logging.stream`, `com.apple.private.osanalytics.defaults.allow`, `com.apple.private.roots-installed-read-only`, `com.apple.private.stackshot`, `com.apple.private.xpc.launchd.per-user-lookup`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.system-groups`, `com.apple.security.temporary-exception.files.absolute-path.read-only`, `com.apple.signpostsupport.notification.listen`, `com.apple.system-task-ports.read`, `com.apple.tailspin.dump-output`, `com.apple.trial.status.deployment-environment.allow`, `com.apple.usermanagerd.persona.fetch`
+**Kernel and hardware**
+
+- `com.apple.private.kernel.get-kext-info`
+- `com.apple.security.exception.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.diagnosticpipeline.request`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.lsapplicationproxy.deviceidentifierforvendor`
+- `com.apple.modelmanager.query`
+- `com.apple.private.applesmc.user-access`
+- `com.apple.private.biome.client-identifier`
+- `com.apple.private.biome.read-only`
+- `com.apple.private.intelligenceplatform.use-cases`
+- `com.apple.private.logging.diagnostic`
+- `com.apple.private.logging.stream`
+- `com.apple.private.osanalytics.defaults.allow`
+- `com.apple.private.roots-installed-read-only`
+- `com.apple.private.stackshot`
+- `com.apple.private.xpc.launchd.per-user-lookup`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.system-groups`
+- `com.apple.security.temporary-exception.files.absolute-path.read-only`
+- `com.apple.signpostsupport.notification.listen`
+- `com.apple.system-task-ports.read`
+- `com.apple.tailspin.dump-output`
+- `com.apple.trial.status.deployment-environment.allow`
+- `com.apple.usermanagerd.persona.fetch`
 
 </details>
 
@@ -103,18 +135,14 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Application Hang issue](https://developer.apple.com/forums/thread/671447) (Apple Developer Forums, 2021-01): An Apple engineer reads a real spindump and explains the sample counts.
 2. [spindump(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/spindump.8.html) (keith.github.io, 2016-04-19): Web copy of Apple's man page with command options.
 3. [Run system diagnostics in Activity Monitor on Mac](https://support.apple.com/en-gu/guide/activity-monitor/actmntr2225/mac) (Apple Support): Apple's list of Activity Monitor diagnostics, including Spindump, Sample Process and System Diagnostics.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
-- How to tell normal work from a problem
-- What it connects to
+How to tell normal work from a problem, a supported way to turn it off, what it connects to.
 
-## Discuss spindump
+Do you know more, or did you see it misbehave? [Open an issue about spindump](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=spindump%3A%20&process=spindump) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22spindump%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about spindump](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=spindump%3A%20&process=spindump) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22spindump%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/spindump.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

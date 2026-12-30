@@ -18,31 +18,47 @@ researched: 2026-12-30
 
 Manages the system cache of debug symbols for OS libraries and other programs, so tools can show readable function names.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Crash reports, Instruments, symbolscache command, System Data in Storage settings |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about coresymbolicationd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22coresymbolicationd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=coresymbolicationd%3A%20&process=coresymbolicationd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/coresymbolicationd)
 
-Runs as root as part of the private CoreSymbolication framework; an Apple engineer describes it as a system-wide daemon sharing symbol lookups between all processes that need them. Developer reports say ReportCrash asks it for symbols when an app crashes.
+## Why it gets busy
 
-**History.** One developer team found a definition for this cache in CacheDelete, which frees purgeable space, on macOS 14.8.9 and 15.7, but none on macOS 26.
+- A newly built executable crashes. In one project's tests on macOS 26, each new executable's first crash added about 63 MiB to the cache, and repeat crashes of the same file added nothing. ([github.com](https://github.com/oven-sh/bun/pull/49830), reported)
+- A test that crashes on purpose runs on every new build. One project's build Mac reached a 168 GB cache in about ten weeks. ([github.com](https://github.com/getcmdr/cmdr/issues/2205), reported)
+- Tests run on freshly built binaries. One user on a macOS 27.3 beta saw the cache reach 9.4 GB in about 5 hours, with disk write reports for the daemon, and calls the link to xctest a strong hint, not proof. ([github.com](https://github.com/adriancmurray/symcache-prune), reported)
 
-## Is this the real one?
+**Normal or not?** Run symbolscache status to see the cache size. Steady growth of a gigabyte or more a day was seen on build Macs where new executables kept crashing.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- Check the size first, without root: symbolscache status. **Risk:** None known. It only reports. ([github.com](https://github.com/oven-sh/bun/pull/49830), reported)
+- Remove cached entries with sudo symbolscache delete, then sudo symbolscache compact. In one project's tests, delete alone left about half of the bytes, which compact removes. **Risk:** The cache regrows when new executables crash. Without root, delete removes only the current user's entries. ([github.com](https://github.com/oven-sh/bun/pull/49830), reported)
+- Find the executable that keeps crashing in /Library/Logs/DiagnosticReports and stop the crash. One project traced its cache growth to a single test this way. **Risk:** None for the system. A changed test may no longer test what it should. ([github.com](https://github.com/getcmdr/cmdr/issues/2205), reported)
+
+## Is coresymbolicationd a virus?
+
+The genuine coresymbolicationd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.coresymbolicationd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CoreSymbolication.framework/coresymbolicationd`.
+
+## Can I disable coresymbolicationd?
+
+- Tools that share its cache, such as Instruments, would probably have to find symbols again or show addresses without names. (inferred)
+
+## What does coresymbolicationd do?
+
+Runs as root as part of the private CoreSymbolication framework; an Apple engineer describes it as a system-wide daemon sharing symbol lookups between all processes that need them. Developer reports say ReportCrash asks it for symbols when an app crashes.
+
+**Starts.** On demand.
+
+**Connected with.** Crash reports, Instruments, symbolscache command, System Data in Storage settings.
+
+**History.** One developer team found a definition for this cache in CacheDelete, which frees purgeable space, on macOS 14.8.9 and 15.7, but none on macOS 26.
 
 ## What it costs
 
@@ -55,23 +71,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/CoreSymbolication.framewor
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Tools that share its cache, such as Instruments, would probably have to find symbols again or show addresses without names. (inferred)
-
-## Why it gets busy
-
-- A newly built executable crashes. In one project's tests on macOS 26, each new executable's first crash added about 63 MiB to the cache, and repeat crashes of the same file added nothing. ([reported](https://github.com/oven-sh/bun/pull/49830))
-- A test that crashes on purpose runs on every new build. One project's build Mac reached a 168 GB cache in about ten weeks. ([reported](https://github.com/getcmdr/cmdr/issues/2205))
-- Tests run on freshly built binaries. One user on a macOS 27.3 beta saw the cache reach 9.4 GB in about 5 hours, with disk write reports for the daemon, and calls the link to xctest a strong hint, not proof. ([reported](https://github.com/adriancmurray/symcache-prune))
-
-**Normal or not?** Run symbolscache status to see the cache size. Steady growth of a gigabyte or more a day was seen on build Macs where new executables kept crashing.
-
-## What you can do
-
-- Check the size first, without root: symbolscache status. **Risk:** None known. It only reports. ([reported](https://github.com/oven-sh/bun/pull/49830))
-- Remove cached entries with sudo symbolscache delete, then sudo symbolscache compact. In one project's tests, delete alone left about half of the bytes, which compact removes. **Risk:** The cache regrows when new executables crash. Without root, delete removes only the current user's entries. ([reported](https://github.com/oven-sh/bun/pull/49830))
-- Find the executable that keeps crashing in /Library/Logs/DiagnosticReports and stop the crash. One project traced its cache growth to a single test this way. **Risk:** None for the system. A changed test may no longer test what it should. ([reported](https://github.com/getcmdr/cmdr/issues/2205))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -92,20 +95,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [ci(macos): remove the symbol cache of coresymbolicationd in the nightly of a bare agent](https://github.com/oven-sh/bun/pull/49830) (GitHub (oven-sh/bun), 2026-12-12): Cache sizes per host, growth per crash, and what each symbolscache command removes.
 2. [symcache-prune](https://github.com/adriancmurray/symcache-prune) (GitHub, 2026): Growth figures from a macOS 27.3 beta Mac, listing what the author did not verify.
 3. [How do I remove symbols completely from the system?](https://developer.apple.com/forums/thread/652737) (Apple Developer Forums): An Apple engineer explains the shared cache and names symbolscache as the tool to remove its entries.
 4. [A test that crashes on purpose fills the disk with macOS's symbol cache, about 16 GB a week on the CI Mac](https://github.com/getcmdr/cmdr/issues/2205) (GitHub (getcmdr/cmdr), 2026-12-22): How one team traced the growth to a single crashing test.
 5. [Name the macOS symbol cache in the low disk warning and the disk-full skill](https://github.com/danwright32/claude-config/pull/648) (GitHub, 2026-10-04): Another full disk report, with a 194 GB cache that normal checks could not see.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss coresymbolicationd
+Do you know more, or did you see it misbehave? [Open an issue about coresymbolicationd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=coresymbolicationd%3A%20&process=coresymbolicationd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22coresymbolicationd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about coresymbolicationd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=coresymbolicationd%3A%20&process=coresymbolicationd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22coresymbolicationd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/coresymbolicationd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,29 +18,42 @@ researched: 2026-12-30
 
 Declarative device management plug-in that applies app allow and deny rules from an organization's device management service.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | \_rmd |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Device management (MDM), Declarative device management, Allowed and denied apps and binaries on managed Macs |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about ManagedPreferencesSubscriber](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ManagedPreferencesSubscriber%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ManagedPreferencesSubscriber%3A%20&process=ManagedPreferencesSubscriber) |
+macOS 26, 27 · Macs and VMs · XPC service, runs as \_rmd
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/managedpreferencessubscriber)
 
-Published macOS 27 logs show remotemanagementd fetching a declaration and triggering this plug-in, which logs an installed profile, while managedeventsd enforces the rules at app launch. The logs cover only the app settings declaration, so other types it may handle are not known.
+## Why it gets busy
 
-## Is this the real one?
+- A new or changed app settings declaration arrives; one published log shows about 6 seconds of processing. ([intuneirl.com](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/), reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** In one macOS 27 log, a good run shows "starting processing configurations", then "finished processing configurations"; a rejected rule logs "Failed to apply new configuration" with the reason.
+
+## What you can do
+
+- If the log says "Binary identifier has no usable fields", find the binary rule with only a Signing State in the device management service. Add a CD Hash, Team ID or Signing ID, or remove the rule. **Risk:** Once the profile is accepted, all its rules take effect, and overly broad ones can block needed apps. ([intuneirl.com](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/), reported)
+- If a rule blocks the wrong apps, remove its assignment in the device management service and sync the Mac. **Risk:** Loses that assignment's app restrictions. ([intuneirl.com](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/), reported)
+
+## Is ManagedPreferencesSubscriber a virus?
+
+The genuine ManagedPreferencesSubscriber is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.remotemanagement.ManagedPreferencesSubscriber"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/ManagedPreferencesSubscriber.xpc/Contents/MacOS/ManagedPreferencesSubscriber`.
+
+## Can I disable ManagedPreferencesSubscriber?
+
+- New or changed app rules would probably not be applied. (inferred)
+
+## What does ManagedPreferencesSubscriber do?
+
+Published macOS 27 logs show remotemanagementd fetching a declaration and triggering this plug-in, which logs an installed profile, while managedeventsd enforces the rules at app launch. The logs cover only the app settings declaration, so other types it may handle are not known.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Device management (MDM), Declarative device management, Allowed and denied apps and binaries on managed Macs.
 
 ## What it costs
 
@@ -53,28 +66,22 @@ Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- New or changed app rules would probably not be applied. (inferred)
-
-## Why it gets busy
-
-- A new or changed app settings declaration arrives; one published log shows about 6 seconds of processing. ([reported](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/))
-
-**Normal or not?** In one macOS 27 log, a good run shows "starting processing configurations", then "finished processing configurations"; a rejected rule logs "Failed to apply new configuration" with the reason.
-
-## What you can do
-
-- If the log says "Binary identifier has no usable fields", find the binary rule with only a Signing State in the device management service. Add a CD Hash, Team ID or Signing ID, or remove the rule. **Risk:** Once the profile is accepted, all its rules take effect, and overly broad ones can block needed apps. ([reported](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/))
-- If a rule blocks the wrong apps, remove its assignment in the device management service and sync the Mac. **Risk:** Loses that assignment's app restrictions. ([reported](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/))
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 3. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Other:** `com.apple.application-identifier`, `com.apple.private.managedclient.configurationprofiles.installsource`, `com.apple.private.remotemanagement.subscriber`
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.private.managedclient.configurationprofiles.installsource`
+- `com.apple.private.remotemanagement.subscriber`
 
 </details>
 
@@ -90,17 +97,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [WDAC for macOS? App Control on macOS 27 with Intune](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/) (intuneirl.com, 2026-10-01): Timed logs of app rules being applied, replaced and rejected, with the full Intune setup.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
-- Its files on disk
+A supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss ManagedPreferencesSubscriber
+Do you know more, or did you see it misbehave? [Open an issue about ManagedPreferencesSubscriber](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ManagedPreferencesSubscriber%3A%20&process=ManagedPreferencesSubscriber) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ManagedPreferencesSubscriber%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about ManagedPreferencesSubscriber](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ManagedPreferencesSubscriber%3A%20&process=ManagedPreferencesSubscriber) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ManagedPreferencesSubscriber%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/managedpreferencessubscriber.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

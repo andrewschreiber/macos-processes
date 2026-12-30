@@ -18,31 +18,47 @@ researched: 2026-12-30
 
 Presents status items at the upper right of the menu bar and appears to take part in screenshots.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | Restarted under conditions |
-| Connected with | Menu bar status items, Screenshots |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about SystemUIServer](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SystemUIServer%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SystemUIServer%3A%20&process=SystemUIServer) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/systemuiserver)
 
-It runs as an agent for the logged-in user, kept alive by launchd, and shares the menu bar with Control Center, which draws some status items on current macOS. Its entitlements include system screen recording without a prompt, which fits the common advice to restart it after changing screenshot settings.
+## Why it gets busy
 
-**History.** Older macOS versions showed the screen sharing indicator here; a 2026 article reports that Control Center draws it on current Macs. Apple deprecated the media management payload com.apple.systemuiserver as of macOS 11.
+- Opening menus, updating status items, or taking a screenshot. ([ribbonmac.com](https://www.ribbonmac.com/guides/systemuiserver-mac), reported)
+- Growing memory: a 2015 article names a leak in an app or background process that uses the menu bar as the likely cause. ([eclecticlight.co](https://eclecticlight.co/2015/08/18/qa-no-system-memory/), reported)
 
-## Is this the real one?
+**Normal or not?** On one Mac with macOS 27.0.1, it used about 17 seconds of processor time in more than 29 days. Steady CPU use with no menu or screenshot activity would be unusual by that measure.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If the right side of the menu bar is frozen, run: killall SystemUIServer. launchd restarts it. **Risk:** The menu bar blanks briefly. ([ribbonmac.com](https://www.ribbonmac.com/guides/systemuiserver-mac), reported)
+- If a change made with defaults write com.apple.screencapture has no effect, run: killall SystemUIServer. **Risk:** The setting stays until you change it back. ([flaviocopes.com](https://flaviocopes.com/remove-shadow-macos-screenshots), reported)
+- If its memory keeps growing, compare in safe mode. If the growth stops there, suspect third-party menu bar software. **Risk:** Some apps will not work until you restart normally, because third-party startup items do not load. ([eclecticlight.co](https://eclecticlight.co/2015/08/18/qa-no-system-memory/), reported)
+
+## Is SystemUIServer a virus?
+
+The genuine SystemUIServer is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.systemuiserver"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/SystemUIServer.app/Contents/MacOS/SystemUIServer`.
+
+## Can I disable SystemUIServer?
+
+- Its menu bar status items. (documented)
+- Probably parts of the screenshot feature, because its launchd job registers com.apple.systemuiserver.screencapture. (inferred)
+
+## What does SystemUIServer do?
+
+It runs as an agent for the logged-in user, kept alive by launchd, and shares the menu bar with Control Center, which draws some status items on current macOS. Its entitlements include system screen recording without a prompt, which fits the common advice to restart it after changing screenshot settings.
+
+**Starts.** Restarted under conditions.
+
+**Connected with.** Menu bar status items, Screenshots.
+
+**History.** Older macOS versions showed the screen sharing indicator here; a 2026 article reports that Control Center draws it on current Macs. Apple deprecated the media management payload com.apple.systemuiserver as of macOS 11.
 
 ## What it costs
 
@@ -55,23 +71,10 @@ Apple's file is at `/System/Library/CoreServices/SystemUIServer.app/Contents/Mac
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Its menu bar status items. (documented)
-- Probably parts of the screenshot feature, because its launchd job registers com.apple.systemuiserver.screencapture. (inferred)
-
-## Why it gets busy
-
-- Opening menus, updating status items, or taking a screenshot. ([reported](https://www.ribbonmac.com/guides/systemuiserver-mac))
-- Growing memory: a 2015 article names a leak in an app or background process that uses the menu bar as the likely cause. ([reported](https://eclecticlight.co/2015/08/18/qa-no-system-memory/))
-
-**Normal or not?** On one Mac with macOS 27.0.1, it used about 17 seconds of processor time in more than 29 days. Steady CPU use with no menu or screenshot activity would be unusual by that measure.
-
-## What you can do
-
-- If the right side of the menu bar is frozen, run: killall SystemUIServer. launchd restarts it. **Risk:** The menu bar blanks briefly. ([reported](https://www.ribbonmac.com/guides/systemuiserver-mac))
-- If a change made with defaults write com.apple.screencapture has no effect, run: killall SystemUIServer. **Risk:** The setting stays until you change it back. ([reported](https://flaviocopes.com/remove-shadow-macos-screenshots))
-- If its memory keeps growing, compare in safe mode. If the growth stops there, suspect third-party menu bar software. **Risk:** Some apps will not work until you restart normally, because third-party startup items do not load. ([reported](https://eclecticlight.co/2015/08/18/qa-no-system-memory/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -79,11 +82,23 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 10, among them private user data (1). They show what it may do, not what it does.
 - **Mach services:** 6, for example `com.apple.SUISMessaging`, `com.apple.dockextra.server`, `com.apple.dockling.server`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 10 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Other:** `com.apple.private.appkit-status-item-direct-events`, `com.apple.private.menubar.allow`, `com.apple.private.screencapturekit.noprompt`, `com.apple.private.screencapturekit.systemRecording`, `com.apple.private.siri.invoke`, `com.apple.private.skylight.statusbar`, `com.apple.studentd-access`, `com.apple.visualintelligence.private.visual-action-prediction`, `com.apple.wifi.bypass-location-services`
+- `com.apple.private.tcc.allow`
+
+**Other**
+
+- `com.apple.private.appkit-status-item-direct-events`
+- `com.apple.private.menubar.allow`
+- `com.apple.private.screencapturekit.noprompt`
+- `com.apple.private.screencapturekit.systemRecording`
+- `com.apple.private.siri.invoke`
+- `com.apple.private.skylight.statusbar`
+- `com.apple.studentd-access`
+- `com.apple.visualintelligence.private.visual-action-prediction`
+- `com.apple.wifi.bypass-location-services`
 
 </details>
 
@@ -109,19 +124,15 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [What Is SystemUIServer on Mac? The Menu Bar Process](https://www.ribbonmac.com/guides/systemuiserver-mac) (ribbonmac.com, 2026-11-29): Measurements from one Mac with macOS 27.0.1, and the split with Control Center. The site sells a window manager.
 2. [Q&A: No system memory](https://eclecticlight.co/2015/08/18/qa-no-system-memory/) (eclecticlight.co, 2015-08-18): Explains how leaks in menu bar software can show up as SystemUIServer memory use. Old, but specific.
 3. [How to restart and fix frozen top menu bar on Mac](https://www.idownloadblog.com/2015/02/24/restart-frozen-menu-bar-extras-mac/) (idownloadblog.com, 2026-09-10): Shows how to restart a frozen menu bar with Activity Monitor or Terminal.
 4. [How to remove the shadow from window screenshots in macOS](https://flaviocopes.com/remove-shadow-macos-screenshots) (flaviocopes.com, 2026-08-07): Explains why a screenshot setting needs this restart, and how to undo the setting.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss SystemUIServer
+Do you know more, or did you see it misbehave? [Open an issue about SystemUIServer](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SystemUIServer%3A%20&process=SystemUIServer) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SystemUIServer%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about SystemUIServer](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SystemUIServer%3A%20&process=SystemUIServer) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SystemUIServer%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/systemuiserver.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

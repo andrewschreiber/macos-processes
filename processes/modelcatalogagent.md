@@ -18,31 +18,33 @@ researched: 2026-12-30
 
 Catalogs machine learning models, adapters and tokenizers for the system; its man page calls it a daemon storing base models and adapters.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Apple Intelligence |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about ModelCatalogAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ModelCatalogAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ModelCatalogAgent%3A%20&process=ModelCatalogAgent) |
+macOS 15, 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/modelcatalogagent)
 
-This per-user launchd agent offers two Mach services, for the catalog and for subscriptions, and its entitlements cover Apple Intelligence and generative model asset storage, so it probably serves Apple Intelligence features. A separate daemon, modelcatalogd, has the same one-line man page description.
+## Is ModelCatalogAgent a virus?
 
-**History.** Its man page is dated November 4, 2024.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine ModelCatalogAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.ModelCatalogAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/ModelCatalogAgent`.
+
+## Can I disable ModelCatalogAgent?
+
+- System features that request a model, adapter or tokenizer would probably fail to find it; Apple does not list which ones depend on this agent. (inferred)
+
+## What does ModelCatalogAgent do?
+
+This per-user launchd agent offers two Mach services, for the catalog and for subscriptions, and its entitlements cover Apple Intelligence and generative model asset storage, so it probably serves Apple Intelligence features. A separate daemon, modelcatalogd, has the same one-line man page description.
+
+**Starts.** On demand.
+
+**Connected with.** Apple Intelligence.
+
+**History.** Its man page is dated November 4, 2024.
 
 ## What it costs
 
@@ -55,20 +57,40 @@ Apple's file is at `/System/Library/PrivateFrameworks/ModelCatalogRuntime.framew
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- System features that request a model, adapter or tokenizer would probably fail to find it; Apple does not list which ones depend on this agent. (inferred)
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 17, among them protected system storage (3). They show what it may do, not what it does.
 - **Mach services:** `com.apple.modelcatalog.catalog`, `com.apple.modelcatalog.subscriptions`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 17 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.AppleIntelligencePlatform`, `com.apple.private.security.storage.MobileAssetGenerativeModels`, `com.apple.private.security.storage.os_eligibility.readonly`
+**Protected system storage**
 
-**Other:** `com.apple.SystemConfiguration.SCDynamicStore-read-no-fault`, `com.apple.application-identifier`, `com.apple.duet.activityscheduler.allow`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.assets.bypass-asset-types-check`, `com.apple.private.biome.read-only`, `com.apple.private.biome.writer`, `com.apple.private.intelligenceplatform.client-identifier`, `com.apple.private.intelligenceplatform.use-cases`, `com.apple.private.xpc.launchd.per-user-lookup`, `com.apple.security.exception.files.home-relative-path.read-only`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.trial.client`
+- `com.apple.private.security.storage.AppleIntelligencePlatform`
+- `com.apple.private.security.storage.MobileAssetGenerativeModels`
+- `com.apple.private.security.storage.os_eligibility.readonly`
+
+**Other**
+
+- `com.apple.SystemConfiguration.SCDynamicStore-read-no-fault`
+- `com.apple.application-identifier`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.assets.bypass-asset-types-check`
+- `com.apple.private.biome.read-only`
+- `com.apple.private.biome.writer`
+- `com.apple.private.intelligenceplatform.client-identifier`
+- `com.apple.private.intelligenceplatform.use-cases`
+- `com.apple.private.xpc.launchd.per-user-lookup`
+- `com.apple.security.exception.files.home-relative-path.read-only`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.trial.client`
 
 </details>
 
@@ -86,19 +108,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [IQ Check: On-Device vs PCC — Reading the Signals Hidden on Your Mac](https://community.jamf.com/tech-thoughts-180/iq-check-on-device-vs-pcc-reading-the-signals-hidden-on-your-mac-57167) (Jamf Community, 2025-12-11): Shows admins how to find and read the catalog dump in a sysdiagnose.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss ModelCatalogAgent
+Do you know more, or did you see it misbehave? [Open an issue about ModelCatalogAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ModelCatalogAgent%3A%20&process=ModelCatalogAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ModelCatalogAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about ModelCatalogAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ModelCatalogAgent%3A%20&process=ModelCatalogAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ModelCatalogAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/modelcatalogagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

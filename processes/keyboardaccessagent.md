@@ -18,31 +18,40 @@ researched: 2026-12-30
 
 Probably runs Full Keyboard Access, the accessibility feature for operating the Mac with the keyboard instead of a mouse or trackpad.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Full Keyboard Access, Accessibility \> Keyboard settings |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about KeyboardAccessAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22KeyboardAccessAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=KeyboardAccessAgent%3A%20&process=KeyboardAccessAgent) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/keyboardaccessagent)
 
-This launchd agent runs as the logged-in user, links Apple's ScreenReader and ScreenReaderCore frameworks, and holds private accessibility and keyboard event entitlements. The link to Full Keyboard Access is an inference: no Apple page that we found names the process, its macOS 10.15 man page says only "Controls Keyboard Access", and macOS 27.3 has no man page for it.
+## What you can do
 
-**History.** Already present in macOS 10.15 Catalina, where a generated list of launchd services includes it.
+- If a focus highlight appears around screen items and you do not use Full Keyboard Access, turn it off in System Settings \> Accessibility \> Keyboard. **Risk:** People who rely on the keyboard lose that way to navigate. ([support.apple.com](https://support.apple.com/guide/mac-help/mchlc06d1059), documented)
+- To restore the default shortcuts, click the Info button next to Full Keyboard Access, scroll to the bottom, and click Restore Defaults. **Risk:** Resets custom shortcuts and removes those for advanced commands. ([support.apple.com](https://support.apple.com/guide/mac-help/mchlc06d1059), documented)
 
-## Is this the real one?
+## Is KeyboardAccessAgent a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine KeyboardAccessAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.KeyboardAccessAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/KeyboardAccessAgent.app/Contents/MacOS/KeyboardAccessAgent`.
+
+## Can I disable KeyboardAccessAgent?
+
+- Full Keyboard Access would probably stop working, including its focus highlight and keyboard commands. (inferred)
+
+**Supported way to turn it off.** System Settings \> Accessibility \> Keyboard \> Full Keyboard Access turns the feature off; whether the process then exits is not confirmed.
+
+## What does KeyboardAccessAgent do?
+
+This launchd agent runs as the logged-in user, links Apple's ScreenReader and ScreenReaderCore frameworks, and holds private accessibility and keyboard event entitlements. The link to Full Keyboard Access is an inference: no Apple page that we found names the process, its macOS 10.15 man page says only "Controls Keyboard Access", and macOS 27.3 has no man page for it.
+
+**Starts.** On demand.
+
+**Connected with.** Full Keyboard Access, Accessibility \> Keyboard settings.
+
+**History.** Already present in macOS 10.15 Catalina, where a generated list of launchd services includes it.
 
 ## What it costs
 
@@ -52,16 +61,10 @@ Apple's file is at `/System/Library/CoreServices/KeyboardAccessAgent.app/Content
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Full Keyboard Access would probably stop working, including its focus highlight and keyboard commands. (inferred)
-
-**Supported way to turn it off.** System Settings \> Accessibility \> Keyboard \> Full Keyboard Access turns the feature off; whether the process then exits is not confirmed.
-
-## What you can do
-
-- If a focus highlight appears around screen items and you do not use Full Keyboard Access, turn it off in System Settings \> Accessibility \> Keyboard. **Risk:** People who rely on the keyboard lose that way to navigate. ([documented](https://support.apple.com/guide/mac-help/mchlc06d1059))
-- To restore the default shortcuts, click the Info button next to Full Keyboard Access, scroll to the bottom, and click Restore Defaults. **Risk:** Resets custom shortcuts and removes those for advanced commands. ([documented](https://support.apple.com/guide/mac-help/mchlc06d1059))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -70,17 +73,55 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.KeyboardAccessAgent.running`, `com.apple.KeyboardAccessAgent.startup`.
 - **Network:** Its entitlements allow Apple push notifications and iCloud services, for undocumented purposes.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 33 entitlements</summary>
 
-**Private user data:** `com.apple.private.contacts`, `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.universalaccess`
+- `com.apple.private.contacts`
+- `com.apple.private.tcc.allow`
 
-**Kernel and hardware:** `com.apple.private.hid.client.event-dispatch`, `com.apple.private.hid.client.event-monitor`
+**Protected system storage**
 
-**Network and iCloud:** `aps-connection-initiate`, `aps-environment`, `com.apple.developer.aps-environment`, `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-services`, `com.apple.private.aps-connection-initiate`
+- `com.apple.private.security.storage.universalaccess`
 
-**Other:** `com.apple.application-identifier`, `com.apple.generativeexperiences.generativeexperiencessession`, `com.apple.private.SkyLight.accessibility.ui`, `com.apple.private.accessibility.accessProtectedContent`, `com.apple.private.accessibility.constResponsiblePid`, `com.apple.private.accessibility.forceBundleLoad`, `com.apple.private.accessibility.inspection`, `com.apple.private.accessibility.remoteDeviceContent`, `com.apple.private.accessibility.visuals`, `com.apple.private.admin.writeconfig.voiceover`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.assets.change-daemon-config`, `com.apple.private.photoanalysisd.access`, `com.apple.private.screencapturekit.noprompt`, `com.apple.private.security.container-required`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.windowmanager`, `com.apple.security.application-groups`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-write`, `com.apple.security.system-container`, `com.apple.security.temporary-exception.audio-unit-host`
+**Kernel and hardware**
+
+- `com.apple.private.hid.client.event-dispatch`
+- `com.apple.private.hid.client.event-monitor`
+
+**Network and iCloud**
+
+- `aps-connection-initiate`
+- `aps-environment`
+- `com.apple.developer.aps-environment`
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.aps-connection-initiate`
+
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.generativeexperiences.generativeexperiencessession`
+- `com.apple.private.SkyLight.accessibility.ui`
+- `com.apple.private.accessibility.accessProtectedContent`
+- `com.apple.private.accessibility.constResponsiblePid`
+- `com.apple.private.accessibility.forceBundleLoad`
+- `com.apple.private.accessibility.inspection`
+- `com.apple.private.accessibility.remoteDeviceContent`
+- `com.apple.private.accessibility.visuals`
+- `com.apple.private.admin.writeconfig.voiceover`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.assets.change-daemon-config`
+- `com.apple.private.photoanalysisd.access`
+- `com.apple.private.screencapturekit.noprompt`
+- `com.apple.private.security.container-required`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.windowmanager`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-write`
+- `com.apple.security.system-container`
+- `com.apple.security.temporary-exception.audio-unit-host`
 
 </details>
 
@@ -92,17 +133,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about KeyboardAccessAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=KeyboardAccessAgent%3A%20&process=KeyboardAccessAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22KeyboardAccessAgent%22).
 
-- Result of removing it
-- Why it gets busy
-- How to tell normal work from a problem
-- Its files on disk
-
-## Discuss KeyboardAccessAgent
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about KeyboardAccessAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=KeyboardAccessAgent%3A%20&process=KeyboardAccessAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22KeyboardAccessAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/keyboardaccessagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

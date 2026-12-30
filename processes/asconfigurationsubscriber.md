@@ -18,28 +18,25 @@ researched: 2026-12-30
 
 Probably applies settings from an organization's device management service to Apple's sign-in framework, AuthenticationServices. We found no public description.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about ASConfigurationSubscriber](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ASConfigurationSubscriber%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ASConfigurationSubscriber%3A%20&process=ASConfigurationSubscriber) |
+macOS 14, 15, 26, 27 · Macs and VMs · XPC service, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/asconfigurationsubscriber)
 
-This XPC service in Apple's private RemoteManagement framework holds a private remote management subscriber entitlement and links AuthenticationServicesCore and RemoteManagementStore, which suggests that it reads managed sign-in configurations; which ones is not confirmed. Another entitlement names Safari's protected storage, so it probably reads or writes data there.
+## Is ASConfigurationSubscriber a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine ASConfigurationSubscriber is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AuthenticationServices.ASConfigurationSubscriber"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/ASConfigurationSubscriber.xpc/Contents/MacOS/ASConfigurationSubscriber`.
+
+## What does ASConfigurationSubscriber do?
+
+This XPC service in Apple's private RemoteManagement framework holds a private remote management subscriber entitlement and links AuthenticationServicesCore and RemoteManagementStore, which suggests that it reads managed sign-in configurations; which ones is not confirmed. Another entitlement names Safari's protected storage, so it probably reads or writes data there.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
 
 ## What it costs
 
@@ -52,15 +49,26 @@ Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** 4, among them protected system storage (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.Safari`
+**Protected system storage**
 
-**Other:** `com.apple.application-identifier`, `com.apple.private.MobileContainerManager.lookup`, `com.apple.private.remotemanagement.subscriber`
+- `com.apple.private.security.storage.Safari`
+
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.private.MobileContainerManager.lookup`
+- `com.apple.private.remotemanagement.subscriber`
 
 </details>
 
@@ -68,21 +76,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about ASConfigurationSubscriber](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ASConfigurationSubscriber%3A%20&process=ASConfigurationSubscriber) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ASConfigurationSubscriber%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss ASConfigurationSubscriber
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about ASConfigurationSubscriber](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ASConfigurationSubscriber%3A%20&process=ASConfigurationSubscriber) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ASConfigurationSubscriber%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/asconfigurationsubscriber.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

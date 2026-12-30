@@ -18,43 +18,9 @@ researched: 2026-12-30
 
 Relays old-style FTP connections redirected by the packet filter (pf), helping data connections get through network address translation.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_ftp |
-| Starts | On demand |
-| Connected with | Internet Sharing, FTP clients on a network shared by the Mac |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about ftp-proxy](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ftp-proxy%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ftp-proxy%3A%20&process=ftp-proxy) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as \_ftp
 
-## What it does
-
-It is not an FTP server that shares files from the Mac. Apple's man page says it needs a packet filter anchor named com.apple/100.InternetSharing/ftp-proxy, which ties it to Internet Sharing, and its launchd job runs as the \_ftp user.
-
-**History.** An October 2013 mailing list post says the launchd job was already present in OS X 10.8.5.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
-
-```sh
-codesign -v -R='anchor apple and identifier "com.apple.ftp-proxy"' PID && echo "signed by Apple"
-```
-
-Apple's file is at `/usr/libexec/ftp-proxy`.
-
-## What it costs
-
-| Measurement | Result |
-|---|---|
-| Idle desktop | Not running in our test VM |
-
-From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
-
-## What happens without it
-
-- FTP transfers that need the proxy, mainly active mode, would probably fail for devices using this Mac's Internet Sharing. (inferred)
+[Web page with charts](https://usesour.com/docs/macos/ftp-proxy)
 
 ## Why it gets busy
 
@@ -64,7 +30,44 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What you can do
 
-- If your own server cannot use port 8021, move it to another port, as a FreeSWITCH user did in event\_socket.conf.xml, leaving Apple's job alone. **Risk:** Your server's clients will probably need the new port. ([reported](https://lists.freeswitch.org/pipermail/freeswitch-users/2013-October/100619.html))
+- If your own server cannot use port 8021, move it to another port, as a FreeSWITCH user did in event\_socket.conf.xml, leaving Apple's job alone. **Risk:** Your server's clients will probably need the new port. ([lists.freeswitch.org](https://lists.freeswitch.org/pipermail/freeswitch-users/2013-October/100619.html), reported)
+
+## Is ftp-proxy a virus?
+
+The genuine ftp-proxy is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
+
+```sh
+codesign -v -R='anchor apple and identifier "com.apple.ftp-proxy"' PID && echo "signed by Apple"
+```
+
+Apple's file is at `/usr/libexec/ftp-proxy`.
+
+## Can I disable ftp-proxy?
+
+- FTP transfers that need the proxy, mainly active mode, would probably fail for devices using this Mac's Internet Sharing. (inferred)
+
+## What does ftp-proxy do?
+
+It is not an FTP server that shares files from the Mac. Apple's man page says it needs a packet filter anchor named com.apple/100.InternetSharing/ftp-proxy, which ties it to Internet Sharing, and its launchd job runs as the \_ftp user.
+
+**Starts.** On demand.
+
+**Connected with.** Internet Sharing, FTP clients on a network shared by the Mac.
+
+**History.** An October 2013 mailing list post says the launchd job was already present in OS X 10.8.5.
+
+## What it costs
+
+| Measurement | Result |
+|---|---|
+| Idle desktop | Not running in our test VM |
+
+From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
+
+## Where it runs
+
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -72,9 +75,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Listening sockets:** `Listeners`.
 - **Network:** Receives redirected FTP control connections, then connects to the FTP server the client asked for. Users report a listener on localhost TCP port 8021. Data connections use ports 49152 to 65535 by default.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 1 entitlement</summary>
 
-**Network and iCloud:** `com.apple.NetworkSharing.allow`
+**Network and iCloud**
+
+- `com.apple.NetworkSharing.allow`
 
 </details>
 
@@ -92,16 +97,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [\[Freeswitch-users\] ftp-proxy interferes with event\_socket on mac os x 10.8.5](https://lists.freeswitch.org/pipermail/freeswitch-users/2013-October/100619.html) (lists.freeswitch.org, 2013-10-16): Traces a port 8021 conflict to this job and avoids it by changing the other program's port.
 2. [FTP-PROXY(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/ftp-proxy.8.html) (keith.github.io): Copy of the macOS man page, with all options, a pf redirect example and known limits.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
+A supported way to turn it off, result of removing it.
 
-## Discuss ftp-proxy
+Do you know more, or did you see it misbehave? [Open an issue about ftp-proxy](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ftp-proxy%3A%20&process=ftp-proxy) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ftp-proxy%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about ftp-proxy](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ftp-proxy%3A%20&process=ftp-proxy) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ftp-proxy%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/ftp-proxy.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

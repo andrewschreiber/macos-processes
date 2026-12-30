@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably shows Family Sharing notifications for the logged-in user, on behalf of Apple's private family frameworks.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Family Sharing, Notifications |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about familynotificationd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22familynotificationd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=familynotificationd%3A%20&process=familynotificationd) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/familynotificationd)
 
-This launchd agent in Apple's private FamilyNotification framework offers one Mach service to other processes and a second as notification delegate for com.apple.familynotifications. It links FamilyCircle and UserNotifications and holds a private Family Circle entitlement; no Apple description was found, so its exact duties are inferred.
+## Is familynotificationd a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine familynotificationd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.familynotificationd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/FamilyNotification.framework/familynotificationd`.
+
+## Can I disable familynotificationd?
+
+- Family Sharing notifications would probably not appear, or not respond when clicked. (inferred)
+
+## What does familynotificationd do?
+
+This launchd agent in Apple's private FamilyNotification framework offers one Mach service to other processes and a second as notification delegate for com.apple.familynotifications. It links FamilyCircle and UserNotifications and holds a private Family Circle entitlement; no Apple description was found, so its exact duties are inferred.
+
+**Starts.** On demand.
+
+**Connected with.** Family Sharing, Notifications.
 
 ## What it costs
 
@@ -50,18 +52,23 @@ Apple's file is at `/System/Library/PrivateFrameworks/FamilyNotification.framewo
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Family Sharing notifications would probably not appear, or not respond when clicked. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 3. They show what it may do, not what it does.
 - **Mach services:** `com.apple.familynotification.agent`, `com.apple.usernotifications.delegate.com.apple.familynotifications`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Other:** `com.apple.private.familycircle`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.security.exception.mach-lookup.global-name`
+**Other**
+
+- `com.apple.private.familycircle`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.security.exception.mach-lookup.global-name`
 
 </details>
 
@@ -73,20 +80,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about familynotificationd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=familynotificationd%3A%20&process=familynotificationd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22familynotificationd%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss familynotificationd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about familynotificationd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=familynotificationd%3A%20&process=familynotificationd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22familynotificationd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/familynotificationd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

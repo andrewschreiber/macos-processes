@@ -18,30 +18,27 @@ researched: 2026-12-30
 
 Probably the root helper for Apple's credential manager, passing it managed settings and state for modes restricting accessories on locked devices.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | At startup |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about AppleCredentialManagerDaemon](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppleCredentialManagerDaemon%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppleCredentialManagerDaemon%3A%20&process=AppleCredentialManagerDaemon) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/applecredentialmanagerdaemon)
 
-Apple does not document this daemon; its entitlements name a "device restricted mode" and a "transport restricted mode", and let it talk to the configuration profile service and a kernel driver. An emulated iOS 14 kernel log shows the kernel component publishing a USB restricted mode timeout, which supports a link to accessory security, but no source confirms what the daemon does on a Mac.
+## Is AppleCredentialManagerDaemon a virus?
 
-**History.** The kernel component of the same name was already in macOS Sierra, and The Eclectic Light Company noted it became much more prominent in the High Sierra 10.13.1 startup log. No source found says when the daemon first appeared.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine AppleCredentialManagerDaemon is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AppleCredentialManagerDaemon"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/AppleCredentialManager.framework/AppleCredentialManagerDaemon`.
+
+## What does AppleCredentialManagerDaemon do?
+
+Apple does not document this daemon; its entitlements name a "device restricted mode" and a "transport restricted mode", and let it talk to the configuration profile service and a kernel driver. An emulated iOS 14 kernel log shows the kernel component publishing a USB restricted mode timeout, which supports a link to accessory security, but no source confirms what the daemon does on a Mac.
+
+**Starts.** At startup.
+
+**History.** The kernel component of the same name was already in macOS Sierra, and The Eclectic Light Company noted it became much more prominent in the High Sierra 10.13.1 startup log. No source found says when the daemon first appeared.
 
 ## What it costs
 
@@ -54,17 +51,31 @@ Apple's file is at `/System/Library/PrivateFrameworks/AppleCredentialManager.fra
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
+
 ## What it can reach
 
 - **Entitlements:** 6, among them credentials and keys (4), kernel and hardware (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 6 entitlements</summary>
 
-**Credentials and keys:** `com.apple.private.applecredentialmanager.allow`, `com.apple.private.applecredentialmanager.daemon.allow`, `com.apple.private.applecredentialmanager.devicerestrictedmode.allow`, `com.apple.private.applecredentialmanager.transportrestrictedmode.configurewhilelocked.allow`
+**Credentials and keys**
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+- `com.apple.private.applecredentialmanager.allow`
+- `com.apple.private.applecredentialmanager.daemon.allow`
+- `com.apple.private.applecredentialmanager.devicerestrictedmode.allow`
+- `com.apple.private.applecredentialmanager.transportrestrictedmode.configurewhilelocked.allow`
 
-**Other:** `com.apple.managedconfiguration.profiled-access`
+**Kernel and hardware**
+
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.managedconfiguration.profiled-access`
 
 </details>
 
@@ -76,21 +87,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about AppleCredentialManagerDaemon](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppleCredentialManagerDaemon%3A%20&process=AppleCredentialManagerDaemon) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppleCredentialManagerDaemon%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss AppleCredentialManagerDaemon
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about AppleCredentialManagerDaemon](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppleCredentialManagerDaemon%3A%20&process=AppleCredentialManagerDaemon) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppleCredentialManagerDaemon%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/applecredentialmanagerdaemon.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,38 @@ researched: 2026-12-30
 
 Runs Private Information Retrieval (PIR) and Private Encrypted Compute (PEC) lookups, which query a server without revealing the question to it.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | URL filters from apps such as AdGuard Mini, Live Caller ID Lookup (seen in iOS logs) |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about ciphermld](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ciphermld%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ciphermld%3A%20&process=ciphermld) |
+macOS 14, 15, 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/ciphermld)
 
-This per-user launchd agent uses Apple's CipherML framework, and its man page says users should not launch it by hand. Apple says Enhanced Visual Search in Photos also uses encrypted lookups, but no source found names ciphermld as the process behind it.
+## Why it gets busy
 
-**History.** The man page, dated February 9, 2023, says ciphermld first appeared in macOS 14.0. The same page is also in a published set of macOS 13.6.5 manual pages.
+- An app with a URL filter is turned on. A user log shows ciphermld trying to prefetch tokens for AdGuard Mini. ([github.com](https://github.com/apple/pir-service-example/issues/186), reported)
+- Probably many page loads with a URL filter on. Apple says a URL matching the on-device prefilter leads to an encrypted server query. ([developer.apple.com](https://developer.apple.com/videos/play/wwdc2025/234/), inferred)
 
-## Is this the real one?
+## Is ciphermld a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine ciphermld is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.ciphermld"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/ciphermld`.
+
+## Can I disable ciphermld?
+
+- Probably URL filters that need a PIR server lookup; their fail closed setting determines whether undecided URLs are blocked or allowed. ([support.apple.com](https://support.apple.com/guide/deployment/depcbacfcb0e/web), inferred)
+
+## What does ciphermld do?
+
+This per-user launchd agent uses Apple's CipherML framework, and its man page says users should not launch it by hand. Apple says Enhanced Visual Search in Photos also uses encrypted lookups, but no source found names ciphermld as the process behind it.
+
+**Starts.** On demand.
+
+**Connected with.** URL filters from apps such as AdGuard Mini, Live Caller ID Lookup (seen in iOS logs).
+
+**History.** The man page, dated February 9, 2023, says ciphermld first appeared in macOS 14.0. The same page is also in a published set of macOS 13.6.5 manual pages.
 
 ## What it costs
 
@@ -55,14 +62,10 @@ Apple's file is at `/usr/libexec/ciphermld`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably URL filters that need a PIR server lookup; their fail closed setting determines whether undecided URLs are blocked or allowed. ([inferred](https://support.apple.com/guide/deployment/depcbacfcb0e/web))
-
-## Why it gets busy
-
-- An app with a URL filter is turned on. A user log shows ciphermld trying to prefetch tokens for AdGuard Mini. ([reported](https://github.com/apple/pir-service-example/issues/186))
-- Probably many page loads with a URL filter on. Apple says a URL matching the on-device prefilter leads to an encrypted server query. ([inferred](https://developer.apple.com/videos/play/wwdc2025/234/))
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -70,11 +73,33 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.ciphermld`.
 - **Network:** It has the network client entitlement. Apple says encrypted URL filter queries reach the provider's PIR server through an Oblivious HTTP relay hosted by Apple.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 20 entitlements</summary>
 
-**Network and iCloud:** `com.apple.private.network.socket-delegate`, `com.apple.security.network.client`
+**Network and iCloud**
 
-**Other:** `application-identifier`, `com.apple.CipherMLService.allow`, `com.apple.application-identifier`, `com.apple.developer.default-data-protection`, `com.apple.developer.ubiquity-kvstore-identifier`, `com.apple.duet.activityscheduler.allow`, `com.apple.pegasus.context`, `com.apple.private.sandbox.profile:embedded`, `com.apple.private.security.daemon-container`, `com.apple.security.application-groups`, `com.apple.security.exception.files.home-relative-path.read-write`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.process-info`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.ts.daemon-container`, `com.apple.security.ts.tmpdir`, `fairplay-client`, `platform-application`
+- `com.apple.private.network.socket-delegate`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.CipherMLService.allow`
+- `com.apple.application-identifier`
+- `com.apple.developer.default-data-protection`
+- `com.apple.developer.ubiquity-kvstore-identifier`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.pegasus.context`
+- `com.apple.private.sandbox.profile:embedded`
+- `com.apple.private.security.daemon-container`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.files.home-relative-path.read-write`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.process-info`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.ts.daemon-container`
+- `com.apple.security.ts.tmpdir`
+- `fairplay-client`
+- `platform-application`
 
 </details>
 
@@ -98,18 +123,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Live Caller ID Lookup: privacy proxy not provisioned for production bundle id, Issue \#162](https://github.com/apple/pir-service-example/issues/162) (GitHub, 2026-08-25): For developers: why ciphermld logs an offline error on iOS until Apple finishes onboarding the app.
 2. [Any user error if I'm getting a \`serverSetupIncomplete\` result? Issue \#186](https://github.com/apple/pir-service-example/issues/186) (GitHub, 2026-10-20): Mac user reports a URL filter that will not turn on in macOS 27, with ciphermld logs; no fix given.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it.
 
-## Discuss ciphermld
+Do you know more, or did you see it misbehave? [Open an issue about ciphermld](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ciphermld%3A%20&process=ciphermld) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ciphermld%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about ciphermld](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ciphermld%3A%20&process=ciphermld) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ciphermld%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/ciphermld.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

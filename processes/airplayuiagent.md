@@ -18,29 +18,37 @@ researched: 2026-12-30
 
 Probably shows AirPlay prompts and windows and helps set up AirPlay screen sharing for the logged-in user.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | Kept running by launchd |
-| Connected with | AirPlay, Screen Mirroring |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about AirPlayUIAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AirPlayUIAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AirPlayUIAgent%3A%20&process=AirPlayUIAgent) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/airplayuiagent)
 
-It offers services to other processes, including one named for AirPlay and one for a CoreMedia virtual display. It is sandboxed, with listed exceptions, and its entitlements include private ScreenCaptureKit ones whose names point to capture without the usual prompt or screen indicator, which would fit screen mirroring; Apple has no man page for it.
+## Normal or not?
 
-## Is this the real one?
+It is normal to see it when AirPlay is not in use, because its launchd job starts at load and is kept alive. The Apple copy is in /System/Library/CoreServices/AirPlayUIAgent.app and has the signing identifier com.apple.AirPlayUIAgent.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is AirPlayUIAgent a virus?
+
+The genuine AirPlayUIAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AirPlayUIAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/AirPlayUIAgent.app/Contents/MacOS/AirPlayUIAgent`.
+
+## Can I disable AirPlayUIAgent?
+
+- AirPlay prompts and screen mirroring from this Mac would probably fail. (inferred)
+
+**Supported way to turn it off.** System Settings \> General \> AirDrop & Continuity \> AirPlay Receiver only stops other devices from streaming to this Mac. No source found says it stops this process or turns off AirPlay from the Mac.
+
+## What does AirPlayUIAgent do?
+
+It offers services to other processes, including one named for AirPlay and one for a CoreMedia virtual display. It is sandboxed, with listed exceptions, and its entitlements include private ScreenCaptureKit ones whose names point to capture without the usual prompt or screen indicator, which would fit screen mirroring; Apple has no man page for it.
+
+**Starts.** Kept running by launchd.
+
+**Connected with.** AirPlay, Screen Mirroring.
 
 ## What it costs
 
@@ -53,15 +61,10 @@ Apple's file is at `/System/Library/CoreServices/AirPlayUIAgent.app/Contents/Mac
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- AirPlay prompts and screen mirroring from this Mac would probably fail. (inferred)
-
-**Supported way to turn it off.** System Settings \> General \> AirDrop & Continuity \> AirPlay Receiver only stops other devices from streaming to this Mac. No source found says it stops this process or turns off AirPlay from the Mac.
-
-## Why it gets busy
-
-**Normal or not?** It is normal to see it when AirPlay is not in use, because its launchd job starts at load and is kept alive. The Apple copy is in /System/Library/CoreServices/AirPlayUIAgent.app and has the signing identifier com.apple.AirPlayUIAgent.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -69,13 +72,30 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 14, among them private user data (1), credentials and keys (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.AirPlayAgent.xpc`, `com.apple.AirPlayUIAgent.xpc`, `com.apple.coremedia.shaphelper.xpc`, `com.apple.coremedia.virtualdisplaycg`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 14 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Credentials and keys:** `keychain-access-groups`
+- `com.apple.private.tcc.allow`
 
-**Other:** `com.apple.avfoundation.allow-system-wide-context`, `com.apple.avfoundation.allows-set-output-device`, `com.apple.private.SkyLight.contentstream`, `com.apple.private.SkyLight.screencapturedirect`, `com.apple.private.screencapturekit.noprompt`, `com.apple.private.screencapturekit.suppress-screen-indicator`, `com.apple.security.app-sandbox`, `com.apple.security.temporary-exception.files.absolute-path.read-only`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.selectivesharing.session_system`, `com.apple.selectivesharing.system`, `com.apple.telephonyutilities.callservicesd`
+**Credentials and keys**
+
+- `keychain-access-groups`
+
+**Other**
+
+- `com.apple.avfoundation.allow-system-wide-context`
+- `com.apple.avfoundation.allows-set-output-device`
+- `com.apple.private.SkyLight.contentstream`
+- `com.apple.private.SkyLight.screencapturedirect`
+- `com.apple.private.screencapturekit.noprompt`
+- `com.apple.private.screencapturekit.suppress-screen-indicator`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.temporary-exception.files.absolute-path.read-only`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.selectivesharing.session_system`
+- `com.apple.selectivesharing.system`
+- `com.apple.telephonyutilities.callservicesd`
 
 </details>
 
@@ -91,18 +111,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, fixes specific to this process, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about AirPlayUIAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AirPlayUIAgent%3A%20&process=AirPlayUIAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AirPlayUIAgent%22).
 
-- Result of removing it
-- Why it gets busy
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss AirPlayUIAgent
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about AirPlayUIAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AirPlayUIAgent%3A%20&process=AirPlayUIAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AirPlayUIAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/airplayuiagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

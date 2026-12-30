@@ -18,29 +18,37 @@ researched: 2026-12-30
 
 The Kerberos administration server. It handles requests to change the Kerberos database, such as adding accounts, if permissions allow.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Restarted under conditions |
-| Connected with | Kerberos server administration, kadmin command |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about kadmind](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22kadmind%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=kadmind%3A%20&process=kadmind) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/kadmind)
 
-Part of Heimdal, the Kerberos implementation in macOS, it should run only on a realm's master server, not on slaves, per the man page. A separate daemon, kpasswdd, handles the Kerberos password changing protocol.
+## Why it gets busy
 
-## Is this the real one?
+- Incoming administration requests. As a daemon it forks a process for each new connection. ([man.netbsd.org](https://man.netbsd.org/kadmind.8), documented)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** In Apple's published source, launchd keeps it running only while /Library/Preferences/edu.mit.Kerberos.kadmind.launchd exists, so a Mac without that file would not normally run it. This was not checked on macOS 27.3.
+
+## Is kadmind a virus?
+
+The genuine kadmind is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.kadmind"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/Heimdal.framework/Helpers/kadmind`.
+
+## Can I disable kadmind?
+
+- Remote changes to this Mac's Kerberos database, such as adding or modifying principals with kadmin, would fail. (inferred)
+
+## What does kadmind do?
+
+Part of Heimdal, the Kerberos implementation in macOS, it should run only on a realm's master server, not on slaves, per the man page. A separate daemon, kpasswdd, handles the Kerberos password changing protocol.
+
+**Starts.** Restarted under conditions.
+
+**Connected with.** Kerberos server administration, kadmin command.
 
 ## What it costs
 
@@ -50,15 +58,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/Heimdal.framework/Helpers/
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Remote changes to this Mac's Kerberos database, such as adding or modifying principals with kadmin, would fail. (inferred)
-
-## Why it gets busy
-
-- Incoming administration requests. As a daemon it forks a process for each new connection. ([documented](https://man.netbsd.org/kadmind.8))
-
-**Normal or not?** In Apple's published source, launchd keeps it running only while /Library/Preferences/edu.mit.Kerberos.kadmind.launchd exists, so a Mac without that file would not normally run it. This was not checked on macOS 27.3.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -83,18 +86,14 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [kadmind.sb](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/kadmind.sb) (GitHub (apple-oss-distributions)): Apple's sandbox profile: the files, services and ports kadmind may use, for comparing with telemetry.
 2. [kadmind.c](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/kadmin/kadmind.c) (GitHub (apple-oss-distributions)): Server source code, including port selection and sandbox entry.
 3. [com.apple.Kerberos.kadmind.plist](https://github.com/apple-oss-distributions/Heimdal/blob/main/packages/mac/com.apple.Kerberos.kadmind.plist) (GitHub (apple-oss-distributions)): Apple's launchd job, with the file condition.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Fixes specific to this process
+Fixes specific to this process, a supported way to turn it off, result of removing it.
 
-## Discuss kadmind
+Do you know more, or did you see it misbehave? [Open an issue about kadmind](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=kadmind%3A%20&process=kadmind) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22kadmind%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about kadmind](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=kadmind%3A%20&process=kadmind) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22kadmind%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/kadmind.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

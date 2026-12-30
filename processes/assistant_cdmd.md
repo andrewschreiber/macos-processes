@@ -18,29 +18,43 @@ researched: 2026-12-30
 
 Handles natural language understanding for Siri and other internal Apple teams, working out what a request means.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Siri |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about assistant\_cdmd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22assistant_cdmd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=assistant_cdmd%3A%20&process=assistant_cdmd) |
+macOS 14, 15, 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/assistant_cdmd)
 
-Apple's man page calls it the CDM/NLX Daemon; it runs as a launch agent for the logged-in user and offers the Mach service com.apple.assistant.cdm. Its entitlements cover Contacts suggestions, the Shortcuts library, Siri vocabulary and on-device model assets, which suggests that it matches requests against personal names and shortcuts.
+## Why it gets busy
 
-## Is this the real one?
+- Probably when Siri receives a request. (inferred)
+- Probably when Siri language models or other assets are updated and reloaded; its entitlements cover model assets and Trial data. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If you do not use Siri, click System Settings \> Siri \> Turn Off Siri. No source confirms that this stops the process. **Risk:** Siri stops working and may need setup again if turned back on. ([support.apple.com](https://support.apple.com/guide/mac-help/mchl3fd7fc15/mac), inferred)
+
+## Is assistant\_cdmd a virus?
+
+The genuine assistant\_cdmd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.assistant_cdmd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/ContinuousDialogManagerService.framework/assistant_cdmd`.
+
+## Can I disable assistant\_cdmd?
+
+- Siri probably cannot interpret requests. ([manp.gs](https://manp.gs/mac/1/assistant_cdmd), inferred)
+- Other Apple features may also be affected; the man page does not name the other internal teams it serves. ([manp.gs](https://manp.gs/mac/1/assistant_cdmd), inferred)
+
+**Supported way to turn it off.** System Settings \> Siri \> Turn Off Siri. Apple does not say whether the process still runs for its other internal clients.
+
+## What does assistant\_cdmd do?
+
+Apple's man page calls it the CDM/NLX Daemon; it runs as a launch agent for the logged-in user and offers the Mach service com.apple.assistant.cdm. Its entitlements cover Contacts suggestions, the Shortcuts library, Siri vocabulary and on-device model assets, which suggests that it matches requests against personal names and shortcuts.
+
+**Starts.** On demand.
+
+**Connected with.** Siri.
 
 ## What it costs
 
@@ -52,21 +66,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/ContinuousDialogManagerSer
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Siri probably cannot interpret requests. ([inferred](https://manp.gs/mac/1/assistant_cdmd))
-- Other Apple features may also be affected; the man page does not name the other internal teams it serves. ([inferred](https://manp.gs/mac/1/assistant_cdmd))
-
-**Supported way to turn it off.** System Settings \> Siri \> Turn Off Siri. Apple does not say whether the process still runs for its other internal clients.
-
-## Why it gets busy
-
-- Probably when Siri receives a request. (inferred)
-- Probably when Siri language models or other assets are updated and reloaded; its entitlements cover model assets and Trial data. (inferred)
-
-## What you can do
-
-- If you do not use Siri, click System Settings \> Siri \> Turn Off Siri. No source confirms that this stops the process. **Risk:** Siri stops working and may need setup again if turned back on. ([inferred](https://support.apple.com/guide/mac-help/mchl3fd7fc15/mac))
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -74,13 +77,40 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 24, among them private user data (1), protected system storage (4). They show what it may do, not what it does.
 - **Mach services:** `com.apple.assistant.cdm`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 24 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.MobileAssetGenerativeModels`, `com.apple.private.security.storage.SiriFeatureStore`, `com.apple.private.security.storage.SiriVocabulary`, `com.apple.private.security.storage.triald`
+- `com.apple.private.tcc.allow`
 
-**Other:** `application-identifier`, `com.apple.assistant.settings`, `com.apple.frontboardservices.display-layout-monitor`, `com.apple.generativeexperiences.availabilityService`, `com.apple.modelcatalog.full-access`, `com.apple.modelmanager.inference`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.assets.bypass-asset-types-check`, `com.apple.private.e5rt.sharing-e5-bundles-allowed`, `com.apple.private.imcore.spi.database-access`, `com.apple.private.suggestions.contacts`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.exception.files.home-relative-path.read-write`, `com.apple.shortcuts.library-read-access`, `com.apple.siri.VoiceShortcuts.xpc`, `com.apple.siri.client_lite`, `com.apple.trial.client`, `com.apple.uservault`, `platform-application`
+**Protected system storage**
+
+- `com.apple.private.security.storage.MobileAssetGenerativeModels`
+- `com.apple.private.security.storage.SiriFeatureStore`
+- `com.apple.private.security.storage.SiriVocabulary`
+- `com.apple.private.security.storage.triald`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.assistant.settings`
+- `com.apple.frontboardservices.display-layout-monitor`
+- `com.apple.generativeexperiences.availabilityService`
+- `com.apple.modelcatalog.full-access`
+- `com.apple.modelmanager.inference`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.assets.bypass-asset-types-check`
+- `com.apple.private.e5rt.sharing-e5-bundles-allowed`
+- `com.apple.private.imcore.spi.database-access`
+- `com.apple.private.suggestions.contacts`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.exception.files.home-relative-path.read-write`
+- `com.apple.shortcuts.library-read-access`
+- `com.apple.siri.VoiceShortcuts.xpc`
+- `com.apple.siri.client_lite`
+- `com.apple.trial.client`
+- `com.apple.uservault`
+- `platform-application`
 
 </details>
 
@@ -98,17 +128,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about assistant\_cdmd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=assistant_cdmd%3A%20&process=assistant_cdmd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22assistant_cdmd%22).
 
-- Result of removing it
-- How to tell normal work from a problem
-- What it connects to
-- Its files on disk
-
-## Discuss assistant\_cdmd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about assistant\_cdmd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=assistant_cdmd%3A%20&process=assistant_cdmd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22assistant_cdmd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/assistant_cdmd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,29 +18,42 @@ researched: 2026-12-30
 
 Asks the user to send feedback and diagnostic logs to Apple after a kernel panic or certain serious crashes. Its manual page says it prompts on seed and internal builds.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Kernel panic reports, Crash reports, Feedback to Apple on beta (seed) versions of macOS |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about Diagnostics Reporter](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22Diagnostics%20Reporter%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=Diagnostics%20Reporter%3A%20&process=Diagnostics%20Reporter) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/diagnostics-reporter)
 
-launchd starts this app in the user's session when a log is waiting in one of two folders under /var/db. One folder holds panic logs. The other holds what the manual page calls ALE crash logs. In one reported case, the item there was a link to a WindowServer crash report. The manual page is dated February 2021 and says the app will not prompt more than twice a day.
+## Why it gets busy
 
-## Is this the real one?
+- A panic log is in /var/db/PanicReporter, or an ALE crash log is in /var/db/DiagnosticsReporter. ([keith.github.io](https://keith.github.io/xcode-man-pages/DiagnosticsReporter.8.html), documented)
+- A broken symbolic link in /var/db/DiagnosticsReporter keeps the folder from being empty, so launchd restarts the app about every 10 seconds. ([dreness.com](https://dreness.com/blog/archives/602700), reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** It should start only when a panic or crash log is waiting, and prompt at most twice a day. Restarting every 10 seconds is a fault that one user traced to a broken link.
+
+## What you can do
+
+- If it starts every 10 seconds, check in Terminal whether current.ale.crash in /var/db/DiagnosticsReporter is a symbolic link to a missing report. One user deleted that broken link and the restarts stopped. **Risk:** Needs administrator rights. Confirm that the target is missing first; removing a working link can lose the pending prompt for that crash. ([dreness.com](https://dreness.com/blog/archives/602700), reported)
+
+## Is Diagnostics Reporter a virus?
+
+The genuine Diagnostics Reporter is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.DiagnosticsReporter"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/Diagnostics Reporter.app/Contents/MacOS/Diagnostics Reporter`.
+
+## Can I disable Diagnostics Reporter?
+
+- The feedback prompt after a panic or serious crash would probably not appear. ([keith.github.io](https://keith.github.io/xcode-man-pages/DiagnosticsReporter.8.html), inferred)
+
+## What does Diagnostics Reporter do?
+
+launchd starts this app in the user's session when a log is waiting in one of two folders under /var/db. One folder holds panic logs. The other holds what the manual page calls ALE crash logs. In one reported case, the item there was a link to a WindowServer crash report. The manual page is dated February 2021 and says the app will not prompt more than twice a day.
+
+**Starts.** On demand.
+
+**Connected with.** Kernel panic reports, Crash reports, Feedback to Apple on beta (seed) versions of macOS.
 
 ## What it costs
 
@@ -50,30 +63,24 @@ Apple's file is at `/System/Library/CoreServices/Diagnostics Reporter.app/Conten
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- The feedback prompt after a panic or serious crash would probably not appear. ([inferred](https://keith.github.io/xcode-man-pages/DiagnosticsReporter.8.html))
-
-## Why it gets busy
-
-- A panic log is in /var/db/PanicReporter, or an ALE crash log is in /var/db/DiagnosticsReporter. ([documented](https://keith.github.io/xcode-man-pages/DiagnosticsReporter.8.html))
-- A broken symbolic link in /var/db/DiagnosticsReporter keeps the folder from being empty, so launchd restarts the app about every 10 seconds. ([reported](https://dreness.com/blog/archives/602700))
-
-**Normal or not?** It should start only when a panic or crash log is waiting, and prompt at most twice a day. Restarting every 10 seconds is a fault that one user traced to a broken link.
-
-## What you can do
-
-- If it starts every 10 seconds, check in Terminal whether current.ale.crash in /var/db/DiagnosticsReporter is a symbolic link to a missing report. One user deleted that broken link and the restarts stopped. **Risk:** Needs administrator rights. Confirm that the target is missing first; removing a working link can lose the pending prompt for that crash. ([reported](https://dreness.com/blog/archives/602700))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 2, among them protected system storage (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 2 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.DumpPanic`
+**Protected system storage**
 
-**Other:** `com.apple.private.feedback.drafting`
+- `com.apple.private.security.storage.DumpPanic`
+
+**Other**
+
+- `com.apple.private.feedback.drafting`
 
 </details>
 
@@ -94,17 +101,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Quiesce](https://dreness.com/blog/archives/602700) (dreness.com, 2023-10-09): Traces the 10-second restart loop, with commands, log errors and the launchd job contents.
 2. [Diagnostics Reporter(8)](https://keith.github.io/xcode-man-pages/DiagnosticsReporter.8.html) (keith.github.io, 2021-02-06): Copy of Apple's manual page, with launch conditions and the prompt limit.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss Diagnostics Reporter
+Do you know more, or did you see it misbehave? [Open an issue about Diagnostics Reporter](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=Diagnostics%20Reporter%3A%20&process=Diagnostics%20Reporter) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22Diagnostics%20Reporter%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about Diagnostics Reporter](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=Diagnostics%20Reporter%3A%20&process=Diagnostics%20Reporter) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22Diagnostics%20Reporter%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/diagnostics-reporter.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

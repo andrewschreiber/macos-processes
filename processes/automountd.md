@@ -18,31 +18,48 @@ researched: 2026-12-30
 
 Mounts and unmounts network file systems on demand for autofs, following automounter maps such as those in /etc/auto\_master.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Network shares that mount when a folder is opened (autofs), Network home folders under /home, Automount maps from Open Directory or another directory service, /Network/Servers |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen in a VM, not yet on a Mac (VM: macOS 26, 27) |
-| Discuss | [GitHub issues about automountd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22automountd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=automountd%3A%20&process=automountd) |
+macOS 13 to 27 · Seen in a VM, not yet on a Mac · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/automountd)
 
-It runs as root and also lists the contents of automounted directories for autofs. The related automount command sets up the trigger points.
+## Why it gets busy
 
-**History.** A June 2009 white paper describes autofs as new in Mac OS X 10.5 Leopard. The automountd man page is dated April 2007.
+- An app or user opens a path that an automounter map covers. (documented)
+- An automounted file system reaches the idle timeout, 1 hour by default, and is due to be unmounted. ([keith.github.io](https://keith.github.io/xcode-man-pages/autofs.conf.5.html), documented)
 
-## Is this the real one?
+**Normal or not?** It can appear when something touches an automounted path. Idle shares are unmounted after 1 hour by default, so a disappearing unused share can be normal.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- After you edit /etc/auto\_master or another map, run: sudo automount -vc. It rereads the maps and has automountd flush its cache. **Risk:** Also tries to unmount top-level autofs mounts whose maps are gone. ([keith.github.io](https://keith.github.io/xcode-man-pages/automount.8.html), documented)
+- If shares stop working after a macOS update, check whether it replaced /etc/auto\_master. Add your entries again, then run: sudo automount -vc. **Risk:** A later update can overwrite it again. ([gist.github.com](https://gist.github.com/rudelm/7bcc905ab748ab9879ea), reported)
+- To find out why a mount fails, set AUTOMOUNTD\_VERBOSE=TRUE in /etc/autofs.conf for more detailed logs. **Risk:** More log messages; set it back afterward. ([keith.github.io](https://keith.github.io/xcode-man-pages/autofs.conf.5.html), documented)
+- If idle shares unmount too soon, raise AUTOMOUNT\_TIMEOUT in /etc/autofs.conf (in seconds, default 3600). **Risk:** Unused shares stay mounted longer. ([keith.github.io](https://keith.github.io/xcode-man-pages/autofs.conf.5.html), documented)
+
+## Is automountd a virus?
+
+The genuine automountd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.automountd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/automountd`.
+
+## Can I disable automountd?
+
+- Shares defined in automounter maps would not mount when opened. (inferred)
+- Network home folders mounted through autofs would not be available. (inferred)
+
+## What does automountd do?
+
+It runs as root and also lists the contents of automounted directories for autofs. The related automount command sets up the trigger points.
+
+**Starts.** On demand.
+
+**Connected with.** Network shares that mount when a folder is opened (autofs), Network home folders under /home, Automount maps from Open Directory or another directory service, /Network/Servers.
+
+**History.** A June 2009 white paper describes autofs as new in Mac OS X 10.5 Leopard. The automountd man page is dated April 2007.
 
 ## What it costs
 
@@ -53,24 +70,10 @@ Apple's file is at `/usr/libexec/automountd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Shares defined in automounter maps would not mount when opened. (inferred)
-- Network home folders mounted through autofs would not be available. (inferred)
-
-## Why it gets busy
-
-- An app or user opens a path that an automounter map covers. (documented)
-- An automounted file system reaches the idle timeout, 1 hour by default, and is due to be unmounted. ([documented](https://keith.github.io/xcode-man-pages/autofs.conf.5.html))
-
-**Normal or not?** It can appear when something touches an automounted path. Idle shares are unmounted after 1 hour by default, so a disappearing unused share can be normal.
-
-## What you can do
-
-- After you edit /etc/auto\_master or another map, run: sudo automount -vc. It rereads the maps and has automountd flush its cache. **Risk:** Also tries to unmount top-level autofs mounts whose maps are gone. ([documented](https://keith.github.io/xcode-man-pages/automount.8.html))
-- If shares stop working after a macOS update, check whether it replaced /etc/auto\_master. Add your entries again, then run: sudo automount -vc. **Risk:** A later update can overwrite it again. ([reported](https://gist.github.com/rudelm/7bcc905ab748ab9879ea))
-- To find out why a mount fails, set AUTOMOUNTD\_VERBOSE=TRUE in /etc/autofs.conf for more detailed logs. **Risk:** More log messages; set it back afterward. ([documented](https://keith.github.io/xcode-man-pages/autofs.conf.5.html))
-- If idle shares unmount too soon, raise AUTOMOUNT\_TIMEOUT in /etc/autofs.conf (in seconds, default 3600). **Risk:** Unused shares stay mounted longer. ([documented](https://keith.github.io/xcode-man-pages/autofs.conf.5.html))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen in a VM, not yet on a Mac (VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -78,11 +81,15 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.automountd`.
 - **Network:** It mounts from the file servers named in the maps, for example NFS or SMB. Maps can also come from a directory service such as Open Directory.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 2 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.network.heritable`
+**Protected system storage**
 
-**Other:** `com.apple.private.apfs.create-synthetic-symlink-folder`
+- `com.apple.private.security.storage.network.heritable`
+
+**Other**
+
+- `com.apple.private.apfs.create-synthetic-symlink-folder`
 
 </details>
 
@@ -104,17 +111,14 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Fix for replicated server entries in Leopard autofs](https://hea-www.harvard.edu/~fine/OSX/autofs-repl-fix.html) (hea-www.harvard.edu, 2008-04-14): Traces a Leopard bug with replicated servers to the automountd source. The author notes it was fixed in 10.6.
 2. [Use autofs on Mac OS X to mount network shares automatically during access](https://gist.github.com/rudelm/7bcc905ab748ab9879ea) (gist.github.com): SMB setup steps, with comments on mount paths, root-owned mounts and updates that replace auto\_master.
 3. [Autofs: Automatically Mounting Network File Shares in Mac OS X](https://github.com/seamusdemora/seamusdemora.github.io/blob/master/AutoFS.md) (github.com, 2009-06): 2009 technical white paper on maps, timeouts and authentication. Old, but detailed.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
+A supported way to turn it off, result of removing it.
 
-## Discuss automountd
+Do you know more, or did you see it misbehave? [Open an issue about automountd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=automountd%3A%20&process=automountd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22automountd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about automountd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=automountd%3A%20&process=automountd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22automountd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/automountd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

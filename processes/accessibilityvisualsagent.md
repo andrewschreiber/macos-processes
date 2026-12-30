@@ -18,30 +18,27 @@ researched: 2026-12-30
 
 Manages accessibility visuals for the logged-in user, per its Apple man page, which does not say which visuals or settings.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about AccessibilityVisualsAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AccessibilityVisualsAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AccessibilityVisualsAgent%3A%20&process=AccessibilityVisualsAgent) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/accessibilityvisualsagent)
 
-This launchd agent, an app bundle in Apple's private AccessibilitySupport framework, offers one Mach service, com.apple.AccessibilityVisualsAgent, and is distinct from the similarly named AXVisualSupportAgent. It links AppKit and QuartzCore and holds a private SkyLight accessibility entitlement, so it probably draws on screen.
+## Is AccessibilityVisualsAgent a virus?
 
-**History.** Its man page is dated April 12, 2017, and a public list of launchd man pages generated on macOS 10.15 Catalina includes it.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine AccessibilityVisualsAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AccessibilityVisualsAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/AccessibilitySupport.framework/Versions/A/Resources/AccessibilityVisualsAgent.app/Contents/MacOS/AccessibilityVisualsAgent`.
+
+## What does AccessibilityVisualsAgent do?
+
+This launchd agent, an app bundle in Apple's private AccessibilitySupport framework, offers one Mach service, com.apple.AccessibilityVisualsAgent, and is distinct from the similarly named AXVisualSupportAgent. It links AppKit and QuartzCore and holds a private SkyLight accessibility entitlement, so it probably draws on screen.
+
+**Starts.** On demand.
+
+**History.** Its man page is dated April 12, 2017, and a public list of launchd man pages generated on macOS 10.15 Catalina includes it.
 
 ## What it costs
 
@@ -51,17 +48,26 @@ Apple's file is at `/System/Library/PrivateFrameworks/AccessibilitySupport.frame
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
+
 ## What it can reach
 
 - **Privacy:** Apple lets it use without asking you: keyboard and mouse events.
 - **Entitlements:** 2, among them private user data (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.AccessibilityVisualsAgent`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 2 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Other:** `com.apple.private.SkyLight.accessibility.ui`
+- `com.apple.private.tcc.allow`
+
+**Other**
+
+- `com.apple.private.SkyLight.accessibility.ui`
 
 </details>
 
@@ -73,21 +79,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about AccessibilityVisualsAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AccessibilityVisualsAgent%3A%20&process=AccessibilityVisualsAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AccessibilityVisualsAgent%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss AccessibilityVisualsAgent
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about AccessibilityVisualsAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AccessibilityVisualsAgent%3A%20&process=AccessibilityVisualsAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AccessibilityVisualsAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/accessibilityvisualsagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

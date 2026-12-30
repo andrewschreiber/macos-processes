@@ -18,29 +18,43 @@ researched: 2026-12-30
 
 Probably syncs this Mac's call history with your other Apple devices through iCloud.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Phone, FaceTime, Call history (recent calls), iCloud |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about CallHistorySyncHelper](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CallHistorySyncHelper%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CallHistorySyncHelper%3A%20&process=CallHistorySyncHelper) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/callhistorysynchelper)
 
-This per-user launchd agent sits in Apple's private CallHistory framework and has read and write access to call history. Apple documents that Phone and FaceTime call history syncs through iCloud, but no Apple page found names this process.
+## Why is CallHistorySyncHelper using so much CPU?
 
-## Is this the real one?
+- On macOS 26.4, one user saw constant CPU use while peopled was also stuck, with repeated checks of the call history database location. ([insanelymac.com](https://www.insanelymac.com/forum/topic/362626-can-someone-tell-me-what-im-looking-at-please/), reported)
+- New calls or changes from other devices on the same Apple Account probably wake it. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If peopled is also busy on macOS 26.4, find a shortcut or automation that reads Contacts, export a copy, then remove it. One user said this ended the load. **Risk:** You lose that automation until you import it again. Cause not confirmed. ([insanelymac.com](https://www.insanelymac.com/forum/topic/362626-can-someone-tell-me-what-im-looking-at-please/), reported)
+- Turn off FaceTime in the Mac's iCloud settings. No source confirms that this ends high CPU use. **Risk:** Call history on this Mac stops syncing with your other devices. ([support.apple.com](https://support.apple.com/en-ie/guide/personal-safety/ipsc169ffeb0/web), inferred)
+
+## Is CallHistorySyncHelper a virus?
+
+The genuine CallHistorySyncHelper is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.CallHistorySyncHelper"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CallHistory.framework/Support/CallHistorySyncHelper`.
+
+## Can I disable CallHistorySyncHelper?
+
+- Call history would probably stop syncing with your other Apple devices. (inferred)
+
+**Supported way to turn it off.** System Settings \> your name \> iCloud \> See All next to Saved to iCloud \> turn off FaceTime (Phone & FaceTime in Apple's iPhone steps). This stops the iCloud sync; no source says the process itself stops.
+
+## What does CallHistorySyncHelper do?
+
+This per-user launchd agent sits in Apple's private CallHistory framework and has read and write access to call history. Apple documents that Phone and FaceTime call history syncs through iCloud, but no Apple page found names this process.
+
+**Starts.** On demand.
+
+**Connected with.** Phone, FaceTime, Call history (recent calls), iCloud.
 
 ## What it costs
 
@@ -53,21 +67,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/CallHistory.framework/Supp
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Call history would probably stop syncing with your other Apple devices. (inferred)
-
-**Supported way to turn it off.** System Settings \> your name \> iCloud \> See All next to Saved to iCloud \> turn off FaceTime (Phone & FaceTime in Apple's iPhone steps). This stops the iCloud sync; no source says the process itself stops.
-
-## Why it gets busy
-
-- On macOS 26.4, one user saw constant CPU use while peopled was also stuck, with repeated checks of the call history database location. ([reported](https://www.insanelymac.com/forum/topic/362626-can-someone-tell-me-what-im-looking-at-please/))
-- New calls or changes from other devices on the same Apple Account probably wake it. (inferred)
-
-## What you can do
-
-- If peopled is also busy on macOS 26.4, find a shortcut or automation that reads Contacts, export a copy, then remove it. One user said this ended the load. **Risk:** You lose that automation until you import it again. Cause not confirmed. ([reported](https://www.insanelymac.com/forum/topic/362626-can-someone-tell-me-what-im-looking-at-please/))
-- Turn off FaceTime in the Mac's iCloud settings. No source confirms that this ends high CPU use. **Risk:** Call history on this Mac stops syncing with your other devices. ([inferred](https://support.apple.com/en-ie/guide/personal-safety/ipsc169ffeb0/web))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -76,15 +79,57 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.CallHistorySyncHelper`, `com.apple.CallHistorySyncHelper.aps`.
 - **Network:** Probably connects to iCloud (CloudKit) to sync call records, Apple's push service for change notices, and Apple's device messaging service (IDS), inferred from its entitlements, frameworks and push Mach service.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 38 entitlements</summary>
 
-**Private user data:** `com.apple.private.contacts`, `com.apple.private.tcc.allow`, `com.apple.security.personal-information.addressbook`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.CallHistory`
+- `com.apple.private.contacts`
+- `com.apple.private.tcc.allow`
+- `com.apple.security.personal-information.addressbook`
 
-**Network and iCloud:** `aps-connection-initiate`, `aps-environment`, `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-services`, `com.apple.private.aps-connection-initiate`, `com.apple.private.aps-environment`, `com.apple.private.cloudkit.masquerade`, `com.apple.private.cloudkit.serviceNameForContainerMap`, `com.apple.private.ids.messaging`, `com.apple.private.ids.messaging.high-priority`, `com.apple.private.ids.remoteurlconnection`
+**Protected system storage**
 
-**Other:** `application-identifier`, `com.apple.CallKit.call-directory`, `com.apple.CommCenter.fine-grained`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.application-identifier`, `com.apple.appprotectiond.read.access`, `com.apple.coreduetd.allow`, `com.apple.coreduetd.context`, `com.apple.coreduetd.knowledge`, `com.apple.developer.siri`, `com.apple.duet.activityscheduler.allow`, `com.apple.nano.nanoregistry.generalaccess`, `com.apple.private.CallHistory.read-write`, `com.apple.private.appintents.allowed-bundle-identifiers`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.attribution.implicitly-assumed-identity`, `com.apple.private.corerecents`, `com.apple.private.corespotlight.internal`, `com.apple.private.corespotlight.search.internal`, `com.apple.private.imcore.imremoteurlconnection`, `com.apple.private.suggestions.contacts`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.telephonyutilities.callservicesd`
+- `com.apple.private.security.storage.CallHistory`
+
+**Network and iCloud**
+
+- `aps-connection-initiate`
+- `aps-environment`
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.aps-environment`
+- `com.apple.private.cloudkit.masquerade`
+- `com.apple.private.cloudkit.serviceNameForContainerMap`
+- `com.apple.private.ids.messaging`
+- `com.apple.private.ids.messaging.high-priority`
+- `com.apple.private.ids.remoteurlconnection`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.CallKit.call-directory`
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.application-identifier`
+- `com.apple.appprotectiond.read.access`
+- `com.apple.coreduetd.allow`
+- `com.apple.coreduetd.context`
+- `com.apple.coreduetd.knowledge`
+- `com.apple.developer.siri`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.nano.nanoregistry.generalaccess`
+- `com.apple.private.CallHistory.read-write`
+- `com.apple.private.appintents.allowed-bundle-identifiers`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.attribution.implicitly-assumed-identity`
+- `com.apple.private.corerecents`
+- `com.apple.private.corespotlight.internal`
+- `com.apple.private.corespotlight.search.internal`
+- `com.apple.private.imcore.imremoteurlconnection`
+- `com.apple.private.suggestions.contacts`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.telephonyutilities.callservicesd`
 
 </details>
 
@@ -103,15 +148,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Can someone tell me what i'm looking at (please)](https://www.insanelymac.com/forum/topic/362626-can-someone-tell-me-what-im-looking-at-please/) (InsanelyMac, 2026-04-09): A user's macOS 26.4 peopled report with a power and stack section for this process and a workaround.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
+How to tell normal work from a problem, result of removing it.
 
-## Discuss CallHistorySyncHelper
+Do you know more, or did you see it misbehave? [Open an issue about CallHistorySyncHelper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CallHistorySyncHelper%3A%20&process=CallHistorySyncHelper) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CallHistorySyncHelper%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about CallHistorySyncHelper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CallHistorySyncHelper%3A%20&process=CallHistorySyncHelper) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CallHistorySyncHelper%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/callhistorysynchelper.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

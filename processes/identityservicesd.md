@@ -18,29 +18,44 @@ researched: 2026-12-30
 
 Runs Apple Identity Services (IDS), linking apps such as Messages to Apple's push service for iMessage, FaceTime and Continuity.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | Restarted under conditions |
-| Connected with | iMessage and the Messages app, FaceTime, Handoff and Continuity |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about identityservicesd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22identityservicesd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=identityservicesd%3A%20&process=identityservicesd) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/identityservicesd)
 
-A 2021 NowSecure analysis gives the iMessage send path as Messages.app, imagent, identityservicesd, then apsd, which handles the network. On macOS 27.3 it is a launchd agent that runs as the logged-in user and is kept alive.
+## Why is identityservicesd using so much CPU?
 
-## Is this the real one?
+- A very large ids.db file. One user saw high CPU and stalled Messages sync start at about 1 GB. ([discussions.apple.com](https://web.archive.org/web/20261116212406/https://discussions.apple.com/thread/255880975), reported, not rechecked)
+- A macOS update. One user reported about 100% CPU after updating to Sequoia 15.4. No cause was confirmed. (reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If Messages stops syncing during high CPU use, force quit identityservicesd in Activity Monitor; launchd restarts it. **Risk:** Briefly interrupts Messages and other features that use it. The user who reported this saw the problem return, often within 15 minutes. ([discussions.apple.com](https://web.archive.org/web/20261116212406/https://discussions.apple.com/thread/255880975), reported, not rechecked)
+- If ids.db in ~/Library/IdentityServices is near 1 GB, one user quits Messages, deletes that folder and reopens Messages. **Risk:** Deletes local identity data and is not documented by Apple. Back up the folder first. You may have to sign in again. The user got only a few days of relief. ([discussions.apple.com](https://web.archive.org/web/20261116212406/https://discussions.apple.com/thread/255880975), reported, not rechecked)
+
+## Is identityservicesd a virus?
+
+The genuine identityservicesd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.identityservicesd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/Contents/MacOS/identityservicesd`.
+
+## Can I disable identityservicesd?
+
+- iMessage sending is likely to fail, because messages pass through this process. ([nowsecure.com](https://www.nowsecure.com/blog/2021/01/27/reverse-engineering-imessage-leveraging-the-hardware-to-protect-the-software/), inferred)
+- Handoff is probably affected: a 2018 system log shows this process starting Bluetooth advertising of type Activity. ([gist.github.com](https://gist.github.com/6f841e2ea881c7ef2d57e9134109a2f9), inferred)
+
+**Supported way to turn it off.** No single switch is known. For iMessage only, choose Messages \> Settings, click iMessage, then sign out. FaceTime and Handoff have their own settings.
+
+## What does identityservicesd do?
+
+A 2021 NowSecure analysis gives the iMessage send path as Messages.app, imagent, identityservicesd, then apsd, which handles the network. On macOS 27.3 it is a launchd agent that runs as the logged-in user and is kept alive.
+
+**Starts.** Restarted under conditions.
+
+**Connected with.** iMessage and the Messages app, FaceTime, Handoff and Continuity.
 
 ## What it costs
 
@@ -53,22 +68,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/IDS.framework/identityserv
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- iMessage sending is likely to fail, because messages pass through this process. ([inferred](https://www.nowsecure.com/blog/2021/01/27/reverse-engineering-imessage-leveraging-the-hardware-to-protect-the-software/))
-- Handoff is probably affected: a 2018 system log shows this process starting Bluetooth advertising of type Activity. ([inferred](https://gist.github.com/6f841e2ea881c7ef2d57e9134109a2f9))
-
-**Supported way to turn it off.** No single switch is known. For iMessage only, choose Messages \> Settings, click iMessage, then sign out. FaceTime and Handoff have their own settings.
-
-## Why it gets busy
-
-- A very large ids.db file. One user saw high CPU and stalled Messages sync start at about 1 GB. ([reported](https://web.archive.org/web/20261116212406/https://discussions.apple.com/thread/255880975), not rechecked)
-- A macOS update. One user reported about 100% CPU after updating to Sequoia 15.4. No cause was confirmed. (reported)
-
-## What you can do
-
-- If Messages stops syncing during high CPU use, force quit identityservicesd in Activity Monitor; launchd restarts it. **Risk:** Briefly interrupts Messages and other features that use it. The user who reported this saw the problem return, often within 15 minutes. ([reported](https://web.archive.org/web/20261116212406/https://discussions.apple.com/thread/255880975), not rechecked)
-- If ids.db in ~/Library/IdentityServices is near 1 GB, one user quits Messages, deletes that folder and reopens Messages. **Risk:** Deletes local identity data and is not documented by Apple. Back up the folder first. You may have to sign in again. The user got only a few days of relief. ([reported](https://web.archive.org/web/20261116212406/https://discussions.apple.com/thread/255880975), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -77,19 +80,100 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** 10, for example `com.apple.identityservicesd.aps`, `com.apple.identityservicesd.desktop.auth`, `com.apple.identityservicesd.desktop.sim2host`.
 - **Network:** Users of network monitors report connections to Apple addresses, including the host init.ess.apple.com. Apple says devices query its Identity Service for public keys and push addresses. The full list of hosts is not known yet.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 75 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.security.personal-information.addressbook`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.IdentityServices`
+- `com.apple.private.tcc.allow`
+- `com.apple.security.personal-information.addressbook`
 
-**Credentials and keys:** `com.apple.keystore.sik.access`, `com.apple.private.keychain.sysbound`, `keychain-access-groups`, `keychain-cloud-circle`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.private.FairPlayIOKitUserClient.access`, `com.apple.private.ProvInfoIOKitUserClient.access`, `com.apple.private.iokit.interactive-push`, `com.apple.private.kernel.global-proc-info`, `com.apple.private.skywalk.register-kernel-pipe`, `com.apple.security.iokit-user-client-class`
+- `com.apple.private.security.storage.IdentityServices`
 
-**Network and iCloud:** `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-container-identifiers`, `com.apple.developer.icloud-services`, `com.apple.networkd_privileged`, `com.apple.private.appleaccount.app-hidden-from-icloud-settings`, `com.apple.private.aps-client-cert-access`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cloudkit.serviceNameForContainerMap`, `com.apple.private.cloudkit.systemService`, `com.apple.private.dark-wake-network-reachability`, `com.apple.private.ids.remoteurlconnection`, `com.apple.private.network.interface-control`, `com.apple.private.network.socket-delegate`
+**Credentials and keys**
 
-**Other:** `AvpFairPlayUserClient.access`, `application-identifier`, `com.apple.CommCenter.fine-grained`, `com.apple.CompanionLink`, `com.apple.CoreRoutine.SafetyMonitor`, `com.apple.StatusKit.presence.clientID`, `com.apple.StatusKit.publish.allTypes`, `com.apple.StatusKit.subscribe.allTypes`, `com.apple.SystemConfiguration.SCDynamicStore-write-access`, `com.apple.appleaccount.usernotifications`, `com.apple.application-identifier`, `com.apple.authkit.client.private`, `com.apple.bluetooth.internal`, `com.apple.coreduetd.allow`, `com.apple.developer.device-information.user-assigned-device-name`, `com.apple.developer.hardened-process`, `com.apple.developer.hardened-process.hardened-heap`, `com.apple.developer.notificationcenter-identifiers`, `com.apple.mobileactivationd.bridge`, `com.apple.mobileactivationd.device-identifiers`, `com.apple.mobileactivationd.spi`, `com.apple.odi.internal`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.accounts.allaccounts`, `com.apple.private.attribution.implicitly-assumed-identity`, `com.apple.private.cloudtelemetry`, `com.apple.private.communicationsfilter`, `com.apple.private.dark-wake-push`, `com.apple.private.familycircle`, `com.apple.private.followup`, `com.apple.private.imcore.imremoteurlconnection`, `com.apple.private.imcore.imtransferservice`, `com.apple.private.kvs.ignore-quota`, `com.apple.private.nehelper.privileged`, `com.apple.private.notificationcenter.internalpushclient`, `com.apple.private.push-to-wake`, `com.apple.private.rtcreportingd`, `com.apple.private.skywalk.observe-stats`, `com.apple.private.skywalk.register-user-pipe`, `com.apple.private.ubiquity-additional-kvstore-identifiers`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.private.vfs.allow-low-space-writes`, `com.apple.security.attestation.access`, `com.apple.security.lockdownmode.read`, `com.apple.symptom_diagnostics.report`, `com.apple.tailspin.dump-output`, `com.apple.transparency.kt`, `com.apple.videoconference.allow-conferencing`, `com.apple.videoconference.camera`
+- `com.apple.keystore.sik.access`
+- `com.apple.private.keychain.sysbound`
+- `keychain-access-groups`
+- `keychain-cloud-circle`
+
+**Kernel and hardware**
+
+- `com.apple.private.FairPlayIOKitUserClient.access`
+- `com.apple.private.ProvInfoIOKitUserClient.access`
+- `com.apple.private.iokit.interactive-push`
+- `com.apple.private.kernel.global-proc-info`
+- `com.apple.private.skywalk.register-kernel-pipe`
+- `com.apple.security.iokit-user-client-class`
+
+**Network and iCloud**
+
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-container-identifiers`
+- `com.apple.developer.icloud-services`
+- `com.apple.networkd_privileged`
+- `com.apple.private.appleaccount.app-hidden-from-icloud-settings`
+- `com.apple.private.aps-client-cert-access`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cloudkit.serviceNameForContainerMap`
+- `com.apple.private.cloudkit.systemService`
+- `com.apple.private.dark-wake-network-reachability`
+- `com.apple.private.ids.remoteurlconnection`
+- `com.apple.private.network.interface-control`
+- `com.apple.private.network.socket-delegate`
+
+**Other**
+
+- `AvpFairPlayUserClient.access`
+- `application-identifier`
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.CompanionLink`
+- `com.apple.CoreRoutine.SafetyMonitor`
+- `com.apple.StatusKit.presence.clientID`
+- `com.apple.StatusKit.publish.allTypes`
+- `com.apple.StatusKit.subscribe.allTypes`
+- `com.apple.SystemConfiguration.SCDynamicStore-write-access`
+- `com.apple.appleaccount.usernotifications`
+- `com.apple.application-identifier`
+- `com.apple.authkit.client.private`
+- `com.apple.bluetooth.internal`
+- `com.apple.coreduetd.allow`
+- `com.apple.developer.device-information.user-assigned-device-name`
+- `com.apple.developer.hardened-process`
+- `com.apple.developer.hardened-process.hardened-heap`
+- `com.apple.developer.notificationcenter-identifiers`
+- `com.apple.mobileactivationd.bridge`
+- `com.apple.mobileactivationd.device-identifiers`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.odi.internal`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.attribution.implicitly-assumed-identity`
+- `com.apple.private.cloudtelemetry`
+- `com.apple.private.communicationsfilter`
+- `com.apple.private.dark-wake-push`
+- `com.apple.private.familycircle`
+- `com.apple.private.followup`
+- `com.apple.private.imcore.imremoteurlconnection`
+- `com.apple.private.imcore.imtransferservice`
+- `com.apple.private.kvs.ignore-quota`
+- `com.apple.private.nehelper.privileged`
+- `com.apple.private.notificationcenter.internalpushclient`
+- `com.apple.private.push-to-wake`
+- `com.apple.private.rtcreportingd`
+- `com.apple.private.skywalk.observe-stats`
+- `com.apple.private.skywalk.register-user-pipe`
+- `com.apple.private.ubiquity-additional-kvstore-identifiers`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.private.vfs.allow-low-space-writes`
+- `com.apple.security.attestation.access`
+- `com.apple.security.lockdownmode.read`
+- `com.apple.symptom_diagnostics.report`
+- `com.apple.tailspin.dump-output`
+- `com.apple.transparency.kt`
+- `com.apple.videoconference.allow-conferencing`
+- `com.apple.videoconference.camera`
 
 </details>
 
@@ -111,17 +195,14 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [identityservicesd high cpu + Messages stops syncing until I kill identityservicesd](https://web.archive.org/web/20261116212406/https://discussions.apple.com/thread/255880975) (Apple Community, archived copy): A year of the problem on several Macs, the growing ids.db file and a scripted workaround.
 2. [Identity Services](https://theapplewiki.com/wiki/Identity_Services) (The Apple Wiki): Technical notes on the IDS protocol, including registration request fields.
 3. [identityservicesd connecting to chinese servers](https://forums.macrumors.com/threads/identityservicesd-connecting-to-chinese-servers.2409199) (MacRumors Forums): Asks why a network monitor places init.ess.apple.com in China.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
+How to tell normal work from a problem, result of removing it.
 
-## Discuss identityservicesd
+Do you know more, or did you see it misbehave? [Open an issue about identityservicesd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=identityservicesd%3A%20&process=identityservicesd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22identityservicesd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about identityservicesd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=identityservicesd%3A%20&process=identityservicesd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22identityservicesd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/identityservicesd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

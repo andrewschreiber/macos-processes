@@ -18,30 +18,35 @@ researched: 2026-12-30
 
 Analyzes which frameworks and APIs third-party apps use, for reports that Apple uses to improve its products.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 27) |
-| Discuss | [GitHub issues about ecosystemanalyticsd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ecosystemanalyticsd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ecosystemanalyticsd%3A%20&process=ecosystemanalyticsd) |
+macOS 15, 26, 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/ecosystemanalyticsd)
 
-This root launchd daemon from Apple's private EcosystemAnalytics framework links CoreAnalytics, which probably carries its reports. Its one Mach service, rosetta\_analysis, and its one entitlement name Rosetta, so it probably also analyzes apps that run through Rosetta, though the man page does not mention Rosetta or say when an analysis runs.
+## Is ecosystemanalyticsd a virus?
 
-**History.** The macOS 27.3 man page is dated May 25, 2023; the first macOS version with the daemon is not known.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine ecosystemanalyticsd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.ecosystemanalyticsd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/EcosystemAnalytics.framework/Support/ecosystemanalyticsd`.
+
+## Can I disable ecosystemanalyticsd?
+
+- Apple would probably not get this Mac's reports on third-party API use. Other effects are not known. (inferred)
+
+**`launchctl disable`** (`com.apple.ecosystemanalyticsd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does ecosystemanalyticsd do?
+
+This root launchd daemon from Apple's private EcosystemAnalytics framework links CoreAnalytics, which probably carries its reports. Its one Mach service, rosetta\_analysis, and its one entitlement name Rosetta, so it probably also analyzes apps that run through Rosetta, though the man page does not mention Rosetta or say when an analysis runs.
+
+**Starts.** On demand.
+
+**History.** The macOS 27.3 man page is dated May 25, 2023; the first macOS version with the daemon is not known.
 
 ## What it costs
 
@@ -52,22 +57,21 @@ Apple's file is at `/System/Library/PrivateFrameworks/EcosystemAnalytics.framewo
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.ecosystemanalyticsd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- Apple would probably not get this Mac's reports on third-party API use. Other effects are not known. (inferred)
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 1. They show what it may do, not what it does.
 - **Mach services:** `com.apple.ecosystem_analytics.rosetta_analysis`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 1 entitlement</summary>
 
-**Other:** `com.apple.private.ecosystem.rosetta`
+**Other**
+
+- `com.apple.private.ecosystem.rosetta`
 
 </details>
 
@@ -79,19 +83,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about ecosystemanalyticsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ecosystemanalyticsd%3A%20&process=ecosystemanalyticsd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ecosystemanalyticsd%22).
 
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss ecosystemanalyticsd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about ecosystemanalyticsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ecosystemanalyticsd%3A%20&process=ecosystemanalyticsd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ecosystemanalyticsd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/ecosystemanalyticsd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

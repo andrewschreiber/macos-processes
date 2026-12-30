@@ -18,31 +18,46 @@ researched: 2026-12-30
 
 Shares your media library through Media Sharing and Home Sharing, running separately for each logged-in user.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | At login, restarted under conditions |
-| Connected with | Media Sharing in System Settings, Home Sharing, Share media with guests, Music app library sharing, Share photos with Apple TV |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen in a VM, not yet on a Mac (VM: macOS 26, 27) |
-| Discuss | [GitHub issues about mediasharingd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mediasharingd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mediasharingd%3A%20&process=mediasharingd) |
+macOS 13 to 27 · Seen in a VM, not yet on a Mac · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/mediasharingd)
 
-launchd starts it at login and keeps it alive, so its presence alone does not show that sharing is on. Apple's man page says it has no configuration options and that users should not run it manually; it is separate from sharingd and from mediaanalysisd, which analyzes photos.
+## Normal or not?
 
-**History.** The man page is dated December 10, 2018. The CIS benchmark dates Apple's Media Sharing control to macOS 10.15.
+Several users report a brief firewall prompt at startup or login that asks whether mediasharingd may accept incoming connections. The process at Apple's system path is part of macOS.
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If you do not share your library, turn off Media Sharing in System Settings \> General \> Sharing. **Risk:** Other devices and guests on your network lose access to this Mac's media library. ([support.apple.com](https://support.apple.com/guide/mac-help/set-up-media-sharing-on-mac-mchlp13371337/mac), documented)
+- If the firewall prompt flashes at startup, turn a Media Sharing option on and off again to keep it open, then choose Allow or Deny to save a rule. **Risk:** Deny can block library sharing from this Mac. Sharing is briefly on. Some users say the prompt came back. ([discussions.apple.com](https://web.archive.org/web/20261116225741/https://discussions.apple.com/thread/252913330), reported, not rechecked)
+- If the firewall rule reverts after a restart, require an administrator password for systemwide settings, then set the rule again. **Risk:** Systemwide settings changes then need an administrator password. One user's workaround. ([discussions.apple.com](https://web.archive.org/web/20261116085622/https://discussions.apple.com/thread/254551313), reported, not rechecked)
+
+## Is mediasharingd a virus?
+
+The genuine mediasharingd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.amp.mediasharingd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/AMPSharing.framework/Versions/A/Support/mediasharingd`.
+
+## Can I disable mediasharingd?
+
+- Home Sharing from this Mac to your other devices would probably stop. (inferred)
+- Library sharing with guests on the same network would probably stop. (inferred)
+
+**Supported way to turn it off.** System Settings \> General \> Sharing \> Media Sharing (off)
+
+## What does mediasharingd do?
+
+launchd starts it at login and keeps it alive, so its presence alone does not show that sharing is on. Apple's man page says it has no configuration options and that users should not run it manually; it is separate from sharingd and from mediaanalysisd, which analyzes photos.
+
+**Starts.** At login, restarted under conditions.
+
+**Connected with.** Media Sharing in System Settings, Home Sharing, Share media with guests, Music app library sharing, Share photos with Apple TV.
+
+**History.** The man page is dated December 10, 2018. The CIS benchmark dates Apple's Media Sharing control to macOS 10.15.
 
 ## What it costs
 
@@ -53,22 +68,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/AMPSharing.framework/Versi
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Home Sharing from this Mac to your other devices would probably stop. (inferred)
-- Library sharing with guests on the same network would probably stop. (inferred)
-
-**Supported way to turn it off.** System Settings \> General \> Sharing \> Media Sharing (off)
-
-## Why it gets busy
-
-**Normal or not?** Several users report a brief firewall prompt at startup or login that asks whether mediasharingd may accept incoming connections. The process at Apple's system path is part of macOS.
-
-## What you can do
-
-- If you do not share your library, turn off Media Sharing in System Settings \> General \> Sharing. **Risk:** Other devices and guests on your network lose access to this Mac's media library. ([documented](https://support.apple.com/guide/mac-help/set-up-media-sharing-on-mac-mchlp13371337/mac))
-- If the firewall prompt flashes at startup, turn a Media Sharing option on and off again to keep it open, then choose Allow or Deny to save a rule. **Risk:** Deny can block library sharing from this Mac. Sharing is briefly on. Some users say the prompt came back. ([reported](https://web.archive.org/web/20261116225741/https://discussions.apple.com/thread/252913330), not rechecked)
-- If the firewall rule reverts after a restart, require an administrator password for systemwide settings, then set the rule again. **Risk:** Systemwide settings changes then need an administrator password. One user's workaround. ([reported](https://web.archive.org/web/20261116085622/https://discussions.apple.com/thread/254551313), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen in a VM, not yet on a Mac (VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -76,9 +79,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.amp.mediasharingd`.
 - **Network:** When Media Sharing is on, a listening service offers the library to other devices on the local network. Home Sharing needs all devices on the same Wi-Fi or Ethernet network.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 2 entitlements</summary>
 
-**Other:** `com.apple.amp.library.sharing`, `com.apple.application-identifier`
+**Other**
+
+- `com.apple.amp.library.sharing`
+- `com.apple.application-identifier`
 
 </details>
 
@@ -100,16 +106,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Mediasharingd pop-up](https://web.archive.org/web/20261116225741/https://discussions.apple.com/thread/252913330) (Apple Community, archived copy): Users discuss saving a firewall choice to stop the prompt, with mixed results.
 2. [Importing Music Gives: Do you want the application "mediasharingd" to accept incoming connections?](https://web.archive.org/web/20261116204253/https://discussions.apple.com/thread/253126748) (Apple Community, archived copy): A user saw the firewall prompt begin after importing MP3s into Music.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Why it gets busy
+Why it gets busy, result of removing it.
 
-## Discuss mediasharingd
+Do you know more, or did you see it misbehave? [Open an issue about mediasharingd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mediasharingd%3A%20&process=mediasharingd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mediasharingd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about mediasharingd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mediasharingd%3A%20&process=mediasharingd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mediasharingd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/mediasharingd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

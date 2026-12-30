@@ -18,31 +18,41 @@ researched: 2026-12-30
 
 Shows notices and alerts for kernel code, such as kernel extensions, and starts user-space helper tools at the kernel's request.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Alerts requested by the kernel or kernel extensions |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about kuncd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22kuncd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=kuncd%3A%20&process=kuncd) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/kuncd)
 
-The Kernel User Notification Center daemon runs as root and is started on demand by launchd. Apple's man page calls it an unsupported command whose behavior may change without notice.
+## Why it gets busy
 
-**History.** The man page says it was introduced in Mac OS X 10.3.
+- Kernel software asks to show a notice or alert, or to run a helper tool. ([unix.com](https://www.unix.com/man_page/mojave/8/kuncd/), documented)
 
-## Is this the real one?
+**Normal or not?** It normally appears briefly: the man page says it starts on a kernel request and exits 15 seconds after the last one is processed.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is kuncd a virus?
+
+The genuine kuncd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.kuncd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/kuncd`.
+
+## Can I disable kuncd?
+
+- Notices and alerts from kernel code would probably not appear. ([github.com](https://github.com/apple/darwin-xnu/blob/main/osfmk/UserNotification/KUNCUserNotifications.c), inferred)
+- Helper tools that the kernel asks it to run would probably not start. ([github.com](https://github.com/apple/darwin-xnu/blob/main/osfmk/UserNotification/KUNCUserNotifications.c), inferred)
+- The man page says that after a SIGTERM it unregisters from launchd and does not run again until reregistered. (documented)
+
+## What does kuncd do?
+
+The Kernel User Notification Center daemon runs as root and is started on demand by launchd. Apple's man page calls it an unsupported command whose behavior may change without notice.
+
+**Starts.** On demand.
+
+**Connected with.** Alerts requested by the kernel or kernel extensions.
+
+**History.** The man page says it was introduced in Mac OS X 10.3.
 
 ## What it costs
 
@@ -52,17 +62,10 @@ Apple's file is at `/usr/libexec/kuncd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Notices and alerts from kernel code would probably not appear. ([inferred](https://github.com/apple/darwin-xnu/blob/main/osfmk/UserNotification/KUNCUserNotifications.c))
-- Helper tools that the kernel asks it to run would probably not start. ([inferred](https://github.com/apple/darwin-xnu/blob/main/osfmk/UserNotification/KUNCUserNotifications.c))
-- The man page says that after a SIGTERM it unregisters from launchd and does not run again until reregistered. (documented)
-
-## Why it gets busy
-
-- Kernel software asks to show a notice or alert, or to run a helper tool. ([documented](https://www.unix.com/man_page/mojave/8/kuncd/))
-
-**Normal or not?** It normally appears briefly: the man page says it starts on a kernel request and exits 15 seconds after the last one is processed.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -79,18 +82,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [KUNCUserNotifications.c in apple/darwin-xnu](https://github.com/apple/darwin-xnu/blob/main/osfmk/UserNotification/KUNCUserNotifications.c) (github.com): Apple's kernel source for the calls that send notices, alerts and execute requests to the daemon.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss kuncd
+Do you know more, or did you see it misbehave? [Open an issue about kuncd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=kuncd%3A%20&process=kuncd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22kuncd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about kuncd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=kuncd%3A%20&process=kuncd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22kuncd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/kuncd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

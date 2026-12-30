@@ -18,31 +18,44 @@ researched: 2026-12-30
 
 Unpacks archives for Trial, which Apple appears to use to deliver updated machine learning models and experiments to Macs.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | root, logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Siri, Photos image analysis and recognition |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about TrialArchivingService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22TrialArchivingService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=TrialArchivingService%3A%20&process=TrialArchivingService) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as root or logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/trialarchivingservice)
 
-This XPC service in the private TrialServer framework has no launchd job of its own and is started by other software on request. Trial's main background service is triald, and we found no public Apple description of this helper.
+## Why it gets busy
 
-**History.** Trial frameworks appeared in macOS 11 Big Sur. A security researcher reports that since macOS 13.3 this service refuses clients lacking a required entitlement.
+- After the Trial folder in the user Library was deleted, one user saw triald and a trial archiving process get busy within a day or two, until it was rebuilt. ([discussions.apple.com](https://web.archive.org/web/20261116201616/https://discussions.apple.com/thread/253760894), reported, not rechecked)
+- Probably when Trial has downloaded packed model or experiment files to extract. (inferred)
 
-## Is this the real one?
+**Normal or not?** Eclectic Light reported in 2022 that intense maintenance by Trial as a whole, not this helper alone, normally occurs when the user is not present.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If the Trial folder fills your backups, exclude ~/Library/Trial from Time Machine. **Risk:** The folder is not backed up; CPU use and its size on the Mac stay the same. ([eclecticlight.co](https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/), reported)
+
+## Is TrialArchivingService a virus?
+
+The genuine TrialArchivingService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.trial.TrialArchivingService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/TrialServer.framework/Versions/A/XPCServices/TrialArchivingService.xpc/Contents/MacOS/TrialArchivingService`.
+
+## Can I disable TrialArchivingService?
+
+- Trial probably could not unpack downloads, so features relying on it may keep older models or settings. (inferred)
+
+## What does TrialArchivingService do?
+
+This XPC service in the private TrialServer framework has no launchd job of its own and is started by other software on request. Trial's main background service is triald, and we found no public Apple description of this helper.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Siri, Photos image analysis and recognition.
+
+**History.** Trial frameworks appeared in macOS 11 Big Sur. A security researcher reports that since macOS 13.3 this service refuses clients lacking a required entitlement.
 
 ## What it costs
 
@@ -56,30 +69,35 @@ Apple's file is at `/System/Library/PrivateFrameworks/TrialServer.framework/Vers
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Trial probably could not unpack downloads, so features relying on it may keep older models or settings. (inferred)
-
-## Why it gets busy
-
-- After the Trial folder in the user Library was deleted, one user saw triald and a trial archiving process get busy within a day or two, until it was rebuilt. ([reported](https://web.archive.org/web/20261116201616/https://discussions.apple.com/thread/253760894), not rechecked)
-- Probably when Trial has downloaded packed model or experiment files to extract. (inferred)
-
-**Normal or not?** Eclectic Light reported in 2022 that intense maintenance by Trial as a whole, not this helper alone, normally occurs when the user is not present.
-
-## What you can do
-
-- If the Trial folder fills your backups, exclude ~/Library/Trial from Time Machine. **Risk:** The folder is not backed up; CPU use and its size on the Mac stay the same. ([reported](https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 13, among them protected system storage (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 13 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.triald`
+**Protected system storage**
 
-**Other:** `application-identifier`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.geoservices.experiments.bucket-id.read`, `com.apple.private.modelPurgeInAllPartitions.allow`, `com.apple.private.osanalytics.defaults.allow`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.exception.files.absolute-path.read-write`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.ts.tmpdir`, `platform-application`, `seatbelt-profiles`
+- `com.apple.private.security.storage.triald`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.geoservices.experiments.bucket-id.read`
+- `com.apple.private.modelPurgeInAllPartitions.allow`
+- `com.apple.private.osanalytics.defaults.allow`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.exception.files.absolute-path.read-write`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.ts.tmpdir`
+- `platform-application`
+- `seatbelt-profiles`
 
 </details>
 
@@ -94,16 +112,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [What is triald and why is it taking so much disk space?](https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/) (The Eclectic Light Company, 2022-03-31): Maps Trial's parts, including this service, and examines disk use and log activity.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss TrialArchivingService
+Do you know more, or did you see it misbehave? [Open an issue about TrialArchivingService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=TrialArchivingService%3A%20&process=TrialArchivingService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22TrialArchivingService%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about TrialArchivingService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=TrialArchivingService%3A%20&process=TrialArchivingService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22TrialArchivingService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/trialarchivingservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

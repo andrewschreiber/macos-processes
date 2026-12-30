@@ -18,28 +18,25 @@ researched: 2026-12-30
 
 Probably a helper for macOS running as a virtual machine on Apple's Virtualization framework. No public source describes its exact job.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | *Not known yet.* |
-| Starts | No launchd job of its own: another program or the system starts it |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about AppleVirtualPlatformSystemService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppleVirtualPlatformSystemService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppleVirtualPlatformSystemService%3A%20&process=AppleVirtualPlatformSystemService) |
+macOS 15, 26, 27 · Seen on a Mac, not yet in a VM · XPC service
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/applevirtualplatformsystemservice)
 
-This XPC service in Apple's private AppleVirtualPlatform framework has no launchd job of its own and no man page, and it is not known whether it also runs on a physical Mac. The virtual machine link is inferred from the framework name and a similarly named Apple daemon, AppleVirtualPlatformHIDBridge, whose man page says it manages virtual input devices in a macOS guest.
+## Is AppleVirtualPlatformSystemService a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine AppleVirtualPlatformSystemService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AppleVirtualPlatform.SystemService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices/AppleVirtualPlatformSystemService.xpc/Contents/MacOS/AppleVirtualPlatformSystemService`.
+
+## What does AppleVirtualPlatformSystemService do?
+
+This XPC service in Apple's private AppleVirtualPlatform framework has no launchd job of its own and no man page, and it is not known whether it also runs on a physical Mac. The virtual machine link is inferred from the framework name and a similarly named Apple daemon, AppleVirtualPlatformHIDBridge, whose man page says it manages virtual input devices in a macOS guest.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
 
 ## What it costs
 
@@ -49,13 +46,20 @@ Apple's file is at `/System/Library/PrivateFrameworks/AppleVirtualPlatform.frame
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** 1. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 1 entitlement</summary>
 
-**Other:** `com.apple.security.hardened-process`
+**Other**
+
+- `com.apple.security.hardened-process`
 
 </details>
 
@@ -63,21 +67,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about AppleVirtualPlatformSystemService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppleVirtualPlatformSystemService%3A%20&process=AppleVirtualPlatformSystemService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppleVirtualPlatformSystemService%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss AppleVirtualPlatformSystemService
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about AppleVirtualPlatformSystemService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppleVirtualPlatformSystemService%3A%20&process=AppleVirtualPlatformSystemService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppleVirtualPlatformSystemService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/applevirtualplatformsystemservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

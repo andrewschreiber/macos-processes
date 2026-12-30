@@ -18,31 +18,51 @@ researched: 2026-12-30
 
 Shares a Mac's internet connection with other devices and builds the shared networks that many virtual machine apps use.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Internet Sharing in System Settings, Virtual machine apps that use shared (NAT) networking, Multipass, Apple container tool |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about InternetSharing](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22InternetSharing%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=InternetSharing%3A%20&process=InternetSharing) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/internetsharing)
 
-launchd runs it as root through the com.apple.NetworkSharing job. An older version of its man page calls it a NAT and router configuration daemon; developer reports show it also applies port forwarding for vmnet networks, including those of containers.
+## Why it gets busy
 
-**History.** On macOS 27.2.1, starting one vmnet network could delete another's running bridge; the reporter confirmed that macOS 27.3 fixed this.
+- The last interface on a vmnet network detaches, for example when a container stops, so its bridge is destroyed. ([github.com](https://github.com/apple/container/pull/2357), reported)
+- Internet Sharing is turned on, so it configures interfaces, DHCP and DNS for clients. ([unix.com](https://www.unix.com/man-page/osx/8/InternetSharing/), documented)
 
-## Is this the real one?
+**Normal or not?** It can run while Internet Sharing looks off; Multipass says this is normal when its instances use the network. A virtual machine that hangs at start or gets no IP address points to a problem.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If a running virtual machine loses its network when another starts, update to macOS 27.3 or later, which a reporter confirmed fixes this. **Risk:** Needs a restart, which stops running virtual machines. ([github.com](https://github.com/nicholas-lonsinger/kernova/issues/2181), reported)
+- If new vmnet networks hang, check for a stuck rtadvd process. One developer ended it with sudo kill -9 and the daemon resumed. **Risk:** Force-ends IPv6 router advertisement. Reported on one Intel Mac on macOS 26.7.3. ([github.com](https://github.com/apple/container/pull/2633), reported)
+- If virtual machines hang at start, one user cleared it with sudo killall -9 InternetSharing; launchd restarts the daemon on demand. **Risk:** Shared connections and virtual machine networks can drop. The user says the problem returned within an hour. ([github.com](https://github.com/TablePlus/VMPal-issue-tracker/issues/46), reported)
+- If bridge100 is never created, turn Internet Sharing on and off again. One project lists this as a known reset, but not as a verified remedy. **Risk:** Shares the Mac's connection while on. ([github.com](https://github.com/danielraffel/tartci/issues/1015), reported)
+
+## Is InternetSharing a virus?
+
+The genuine InternetSharing is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.InternetSharing"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/InternetSharing`.
+
+## Can I disable InternetSharing?
+
+- Other devices cannot use the Mac's connection. (inferred)
+- Virtual machines on shared networking get no bridge interface, so no IP address by DHCP. ([github.com](https://github.com/danielraffel/tartci/issues/1015), reported)
+- Apple's container tool commands can hang when the daemon stops responding. ([github.com](https://github.com/apple/container/pull/2633), reported)
+
+**Supported way to turn it off.** System Settings \> General \> Sharing \> Internet Sharing. Virtual machine apps can still use the daemon when this is off.
+
+## What does InternetSharing do?
+
+launchd runs it as root through the com.apple.NetworkSharing job. An older version of its man page calls it a NAT and router configuration daemon; developer reports show it also applies port forwarding for vmnet networks, including those of containers.
+
+**Starts.** On demand.
+
+**Connected with.** Internet Sharing in System Settings, Virtual machine apps that use shared (NAT) networking, Multipass, Apple container tool.
+
+**History.** On macOS 27.2.1, starting one vmnet network could delete another's running bridge; the reporter confirmed that macOS 27.3 fixed this.
 
 ## What it costs
 
@@ -52,27 +72,10 @@ Apple's file is at `/usr/libexec/InternetSharing`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Other devices cannot use the Mac's connection. (inferred)
-- Virtual machines on shared networking get no bridge interface, so no IP address by DHCP. ([reported](https://github.com/danielraffel/tartci/issues/1015))
-- Apple's container tool commands can hang when the daemon stops responding. ([reported](https://github.com/apple/container/pull/2633))
-
-**Supported way to turn it off.** System Settings \> General \> Sharing \> Internet Sharing. Virtual machine apps can still use the daemon when this is off.
-
-## Why it gets busy
-
-- The last interface on a vmnet network detaches, for example when a container stops, so its bridge is destroyed. ([reported](https://github.com/apple/container/pull/2357))
-- Internet Sharing is turned on, so it configures interfaces, DHCP and DNS for clients. ([documented](https://www.unix.com/man-page/osx/8/InternetSharing/))
-
-**Normal or not?** It can run while Internet Sharing looks off; Multipass says this is normal when its instances use the network. A virtual machine that hangs at start or gets no IP address points to a problem.
-
-## What you can do
-
-- If a running virtual machine loses its network when another starts, update to macOS 27.3 or later, which a reporter confirmed fixes this. **Risk:** Needs a restart, which stops running virtual machines. ([reported](https://github.com/nicholas-lonsinger/kernova/issues/2181))
-- If new vmnet networks hang, check for a stuck rtadvd process. One developer ended it with sudo kill -9 and the daemon resumed. **Risk:** Force-ends IPv6 router advertisement. Reported on one Intel Mac on macOS 26.7.3. ([reported](https://github.com/apple/container/pull/2633))
-- If virtual machines hang at start, one user cleared it with sudo killall -9 InternetSharing; launchd restarts the daemon on demand. **Risk:** Shared connections and virtual machine networks can drop. The user says the problem returned within an hour. ([reported](https://github.com/TablePlus/VMPal-issue-tracker/issues/46))
-- If bridge100 is never created, turn Internet Sharing on and off again. One project lists this as a known reset, but not as a verified remedy. **Risk:** Shares the Mac's connection while on. ([reported](https://github.com/danielraffel/tartci/issues/1015))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
 
 ## What it can reach
 
@@ -80,13 +83,21 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.NetworkSharing`.
 - **Network:** It connects clients and virtual machines to the internet through bridge interfaces such as bridge100. No source found describes a remote server that the daemon itself contacts.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 5 entitlements</summary>
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+**Kernel and hardware**
 
-**Network and iCloud:** `com.apple.networking.ethernet.user-access`
+- `com.apple.security.iokit-user-client-class`
 
-**Other:** `com.apple.discoveryd.dnsproxy`, `com.apple.mDNSResponder.dnsproxy`, `com.apple.pf.allow`
+**Network and iCloud**
+
+- `com.apple.networking.ethernet.user-access`
+
+**Other**
+
+- `com.apple.discoveryd.dnsproxy`
+- `com.apple.mDNSResponder.dnsproxy`
+- `com.apple.pf.allow`
 
 </details>
 
@@ -110,18 +121,16 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [A vmnet network starting deletes a running network's bridge when both were given the same bridge name](https://github.com/nicholas-lonsinger/kernova/issues/2181) (GitHub (kernova), 2026-11-30): Log lines for the bridge name collision and the macOS 27.3 recheck.
 2. [Stop the vmnet anchor on every helper exit (stacked on \#2357)](https://github.com/apple/container/pull/2633) (GitHub (apple/container), 2026-12-10): Traces a daemon hang to a stuck rtadvd child process, with a spindump and workaround.
 3. [VM hangs at "Starting…" when vmnet can't start the local network interface](https://github.com/TablePlus/VMPal-issue-tracker/issues/46) (GitHub (VMPal), 2026-10-12): Symptoms of a hung daemon on macOS 27.0.1, including a stale interface on bridge100.
 4. [Pin each vmnet network's bridge with an anchor interface (\#2051)](https://github.com/apple/container/pull/2357) (GitHub (apple/container), 2026-10-06): How bridges are destroyed and reused, and why subnets can stay stranded.
 5. [vmnet\_network\_ref loses its DHCP reservations and port-forwarding rules when its last interface leaves](https://developer.apple.com/forums/thread/847642) (Apple Developer Forums, 2026-09): A small reproduction of lost DHCP reservations and port forwarding rules.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
+Result of removing it.
 
-## Discuss InternetSharing
+Do you know more, or did you see it misbehave? [Open an issue about InternetSharing](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=InternetSharing%3A%20&process=InternetSharing) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22InternetSharing%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about InternetSharing](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=InternetSharing%3A%20&process=InternetSharing) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22InternetSharing%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/internetsharing.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

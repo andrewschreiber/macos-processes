@@ -18,31 +18,51 @@ researched: 2026-12-30
 
 Apple Software Restore copies disk images onto volumes, clones APFS volumes and containers, and can multicast disk images.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Disk Utility (Restore), Carbon Copy Cloner legacy bootable copies, SuperDuper bootable backups, Synology Active Backup for Business, Disk imaging and multicast deployment |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about asr](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22asr%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=asr%3A%20&process=asr) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/asr)
 
-This command-line tool must run as root and is also registered as a root launchd daemon, com.apple.asr. It can restore APFS snapshots, differences between snapshots, and paired System and Data volumes; Carbon Copy Cloner uses it to copy the system on Big Sur and later.
+## Why it gets busy
 
-**History.** Per the man page, it began as a field service restoration tool, became a general restore mechanism and installation helper, and later gained APFS support. A macOS 15.2 bug broke bootable copies; SuperDuper's developer reported it fixed in 15.3.
+- A restore or clone is copying to a target disk. ([keith.github.io](https://keith.github.io/xcode-man-pages/asr.8.html), documented)
+- An imagescan is adding checksums to a disk image for efficient restores, and may also reorder it for multicast. ([keith.github.io](https://keith.github.io/xcode-man-pages/asr.8.html), documented)
+- A multicast server or client is streaming an image, with network load set by the configured data rate. ([keith.github.io](https://keith.github.io/xcode-man-pages/asr.8.html), documented)
+- A backup app is making a bootable system copy. ([bombich.com](https://bombich.com/kb/ccc6/creating-and-restoring-data-only-backups), reported)
 
-## Is this the real one?
+**Normal or not?** Expect it while a restore, clone or bootable backup is running. If a multicast client seems stuck, note that by default it waits forever for data, because its timeout is 0.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If bootable copies fail with "Resource Busy" on macOS 15.2, update to macOS 15.3 or later, which SuperDuper's developer says fixed this. **Risk:** Full macOS update; the developer warns that a finished copy may still not boot in some situations. ([mjtsai.com](https://mjtsai.com/blog/2024/12/16/macos-15-2-breaks-bootable-backups/), reported)
+- If asr reports a "codec overrun" error, check the source image with: hdiutil verify, followed by the image path. **Risk:** Does not repair the image; a corrupt one must be replaced. ([keith.github.io](https://keith.github.io/xcode-man-pages/asr.8.html), documented)
+- Delete any volumes named ASRDataVolume or ASRNewVolume left by a failed clone in Disk Utility. **Risk:** Erases the whole volume. Check the name and disk first, and make sure no copy is running. ([bombich.com](https://bombich.com/kb/ccc6/creating-and-restoring-data-only-backups), reported)
+- If system cloning keeps failing, back up only the Data volume, then install macOS over that backup if you need it to boot. **Risk:** Not bootable until macOS is installed. Choosing the wrong disk in the installer changes that disk. ([tidbits.com](https://tidbits.com/2024/12/16/macos-15-2-sequoia-breaks-bootable-backups-in-superduper/), reported)
+
+## Is asr a virus?
+
+The genuine asr is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.asr"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/sbin/asr`.
+
+## Can I disable asr?
+
+- On Big Sur or later, third-party apps need Apple's own utility to copy the sealed system volume. ([bombich.com](https://bombich.com/kb/ccc6/creating-and-restoring-data-only-backups), reported)
+- Synology Active Backup for Business can fail with error -3, "Failed to run asr". ([synoforum.com](https://www.synoforum.com/threads/has-macos-sequoia-15-x-broken-abb.14237/), reported)
+- Interrupting asr after it starts writing probably leaves the target incomplete. If asr itself fails then, it erases the target and leaves it unmounted. ([keith.github.io](https://keith.github.io/xcode-man-pages/asr.8.html), inferred)
+
+## What does asr do?
+
+This command-line tool must run as root and is also registered as a root launchd daemon, com.apple.asr. It can restore APFS snapshots, differences between snapshots, and paired System and Data volumes; Carbon Copy Cloner uses it to copy the system on Big Sur and later.
+
+**Starts.** On demand.
+
+**Connected with.** Disk Utility (Restore), Carbon Copy Cloner legacy bootable copies, SuperDuper bootable backups, Synology Active Backup for Business, Disk imaging and multicast deployment.
+
+**History.** Per the man page, it began as a field service restoration tool, became a general restore mechanism and installation helper, and later gained APFS support. A macOS 15.2 bug broke bootable copies; SuperDuper's developer reported it fixed in 15.3.
 
 ## What it costs
 
@@ -52,27 +72,10 @@ Apple's file is at `/usr/sbin/asr`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- On Big Sur or later, third-party apps need Apple's own utility to copy the sealed system volume. ([reported](https://bombich.com/kb/ccc6/creating-and-restoring-data-only-backups))
-- Synology Active Backup for Business can fail with error -3, "Failed to run asr". ([reported](https://www.synoforum.com/threads/has-macos-sequoia-15-x-broken-abb.14237/))
-- Interrupting asr after it starts writing probably leaves the target incomplete. If asr itself fails then, it erases the target and leaves it unmounted. ([inferred](https://keith.github.io/xcode-man-pages/asr.8.html))
-
-## Why it gets busy
-
-- A restore or clone is copying to a target disk. ([documented](https://keith.github.io/xcode-man-pages/asr.8.html))
-- An imagescan is adding checksums to a disk image for efficient restores, and may also reorder it for multicast. ([documented](https://keith.github.io/xcode-man-pages/asr.8.html))
-- A multicast server or client is streaming an image, with network load set by the configured data rate. ([documented](https://keith.github.io/xcode-man-pages/asr.8.html))
-- A backup app is making a bootable system copy. ([reported](https://bombich.com/kb/ccc6/creating-and-restoring-data-only-backups))
-
-**Normal or not?** Expect it while a restore, clone or bootable backup is running. If a multicast client seems stuck, note that by default it waits forever for data, because its timeout is 0.
-
-## What you can do
-
-- If bootable copies fail with "Resource Busy" on macOS 15.2, update to macOS 15.3 or later, which SuperDuper's developer says fixed this. **Risk:** Full macOS update; the developer warns that a finished copy may still not boot in some situations. ([reported](https://mjtsai.com/blog/2024/12/16/macos-15-2-breaks-bootable-backups/))
-- If asr reports a "codec overrun" error, check the source image with: hdiutil verify, followed by the image path. **Risk:** Does not repair the image; a corrupt one must be replaced. ([documented](https://keith.github.io/xcode-man-pages/asr.8.html))
-- Delete any volumes named ASRDataVolume or ASRNewVolume left by a failed clone in Disk Utility. **Risk:** Erases the whole volume. Check the name and disk first, and make sure no copy is running. ([reported](https://bombich.com/kb/ccc6/creating-and-restoring-data-only-backups))
-- If system cloning keeps failing, back up only the Data volume, then install macOS over that backup if you need it to boot. **Risk:** Not bootable until macOS is installed. Choosing the wrong disk in the installer changes that disk. ([reported](https://tidbits.com/2024/12/16/macos-15-2-sequoia-breaks-bootable-backups-in-superduper/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -80,13 +83,27 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.asr`.
 - **Network:** Only for network restores, from an http or https URL or an asr:// multicast stream. A multicast server uses port 7800 and advertises itself with Bonjour by default.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 11 entitlements</summary>
 
-**Protected system storage:** `com.apple.rootless.internal-installer-equivalent`, `com.apple.rootless.volume.iSCPreboot`
+**Protected system storage**
 
-**Security controls:** `com.apple.private.amfi.version-restriction`, `com.apple.private.security.bootpolicy.readonly`
+- `com.apple.rootless.internal-installer-equivalent`
+- `com.apple.rootless.volume.iSCPreboot`
 
-**Other:** `com.apple.InstallerDiagnostics.PermittedClient`, `com.apple.apfs.unlock`, `com.apple.authorization.extract-password`, `com.apple.private.IASInstallerAuthAgent`, `com.apple.private.storage.revoke-access`, `com.apple.private.vfs.snapshot`, `com.apple.unencrypted.system-volume`
+**Security controls**
+
+- `com.apple.private.amfi.version-restriction`
+- `com.apple.private.security.bootpolicy.readonly`
+
+**Other**
+
+- `com.apple.InstallerDiagnostics.PermittedClient`
+- `com.apple.apfs.unlock`
+- `com.apple.authorization.extract-password`
+- `com.apple.private.IASInstallerAuthAgent`
+- `com.apple.private.storage.revoke-access`
+- `com.apple.private.vfs.snapshot`
+- `com.apple.unencrypted.system-volume`
 
 </details>
 
@@ -104,19 +121,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [macOS 15.2 Breaks Bootable Backups](https://mjtsai.com/blog/2024/12/16/macos-15-2-breaks-bootable-backups/) (mjtsai.com, 2024-12-16): Follows the bug from first report to 15.3 fix, with backup app developers' statements.
 2. [ASR(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/asr.8.html) (keith.github.io): Apple's man page on the web, with all options, multicast settings and error notes.
 3. [Why you shouldn't try cloning your Apple silicon Mac's startup disk](https://eclecticlight.co/2024/06/03/why-you-shouldnt-try-cloning-your-apple-silicon-macs-startup-disk/) (eclecticlight.co, 2024-06-03): Explains why installing macOS is more reliable than asr cloning on Apple silicon.
 4. [Cannot replicate a bootable Big Sur using asr.](https://developer.apple.com/forums/thread/659120) (developer.apple.com, 2020-09): Collects exact asr errors and broken seal results from the Big Sur betas.
 5. [Creating legacy bootable copies of macOS (Big Sur and later)](https://bombich.com/kb/ccc6/creating-and-restoring-data-only-backups) (bombich.com): Lists known asr failures by macOS version, including kernel panics and unbootable USB devices.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
+A supported way to turn it off, result of removing it.
 
-## Discuss asr
+Do you know more, or did you see it misbehave? [Open an issue about asr](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=asr%3A%20&process=asr) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22asr%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about asr](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=asr%3A%20&process=asr) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22asr%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/asr.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

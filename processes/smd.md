@@ -18,31 +18,44 @@ researched: 2026-12-30
 
 Backs Apple's ServiceManagement framework, which apps use to register login items, launch agents, launch daemons and helper tools.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Login Items in System Settings, Apps that install a background helper, SMAppService and SMJobBless, Managed login items from device management |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about smd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22smd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=smd%3A%20&process=smd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/smd)
 
-The daemon runs as root and answers requests on the Mach service com.apple.xpc.smd. Logs posted by developers show it handling SMAppService registrations, submitting the jobs, and checking with Background Task Management whether an item is allowed to run. The older SMJobBless call, which installs a privileged helper tool, also goes through smd, according to security researchers.
+## Why it gets busy
 
-**History.** The man page is dated March 10, 2014. macOS 13 added SMAppService, replacing SMLoginItemSetEnabled and property lists installed in the LaunchAgents and LaunchDaemons folders.
+- An app registers a launch agent; the smd log shows the registration, job submission and Background Task Management lookups. ([developer.apple.com](https://developer.apple.com/forums/thread/765267), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If a helper does not start, it may not be registered: check for its item in System Settings \> General \> Login Items. **Risk:** None from viewing. ([support.apple.com](https://support.apple.com/en-sa/guide/deployment/depdca572563/web), inferred)
+- Run sfltool dumpbtm in Terminal to print the status of login and background items, including loaded service management payloads. **Risk:** Read-only, but the output lists installed background software; review before sharing. ([support.apple.com](https://support.apple.com/en-sa/guide/deployment/depdca572563/web), documented)
+- To see why a registration fails, run log stream with debug and info output, filtered to the processes smd and backgroundtaskmanagementd, then repeat the action. An Apple engineer recommends this. **Risk:** Read-only, but logs can contain app names and paths. ([developer.apple.com](https://developer.apple.com/forums/thread/707482), documented, not rechecked)
+- To clear login and background item data between tests, run sfltool resetbtm in Terminal, then restart the Mac as Apple recommends. **Risk:** It resets login and background item data, not only the data of one broken app. Earlier choices may have to be made again. ([support.apple.com](https://support.apple.com/en-sa/guide/deployment/depdca572563/web), documented)
+
+## Is smd a virus?
+
+The genuine smd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.xpc.smd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/smd`.
+
+## Can I disable smd?
+
+- Apps probably could not register or remove login items, launch agents and launch daemons through ServiceManagement. (inferred)
+
+## What does smd do?
+
+The daemon runs as root and answers requests on the Mach service com.apple.xpc.smd. Logs posted by developers show it handling SMAppService registrations, submitting the jobs, and checking with Background Task Management whether an item is allowed to run. The older SMJobBless call, which installs a privileged helper tool, also goes through smd, according to security researchers.
+
+**Starts.** On demand.
+
+**Connected with.** Login Items in System Settings, Apps that install a background helper, SMAppService and SMJobBless, Managed login items from device management.
+
+**History.** The man page is dated March 10, 2014. macOS 13 added SMAppService, replacing SMLoginItemSetEnabled and property lists installed in the LaunchAgents and LaunchDaemons folders.
 
 ## What it costs
 
@@ -56,31 +69,31 @@ Apple's file is at `/usr/libexec/smd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apps probably could not register or remove login items, launch agents and launch daemons through ServiceManagement. (inferred)
-
-## Why it gets busy
-
-- An app registers a launch agent; the smd log shows the registration, job submission and Background Task Management lookups. ([reported](https://developer.apple.com/forums/thread/765267))
-
-## What you can do
-
-- If a helper does not start, it may not be registered: check for its item in System Settings \> General \> Login Items. **Risk:** None from viewing. ([inferred](https://support.apple.com/en-sa/guide/deployment/depdca572563/web))
-- Run sfltool dumpbtm in Terminal to print the status of login and background items, including loaded service management payloads. **Risk:** Read-only, but the output lists installed background software; review before sharing. ([documented](https://support.apple.com/en-sa/guide/deployment/depdca572563/web))
-- To see why a registration fails, run log stream with debug and info output, filtered to the processes smd and backgroundtaskmanagementd, then repeat the action. An Apple engineer recommends this. **Risk:** Read-only, but logs can contain app names and paths. ([documented](https://developer.apple.com/forums/thread/707482), not rechecked)
-- To clear login and background item data between tests, run sfltool resetbtm in Terminal, then restart the Mac as Apple recommends. **Risk:** It resets login and background item data, not only the data of one broken app. Earlier choices may have to be made again. ([documented](https://support.apple.com/en-sa/guide/deployment/depdca572563/web))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 8, among them protected system storage (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.xpc.smd`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 8 entitlements</summary>
 
-**Protected system storage:** `com.apple.rootless.xpc.effective-root`
+**Protected system storage**
 
-**Other:** `com.apple.private.allow-bless`, `com.apple.private.coreservices.canmanagebackgroundtasks`, `com.apple.private.xpc.aux-bootstrap`, `com.apple.private.xpc.launchd.job-manager`, `com.apple.private.xpc.launchd.loginitem-bootstrapper`, `com.apple.private.xpc.launchd.system-job-bootstrap`, `com.apple.private.xpc.protected-services`
+- `com.apple.rootless.xpc.effective-root`
+
+**Other**
+
+- `com.apple.private.allow-bless`
+- `com.apple.private.coreservices.canmanagebackgroundtasks`
+- `com.apple.private.xpc.aux-bootstrap`
+- `com.apple.private.xpc.launchd.job-manager`
+- `com.apple.private.xpc.launchd.loginitem-bootstrapper`
+- `com.apple.private.xpc.launchd.system-job-bootstrap`
+- `com.apple.private.xpc.protected-services`
 
 </details>
 
@@ -98,21 +111,15 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [SMAppService: How to recover from broken LaunchDaemon registration in Login Items](https://developer.apple.com/forums/thread/707482) (Apple Developer Forums, 2022-06): An Apple engineer gives the full smd log command and explains why login item entries persist.
 2. [My system daemons are not getting launched in MacOS 15x post reboot](https://developer.apple.com/forums/thread/774603) (Apple Developer Forums, 2025-02): The smd log line for a launch daemon blocked after a reboot on macOS 15.
 3. [SMAppService fails to register agent with MDM](https://developer.apple.com/forums/thread/765267) (Apple Developer Forums, 2024-10): Detailed smd log of a failed registration when the app is installed through MDM; no confirmed cause.
 4. [Don't Talk All at Once! Elevating Privileges on macOS by Audit Token Spoofing](https://infocondb.org/con/objective-by-the-sea/objective-by-the-sea-version-60/dont-talk-all-at-once-elevating-privileges-on-macos-by-audit-token-spoofing) (InfoconDB, 2023-10): Conference talk abstract that ties CVE-2023-32405 to smd.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- What it connects to
-- Its files on disk
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss smd
+Do you know more, or did you see it misbehave? [Open an issue about smd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=smd%3A%20&process=smd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22smd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about smd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=smd%3A%20&process=smd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22smd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/smd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

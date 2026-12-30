@@ -18,29 +18,35 @@ researched: 2026-12-30
 
 Helper for xscertd, the daemon that signs certificate requests and distributes certificate revocation lists over SCEP.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | macOS Server, Open Directory certificate authority, SCEP certificate signing |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about xscertd-helper](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22xscertd-helper%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=xscertd-helper%3A%20&process=xscertd-helper) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/xscertd-helper)
 
-Its man page says only that xscertd uses it for various functions and that it should not be invoked directly. launchd runs it as root with the Mach service com.apple.xscertd.helper.
+## What you can do
 
-## Is this the real one?
+- On macOS Server 5.3 or earlier, if logs mention getCACerts, check in Keychain Access that the private keys of the Open Directory root and intermediate CA certificates list /usr/libexec/xscertd-helper under Access Control. **Risk:** Changes which programs can use the CA private keys. Add only the exact paths Apple lists; the archived article does not cover current macOS. ([support.apple.com](https://support.apple.com/en-mo/101266), documented)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is xscertd-helper a virus?
+
+The genuine xscertd-helper is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.xscertd-helper"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/xscertd-helper`.
+
+## Can I disable xscertd-helper?
+
+- On an Open Directory certificate authority, xscertd would probably fail at certificate tasks that depend on this helper. (inferred)
+
+## What does xscertd-helper do?
+
+Its man page says only that xscertd uses it for various functions and that it should not be invoked directly. launchd runs it as root with the Mach service com.apple.xscertd.helper.
+
+**Starts.** On demand.
+
+**Connected with.** macOS Server, Open Directory certificate authority, SCEP certificate signing.
 
 ## What it costs
 
@@ -50,13 +56,10 @@ Apple's file is at `/usr/libexec/xscertd-helper`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- On an Open Directory certificate authority, xscertd would probably fail at certificate tasks that depend on this helper. (inferred)
-
-## What you can do
-
-- On macOS Server 5.3 or earlier, if logs mention getCACerts, check in Keychain Access that the private keys of the Open Directory root and intermediate CA certificates list /usr/libexec/xscertd-helper under Access Control. **Risk:** Changes which programs can use the CA private keys. Add only the exact paths Apple lists; the archived article does not cover current macOS. ([documented](https://support.apple.com/en-mo/101266))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -73,19 +76,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Verify your certificates for macOS Server 5.3 and earlier](https://support.apple.com/en-mo/101266) (support.apple.com, 2024-06-07): Apple's full steps for checking which tools can use the Open Directory CA keys.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss xscertd-helper
+Do you know more, or did you see it misbehave? [Open an issue about xscertd-helper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=xscertd-helper%3A%20&process=xscertd-helper) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22xscertd-helper%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about xscertd-helper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=xscertd-helper%3A%20&process=xscertd-helper) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22xscertd-helper%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/xscertd-helper.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

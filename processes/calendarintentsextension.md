@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably runs Calendar's App Intents, the actions and event data it offers to Siri, Shortcuts and other system features.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Calendar, Shortcuts, Siri |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about CalendarIntentsExtension](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CalendarIntentsExtension%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CalendarIntentsExtension%3A%20&process=CalendarIntentsExtension) |
+macOS 15, 26, 27 · Macs and VMs · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/calendarintentsextension)
 
-This sandboxed extension inside Calendar.app links AppIntents, EventKit and Contacts, with entitlements for calendar data, suggested events and read-only views of the private Intelligence Platform. Apple says App Intents also serve Apple Intelligence, Spotlight and widgets, but no public Apple page describing this extension was found.
+## Is CalendarIntentsExtension a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine CalendarIntentsExtension is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.calendar.CalendarIntentsExtension"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Applications/Calendar.app/Contents/Extensions/CalendarIntentsExtension.appex/Contents/MacOS/CalendarIntentsExtension`.
+
+## Can I disable CalendarIntentsExtension?
+
+- Calendar actions in Shortcuts and Siri would probably fail or disappear. (inferred)
+
+## What does CalendarIntentsExtension do?
+
+This sandboxed extension inside Calendar.app links AppIntents, EventKit and Contacts, with entitlements for calendar data, suggested events and read-only views of the private Intelligence Platform. Apple says App Intents also serve Apple Intelligence, Spotlight and widgets, but no public Apple page describing this extension was found.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Calendar, Shortcuts, Siri.
 
 ## What it costs
 
@@ -53,20 +55,37 @@ Apple's file is at `/System/Applications/Calendar.app/Contents/Extensions/Calend
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Calendar actions in Shortcuts and Siri would probably fail or disappear. (inferred)
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Privacy:** Apple lets it use without asking you: calendars.
 - **Entitlements:** 14, among them private user data (4). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 14 entitlements</summary>
 
-**Private user data:** `com.apple.private.calendar.allow-integrations`, `com.apple.private.calendar.allow-suggestions`, `com.apple.private.tcc.allow`, `com.apple.security.personal-information.calendars`
+**Private user data**
 
-**Other:** `application-identifier`, `com.apple.appprotectiond.read.access`, `com.apple.intelligenceplatform.EntityResolution`, `com.apple.intelligenceplatform.View`, `com.apple.private.appintents-bundle-absolute-paths`, `com.apple.private.intelligenceplatform.views.read-only`, `com.apple.private.suggestions.events`, `com.apple.security.app-sandbox`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-write`
+- `com.apple.private.calendar.allow-integrations`
+- `com.apple.private.calendar.allow-suggestions`
+- `com.apple.private.tcc.allow`
+- `com.apple.security.personal-information.calendars`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.appprotectiond.read.access`
+- `com.apple.intelligenceplatform.EntityResolution`
+- `com.apple.intelligenceplatform.View`
+- `com.apple.private.appintents-bundle-absolute-paths`
+- `com.apple.private.intelligenceplatform.views.read-only`
+- `com.apple.private.suggestions.events`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
 
 </details>
 
@@ -74,20 +93,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about CalendarIntentsExtension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CalendarIntentsExtension%3A%20&process=CalendarIntentsExtension) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CalendarIntentsExtension%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss CalendarIntentsExtension
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about CalendarIntentsExtension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CalendarIntentsExtension%3A%20&process=CalendarIntentsExtension) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CalendarIntentsExtension%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/calendarintentsextension.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

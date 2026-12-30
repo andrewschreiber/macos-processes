@@ -18,31 +18,39 @@ researched: 2026-12-30
 
 Gives managed apps the configuration and secrets an administrator provisioned, such as passwords, certificates and identities.
 
-| | |
-|---|---|
-| Kind | daemon and agent |
-| Runs as | the logged-in user, root |
-| Starts | On demand |
-| Connected with | Apps managed by a work or school, Device management (MDM), Declarative app management, ManagedApp framework |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about managedappsd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22managedappsd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=managedappsd%3A%20&process=managedappsd) |
+macOS 27 · Not seen running yet · daemon and agent, runs as the logged-in user or root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/managedappsd)
 
-It runs as a root daemon and as an agent for the logged-in user. Its link to Apple's ManagedApp framework is inferred from its man page wording and its own frameworks, because the Apple web pages checked do not name managedappsd.
+## What you can do
 
-**History.** Apple opened the ManagedApp framework to Mac apps with macOS 27, after iOS 18.4, iPadOS 18.4 and visionOS 2.4. The man page is dated December 3, 2025; no source found says which macOS version first included the process.
+- Watch its log while you open the affected app: log stream --predicate 'senderImagePath contains "managedappsd"' **Risk:** Changes nothing, but review the log for managed app details before sharing it. (documented)
+- If a managed app ignores its settings, check the device's log for a configuration decoding error, and compare the management server's property list with the app developer's specification. **Risk:** Reading the log changes nothing. A corrected configuration affects every device that receives it, so test on one Mac first. ([developer.apple.com](https://developer.apple.com/documentation/managedapp/managedappconfigurationprovider.md), documented)
 
-## Is this the real one?
+## Is managedappsd a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine managedappsd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.devicemanagementclient.managedappsd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/managedappsd`.
+
+## Can I disable managedappsd?
+
+- Managed apps would probably not receive administrator-provisioned settings they ask for. (inferred)
+- Managed apps that rely on provisioned passwords, certificates or identities would probably fail to sign in or authenticate. (inferred)
+
+## What does managedappsd do?
+
+It runs as a root daemon and as an agent for the logged-in user. Its link to Apple's ManagedApp framework is inferred from its man page wording and its own frameworks, because the Apple web pages checked do not name managedappsd.
+
+**Starts.** On demand.
+
+**Connected with.** Apps managed by a work or school, Device management (MDM), Declarative app management, ManagedApp framework.
+
+**History.** Apple opened the ManagedApp framework to Mac apps with macOS 27, after iOS 18.4, iPadOS 18.4 and visionOS 2.4. The man page is dated December 3, 2025; no source found says which macOS version first included the process.
 
 ## What it costs
 
@@ -52,15 +60,10 @@ Apple's file is at `/usr/libexec/managedappsd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Managed apps would probably not receive administrator-provisioned settings they ask for. (inferred)
-- Managed apps that rely on provisioned passwords, certificates or identities would probably fail to sign in or authenticate. (inferred)
-
-## What you can do
-
-- Watch its log while you open the affected app: log stream --predicate 'senderImagePath contains "managedappsd"' **Risk:** Changes nothing, but review the log for managed app details before sharing it. (documented)
-- If a managed app ignores its settings, check the device's log for a configuration decoding error, and compare the management server's property list with the app developer's specification. **Risk:** Reading the log changes nothing. A corrected configuration affects every device that receives it, so test on one Mac first. ([documented](https://developer.apple.com/documentation/managedapp/managedappconfigurationprovider.md))
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -68,13 +71,27 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.devicemanagementclient.managedappsd.agent`, `com.apple.devicemanagementclient.managedappsd`.
 - **Network:** It is entitled to make outgoing connections, but no source found says to which servers.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 11 entitlements</summary>
 
-**Credentials and keys:** `com.apple.private.system-keychain`, `keychain-access-groups`
+**Credentials and keys**
 
-**Network and iCloud:** `com.apple.private.device-configuration.effective-configuration-ids.read`, `com.apple.security.network.client`
+- `com.apple.private.system-keychain`
+- `keychain-access-groups`
 
-**Other:** `application-identifier`, `com.apple.private.device-configuration.provider.allowed-provider-ids`, `com.apple.private.managedclient.configurationprofiles`, `com.apple.private.managedclient.configurationprofiles.installsource`, `com.apple.private.managedclient.managedapps.install`, `com.apple.private.remotemanagement.subscriber`, `com.apple.private.security.protected-system-container`
+**Network and iCloud**
+
+- `com.apple.private.device-configuration.effective-configuration-ids.read`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.private.device-configuration.provider.allowed-provider-ids`
+- `com.apple.private.managedclient.configurationprofiles`
+- `com.apple.private.managedclient.configurationprofiles.installsource`
+- `com.apple.private.managedclient.managedapps.install`
+- `com.apple.private.remotemanagement.subscriber`
+- `com.apple.private.security.protected-system-container`
 
 </details>
 
@@ -92,18 +109,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about managedappsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=managedappsd%3A%20&process=managedappsd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22managedappsd%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Its files on disk
-
-## Discuss managedappsd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about managedappsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=managedappsd%3A%20&process=managedappsd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22managedappsd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/managedappsd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

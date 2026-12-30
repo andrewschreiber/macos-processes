@@ -18,30 +18,39 @@ researched: 2026-12-30
 
 Caches device memory mappings on disk, which can help find the cause of a system crash.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | At startup |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen in a VM, not yet on a Mac (VM: macOS 27) |
-| Discuss | [GitHub issues about ionodecache](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ionodecache%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ionodecache%3A%20&process=ionodecache) |
+macOS 13 to 27 · Seen in a VM, not yet on a Mac · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/ionodecache)
 
-Apple's manual page calls it the IOKit node caching daemon, after the macOS framework for devices and drivers. launchd starts it as root when the job loads, and the manual page says it is not meant to be invoked directly.
+## Why is ionodecache using so much CPU?
 
-**History.** Users reported it on macOS 10.12 Sierra in 2016. The Mojave manual page has the same description and date, May 10, 2017, as the current one.
+- On Sierra in 2016, users tied CPU use above 100% to Eltima USB sharing software (FlexiHub and USB Network Gate). One user pointed to its kernel extensions interacting with the I/O Kit device registry. ([discussions.apple.com](https://web.archive.org/web/20261119180512/https://discussions.apple.com/thread/7676338), reported, not rechecked)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If FlexiHub or USB Network Gate is installed, update it, or uninstall it from inside the app. Sierra users reported that the load ended after removal. Moving the app to the Trash left its daemon and kernel extensions behind. **Risk:** USB devices shared through it become unavailable. The 2016 reports may not apply to current macOS. ([discussions.apple.com](https://web.archive.org/web/20261119180512/https://discussions.apple.com/thread/7676338), reported, not rechecked)
+
+## Is ionodecache a virus?
+
+The genuine ionodecache is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.ionodecache"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/ionodecache`.
+
+## Can I disable ionodecache?
+
+- The cache would probably go stale or be missing, which could make some system crashes harder to diagnose. (inferred)
+
+## What does ionodecache do?
+
+Apple's manual page calls it the IOKit node caching daemon, after the macOS framework for devices and drivers. launchd starts it as root when the job loads, and the manual page says it is not meant to be invoked directly.
+
+**Starts.** At startup.
+
+**History.** Users reported it on macOS 10.12 Sierra in 2016. The Mojave manual page has the same description and date, May 10, 2017, as the current one.
 
 ## What it costs
 
@@ -51,17 +60,10 @@ Apple's file is at `/System/Library/CoreServices/ionodecache`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- The cache would probably go stale or be missing, which could make some system crashes harder to diagnose. (inferred)
-
-## Why it gets busy
-
-- On Sierra in 2016, users tied CPU use above 100% to Eltima USB sharing software (FlexiHub and USB Network Gate). One user pointed to its kernel extensions interacting with the I/O Kit device registry. ([reported](https://web.archive.org/web/20261119180512/https://discussions.apple.com/thread/7676338), not rechecked)
-
-## What you can do
-
-- If FlexiHub or USB Network Gate is installed, update it, or uninstall it from inside the app. Sierra users reported that the load ended after removal. Moving the app to the Trash left its daemon and kernel extensions behind. **Risk:** USB devices shared through it become unavailable. The 2016 reports may not apply to current macOS. ([reported](https://web.archive.org/web/20261119180512/https://discussions.apple.com/thread/7676338), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen in a VM, not yet on a Mac (VM: macOS 27)
 
 ## What it can reach
 
@@ -81,18 +83,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [ionodecache: CPU \>100% on Sierra](https://web.archive.org/web/20261119180512/https://discussions.apple.com/thread/7676338) (Apple Community, 2016, archived copy): Users trace the high CPU use to USB sharing software and compare fixes.
 2. [How-to: fix ionodecache hogging CPU and memory on macOS Sierra.](https://www.isay.ro/how-to-fix-ionodecache-hogging-cpu-and-memory-on-macos-sierra/) (isay.ro, 2016-09-26): One user's manual removal of USB Network Gate. It deletes system-level files, so read it with care.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- What it connects to
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss ionodecache
+Do you know more, or did you see it misbehave? [Open an issue about ionodecache](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ionodecache%3A%20&process=ionodecache) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ionodecache%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about ionodecache](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ionodecache%3A%20&process=ionodecache) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ionodecache%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/ionodecache.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,46 @@ researched: 2026-12-30
 
 Manages CoreStorage volumes, the older macOS volume layer used for encrypted Mac OS Extended (HFS+) disks and older Fusion Drives.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Encrypted Mac OS Extended (HFS+) disks, Older encrypted Time Machine backup disks, FileVault on HFS+ volumes, Fusion Drive on older macOS versions, Disk Utility and diskutil coreStorage |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about corestoraged](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22corestoraged%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=corestoraged%3A%20&process=corestoraged) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/corestoraged)
 
-This root daemon's layer sits between the disk partition and the file system and can join several partitions into one logical volume. APFS has encryption built in and does not need CoreStorage.
+## Why it gets busy
 
-**History.** CoreStorage arrived in Mac OS X Lion. The daemon's man page is dated April 8, 2010. Apple says macOS 28 and later will support Mac OS Extended only on unencrypted volumes. Reports conflict on macOS 27: one user could not mount encrypted volumes normally, while another read encrypted HFS+ disks on 27.2.1.
+- A CoreStorage volume needs management. (documented)
+- Possibly encryption of an HFS+ volume: in 2015 an admin assumed this, but saw no matching disk reads and writes in Activity Monitor. ([lists.apple.com](https://lists.apple.com/archives/fed-talk/2015/Apr/msg00027.html), reported, not rechecked)
 
-## Is this the real one?
+**Normal or not?** The man page says launchd starts it when a CoreStorage volume needs management. To check for such volumes, run diskutil cs list in Terminal.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- Convert an encrypted Mac OS Extended volume to APFS: select it in Disk Utility and choose Edit \> Convert to APFS. **Risk:** Back up first. Apple says not for encrypted Time Machine backup disks. ([support.apple.com](https://support.apple.com/en-us/125615), documented)
+- Decrypt the volume: unlock it in Finder, Control-click it and choose Decrypt. Check progress with diskutil cs list. **Risk:** Removes encryption. Can take a long time on large volumes. Apple says not for encrypted Time Machine backup disks. ([support.apple.com](https://support.apple.com/en-us/125615), documented)
+- Back up, then erase the volume in Disk Utility as APFS or APFS (Encrypted). **Risk:** Permanently deletes all data on the volume. ([support.apple.com](https://support.apple.com/en-us/125615), documented)
+
+## Is corestoraged a virus?
+
+The genuine corestoraged is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.corestoraged"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/corestoraged`.
+
+## Can I disable corestoraged?
+
+- Managing CoreStorage volumes, such as encrypted HFS+ disks, would probably fail or stall; no source describes the exact effect. (inferred)
+
+## What does corestoraged do?
+
+This root daemon's layer sits between the disk partition and the file system and can join several partitions into one logical volume. APFS has encryption built in and does not need CoreStorage.
+
+**Starts.** On demand.
+
+**Connected with.** Encrypted Mac OS Extended (HFS+) disks, Older encrypted Time Machine backup disks, FileVault on HFS+ volumes, Fusion Drive on older macOS versions, Disk Utility and diskutil coreStorage.
+
+**History.** CoreStorage arrived in Mac OS X Lion. The daemon's man page is dated April 8, 2010. Apple says macOS 28 and later will support Mac OS Extended only on unencrypted volumes. Reports conflict on macOS 27: one user could not mount encrypted volumes normally, while another read encrypted HFS+ disks on 27.2.1.
 
 ## What it costs
 
@@ -52,22 +67,10 @@ Apple's file is at `/usr/libexec/corestoraged`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Managing CoreStorage volumes, such as encrypted HFS+ disks, would probably fail or stall; no source describes the exact effect. (inferred)
-
-## Why it gets busy
-
-- A CoreStorage volume needs management. (documented)
-- Possibly encryption of an HFS+ volume: in 2015 an admin assumed this, but saw no matching disk reads and writes in Activity Monitor. ([reported](https://lists.apple.com/archives/fed-talk/2015/Apr/msg00027.html), not rechecked)
-
-**Normal or not?** The man page says launchd starts it when a CoreStorage volume needs management. To check for such volumes, run diskutil cs list in Terminal.
-
-## What you can do
-
-- Convert an encrypted Mac OS Extended volume to APFS: select it in Disk Utility and choose Edit \> Convert to APFS. **Risk:** Back up first. Apple says not for encrypted Time Machine backup disks. ([documented](https://support.apple.com/en-us/125615))
-- Decrypt the volume: unlock it in Finder, Control-click it and choose Decrypt. Check progress with diskutil cs list. **Risk:** Removes encryption. Can take a long time on large volumes. Apple says not for encrypted Time Machine backup disks. ([documented](https://support.apple.com/en-us/125615))
-- Back up, then erase the volume in Disk Utility as APFS or APFS (Encrypted). **Risk:** Permanently deletes all data on the volume. ([documented](https://support.apple.com/en-us/125615))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -87,19 +90,15 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [macOS 27 Golden Gate does not actually support CoreStorage or HFS+ volumes](https://wadetregaskis.com/macos-27-golden-gate-does-not-actually-support-corestorage-or-hfs-volumes/) (wadetregaskis.com, 2026-10-31): Shows exact errors for mounting, converting and erasing CoreStorage volumes on macOS 27, without naming the daemon.
 2. [About support for encrypted Mac OS Extended disks in macOS 28 or later](https://support.apple.com/en-us/125615) (Apple Support): Apple's steps to find, convert, decrypt or reformat affected disks.
 3. [Golden Gate Does Not Actually Support CoreStorage](https://mjtsai.com/blog/2026/11/02/golden-gate-does-not-actually-support-corestorage/) (Michael Tsai, 2026-11-02): Collects conflicting reports, including encrypted HFS+ disks readable on macOS 27.2.1.
 4. [What is happening to encrypted HFS+?](https://eclecticlight.co/2026/07/28/what-is-happening-to-encrypted-hfs/) (The Eclectic Light Company, 2026-07-28): Explains why CoreStorage existed and what ending encrypted HFS+ support affects.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss corestoraged
+Do you know more, or did you see it misbehave? [Open an issue about corestoraged](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=corestoraged%3A%20&process=corestoraged) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22corestoraged%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about corestoraged](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=corestoraged%3A%20&process=corestoraged) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22corestoraged%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/corestoraged.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

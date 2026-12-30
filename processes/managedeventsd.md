@@ -18,31 +18,47 @@ researched: 2026-12-30
 
 Allows or blocks disk mounts and program launches according to an organization's device management policies.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Restarted under conditions |
-| Connected with | Device management (MDM), Allowed and denied apps and binaries (macOS 27), External and network storage restrictions |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about managedeventsd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22managedeventsd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=managedeventsd%3A%20&process=managedeventsd) |
+macOS 15, 26, 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/managedeventsd)
 
-This root daemon is kept alive by launchd and uses Apple's Endpoint Security API. In one admin's macOS 27 tests, a separate process, LaunchPolicyAlertAgent, showed the user the alert.
+## Why it gets busy
 
-**History.** Its man page is dated January 11, 2024. A security researcher reported that it appeared substantially rewritten in a macOS 27.0 beta, with launch restriction enforcement.
+- A new or changed launch policy makes it clear its cache and check all running processes. ([intuneirl.com](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/), reported)
+- Many programs start quickly under a launch policy, such as during software builds, and each probably needs a decision. (inferred)
 
-## Is this the real one?
+**Normal or not?** With a launch policy, log lines such as \\"Policy changed\\", \\"Beginning process sweep\\" and \\"DENIED exec\\" are expected. One admin found that \\"Policy changed\\" alone does not prove that new rules arrived.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If an app will not open or quits by itself, search the log for subsystem com.apple.devicemanagementclient.managedeventsd, category LaunchPolicy. "DENIED exec" lines give the blocked program's full path. **Risk:** None, only reads the log. ([intuneirl.com](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/), reported)
+- Admins: correct the program's rule in the app settings configuration, then sync the Mac. **Risk:** Rules apply at once, with no report-only mode. An incomplete allow list quits working apps, and one malformed rule can make the Mac reject the whole profile. ([intuneirl.com](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/), reported)
+- Admins: to roll back, unassign the configuration in the management service and sync the Mac. **Risk:** Ends that configuration's app restrictions. ([intuneirl.com](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/), reported)
+
+## Is managedeventsd a virus?
+
+The genuine managedeventsd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.devicemanagementclient.managedeventsd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/managedeventsd`.
+
+## Can I disable managedeventsd?
+
+- Rules on which programs may run would probably not be enforced. (inferred)
+- Managed disk mount limits would probably not be enforced. (inferred)
+
+## What does managedeventsd do?
+
+This root daemon is kept alive by launchd and uses Apple's Endpoint Security API. In one admin's macOS 27 tests, a separate process, LaunchPolicyAlertAgent, showed the user the alert.
+
+**Starts.** Restarted under conditions.
+
+**Connected with.** Device management (MDM), Allowed and denied apps and binaries (macOS 27), External and network storage restrictions.
+
+**History.** Its man page is dated January 11, 2024. A security researcher reported that it appeared substantially rewritten in a macOS 27.0 beta, with launch restriction enforcement.
 
 ## What it costs
 
@@ -52,23 +68,10 @@ Apple's file is at `/usr/libexec/managedeventsd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Rules on which programs may run would probably not be enforced. (inferred)
-- Managed disk mount limits would probably not be enforced. (inferred)
-
-## Why it gets busy
-
-- A new or changed launch policy makes it clear its cache and check all running processes. ([reported](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/))
-- Many programs start quickly under a launch policy, such as during software builds, and each probably needs a decision. (inferred)
-
-**Normal or not?** With a launch policy, log lines such as \\"Policy changed\\", \\"Beginning process sweep\\" and \\"DENIED exec\\" are expected. One admin found that \\"Policy changed\\" alone does not prove that new rules arrived.
-
-## What you can do
-
-- If an app will not open or quits by itself, search the log for subsystem com.apple.devicemanagementclient.managedeventsd, category LaunchPolicy. "DENIED exec" lines give the blocked program's full path. **Risk:** None, only reads the log. ([reported](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/))
-- Admins: correct the program's rule in the app settings configuration, then sync the Mac. **Risk:** Rules apply at once, with no report-only mode. An incomplete allow list quits working apps, and one malformed rule can make the Mac reject the whole profile. ([reported](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/))
-- Admins: to roll back, unassign the configuration in the management service and sync the Mac. **Risk:** Ends that configuration's app restrictions. ([reported](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/))
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -76,15 +79,26 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 7, among them private user data (1), protected system storage (1), security controls (3). They show what it may do, not what it does.
 - **Mach services:** `com.apple.devicemanagementclient.managedeventsd`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 7 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.ManagedConfigurationFiles`
+- `com.apple.private.tcc.allow`
 
-**Security controls:** `com.apple.developer.endpoint-security.client`, `com.apple.private.endpoint-security.client`, `com.apple.private.endpoint-security.xpc.control`
+**Protected system storage**
 
-**Other:** `com.apple.private.devicemanagementclient.alert-agent-client`, `com.apple.private.signal`
+- `com.apple.private.security.storage.ManagedConfigurationFiles`
+
+**Security controls**
+
+- `com.apple.developer.endpoint-security.client`
+- `com.apple.private.endpoint-security.client`
+- `com.apple.private.endpoint-security.xpc.control`
+
+**Other**
+
+- `com.apple.private.devicemanagementclient.alert-agent-client`
+- `com.apple.private.signal`
 
 </details>
 
@@ -109,18 +123,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [WDAC for macOS? App Control on macOS 27 with Intune](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/) (Intune - In Real Life, 2026-10-01): Allow and deny rule tests on a test Mac, with this daemon's log lines and mistakes to avoid.
 2. [Allowing and denying apps and binaries](https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries) (Apple Developer Documentation, 2026): How to write matching rules, with example configurations and codesign commands.
 3. [Allow and deny apps and binaries on Apple devices](https://support.apple.com/en-mt/guide/deployment/dep001044b08/web) (Apple Support): Apple's account of the decision process, built-in core policy and always-allowed paths.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss managedeventsd
+Do you know more, or did you see it misbehave? [Open an issue about managedeventsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=managedeventsd%3A%20&process=managedeventsd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22managedeventsd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about managedeventsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=managedeventsd%3A%20&process=managedeventsd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22managedeventsd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/managedeventsd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

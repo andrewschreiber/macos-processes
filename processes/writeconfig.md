@@ -18,31 +18,38 @@ researched: 2026-12-30
 
 Makes protected system changes as root for Apple tools such as System Settings and sysadminctl.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | root |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | System Settings, Directory Utility, sysadminctl, systemsetup |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about writeconfig](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22writeconfig%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=writeconfig%3A%20&process=writeconfig) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/writeconfig)
 
-This XPC service in Apple's private SystemAdministration framework starts when an Apple program connects to it. Its entitlements cover areas such as privacy permissions, Gatekeeper settings, shared folders and time, but Apple does not document what it does with each one.
+## Why is writeconfig using so much CPU?
 
-**History.** Emil Kvarnhammar brought it to public attention in 2015 with the rootpipe flaw. OS X 10.10.3 began to require a private Apple entitlement from clients, and 10.10.4 also limited the disk locations they may run from.
+- Deleting a user account with sysadminctl: a researcher on macOS 15.5 saw it carry out many of the file deletions. ([rdowd.com](https://rdowd.com/abusing-system-administration-for-fun-and-profit-part-1-of-3/), reported)
+- Unknown: one MacRumors user saw about 100% CPU for some 12 hours, with no confirmed cause. ([forums.macrumors.com](https://forums.macrumors.com/threads/what-are-the-implications-and-consequences-of-executing-kill-9-writeconfig-from-the-console.1889956), reported, not rechecked)
 
-## Is this the real one?
+## Is writeconfig a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine writeconfig is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.systemadministration.writeconfig"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/SystemAdministration.framework/XPCServices/writeconfig.xpc/Contents/MacOS/writeconfig`.
+
+## Can I disable writeconfig?
+
+- Administrative changes that Apple tools hand to it, such as parts of deleting a user account with sysadminctl, would probably fail or stay incomplete. ([rdowd.com](https://rdowd.com/abusing-system-administration-for-fun-and-profit-part-1-of-3/), inferred)
+
+## What does writeconfig do?
+
+This XPC service in Apple's private SystemAdministration framework starts when an Apple program connects to it. Its entitlements cover areas such as privacy permissions, Gatekeeper settings, shared folders and time, but Apple does not document what it does with each one.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** System Settings, Directory Utility, sysadminctl, systemsetup.
+
+**History.** Emil Kvarnhammar brought it to public attention in 2015 with the rootpipe flaw. OS X 10.10.3 began to require a private Apple entitlement from clients, and 10.10.4 also limited the disk locations they may run from.
 
 ## What it costs
 
@@ -56,28 +63,43 @@ Apple's file is at `/System/Library/PrivateFrameworks/SystemAdministration.frame
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Administrative changes that Apple tools hand to it, such as parts of deleting a user account with sysadminctl, would probably fail or stay incomplete. ([inferred](https://rdowd.com/abusing-system-administration-for-fun-and-profit-part-1-of-3/))
-
-## Why it gets busy
-
-- Deleting a user account with sysadminctl: a researcher on macOS 15.5 saw it carry out many of the file deletions. ([reported](https://rdowd.com/abusing-system-administration-for-fun-and-profit-part-1-of-3/))
-- Unknown: one MacRumors user saw about 100% CPU for some 12 hours, with no confirmed cause. ([reported](https://forums.macrumors.com/threads/what-are-the-implications-and-consequences-of-executing-kill-9-writeconfig-from-the-console.1889956), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 15, among them private user data (2), protected system storage (4), security controls (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 15 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.manager.access.modify`, `com.apple.private.tcc.manager.check-by-audit-token`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.Messages`, `com.apple.private.security.storage.scripting`, `com.apple.rootless.storage.Accessibility`, `com.apple.rootless.volume.Preboot`
+- `com.apple.private.tcc.manager.access.modify`
+- `com.apple.private.tcc.manager.check-by-audit-token`
 
-**Security controls:** `com.apple.private.syspolicy.gatekeeper.settings-management`
+**Protected system storage**
 
-**Other:** `com.apple.private.AuthorizationServices`, `com.apple.private.assessment.recording`, `com.apple.private.canmodifysharepointswithoutauthright`, `com.apple.private.coreservices.canaccessanysharedfilelist`, `com.apple.private.netfs.server.control`, `com.apple.private.security.storage-exempt.heritable`, `com.apple.timed`, `com.apple.tzlink.allow`
+- `com.apple.private.security.storage.Messages`
+- `com.apple.private.security.storage.scripting`
+- `com.apple.rootless.storage.Accessibility`
+- `com.apple.rootless.volume.Preboot`
+
+**Security controls**
+
+- `com.apple.private.syspolicy.gatekeeper.settings-management`
+
+**Other**
+
+- `com.apple.private.AuthorizationServices`
+- `com.apple.private.assessment.recording`
+- `com.apple.private.canmodifysharepointswithoutauthright`
+- `com.apple.private.coreservices.canaccessanysharedfilelist`
+- `com.apple.private.netfs.server.control`
+- `com.apple.private.security.storage-exempt.heritable`
+- `com.apple.timed`
+- `com.apple.tzlink.allow`
 
 </details>
 
@@ -89,21 +111,14 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Abusing the Admin Framework for fun and profit](https://rdowd.com/abusing-system-administration-for-fun-and-profit-part-1-of-3/) (rdowd.com, 2026-03-27): Recent look at sysadminctl's use of writeconfig, its entitlements, and file events during account deletion.
 2. [Stick that in your (root) Pipe and Smoke it!](https://speakerdeck.com/patrickwardle/stick-that-in-your-root-pipe-and-smoke-it) (Speaker Deck, 2015-08-09): Patrick Wardle's slides on rootpipe and how Apple tightened client checks across two updates.
 3. [How to fix rootpipe in Mavericks and call Apple's bullshit bluff about rootpipe fixes](https://reverse.put.as/2015/04/13/how-to-fix-rootpipe-in-mavericks-and-call-apples-bullshit-bluff-about-rootpipe-fixes/) (reverse.put.as, 2015-04-13): Explains the helper's design, clients, and OS X 10.10.3 entitlement check.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss writeconfig
+Do you know more, or did you see it misbehave? [Open an issue about writeconfig](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=writeconfig%3A%20&process=writeconfig) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22writeconfig%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about writeconfig](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=writeconfig%3A%20&process=writeconfig) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22writeconfig%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/writeconfig.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

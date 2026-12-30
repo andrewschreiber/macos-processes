@@ -18,29 +18,45 @@ researched: 2026-12-30
 
 Manages the Mac's contacts database, serves it to apps through Apple's Contacts API and does background maintenance.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Contacts app, Third-party apps that ask for access to your contacts, Internet Accounts with Contacts turned on (iCloud, Google, Exchange, CardDAV) |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about contactsd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22contactsd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=contactsd%3A%20&process=contactsd) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/contactsd)
 
-A launchd agent inside Contacts.framework, it runs as the logged-in user, offers services for contact storage, contact providers and account caching, and has entitlements that include access to all accounts, Spotlight internals and privacy (TCC) checks. Apple's man page says it is not meant to be started by hand.
+## Why is contactsd using so much CPU?
 
-## Is this the real one?
+- An Office 365 (Exchange) account with Contacts sync. A developer reported a lasting CPU loop in contactsd and AddressBookManager on macOS 26.1. ([developer.apple.com](https://developer.apple.com/forums/thread/809986), reported)
+- A very large address book: one user with 9,779 entries reported high CPU use and a hanging Contacts app. ([gist.github.com](https://gist.github.com/mcculley/62704c36351fd5d8f67c5299a245279e), reported)
+- Contact lists that sync with an account: users reported very high CPU and memory use after upgrading to macOS Ventura. ([discussions.apple.com](https://web.archive.org/web/20261116091246/https://discussions.apple.com/thread/254322136), reported, not rechecked)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- In Contacts, choose Contacts \> Accounts, turn off Contacts for one account and watch contactsd in Activity Monitor. Repeat with each account to find the cause. **Risk:** That account's contacts are unavailable on this Mac while off. Check first that they exist on the server. ([discussions.apple.com](https://web.archive.org/web/20261116091246/https://discussions.apple.com/thread/254322136), reported, not rechecked)
+- If an Exchange account is the cause, turn off only its Contacts in Internet Accounts and leave its other services on. **Risk:** Exchange contacts no longer appear in Contacts or in apps that read contacts through macOS. (inferred)
+
+## Is contactsd a virus?
+
+The genuine contactsd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.contactsd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/Contacts.framework/Support/contactsd`.
+
+## Can I disable contactsd?
+
+- Apps that use the Contacts API would probably fail to read or save contacts. (inferred)
+- Database maintenance would probably stop. (inferred)
+
+**Supported way to turn it off.** System Settings \> Internet Accounts \> select an account \> Contacts. This stops contacts for that account only, not contactsd.
+
+## What does contactsd do?
+
+A launchd agent inside Contacts.framework, it runs as the logged-in user, offers services for contact storage, contact providers and account caching, and has entitlements that include access to all accounts, Spotlight internals and privacy (TCC) checks. Apple's man page says it is not meant to be started by hand.
+
+**Starts.** On demand.
+
+**Connected with.** Contacts app, Third-party apps that ask for access to your contacts, Internet Accounts with Contacts turned on (iCloud, Google, Exchange, CardDAV).
 
 ## What it costs
 
@@ -53,23 +69,10 @@ Apple's file is at `/System/Library/Frameworks/Contacts.framework/Support/contac
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apps that use the Contacts API would probably fail to read or save contacts. (inferred)
-- Database maintenance would probably stop. (inferred)
-
-**Supported way to turn it off.** System Settings \> Internet Accounts \> select an account \> Contacts. This stops contacts for that account only, not contactsd.
-
-## Why it gets busy
-
-- An Office 365 (Exchange) account with Contacts sync. A developer reported a lasting CPU loop in contactsd and AddressBookManager on macOS 26.1. ([reported](https://developer.apple.com/forums/thread/809986))
-- A very large address book: one user with 9,779 entries reported high CPU use and a hanging Contacts app. ([reported](https://gist.github.com/mcculley/62704c36351fd5d8f67c5299a245279e))
-- Contact lists that sync with an account: users reported very high CPU and memory use after upgrading to macOS Ventura. ([reported](https://web.archive.org/web/20261116091246/https://discussions.apple.com/thread/254322136), not rechecked)
-
-## What you can do
-
-- In Contacts, choose Contacts \> Accounts, turn off Contacts for one account and watch contactsd in Activity Monitor. Repeat with each account to find the cause. **Risk:** That account's contacts are unavailable on this Mac while off. Check first that they exist on the server. ([reported](https://web.archive.org/web/20261116091246/https://discussions.apple.com/thread/254322136), not rechecked)
-- If an Exchange account is the cause, turn off only its Contacts in Internet Accounts and leave its other services on. **Risk:** Exchange contacts no longer appear in Contacts or in apps that read contacts through macOS. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -77,15 +80,44 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 25, among them private user data (7), protected system storage (1), credentials and keys (1). They show what it may do, not what it does.
 - **Mach services:** 6, for example `com.apple.AddressBook.ContactsAccountsService`, `com.apple.askto.client.com.apple.contacts.commlimits`, `com.apple.contacts.account-caching`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 25 entitlements</summary>
 
-**Private user data:** `com.apple.private.contacts`, `com.apple.private.contacts.disable-remote-database-access`, `com.apple.private.contacts.provider-host`, `com.apple.private.tcc.allow`, `com.apple.private.tcc.manager.check-by-audit-token`, `com.apple.private.tcc.manager.get-identity-for-credential`, `com.apple.security.personal-information.addressbook`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.MessagesMetaData`
+- `com.apple.private.contacts`
+- `com.apple.private.contacts.disable-remote-database-access`
+- `com.apple.private.contacts.provider-host`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.manager.check-by-audit-token`
+- `com.apple.private.tcc.manager.get-identity-for-credential`
+- `com.apple.security.personal-information.addressbook`
 
-**Credentials and keys:** `keychain-access-groups`
+**Protected system storage**
 
-**Other:** `com.apple.appleaccount.identity.write`, `com.apple.asktod`, `com.apple.developer.ubiquity-kvstore-identifier`, `com.apple.duet.activityscheduler.allow`, `com.apple.private.accounts.allaccounts`, `com.apple.private.corespotlight.internal`, `com.apple.private.corespotlight.search.internal`, `com.apple.private.extensionkit.extension-management`, `com.apple.private.imcore.imagent`, `com.apple.private.security.restricted-application-groups`, `com.apple.runningboard.terminateprocess`, `com.apple.security.application-groups`, `com.apple.security.exception.sysctl.read-only`, `com.apple.security.hardened-process`, `com.apple.security.hardened-process.checked-allocations`, `com.apple.security.temporary-exception.files.home-relative-path.read-only`
+- `com.apple.private.security.storage.MessagesMetaData`
+
+**Credentials and keys**
+
+- `keychain-access-groups`
+
+**Other**
+
+- `com.apple.appleaccount.identity.write`
+- `com.apple.asktod`
+- `com.apple.developer.ubiquity-kvstore-identifier`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.corespotlight.internal`
+- `com.apple.private.corespotlight.search.internal`
+- `com.apple.private.extensionkit.extension-management`
+- `com.apple.private.imcore.imagent`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.runningboard.terminateprocess`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.sysctl.read-only`
+- `com.apple.security.hardened-process`
+- `com.apple.security.hardened-process.checked-allocations`
+- `com.apple.security.temporary-exception.files.home-relative-path.read-only`
 
 </details>
 
@@ -107,18 +139,14 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Contacts Framework CPU Loop (M1 Max / Exchange)](https://developer.apple.com/forums/thread/809986) (Apple Developer Forums): A developer's report of the Office 365 CPU loop on macOS 26.1.
 2. [contactsd causing high CPU and memory usage](https://web.archive.org/web/20261116091246/https://discussions.apple.com/thread/254322136) (Apple Community, archived copy): A long thread on the load after the Ventura upgrade, with users' account sync tests.
 3. [Script that pauses contactsd while Contacts is in front](https://gist.github.com/mcculley/62704c36351fd5d8f67c5299a245279e) (GitHub Gist, 2022-11-18): Describes the effect of a very large address book. The script freezes the process, so treat it as background reading.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- What it connects to
+How to tell normal work from a problem, result of removing it, what it connects to.
 
-## Discuss contactsd
+Do you know more, or did you see it misbehave? [Open an issue about contactsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=contactsd%3A%20&process=contactsd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22contactsd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about contactsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=contactsd%3A%20&process=contactsd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22contactsd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/contactsd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

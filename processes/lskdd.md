@@ -18,31 +18,43 @@ researched: 2026-12-30
 
 Handles FairPlay Streaming keys for playing copy-protected streams, according to developers who examined it; Apple does not describe it publicly.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_fpsd |
-| Starts | On demand |
-| Connected with | Copy-protected video streaming in Safari, Apple Music streaming over HLS, HLS video playback |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about lskdd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22lskdd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=lskdd%3A%20&process=lskdd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as \_fpsd
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/lskdd)
 
-It is a system daemon in Apple's private CoreLSKD framework and runs as the hidden user \_fpsd. Its entitlements cover FairPlay, the keystore and device activation. A WebKit bug report from 2020 groups it with media-related services that web content could reach. Developers porting macOS to other hardware report that Apple's HLS streaming player also asks for it, even for some streams without copy protection.
+## Why it gets busy
 
-**History.** It existed by November 2020, when a WebKit change adjusted the Mac web content process's access to com.apple.lskdd.
+- On non-Apple hardware it can exit with code 92 right after each start; launchd restarts it about every 10 seconds, and one user saw a short stutter each time. ([github.com](https://github.com/Cam396/ProjectMalum/issues/45), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- To check for a restart loop, run: sudo launchctl print system/com.apple.lskdd. Check the number of runs and last exit code; one affected machine showed 209 and 92. **Risk:** None; it only reads the job's state. ([github.com](https://github.com/Cam396/ProjectMalum/issues/45), reported)
+- On non-Apple hardware with the exit code 92 loop, one user stopped the stutter by turning off the com.apple.lskdd job with launchctl. To undo it, run: sudo launchctl enable system/com.apple.lskdd, then reboot. **Risk:** Probably breaks copy-protected streaming. On the Raspberry Pi 5 in this report, that was not expected to work either way, and nobody had tested it. Not reported on a Mac. ([github.com](https://github.com/Cam396/ProjectMalum/issues/45), reported)
+
+## Is lskdd a virus?
+
+The genuine lskdd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.lskdd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CoreLSKD.framework/Versions/A/lskdd`.
+
+## Can I disable lskdd?
+
+- Probably copy-protected streaming that needs FairPlay keys. Nobody in the report had tested it. ([github.com](https://github.com/Cam396/ProjectMalum/issues/45), reported)
+- Apple Music streaming can stall at 0:00 when lskdd cannot get a key request made, as seen on non-Apple hardware with the device activation service turned off. ([github.com](https://github.com/yzddmr6/onepluspad-2pro-macos/pull/1053), reported)
+
+## What does lskdd do?
+
+It is a system daemon in Apple's private CoreLSKD framework and runs as the hidden user \_fpsd. Its entitlements cover FairPlay, the keystore and device activation. A WebKit bug report from 2020 groups it with media-related services that web content could reach. Developers porting macOS to other hardware report that Apple's HLS streaming player also asks for it, even for some streams without copy protection.
+
+**Starts.** On demand.
+
+**Connected with.** Copy-protected video streaming in Safari, Apple Music streaming over HLS, HLS video playback.
+
+**History.** It existed by November 2020, when a WebKit change adjusted the Mac web content process's access to com.apple.lskdd.
 
 ## What it costs
 
@@ -55,34 +67,50 @@ Apple's file is at `/System/Library/PrivateFrameworks/CoreLSKD.framework/Version
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably copy-protected streaming that needs FairPlay keys. Nobody in the report had tested it. ([reported](https://github.com/Cam396/ProjectMalum/issues/45))
-- Apple Music streaming can stall at 0:00 when lskdd cannot get a key request made, as seen on non-Apple hardware with the device activation service turned off. ([reported](https://github.com/yzddmr6/onepluspad-2pro-macos/pull/1053))
-
-## Why it gets busy
-
-- On non-Apple hardware it can exit with code 92 right after each start; launchd restarts it about every 10 seconds, and one user saw a short stutter each time. ([reported](https://github.com/Cam396/ProjectMalum/issues/45))
-
-## What you can do
-
-- To check for a restart loop, run: sudo launchctl print system/com.apple.lskdd. Check the number of runs and last exit code; one affected machine showed 209 and 92. **Risk:** None; it only reads the job's state. ([reported](https://github.com/Cam396/ProjectMalum/issues/45))
-- On non-Apple hardware with the exit code 92 loop, one user stopped the stutter by turning off the com.apple.lskdd job with launchctl. To undo it, run: sudo launchctl enable system/com.apple.lskdd, then reboot. **Risk:** Probably breaks copy-protected streaming. On the Raspberry Pi 5 in this report, that was not expected to work either way, and nobody had tested it. Not reported on a Mac. ([reported](https://github.com/Cam396/ProjectMalum/issues/45))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 21, among them protected system storage (2), credentials and keys (2), kernel and hardware (2). They show what it may do, not what it does.
 - **Mach services:** `com.apple.lskdd`, `com.apple.lskdd.xpc`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 21 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.fpsd`, `com.apple.rootless.storage.fpsd`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.keystore.fairplay`, `com.apple.keystore.sik.access`
+- `com.apple.private.security.storage.fpsd`
+- `com.apple.rootless.storage.fpsd`
 
-**Kernel and hardware:** `com.apple.private.FairPlayIOKitUserClient.access`, `com.apple.security.iokit-user-client-class`
+**Credentials and keys**
 
-**Other:** `AvpFairPlayUserClient.access`, `MachServices`, `application-identifier`, `com.apple.MobileAsset.KextDenyList`, `com.apple.fp.receipt`, `com.apple.mobileactivationd.spi`, `com.apple.private.MobileContainerManager.otherIdLookup`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.fpsd.client`, `com.apple.private.lasecureio.bridge.allow`, `com.apple.private.lasecureio.remote`, `com.apple.private.lskdbosd.access`, `com.apple.security.system-group-containers`, `fairplay-client`
+- `com.apple.keystore.fairplay`
+- `com.apple.keystore.sik.access`
+
+**Kernel and hardware**
+
+- `com.apple.private.FairPlayIOKitUserClient.access`
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `AvpFairPlayUserClient.access`
+- `MachServices`
+- `application-identifier`
+- `com.apple.MobileAsset.KextDenyList`
+- `com.apple.fp.receipt`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.private.MobileContainerManager.otherIdLookup`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.fpsd.client`
+- `com.apple.private.lasecureio.bridge.allow`
+- `com.apple.private.lasecureio.remote`
+- `com.apple.private.lskdbosd.access`
+- `com.apple.security.system-group-containers`
+- `fairplay-client`
 
 </details>
 
@@ -96,21 +124,15 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [image: disable Apple Music HLS streaming via noHLS preference](https://github.com/yzddmr6/onepluspad-2pro-macos/pull/1053) (GitHub, 2026-12-28): Traces an Apple Music stall through lskdd to device activation, with error codes.
 2. [lskdd (FairPlay) fails and restarts every 10 seconds, causing a small stutter each time](https://github.com/Cam396/ProjectMalum/issues/45) (GitHub, 2026-12-22): Ties the restart loop to window stutter on macOS 27.2.1, with launchd output and an undo step.
 3. [fwprep: disable com.apple.lskdd so HLS does not wedge mediaplaybackd](https://github.com/tiann/iDroid/pull/2733) (GitHub, 2026-12-16): Describes an exit code 92 crash loop on Android hardware that hung HLS video, such as on Twitter/X.
 4. [\[macOS\] Issue sandbox extension to the WebContent process for com.apple.lskdd](https://bugs.webkit.org/show_bug.cgi?id=218920) (WebKit Bugzilla, 2020-11-13): Shows WebKit treats it as a media service and planned to limit web content's access.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- What it connects to
-- Its files on disk
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss lskdd
+Do you know more, or did you see it misbehave? [Open an issue about lskdd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=lskdd%3A%20&process=lskdd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22lskdd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about lskdd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=lskdd%3A%20&process=lskdd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22lskdd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/lskdd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

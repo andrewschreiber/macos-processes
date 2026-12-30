@@ -18,31 +18,50 @@ researched: 2026-12-30
 
 Apple's camera extension that delivers video from USB Video Class (UVC) webcams and capture cards to Mac apps.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_cmiodalassistants |
-| Starts | On demand |
-| Connected with | USB webcams, USB video capture cards, Camera input in video call and recording apps |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about UVCAssistant](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22UVCAssistant%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=UVCAssistant%3A%20&process=UVCAssistant) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as \_cmiodalassistants
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/uvcassistant)
 
-This system extension inside the CoreMediaIO framework is run by launchd as a daemon under the \_cmiodalassistants account. Apple says each camera extension has its own daemon, and a proxy service named registerassistantservice sits between it and apps to enforce camera permission.
+## Why is UVCAssistant using so much CPU?
 
-**History.** User reports name it from macOS 12 Monterey, in late 2021, when one OBS user called it a new process.
+- An app shows or records USB capture card video. OBS users report high CPU use with the Elgato HD60 S+, Cam Link 4K and a GC553G2 card. ([obsproject.com](https://obsproject.com/forum/threads/95-cpu-usage-on-mac-with-elgato-hd60s.149845/latest), reported)
+- A device streams uncompressed high-resolution video, such as 4K NV12 or YUY2. One developer measured much more CPU use than with MJPEG, and more again with two cards. ([developer.apple.com](https://developer.apple.com/forums/thread/867343), reported)
 
-## Is this the real one?
+**Normal or not?** CPU use is normal while a USB camera or capture card is streaming. In one developer's test on macOS 27.3.1, uncompressed 4K cost several times more than MJPEG.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- Remove the capture source or close the app when you do not need it. An OBS user saw the load end after removing the source. **Risk:** No video input until you add it again. ([obsproject.com](https://obsproject.com/forum/threads/95-cpu-usage-on-mac-with-elgato-hd60s.149845/latest), reported)
+- If the app and device allow it, choose MJPEG instead of uncompressed 4K, which will probably use less CPU. **Risk:** Image quality can drop. ([developer.apple.com](https://developer.apple.com/forums/thread/867343), inferred)
+
+## Is UVCAssistant a virus?
+
+The genuine UVCAssistant is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.cmio.uvcassistantextension"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/UVCAssistant.systemextension/Contents/MacOS/UVCAssistant`.
+
+## Can I disable UVCAssistant?
+
+- USB cameras and capture cards that rely on it would probably give no video to apps. ([developer.apple.com](https://developer.apple.com/videos/play/wwdc2022-10022), inferred)
+- A user who force-killed it to turn a camera off reported that the camera could not be turned on again until a reboot. ([developer.apple.com](https://developer.apple.com/forums/thread/699339), reported, not rechecked)
+
+**`launchctl disable`** (`com.apple.cmio.uvcassistantextension`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does UVCAssistant do?
+
+This system extension inside the CoreMediaIO framework is run by launchd as a daemon under the \_cmiodalassistants account. Apple says each camera extension has its own daemon, and a proxy service named registerassistantservice sits between it and apps to enforce camera permission.
+
+**Starts.** On demand.
+
+**Connected with.** USB webcams, USB video capture cards, Camera input in video call and recording apps.
+
+**History.** User reports name it from macOS 12 Monterey, in late 2021, when one OBS user called it a new process.
 
 ## What it costs
 
@@ -56,26 +75,10 @@ Apple's file is at `/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.cmio.uvcassistantextension`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- USB cameras and capture cards that rely on it would probably give no video to apps. ([inferred](https://developer.apple.com/videos/play/wwdc2022-10022))
-- A user who force-killed it to turn a camera off reported that the camera could not be turned on again until a reboot. ([reported](https://developer.apple.com/forums/thread/699339), not rechecked)
-
-## Why it gets busy
-
-- An app shows or records USB capture card video. OBS users report high CPU use with the Elgato HD60 S+, Cam Link 4K and a GC553G2 card. ([reported](https://obsproject.com/forum/threads/95-cpu-usage-on-mac-with-elgato-hd60s.149845/latest))
-- A device streams uncompressed high-resolution video, such as 4K NV12 or YUY2. One developer measured much more CPU use than with MJPEG, and more again with two cards. ([reported](https://developer.apple.com/forums/thread/867343))
-
-**Normal or not?** CPU use is normal while a USB camera or capture card is streaming. In one developer's test on macOS 27.3.1, uncompressed 4K cost several times more than MJPEG.
-
-## What you can do
-
-- Remove the capture source or close the app when you do not need it. An OBS user saw the load end after removing the source. **Risk:** No video input until you add it again. ([reported](https://obsproject.com/forum/threads/95-cpu-usage-on-mac-with-elgato-hd60s.149845/latest))
-- If the app and device allow it, choose MJPEG instead of uncompressed 4K, which will probably use less CPU. **Risk:** Image quality can drop. ([inferred](https://developer.apple.com/forums/thread/867343))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -83,13 +86,24 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 8, among them private user data (2), kernel and hardware (2). They show what it may do, not what it does.
 - **Mach services:** `com.apple.cmio.uvcassistantextension`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 8 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.private.tcc.manager.check-by-audit-token`
+**Private user data**
 
-**Kernel and hardware:** `com.apple.private.hid.client.event-monitor`, `com.apple.security.exception.iokit-user-client-class`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.manager.check-by-audit-token`
 
-**Other:** `com.apple.ibridge.control`, `com.apple.modelmanager.assertion`, `com.apple.private.cmio.extension.configuration`, `com.apple.systemstatus.publisher.domains`
+**Kernel and hardware**
+
+- `com.apple.private.hid.client.event-monitor`
+- `com.apple.security.exception.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.ibridge.control`
+- `com.apple.modelmanager.assertion`
+- `com.apple.private.cmio.extension.configuration`
+- `com.apple.systemstatus.publisher.domains`
 
 </details>
 
@@ -103,20 +117,16 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [UVCAssistant caps 10 Gb/s UVC Bulk capture at ~477-540 MB/s (38-43 fps on 4K60 NV12)](https://developer.apple.com/forums/thread/867343) (Apple Developer Forums, 2026): Measurements by format and USB controller, a Linux comparison, and a suspected cause. No reply from Apple when read.
 2. [Mac - Accessing an Orbbec Femto Mega requires sudo](https://github.com/orbbec/OrbbecSDK_v2/issues/124) (GitHub, 2025-12-15): Why software that needs direct USB access to a camera can fail, with the vendor's reply.
 3. [No webcam is detected after updating to macOS 12.0.1](https://github.com/showmewebcam/showmewebcam/issues/164) (GitHub, 2021-10-27): Logs for a rejected DIY webcam, and the firmware change that restored detection.
 4. [Built-in USB webcam is detected by macOS Tahoe, but Photo Booth displays a black preview](https://github.com/steelbrain/reims-vgpu/issues/156) (GitHub, 2026-11-15): Stream setup logs for a webcam passed through to a macOS virtual machine.
 5. [95% CPU usage on MAC with Elgato HD60s+](https://obsproject.com/forum/threads/95-cpu-usage-on-mac-with-elgato-hd60s.149845/latest) (OBS Forums, 2021-11-02): Several capture card owners describe the CPU load, up to macOS 14. No confirmed fix.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
-- What it connects to
-- Its files on disk
+A supported way to turn it off, what it connects to, its files on disk.
 
-## Discuss UVCAssistant
+Do you know more, or did you see it misbehave? [Open an issue about UVCAssistant](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=UVCAssistant%3A%20&process=UVCAssistant) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22UVCAssistant%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about UVCAssistant](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=UVCAssistant%3A%20&process=UVCAssistant) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22UVCAssistant%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/uvcassistant.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

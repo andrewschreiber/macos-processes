@@ -18,31 +18,41 @@ researched: 2026-12-30
 
 Registers and validates fonts so that macOS and apps can use them.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Fonts, Font Book |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about fontworker](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22fontworker%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=fontworker%3A%20&process=fontworker) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/fontworker)
 
-launchd runs it as an agent for the logged-in user, with the Mach services com.apple.FontWorker and com.apple.FontWorker.ATS. Its man page names fontd as related, lists no configuration options, and says users should not run it manually.
+## Why it gets busy
 
-**History.** First appeared in Mac OS X 10.6, according to its man page, dated December 6, 2008.
+- Probably when fonts are installed or validated; Font Book checks each font as you install it. ([support.apple.com](https://support.apple.com/en-gw/guide/font-book/fntbk1000/mac), inferred)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- In Font Book, select all fonts, choose the validate command in the File menu, and look for warnings or errors. This was suggested for high CPU use, but nobody in the thread confirmed that it helped. **Risk:** Validation only checks fonts, but Remove Checked deletes the selected ones, which can change how documents look. Copy the font files first. ([groups.google.com](https://groups.google.com/g/comp.sys.mac.system/c/GbK5eJxkAjM), reported)
+
+## Is fontworker a virus?
+
+The genuine fontworker is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.fontworker"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Support/fontworker`.
+
+## Can I disable fontworker?
+
+- Font registration and validation would probably fail or stall, so new fonts might not become available. (inferred)
+
+## What does fontworker do?
+
+launchd runs it as an agent for the logged-in user, with the Mach services com.apple.FontWorker and com.apple.FontWorker.ATS. Its man page names fontd as related, lists no configuration options, and says users should not run it manually.
+
+**Starts.** On demand.
+
+**Connected with.** Fonts, Font Book.
+
+**History.** First appeared in Mac OS X 10.6, according to its man page, dated December 6, 2008.
 
 ## What it costs
 
@@ -55,17 +65,10 @@ Apple's file is at `/System/Library/Frameworks/ApplicationServices.framework/Ver
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Font registration and validation would probably fail or stall, so new fonts might not become available. (inferred)
-
-## Why it gets busy
-
-- Probably when fonts are installed or validated; Font Book checks each font as you install it. ([inferred](https://support.apple.com/en-gw/guide/font-book/fntbk1000/mac))
-
-## What you can do
-
-- In Font Book, select all fonts, choose the validate command in the File menu, and look for warnings or errors. This was suggested for high CPU use, but nobody in the thread confirmed that it helped. **Risk:** Validation only checks fonts, but Remove Checked deletes the selected ones, which can change how documents look. Copy the font files first. ([reported](https://groups.google.com/g/comp.sys.mac.system/c/GbK5eJxkAjM))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -82,18 +85,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [What is 'fontworker' doing?](https://groups.google.com/g/comp.sys.mac.system/c/GbK5eJxkAjM) (Google Groups (comp.sys.mac.system), 2014-02-24): An old report of high CPU use that survived a kill and a reboot, with no confirmed cause.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- What it connects to
-- Its files on disk
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss fontworker
+Do you know more, or did you see it misbehave? [Open an issue about fontworker](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=fontworker%3A%20&process=fontworker) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22fontworker%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about fontworker](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=fontworker%3A%20&process=fontworker) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22fontworker%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/fontworker.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,47 @@ researched: 2026-12-30
 
 Tracks the Mac's desired and actual network state, notifies apps of changes, and hosts agents for IP addresses, DNS, routes and proxies.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Kept running by launchd |
-| Connected with | Network settings, Wi-Fi and Ethernet, DNS and proxies, VPN, Computer name |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about configd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22configd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=configd%3A%20&process=configd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/configd)
 
-The System Configuration Daemon loads agents as bundles: IPConfiguration sets IPv4 and IPv6 addresses, IPMonitor picks the primary network service, and InterfaceNamer assigns names such as en0. Apps read its data through the SystemConfiguration framework, and launchd runs it as root and keeps it alive.
+## Why is configd using so much CPU?
 
-**History.** The man page says configd appeared in Mac OS X Public Beta.
+- A network connection that repeatedly fails, for example because of a wrong network configuration (2013 report). ([osxdaily.com](https://osxdaily.com/2013/09/30/configd-mac-os-x-fix/), reported)
+- One macOS 14 user saw nearly 100% CPU, thousands of log messages per second and a freezing interface, with no confirmed cause. ([developer.apple.com](https://developer.apple.com/forums/thread/744432), reported, not rechecked)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If Safari and curl cannot resolve names but dig can, set DNS servers manually for the active interface. **Risk:** Fragile when you change networks and tedious with many, says the author. Names known only to a local DNS server may stop resolving. ([wadetregaskis.com](https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27), reported)
+- For the same DNS fault, run: sudo killall -9 configd. The author calls the relief temporary. **Risk:** Force-quits a root system daemon. The author describes no side effects, but network connections may be interrupted. ([wadetregaskis.com](https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27), reported)
+- If VPN DNS queries leave through the physical interface on macOS 26, update macOS and ask the vendor for a Network Extension version. **Risk:** A VPN client change can need new approvals and settings. The reporter no longer saw the fault on a later macOS 26 version, but Apple confirmed no fix in the thread. ([developer.apple.com](https://developer.apple.com/forums/thread/812271), reported, not rechecked)
+
+## Is configd a virus?
+
+The genuine configd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.configd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/configd`.
+
+## Can I disable configd?
+
+- IP addresses are probably no longer set or renewed automatically. ([keith.github.io](https://keith.github.io/xcode-man-pages/configd.8.html), inferred)
+- The default route, DNS and proxies probably no longer follow network changes. ([keith.github.io](https://keith.github.io/xcode-man-pages/configd.8.html), inferred)
+- Apps probably stop getting network change notifications through the SCDynamicStore APIs. ([keith.github.io](https://keith.github.io/xcode-man-pages/configd.8.html), inferred)
+- If configd hangs, the userspace watchdog can force a restart. A macOS 27.0 report shows a panic after 180 seconds without a check-in. ([developer.apple.com](https://developer.apple.com/forums/thread/853261), reported, not rechecked)
+
+## What does configd do?
+
+The System Configuration Daemon loads agents as bundles: IPConfiguration sets IPv4 and IPv6 addresses, IPMonitor picks the primary network service, and InterfaceNamer assigns names such as en0. Apps read its data through the SystemConfiguration framework, and launchd runs it as root and keeps it alive.
+
+**Starts.** Kept running by launchd.
+
+**Connected with.** Network settings, Wi-Fi and Ethernet, DNS and proxies, VPN, Computer name.
+
+**History.** The man page says configd appeared in Mac OS X Public Beta.
 
 ## What it costs
 
@@ -56,23 +72,10 @@ Apple's file is at `/usr/libexec/configd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- IP addresses are probably no longer set or renewed automatically. ([inferred](https://keith.github.io/xcode-man-pages/configd.8.html))
-- The default route, DNS and proxies probably no longer follow network changes. ([inferred](https://keith.github.io/xcode-man-pages/configd.8.html))
-- Apps probably stop getting network change notifications through the SCDynamicStore APIs. ([inferred](https://keith.github.io/xcode-man-pages/configd.8.html))
-- If configd hangs, the userspace watchdog can force a restart. A macOS 27.0 report shows a panic after 180 seconds without a check-in. ([reported](https://developer.apple.com/forums/thread/853261), not rechecked)
-
-## Why it gets busy
-
-- A network connection that repeatedly fails, for example because of a wrong network configuration (2013 report). ([reported](https://osxdaily.com/2013/09/30/configd-mac-os-x-fix/))
-- One macOS 14 user saw nearly 100% CPU, thousands of log messages per second and a freezing interface, with no confirmed cause. ([reported](https://developer.apple.com/forums/thread/744432), not rechecked)
-
-## What you can do
-
-- If Safari and curl cannot resolve names but dig can, set DNS servers manually for the active interface. **Risk:** Fragile when you change networks and tedious with many, says the author. Names known only to a local DNS server may stop resolving. ([reported](https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27))
-- For the same DNS fault, run: sudo killall -9 configd. The author calls the relief temporary. **Risk:** Force-quits a root system daemon. The author describes no side effects, but network connections may be interrupted. ([reported](https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27))
-- If VPN DNS queries leave through the physical interface on macOS 26, update macOS and ask the vendor for a Network Extension version. **Risk:** A VPN client change can need new approvals and settings. The reporter no longer saw the fault on a later macOS 26 version, but Apple confirmed no fix in the thread. ([reported](https://developer.apple.com/forums/thread/812271), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -81,17 +84,41 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** 12, for example `com.apple.SystemConfiguration.DNSConfiguration`, `com.apple.SystemConfiguration.IPMonitorControl`, `com.apple.SystemConfiguration.NetworkCategoryManager`.
 - **Network:** IPConfiguration gets addresses on the local network through DHCP or BOOTP, DHCPv6 and IPv6 router advertisements.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 19 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.rootless.volume.Preboot`
+- `com.apple.private.tcc.allow`
 
-**Kernel and hardware:** `com.apple.private.driverkit.driver-access`, `com.apple.security.temporary-exception.iokit-user-client-class`
+**Protected system storage**
 
-**Network and iCloud:** `com.apple.networkd.modify_settings`, `com.apple.networkd_privileged`, `com.apple.networking.ionetworkstack.user-client`, `com.apple.private.network.management.control`, `com.apple.private.network.management.data`, `com.apple.private.network.ultraconstrained`
+- `com.apple.rootless.volume.Preboot`
 
-**Other:** `com.apple.developer.hardened-process`, `com.apple.private.IPConfigurationHelper.PvD`, `com.apple.private.corewifi`, `com.apple.private.necp.match`, `com.apple.private.necp.policies`, `com.apple.private.route.iflist.include-clat46`, `com.apple.private.vfs.allow-low-space-writes`, `com.apple.private.xpc.smd-job-submit`, `com.apple.wlan.authentication`
+**Kernel and hardware**
+
+- `com.apple.private.driverkit.driver-access`
+- `com.apple.security.temporary-exception.iokit-user-client-class`
+
+**Network and iCloud**
+
+- `com.apple.networkd.modify_settings`
+- `com.apple.networkd_privileged`
+- `com.apple.networking.ionetworkstack.user-client`
+- `com.apple.private.network.management.control`
+- `com.apple.private.network.management.data`
+- `com.apple.private.network.ultraconstrained`
+
+**Other**
+
+- `com.apple.developer.hardened-process`
+- `com.apple.private.IPConfigurationHelper.PvD`
+- `com.apple.private.corewifi`
+- `com.apple.private.necp.match`
+- `com.apple.private.necp.policies`
+- `com.apple.private.route.iflist.include-clat46`
+- `com.apple.private.vfs.allow-low-space-writes`
+- `com.apple.private.xpc.smd-job-submit`
+- `com.apple.wlan.authentication`
 
 </details>
 
@@ -113,20 +140,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [macOS 27.0/27.0.1: nstat\_idle\_check vs. flow-divert UDP socket close lock-order deadlock causes configd watchdog panic](https://developer.apple.com/forums/thread/853261) (Apple Developer Forums, 2026-10): Panic analysis presenting configd as the victim of a kernel deadlock; an Apple engineer asks for a bug report.
 2. [macOS Tahoe: IPMonitor incorrectly re-ranks interfaces causing VPN DNS leaks](https://developer.apple.com/forums/thread/812271) (Apple Developer Forums, 2026-01): Interface ranking logs, plus an Apple engineer on supported VPN designs and dynamic store writes.
 3. [DNS resolution failures in macOS 26 & 27](https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27) (wadetregaskis.com, 2026-10): The DNS fault and its workarounds; comments discuss Microsoft Defender as a possible cause.
 4. [configd is locking up my machine constantly and spamming logs](https://developer.apple.com/forums/thread/744432) (Apple Developer Forums, 2024-01): Details of high CPU and log flooding on macOS 14, with no replies.
 5. [configd: Fixing High CPU Usage Problems with the configd Process in Mac OS X](https://osxdaily.com/2013/09/30/configd-mac-os-x-fix/) (OS X Daily, 2013-09-30): Older advice on finding the app, printer or network setup that keeps configd busy.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
+How to tell normal work from a problem, a supported way to turn it off, result of removing it.
 
-## Discuss configd
+Do you know more, or did you see it misbehave? [Open an issue about configd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=configd%3A%20&process=configd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22configd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about configd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=configd%3A%20&process=configd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22configd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/configd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

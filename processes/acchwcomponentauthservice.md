@@ -18,28 +18,25 @@ researched: 2026-12-30
 
 Helper in Apple's private CoreAccessories framework that probably checks that Apple hardware parts and accessories are authentic.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | *Not known yet.* |
-| Starts | No launchd job of its own: another program or the system starts it |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about ACCHWComponentAuthService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ACCHWComponentAuthService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ACCHWComponentAuthService%3A%20&process=ACCHWComponentAuthService) |
+macOS 15, 26, 27 · Seen on a Mac, not yet in a VM · XPC service
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/acchwcomponentauthservice)
 
-This XPC service, for which no launchd job was found, has entitlements for Apple's authentication coprocessor driver (AppleAuthCP), attestation and device activation data. Search results for iOS material link the name to battery authentication, but those pages could not be opened, and no source found confirms which parts it checks on a Mac.
+## Is ACCHWComponentAuthService a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine ACCHWComponentAuthService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.ACCHWComponentAuthService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CoreAccessories.framework/Versions/A/XPCServices/ACCHWComponentAuthService.xpc/Contents/MacOS/ACCHWComponentAuthService`.
+
+## What does ACCHWComponentAuthService do?
+
+This XPC service, for which no launchd job was found, has entitlements for Apple's authentication coprocessor driver (AppleAuthCP), attestation and device activation data. Search results for iOS material link the name to battery authentication, but those pages could not be opened, and no source found confirms which parts it checks on a Mac.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
 
 ## What it costs
 
@@ -49,17 +46,37 @@ Apple's file is at `/System/Library/PrivateFrameworks/CoreAccessories.framework/
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** 12, among them credentials and keys (3), kernel and hardware (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 12 entitlements</summary>
 
-**Credentials and keys:** `com.apple.keystore.class.wku`, `com.apple.keystore.sik.access`, `keychain-access-groups`
+**Credentials and keys**
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+- `com.apple.keystore.class.wku`
+- `com.apple.keystore.sik.access`
+- `keychain-access-groups`
 
-**Other:** `com.apple.driver.AppleAuthCP.i2c.user-access`, `com.apple.driver.AppleAuthCP.user-access`, `com.apple.mobileactivationd.device-identifiers`, `com.apple.mobileactivationd.spi`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.ZhuGeSupport.CopyValue`, `com.apple.security.attestation.access`, `com.apple.security.exception.mach-lookup.global-name`
+**Kernel and hardware**
+
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.driver.AppleAuthCP.i2c.user-access`
+- `com.apple.driver.AppleAuthCP.user-access`
+- `com.apple.mobileactivationd.device-identifiers`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.ZhuGeSupport.CopyValue`
+- `com.apple.security.attestation.access`
+- `com.apple.security.exception.mach-lookup.global-name`
 
 </details>
 
@@ -67,21 +84,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about ACCHWComponentAuthService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ACCHWComponentAuthService%3A%20&process=ACCHWComponentAuthService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ACCHWComponentAuthService%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss ACCHWComponentAuthService
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about ACCHWComponentAuthService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ACCHWComponentAuthService%3A%20&process=ACCHWComponentAuthService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ACCHWComponentAuthService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/acchwcomponentauthservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

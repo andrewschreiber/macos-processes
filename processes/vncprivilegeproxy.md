@@ -18,31 +18,39 @@ researched: 2026-12-30
 
 Helper daemon for the built-in screen sharing server, which lets other computers view or control this Mac.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Screen Sharing, Remote Management |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 26) |
-| Discuss | [GitHub issues about VNCPrivilegeProxy](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VNCPrivilegeProxy%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VNCPrivilegeProxy%3A%20&process=VNCPrivilegeProxy) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/vncprivilegeproxy)
 
-launchd runs it as root under the job com.apple.RemoteDesktop.PrivilegeProxy, with a Mach service of the same name, from AppleVNCServer.bundle in the system's RemoteManagement folder. Apple's man page says it should not be run directly, and Apple does not describe which tasks it performs.
+## What you can do
 
-**History.** It is at least as old as macOS Mojave, whose man page for it is dated April 8, 2017.
+- If nobody needs remote access to this Mac's screen, turn off Screen Sharing in System Settings \> General \> Sharing. **Risk:** Other computers can no longer connect to this Mac's screen. ([support.apple.com](https://support.apple.com/guide/mac-help/mh11848), documented)
 
-## Is this the real one?
+## Is VNCPrivilegeProxy a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine VNCPrivilegeProxy is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.VNCPrivilegeProxy"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/RemoteManagement/AppleVNCServer.bundle/Contents/Support/VNCPrivilegeProxy`.
+
+## Can I disable VNCPrivilegeProxy?
+
+- Incoming screen sharing connections would probably fail or work only in part. (inferred)
+
+**Supported way to turn it off.** System Settings \> General \> Sharing \> Screen Sharing. Remote Management, a separate switch there, cannot be on at the same time.
+
+## What does VNCPrivilegeProxy do?
+
+launchd runs it as root under the job com.apple.RemoteDesktop.PrivilegeProxy, with a Mach service of the same name, from AppleVNCServer.bundle in the system's RemoteManagement folder. Apple's man page says it should not be run directly, and Apple does not describe which tasks it performs.
+
+**Starts.** On demand.
+
+**Connected with.** Screen Sharing, Remote Management.
+
+**History.** It is at least as old as macOS Mojave, whose man page for it is dated April 8, 2017.
 
 ## What it costs
 
@@ -52,15 +60,10 @@ Apple's file is at `/System/Library/CoreServices/RemoteManagement/AppleVNCServer
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Incoming screen sharing connections would probably fail or work only in part. (inferred)
-
-**Supported way to turn it off.** System Settings \> General \> Sharing \> Screen Sharing. Remote Management, a separate switch there, cannot be on at the same time.
-
-## What you can do
-
-- If nobody needs remote access to this Mac's screen, turn off Screen Sharing in System Settings \> General \> Sharing. **Risk:** Other computers can no longer connect to this Mac's screen. ([documented](https://support.apple.com/guide/mac-help/mh11848))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 26)
 
 ## What it can reach
 
@@ -77,18 +80,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - [CVE-2026-43779](https://support.apple.com/en-us/128067), fixed in macOS Tahoe 26.6: An app may be able to intercept network connections intended for another process. Apple names the component, not this process. Apple names the component Screen Sharing Server, not this process.
 - [CVE-2026-43777](https://support.apple.com/en-us/128067), fixed in macOS Tahoe 26.6: A remote attacker may be able to cause a denial of service. Apple names the component, not this process. Apple names the component Screen Sharing Server, not this process.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about VNCPrivilegeProxy](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VNCPrivilegeProxy%3A%20&process=VNCPrivilegeProxy) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VNCPrivilegeProxy%22).
 
-- Result of removing it
-- Why it gets busy
-- How to tell normal work from a problem
-- What it connects to
-- Its files on disk
-
-## Discuss VNCPrivilegeProxy
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about VNCPrivilegeProxy](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VNCPrivilegeProxy%3A%20&process=VNCPrivilegeProxy) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VNCPrivilegeProxy%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/vncprivilegeproxy.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

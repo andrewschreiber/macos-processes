@@ -18,29 +18,42 @@ researched: 2026-12-30
 
 Probably the part of Apple Podcasts that adds shows and episodes to the Spotlight index.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Podcasts, Spotlight |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen in a VM, not yet on a Mac (VM: macOS 27) |
-| Discuss | [GitHub issues about com.apple.podcasts.SpotlightIndexExtension](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.podcasts.SpotlightIndexExtension%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.podcasts.SpotlightIndexExtension%3A%20&process=com.apple.podcasts.SpotlightIndexExtension) |
+macOS 13 to 27 · Seen in a VM, not yet on a Mac · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/com.apple.podcasts.spotlightindexextension)
 
-It is an app extension inside Podcasts.app and links the Core Spotlight framework. Apple describes reindexing extensions as the way an app rebuilds its search index when the app is not running. That would explain why this process can appear while Podcasts is closed. It runs in the app sandbox and has no launchd job of its own.
+## Why is com.apple.podcasts.SpotlightIndexExtension using so much CPU?
 
-## Is this the real one?
+- The system asks an app's reindexing extension to rebuild a missing or outdated index while the app is not running. ([developer.apple.com](https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md), documented)
+- Users report near 100% CPU for days on macOS 15 and macOS 26, even with no podcasts downloaded. No cause is confirmed. (reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- In System Settings \> Spotlight, turn off Podcasts under Results from Apps, if listed. **Risk:** Podcasts content disappears from Spotlight results. Apple describes this as a results filter, not an indexing switch, and some users say a similar step did not lower CPU use. (reported)
+- In Podcasts' Advanced settings, turn off Show Siri Suggestions. **Risk:** No Siri suggestions from Podcasts. At least one user said it did not help. (reported)
+- Last resort: one user looked up the process's open files in Activity Monitor, then removed the Podcasts folders under Library/Containers and Library/Group Containers. Back up first. **Risk:** Can erase downloads, settings and local library data. It worked for some users, but another said Podcasts itself then used 100% CPU. (reported)
+
+## Is com.apple.podcasts.SpotlightIndexExtension a virus?
+
+The genuine com.apple.podcasts.SpotlightIndexExtension is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.podcasts.SpotlightIndexExtension"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Applications/Podcasts.app/Contents/PlugIns/com.apple.podcasts.SpotlightIndexExtension.appex/Contents/MacOS/com.apple.podcasts.SpotlightIndexExtension`.
+
+## Can I disable com.apple.podcasts.SpotlightIndexExtension?
+
+- Podcasts results in Spotlight may be missing or outdated, at least until the app updates the index itself. (inferred)
+
+## What does com.apple.podcasts.SpotlightIndexExtension do?
+
+It is an app extension inside Podcasts.app and links the Core Spotlight framework. Apple describes reindexing extensions as the way an app rebuilds its search index when the app is not running. That would explain why this process can appear while Podcasts is closed. It runs in the app sandbox and has no launchd job of its own.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Podcasts, Spotlight.
 
 ## What it costs
 
@@ -52,31 +65,31 @@ Apple's file is at `/System/Applications/Podcasts.app/Contents/PlugIns/com.apple
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Podcasts results in Spotlight may be missing or outdated, at least until the app updates the index itself. (inferred)
-
-## Why it gets busy
-
-- The system asks an app's reindexing extension to rebuild a missing or outdated index while the app is not running. ([documented](https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md))
-- Users report near 100% CPU for days on macOS 15 and macOS 26, even with no podcasts downloaded. No cause is confirmed. (reported)
-
-## What you can do
-
-- In System Settings \> Spotlight, turn off Podcasts under Results from Apps, if listed. **Risk:** Podcasts content disappears from Spotlight results. Apple describes this as a results filter, not an indexing switch, and some users say a similar step did not lower CPU use. (reported)
-- In Podcasts' Advanced settings, turn off Show Siri Suggestions. **Risk:** No Siri suggestions from Podcasts. At least one user said it did not help. (reported)
-- Last resort: one user looked up the process's open files in Activity Monitor, then removed the Podcasts folders under Library/Containers and Library/Group Containers. Back up first. **Risk:** Can erase downloads, settings and local library data. It worked for some users, but another said Podcasts itself then used 100% CPU. (reported)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen in a VM, not yet on a Mac (VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 8, among them Network and iCloud (1). They show what it may do, not what it does.
 - **Network:** Its entitlements allow outgoing connections, but what it connects to, and why, is not documented.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 8 entitlements</summary>
 
-**Network and iCloud:** `com.apple.security.network.client`
+**Network and iCloud**
 
-**Other:** `com.apple.developer.auto-elect-plugin`, `com.apple.private.corespotlight.internal`, `com.apple.private.security.restricted-application-groups`, `com.apple.security.app-sandbox`, `com.apple.security.application-groups`, `com.apple.security.hardened-process`, `com.apple.security.hardened-process.checked-allocations`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `com.apple.developer.auto-elect-plugin`
+- `com.apple.private.corespotlight.internal`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.application-groups`
+- `com.apple.security.hardened-process`
+- `com.apple.security.hardened-process.checked-allocations`
 
 </details>
 
@@ -86,17 +99,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Regenerating your app's indexes on demand](https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md) (Apple Developer): Apple explains when the system runs reindexing extensions, without naming Podcasts.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Its files on disk
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, its files on disk.
 
-## Discuss com.apple.podcasts.SpotlightIndexExtension
+Do you know more, or did you see it misbehave? [Open an issue about com.apple.podcasts.SpotlightIndexExtension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.podcasts.SpotlightIndexExtension%3A%20&process=com.apple.podcasts.SpotlightIndexExtension) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.podcasts.SpotlightIndexExtension%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about com.apple.podcasts.SpotlightIndexExtension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.podcasts.SpotlightIndexExtension%3A%20&process=com.apple.podcasts.SpotlightIndexExtension) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.podcasts.SpotlightIndexExtension%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/com.apple.podcasts.spotlightindexextension.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

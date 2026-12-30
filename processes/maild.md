@@ -18,31 +18,33 @@ researched: 2026-12-30
 
 Probably Apple Mail's background helper; it appears to handle email data and accounts for the logged-in user.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Mail |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about maild](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22maild%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=maild%3A%20&process=maild) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/maild)
 
-This launchd agent offers the Mach service com.apple.email.maild, links Apple's private mail frameworks, including IMAP, MailCore and EmailDaemon, and has entitlements for protected Mail storage, accounts and contacts. No Apple page found describes its exact job on the Mac.
+## Normal or not?
 
-**History.** A 2020 security analysis published by Jamf says the iOS 13 Mail app passes data streaming to maild. A user reported it on macOS 14.4, but no source found says when it first appeared on macOS.
+One user on macOS 14.4 saw it running all the time with very little CPU use, even with no mail app open, and returning at once after being stopped in Activity Monitor. Its presence alone is not a sign of a problem.
 
-## Is this the real one?
+## Is maild a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine maild is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.email.maild"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/EmailDaemon.framework/Versions/A/maild`.
+
+## What does maild do?
+
+This launchd agent offers the Mach service com.apple.email.maild, links Apple's private mail frameworks, including IMAP, MailCore and EmailDaemon, and has entitlements for protected Mail storage, accounts and contacts. No Apple page found describes its exact job on the Mac.
+
+**Starts.** On demand.
+
+**Connected with.** Mail.
+
+**History.** A 2020 security analysis published by Jamf says the iOS 13 Mail app passes data streaming to maild. A user reported it on macOS 14.4, but no source found says when it first appeared on macOS.
 
 ## What it costs
 
@@ -55,9 +57,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/EmailDaemon.framework/Vers
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## Why it gets busy
+## Where it runs
 
-**Normal or not?** One user on macOS 14.4 saw it running all the time with very little CPU use, even with no mail app open, and returning at once after being stopped in Activity Monitor. Its presence alone is not a sign of a problem.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -65,15 +68,45 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 26, among them private user data (3), protected system storage (2), credentials and keys (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.email.maild`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 26 entitlements</summary>
 
-**Private user data:** `com.apple.private.contactsui`, `com.apple.private.tcc.allow`, `com.apple.security.personal-information.addressbook`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.Mail`, `com.apple.rootless.storage.Mail`
+- `com.apple.private.contactsui`
+- `com.apple.private.tcc.allow`
+- `com.apple.security.personal-information.addressbook`
 
-**Credentials and keys:** `keychain-access-groups`
+**Protected system storage**
 
-**Other:** `application-identifier`, `com.apple.accounts.inactive.fullaccess`, `com.apple.authkit.client.internal`, `com.apple.coreduetd.context`, `com.apple.developer.hardened-process`, `com.apple.developer.hardened-process.hardened-heap`, `com.apple.duet.activityscheduler.allow`, `com.apple.private.accounts.allaccounts`, `com.apple.private.appintents.allowed-bundle-identifiers`, `com.apple.private.biome.pruner`, `com.apple.private.biome.read-write`, `com.apple.private.dnssd.resolver-override`, `com.apple.private.parsec.default-client`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.ubiquity-additional-kvstore-identifiers`, `com.apple.proactive.eventtracker`, `com.apple.security.application-groups`, `com.apple.security.temporary-exception.files.absolute-path.read-only`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-write`
+- `com.apple.private.security.storage.Mail`
+- `com.apple.rootless.storage.Mail`
+
+**Credentials and keys**
+
+- `keychain-access-groups`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.accounts.inactive.fullaccess`
+- `com.apple.authkit.client.internal`
+- `com.apple.coreduetd.context`
+- `com.apple.developer.hardened-process`
+- `com.apple.developer.hardened-process.hardened-heap`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.appintents.allowed-bundle-identifiers`
+- `com.apple.private.biome.pruner`
+- `com.apple.private.biome.read-write`
+- `com.apple.private.dnssd.resolver-override`
+- `com.apple.private.parsec.default-client`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.ubiquity-additional-kvstore-identifiers`
+- `com.apple.proactive.eventtracker`
+- `com.apple.security.application-groups`
+- `com.apple.security.temporary-exception.files.absolute-path.read-only`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
 
 </details>
 
@@ -87,21 +120,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [You've Got (0-click) Mail!](https://www.jamf.com/blog/youve-got-0-click-mail/) (Jamf, 2020-04-20): Describes maild on iOS 13 and two iOS Mail flaws that the authors say do not affect macOS.
 2. [Maild issues](https://web.archive.org/web/20261118131438/https://discussions.apple.com/thread/255575129) (Apple Community, archived copy): A Thunderbird user on macOS 14.4 asks why it always runs and returns after being stopped.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Why it gets busy, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss maild
+Do you know more, or did you see it misbehave? [Open an issue about maild](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=maild%3A%20&process=maild) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22maild%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about maild](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=maild%3A%20&process=maild) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22maild%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/maild.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

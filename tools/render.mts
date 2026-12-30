@@ -1,5 +1,6 @@
 // Write processes/<slug>.md, README.md, llms.txt and index.json from the data files. Usage: node tools/render.mts
 // Text from research is escaped, URLs that failed tools/verify.mts are dropped, and every field without data says so.
+import { createHash } from 'node:crypto'
 import { existsSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
 import { join } from 'node:path'
 import { entry } from './entry.mts'
@@ -11,6 +12,8 @@ const measured = json('data/measurements.json')
 const versions: Record<string, { version: string; present: string[]; moved: Record<string, string>; unknown: string[] }> = json('data/versions.json')
 const checked = Object.values(versions)
 const verified: Record<string, string> = existsSync(join(root, 'data/verified.json')) ? json('data/verified.json') : {}
+const modified: Record<string, { hash: string; date: string }> = existsSync(join(root, 'data/modified.json')) ? json('data/modified.json') : {}
+const today = new Date().toLocaleDateString('sv')
 const SITE = 'https://usesour.com/docs/macos'
 
 // Research text is plain text. Nothing in it may become markup, a table cell border or a link of its own.
@@ -21,7 +24,9 @@ const archived = (url: string): boolean => Boolean(verified[url]?.startsWith('ht
 const href = (url: string): string => encodeURI(decodeURI2(archived(url) ? verified[url]! : url)).replace(/\(/g, '%28').replace(/\)/g, '%29')
 function decodeURI2(u: string): string { try { return decodeURI(u) } catch { return u } }
 /** `unchecked`: the second reader could not open the source. */
-const src = (basis: string, url: unknown, unchecked = false): string => good(url) ? ` ([${basis}](${href(url)})${unchecked ? ', not rechecked' : ''})` : ` (${basis})`
+const src = (basis: string, url: unknown, unchecked = false): string => good(url) ? ` ([${new URL(url).hostname.replace(/^www\./, '')}](${href(url)}), ${basis}${unchecked ? ', not rechecked' : ''})` : ` (${basis})`
+/** "13 to 27" for all checked versions, else the list. */
+const span = (yes: string[]): string => yes.length === checked.length ? `${yes[0]} to ${yes.at(-1)}` : yes.join(', ')
 const many = (n: number, one: string, more = `${one}s`) => `${n} ${n === 1 ? one : more}`
 const ISSUES = 'https://github.com/andrewschreiber/macos-processes/issues'
 const newIssue = (name: string) => `${ISSUES}/new?template=process.yml&title=${encodeURIComponent(`${name}: `)}&process=${encodeURIComponent(name)}`.replace(/\(/g, '%28').replace(/\)/g, '%29')
@@ -59,7 +64,7 @@ function runsOn(m: Any): string {
   const where = [m.seen?.mac.length ? `Mac: macOS ${m.seen.mac.join(', ')}` : '', m.seen?.vm.length ? `VM: macOS ${m.seen.vm.join(', ')}` : ''].filter(Boolean).join('; ')
   return `${RUNS[m.runsOn ?? 'not-seen']}${m.runsOnBecause ? `: ${m.runsOnBecause}` : ''}${where ? ` (${where})` : ''}`
 }
-type Row = { macos: string[]; runsOn: string; slug: string; name: string; path: string; kind: string; summary: string; basis: string | null; links: number; searched: boolean }
+type Row = { highCpu: boolean; fixes: boolean; thin: boolean; features: string[]; macos: string[]; runsOn: string; slug: string; name: string; path: string; kind: string; summary: string; basis: string | null; links: number; searched: boolean }
 const entries: Row[] = []
 const out = join(root, 'processes')
 mkdirSync(out, { recursive: true })
@@ -128,6 +133,16 @@ for (const p of processes as Any[]) {
   const groups = GROUPS.map(([name, rule]) => { const hit = rest.filter(e => rule.test(e)); for (const h of hit) rest.splice(rest.indexOf(h), 1); return [name, hit] as const }).filter(([, hit]) => hit.length)
   const grants = [...new Set(p.privacyGrants.map((g: string) => TCC[g] ?? code(g)))] as string[]
 
+  const name = t(p.name)
+  const busy: Any[] = r?.busy ?? [], fixes: Any[] = r?.fixes ?? [], breaks: Any[] = r?.breaks ?? []
+  const cpuText = [...busy.map(b => b.trigger), ...fixes.map(f => f.step), ...links.map((l: Any) => `${l.title} ${l.adds}`)].join(' ')
+  const highCpu = busy.some(b => b.basis !== 'inferred') && /\bCPU\b|processor (time|use)/i.test(cpuText)
+  const sourced = links.length || cves.length || [...busy, ...fixes, ...breaks, ...(r?.files ?? []), ...(r?.mdm ?? [])].some(x => good(x.source_url))
+  // Nothing on the page but a guess and Apple's own file facts: search engines are asked to leave it out.
+  const thin = (r?.summary_basis ?? 'unknown') !== 'documented' && r?.summary_basis !== 'reported' && !sourced && !busy.length && !fixes.length && !(d?.running)
+  const busyList = list('Why it gets busy', busy.map(b => t(b.trigger) + src(b.basis, b.source_url, b.unchecked)))
+  const normal = text('How to tell normal work from a problem', r?.normal)
+
   const md = `---
 name: ${JSON.stringify(p.name)}
 summary: ${JSON.stringify(summary)}
@@ -144,22 +159,18 @@ checked_on: "${os.version} (${os.build})"
 researched: ${r?.researched ?? 'null'}
 ---
 
-# ${t(p.name)}
+# ${name}
 
 ${summary ? t(summary) : '*Nobody has documented what this process does, as far as we could find.*'}
 
-| | |
-|---|---|
-| Kind | ${kind} |
-| Runs as | ${users.length ? users.map(t).join(', ') : d?.running ? d.users.map(t).join(', ') : UNKNOWN} |
-| Starts | ${starts(p)} |
-${r?.features?.length ? `| Connected with | ${r.features.map(t).join(', ')} |\n` : ''}| macOS versions | ${v.yes.join(', ')}${v.no.length ? `. Not in ${v.no.join(', ')}` : ''}${v.unknown.length ? `. Not known for ${v.unknown.join(', ')}` : ''}${[...Map.groupBy(v.moved, ([, at]) => at)].map(([at, m]) => `. In ${m.map(([n]) => n).join(', ')} at ${code(at)}`).join('')} |
-| Runs on | ${t(runsOn(m))} |
-| Discuss | [GitHub issues about ${t(p.name)}](${issues(p.name)}) · [Open a new one](${newIssue(p.name)}) |
+macOS ${span(v.yes)} · ${RUNS[m.runsOn ?? 'not-seen']} · ${kind}${users.length || d?.running ? `, runs as ${(users.length ? users : d.users).map(t).join(' or ')}` : ''}
 
-${section('What it does', r?.role === '' ? '' : text('What it does in detail', r?.role), lead('History.', r?.history ? t(r.history) : ''))}## Is this the real one?
+[Web page with charts](${SITE}/${p.slug})
 
-${p.name === 'kernel_task' ? 'It is the kernel itself, so there is no program file to check.' : `The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of \`PID\`:
+${busyList ? section(highCpu ? `Why is ${name} using so much CPU?` : 'Why it gets busy', busyList, lead('Normal or not?', normal)) : section('Normal or not?', normal)}${section('What you can do',
+    list('Fixes specific to this process', fixes.map(x => `${t(x.step)} **Risk:** ${t(x.risk)}${src(x.basis, x.source_url, x.unchecked)}`)))}## Is ${name} a virus?
+
+${p.name === 'kernel_task' ? 'No. It is the kernel itself, so there is no program file to check.' : `The genuine ${name} is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of \`PID\`.
 
 \`\`\`sh
 codesign -v -R='anchor apple${p.codeId ? ` and identifier "${p.codeId}"` : ''}' PID && echo "signed by Apple"
@@ -167,14 +178,20 @@ codesign -v -R='anchor apple${p.codeId ? ` and identifier "${p.codeId}"` : ''}' 
 
 Apple's file is at ${code(p.path)}.`}
 
-${cost.length ? section('What it costs', `| Measurement | Result |\n|---|---|\n${cost.map(([a, b]) => `| ${a} | ${b} |`).join('\n')}`, 'From test VMs, not limits for your Mac. [How we measured](../METHOD.md).') : ''}${section('What happens without it',
-    lead('Our test.', removed ? (m.removal.note ? t(m.removal.note) : REMOVAL[m.removal.result]!) : (unknown.push('Result of removing it'), '')),
+${section(`Can I disable ${name}?`,
+    list('What stops working without it', breaks.map(b => t(b.what) + src(b.basis, b.source_url, b.unchecked))),
+    lead('Supported way to turn it off.', text('A supported way to turn it off', r?.setting)),
     ...(m.launchctlDisable ?? []).map((x: Any) => `**\`launchctl disable\`** (${code(x.label)}). With System Integrity Protection on, ${x.sipOn === 'came back' ? 'the command reported success, but the service was back after a restart' : 'it stayed off after two restarts'}. With it off, ${x.sipOff === 'stayed off' ? 'it stayed off' : 'it was still loaded after a restart'}. [Tested with 80 others](../METHOD.md).`),
-    list('What stops working without it', (r?.breaks ?? []).map((b: Any) => t(b.what) + src(b.basis, b.source_url, b.unchecked))),
-    lead('Supported way to turn it off.', text('A supported way to turn it off', r?.setting)))}${section('Why it gets busy',
-    list('Why it gets busy', (r?.busy ?? []).map((b: Any) => t(b.trigger) + src(b.basis, b.source_url, b.unchecked))),
-    lead('Normal or not?', text('How to tell normal work from a problem', r?.normal)))}${section('What you can do',
-    list('Fixes specific to this process', (r?.fixes ?? []).map((x: Any) => `${t(x.step)} **Risk:** ${t(x.risk)}${src(x.basis, x.source_url, x.unchecked)}`)))}## What it can reach
+    lead('Our test.', removed ? (m.removal.note ? t(m.removal.note) : REMOVAL[m.removal.result]!) : (unknown.push('Result of removing it'), '')))}## What does ${name} do?
+
+${[r?.role === '' ? '' : text('What it does in detail', r?.role), lead('Starts.', `${starts(p)}.`), lead('Connected with.', r?.features?.length ? `${r.features.map(t).join(', ')}.` : ''), lead('History.', r?.history ? t(r.history) : '')].filter(Boolean).join('\n\n')}
+
+${cost.length ? section('What it costs', `| Measurement | Result |\n|---|---|\n${cost.map(([a, b]) => `| ${a} | ${b} |`).join('\n')}`, 'From test VMs, not limits for your Mac. [How we measured](../METHOD.md).') : ''}## Where it runs
+
+- **macOS versions:** ${v.yes.join(', ')}${v.no.length ? `. Not in ${v.no.join(', ')}` : ''}${v.unknown.length ? `. Not known for ${v.unknown.join(', ')}` : ''}${[...Map.groupBy(v.moved, ([, at]) => at)].map(([at, m]) => `. In ${m.map(([n]) => n).join(', ')} at ${code(at)}`).join('')}
+- **Mac or VM:** ${t(runsOn(m))}
+
+## What it can reach
 
 ${[
     grants.length ? `- **Privacy:** Apple lets it use without asking you: ${grants.join(', ')}.` : '',
@@ -184,9 +201,9 @@ ${[
     ((s: string) => s && `- **Network:** ${s}`)(text('What it connects to', r?.network)),
   ].filter(Boolean).join('\n')}
 ${p.entitlements.length ? `
-<details><summary>All entitlements</summary>
+<details><summary>All ${many(p.entitlements.length, 'entitlement')}</summary>
 
-${[...groups, ...(rest.length ? [['Other', rest] as const] : [])].map(([n, h]) => `**${n}:** ${h.map(code).join(', ')}`).join('\n\n')}
+${[...groups, ...(rest.length ? [['Other', rest] as const] : [])].map(([n, h]) => `**${n}**\n\n${h.map(e => `- ${code(e)}`).join('\n')}`).join('\n\n')}
 
 </details>
 ` : ''}
@@ -194,24 +211,31 @@ ${section('Files', list('Its files on disk', (r?.files ?? []).map((x: Any) => `$
 
 ${cves.length ? cves.map((c: Any) => `- [${c.id}](${href(c.apple_url)}), fixed in ${t(c.fixed_in)}: ${t(c.impact).replace(/\.$/, '')}.${c.match === 'names-process' ? '' : ` Apple names the component ${t(c.component)}, not this process.`}`).join('\n') : r ? 'We found no Apple security entry that names it. There may be one.' : UNKNOWN}
 ${attack.length ? `\n${attack.map((a: Any) => `- MITRE ATT&CK [${a.id}](${href(a.url)}) (${a.relation}): ${t(a.sentence)}`).join('\n')}\n` : ''}
-## Discussion elsewhere
+${section('Discussion elsewhere', links.map((l: Any, i: number) => `${i + 1}. [${t(l.title)}](${href(l.url)}) (${[t(l.site), l.date ? t(l.date) : null, archived(l.url) ? 'archived copy' : null].filter(Boolean).join(', ')}): ${t(l.adds)}`).join('\n'))}## What is missing
 
-${links.length ? `Most useful first, by focus, evidence, resolution and how recent it is.\n\n${links.map((l: Any, i: number) => `${i + 1}. [${t(l.title)}](${href(l.url)}) (${[t(l.site), l.date ? t(l.date) : null, archived(l.url) ? 'archived copy' : null].filter(Boolean).join(', ')}): ${t(l.adds)}`).join('\n')}` : r ? 'We found no useful discussion yet.' : UNKNOWN}
+${[...unknown, ...(links.length ? [] : ['A useful discussion of it'])].map((u, i) => i ? u.replace(/^[A-Z](?=[a-z ])/, c => c.toLowerCase()) : u).join(', ').replace(/$/, x => unknown.length || !links.length ? '.' : x)}
 
-${section('Not known yet', unknown.map(u => `- ${u}`).join('\n'))}## Discuss ${t(p.name)}
+Do you know more, or did you see it misbehave? [Open an issue about ${name}](${newIssue(p.name)}) with your macOS version, or read the [existing issues](${issues(p.name)}).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about ${t(p.name)}](${newIssue(p.name)}) with your macOS version and what you saw. [Existing issues](${issues(p.name)}) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/${p.slug}.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*
 `
-  writeFileSync(join(out, `${p.slug}.md`), md.replace(/\n{3,}/g, '\n\n'))
+  const page = md.replace(/\n{3,}/g, '\n\n')
+  if (/\[object |undefined|\bNaN\b/.test(page)) throw new Error(`${p.slug}: a value was not turned into text`)
+  writeFileSync(join(out, `${p.slug}.md`), page)
+  // The date of a page changes only when its text does: sitemaps and readers rely on it.
+  const hash = createHash('sha256').update(page).digest('hex').slice(0, 16)
+  if (modified[p.slug]?.hash !== hash) modified[p.slug] = { hash, date: today }
   keep.add(`${p.slug}.md`)
-  entries.push({ macos: v.yes, runsOn: m.runsOn ?? 'not-seen', slug: p.slug, name: p.name, path: p.path, kind, summary: summary ?? '', basis: r?.summary_basis ?? null, links: links.length, searched: r !== null })
+  entries.push({ highCpu, fixes: fixes.length > 0, thin, features: r?.features ?? [], macos: v.yes, runsOn: m.runsOn ?? 'not-seen', slug: p.slug, name: p.name, path: p.path, kind, summary: summary ?? '', basis: r?.summary_basis ?? null, links: links.length, searched: r !== null })
 }
 for (const f of readdirSync(out)) if (!keep.has(f)) rmSync(join(out, f))
 
 entries.sort((a, b) => a.name.localeCompare(b.name, 'en', { sensitivity: 'base' }))
-writeFileSync(join(root, 'index.json'), JSON.stringify({ macos: os, count: entries.length, macos_versions_checked: checked.map(v => v.version), processes: entries.map(({ slug, name, path, kind, summary, basis, macos, runsOn }) => ({ name, slug, path, kind, macos_versions: macos, runs_on: runsOn, summary: summary || null, summary_basis: basis, markdown: `processes/${slug}.md`, url: `${SITE}/${slug}` })) }, null, 1) + '\n')
+writeFileSync(join(root, 'index.json'), JSON.stringify({ macos: os, count: entries.length, macos_versions_checked: checked.map(v => v.version), processes: entries.map(({ slug, name, path, kind, summary, basis, macos, runsOn, highCpu, fixes, thin, features }) => ({ name, slug, path, kind, macos_versions: macos, runs_on: runsOn, summary: summary || null, summary_basis: basis, connected_with: features, reported_high_cpu: highCpu, has_fixes: fixes, little_known: thin, modified: modified[slug]!.date, markdown: `processes/${slug}.md`, url: `${SITE}/${slug}` })) }, null, 1) + '\n')
 const row = (e: Row, url: string) => `- [${t(e.name)}](${url}): ${e.summary ? t(e.summary) : 'Not documented.'}`
 writeFileSync(join(root, 'llms.txt'), `# macOS processes\n\n> What each background process of macOS ${os.version} does, what it costs, and what happens without it. ${entries.length} processes, one markdown file each. Unknown fields say so.\n\nMachine-readable list: ${SITE}/index.json\n\n## Processes\n\n${entries.map(e => row(e, `${SITE}/${e.slug}.md`)).join('\n')}\n`)
+for (const slug of Object.keys(modified)) if (!keep.has(`${slug}.md`)) delete modified[slug]
+writeFileSync(join(root, 'data/modified.json'), JSON.stringify(modified, null, 1) + '\n')
 const readme = readFileSync(join(root, 'README.md'), 'utf8')
 const [head] = readme.split('<!-- list -->')
 writeFileSync(join(root, 'README.md'), `${head}<!-- list -->\n\n${entries.map(e => row(e, `processes/${e.slug}.md`)).join('\n')}\n`)

@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably supplies Accessibility settings to search. No source found describes it.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Accessibility settings, System Settings search |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about AccessibilitySettingsSearchExtension](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AccessibilitySettingsSearchExtension%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AccessibilitySettingsSearchExtension%3A%20&process=AccessibilitySettingsSearchExtension) |
+macOS 27 · Macs and VMs · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/accessibilitysettingssearchextension)
 
-This app extension in the system ExtensionKit folder has no launchd job, so another process probably starts it on demand. Its broad entitlements, including VoiceOver commands, Live Transcription, custom speech voices and universalaccessd, fit code that reads or changes Accessibility settings, but do not prove what it does with each.
+## Is AccessibilitySettingsSearchExtension a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine AccessibilitySettingsSearchExtension is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AccessibilitySettingsSearchExtension"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/ExtensionKit/Extensions/AccessibilitySettingsSearchExtension.appex/Contents/MacOS/AccessibilitySettingsSearchExtension`.
+
+## Can I disable AccessibilitySettingsSearchExtension?
+
+- Accessibility options would probably be missing or incomplete in settings search. (inferred)
+
+## What does AccessibilitySettingsSearchExtension do?
+
+This app extension in the system ExtensionKit folder has no launchd job, so another process probably starts it on demand. Its broad entitlements, including VoiceOver commands, Live Transcription, custom speech voices and universalaccessd, fit code that reads or changes Accessibility settings, but do not prove what it does with each.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Accessibility settings, System Settings search.
 
 ## What it costs
 
@@ -53,22 +55,80 @@ Apple's file is at `/System/Library/ExtensionKit/Extensions/AccessibilitySetting
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Accessibility options would probably be missing or incomplete in settings search. (inferred)
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Privacy:** Apple lets it use without asking you: accessibility control, camera, keyboard and mouse events, microphone, `kTCCServiceSpeechRecognition`, `kTCCServiceVoiceBanking`.
 - **Entitlements:** 54, among them private user data (4), protected system storage (2). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 54 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.private.tcc.manager.access.delete`, `com.apple.private.tcc.manager.access.modify`, `com.apple.private.tcc.manager.access.read`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.preferences`, `com.apple.private.security.storage.universalaccess`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.manager.access.delete`
+- `com.apple.private.tcc.manager.access.modify`
+- `com.apple.private.tcc.manager.access.read`
 
-**Other:** `NSCameraUsageDescription`, `com.apple.AudioAccessoryServices`, `com.apple.CommCenter.fine-grained`, `com.apple.SiriTTSTrainingAgent.training`, `com.apple.accessibility.LiveTranscriptionAgent`, `com.apple.accessibility.LiveTranscriptionAgent.xpc`, `com.apple.accessibility.axassets`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.application-identifier`, `com.apple.assistant.dictation.prerecorded`, `com.apple.bluetooth.system`, `com.apple.bluetooth.xpc`, `com.apple.chrono.effectiveContainerBundleIdentifier`, `com.apple.corespeech.corespeechd.xpc`, `com.apple.corespeech.xpc`, `com.apple.mediaremoted.xpc`, `com.apple.private.CommandAndControl.utility`, `com.apple.private.acccessibility.motionTrackingClient`, `com.apple.private.accessibility.setVoiceOverAllowedCommands`, `com.apple.private.accessibility.visuals`, `com.apple.private.admin.writeconfig`, `com.apple.private.appintents.attribution.bundle-identifier`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.avfoundation.capture.nonstandard-client.allow`, `com.apple.private.bmk.allow`, `com.apple.private.corespeech.corespeechd.xpc`, `com.apple.private.corespeech.xpc`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.speech.synthesis.custom.voices.allow`, `com.apple.private.viewbridge.window.level`, `com.apple.security.app-sandbox`, `com.apple.security.application-groups`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.audio-unit-host`, `com.apple.security.temporary-exception.files.home-relative-path.read-write`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.mach-lookup.local-name`, `com.apple.security.temporary-exception.sbpl`, `com.apple.security.temporary-exception.shared-preference.read-write`, `com.apple.security.temporary-exception.user-preference.write`, `com.apple.shortcuts.background-running`, `com.apple.shortcuts.library-read-access`, `com.apple.telephonyutilities.callservicesd`, `com.apple.trial.client`, `com.apple.universalaccessd`, `com.apple.universalaccessd.running`, `com.apple.universalaccessd.startup`, `com.apple.voicebanking.services`
+**Protected system storage**
+
+- `com.apple.private.security.storage.preferences`
+- `com.apple.private.security.storage.universalaccess`
+
+**Other**
+
+- `NSCameraUsageDescription`
+- `com.apple.AudioAccessoryServices`
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.SiriTTSTrainingAgent.training`
+- `com.apple.accessibility.LiveTranscriptionAgent`
+- `com.apple.accessibility.LiveTranscriptionAgent.xpc`
+- `com.apple.accessibility.axassets`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.application-identifier`
+- `com.apple.assistant.dictation.prerecorded`
+- `com.apple.bluetooth.system`
+- `com.apple.bluetooth.xpc`
+- `com.apple.chrono.effectiveContainerBundleIdentifier`
+- `com.apple.corespeech.corespeechd.xpc`
+- `com.apple.corespeech.xpc`
+- `com.apple.mediaremoted.xpc`
+- `com.apple.private.CommandAndControl.utility`
+- `com.apple.private.acccessibility.motionTrackingClient`
+- `com.apple.private.accessibility.setVoiceOverAllowedCommands`
+- `com.apple.private.accessibility.visuals`
+- `com.apple.private.admin.writeconfig`
+- `com.apple.private.appintents.attribution.bundle-identifier`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.avfoundation.capture.nonstandard-client.allow`
+- `com.apple.private.bmk.allow`
+- `com.apple.private.corespeech.corespeechd.xpc`
+- `com.apple.private.corespeech.xpc`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.speech.synthesis.custom.voices.allow`
+- `com.apple.private.viewbridge.window.level`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.audio-unit-host`
+- `com.apple.security.temporary-exception.files.home-relative-path.read-write`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.mach-lookup.local-name`
+- `com.apple.security.temporary-exception.sbpl`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
+- `com.apple.security.temporary-exception.user-preference.write`
+- `com.apple.shortcuts.background-running`
+- `com.apple.shortcuts.library-read-access`
+- `com.apple.telephonyutilities.callservicesd`
+- `com.apple.trial.client`
+- `com.apple.universalaccessd`
+- `com.apple.universalaccessd.running`
+- `com.apple.universalaccessd.startup`
+- `com.apple.voicebanking.services`
 
 </details>
 
@@ -76,20 +136,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about AccessibilitySettingsSearchExtension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AccessibilitySettingsSearchExtension%3A%20&process=AccessibilitySettingsSearchExtension) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AccessibilitySettingsSearchExtension%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss AccessibilitySettingsSearchExtension
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about AccessibilitySettingsSearchExtension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AccessibilitySettingsSearchExtension%3A%20&process=AccessibilitySettingsSearchExtension) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AccessibilitySettingsSearchExtension%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/accessibilitysettingssearchextension.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

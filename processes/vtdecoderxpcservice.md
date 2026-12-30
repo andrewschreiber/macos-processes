@@ -18,29 +18,42 @@ researched: 2026-12-30
 
 Decodes video for apps that use Apple's VideoToolbox framework, in a separate process so a decoder crash spares the app.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | *Not known yet.* |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Video playback in apps, Video editing, such as Adobe Premiere Pro, HEIC images, Apps that use VideoToolbox or AVFoundation |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 26, 27) |
-| Discuss | [GitHub issues about VTDecoderXPCService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VTDecoderXPCService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VTDecoderXPCService%3A%20&process=VTDecoderXPCService) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · XPC service
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/vtdecoderxpcservice)
 
-Apple says VideoToolbox decoders run in a sandboxed server with limited privileges but does not name the process there; its path inside VideoToolbox and its signing identifier, com.apple.coremedia.videodecoder, match that role. Security advisories name it as the process that handles MOV and HEIC files, and it has no launchd job of its own in this build.
+## Why it gets busy
 
-## Is this the real one?
+- Editing or playing video. A Premiere Pro user reported high memory use by this process and poor playback while editing; no cause was confirmed. ([community.adobe.com](https://community.adobe.com/bug-reports-728/is-vtdecoderxpcservice-supposed-to-be-this-high-while-editing-1330843), reported)
+- Probably software decoding, when the Mac has no hardware decoder for the format or the app turns off hardware decoding, which Apple says is the default where supported. ([developer.apple.com](https://developer.apple.com/videos/play/wwdc2020/10090/), inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- Pause or close apps and browser tabs that show video, one at a time, to find the one that asks for the decoding. **Risk:** Playback stops in closed apps. Save open projects first. (inferred)
+- In Premiere Pro, an Adobe moderator suggested closing browsers and other media apps, turning off iCloud Photos, and checking whether the Asana app is installed. Nobody in the thread confirmed that this helped. **Risk:** Turning off iCloud Photos stops photo syncing on this Mac. First check where your originals are stored. ([community.adobe.com](https://community.adobe.com/bug-reports-728/is-vtdecoderxpcservice-supposed-to-be-this-high-while-editing-1330843), reported)
+
+## Is VTDecoderXPCService a virus?
+
+The genuine VTDecoderXPCService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.coremedia.videodecoder"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService`.
+
+## Can I disable VTDecoderXPCService?
+
+- If the decoder crashes, the app gets a decode error instead of crashing. ([developer.apple.com](https://developer.apple.com/videos/play/wwdc2020/10090/), documented)
+- VideoToolbox playback or editing would probably stop or show errors until the app starts a new decode session. (inferred)
+
+## What does VTDecoderXPCService do?
+
+Apple says VideoToolbox decoders run in a sandboxed server with limited privileges but does not name the process there; its path inside VideoToolbox and its signing identifier, com.apple.coremedia.videodecoder, match that role. Security advisories name it as the process that handles MOV and HEIC files, and it has no launchd job of its own in this build.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Video playback in apps, Video editing, such as Adobe Premiere Pro, HEIC images, Apps that use VideoToolbox or AVFoundation.
 
 ## What it costs
 
@@ -50,28 +63,25 @@ Apple's file is at `/System/Library/Frameworks/VideoToolbox.framework/Versions/A
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- If the decoder crashes, the app gets a decode error instead of crashing. ([documented](https://developer.apple.com/videos/play/wwdc2020/10090/))
-- VideoToolbox playback or editing would probably stop or show errors until the app starts a new decode session. (inferred)
-
-## Why it gets busy
-
-- Editing or playing video. A Premiere Pro user reported high memory use by this process and poor playback while editing; no cause was confirmed. ([reported](https://community.adobe.com/bug-reports-728/is-vtdecoderxpcservice-supposed-to-be-this-high-while-editing-1330843))
-- Probably software decoding, when the Mac has no hardware decoder for the format or the app turns off hardware decoding, which Apple says is the default where supported. ([inferred](https://developer.apple.com/videos/play/wwdc2020/10090/))
-
-## What you can do
-
-- Pause or close apps and browser tabs that show video, one at a time, to find the one that asks for the decoding. **Risk:** Playback stops in closed apps. Save open projects first. (inferred)
-- In Premiere Pro, an Adobe moderator suggested closing browsers and other media apps, turning off iCloud Photos, and checking whether the Asana app is installed. Nobody in the thread confirmed that this helped. **Risk:** Turning off iCloud Photos stops photo syncing on this Mac. First check where your originals are stored. ([reported](https://community.adobe.com/bug-reports-728/is-vtdecoderxpcservice-supposed-to-be-this-high-while-editing-1330843))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 6. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 6 entitlements</summary>
 
-**Other:** `com.apple.developer.hardened-process`, `com.apple.private.codec-registry`, `com.apple.private.proreshw`, `com.apple.security.cs.disable-library-validation`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.hardened-process.hardened-heap`
+**Other**
+
+- `com.apple.developer.hardened-process`
+- `com.apple.private.codec-registry`
+- `com.apple.private.proreshw`
+- `com.apple.security.cs.disable-library-validation`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.hardened-process.hardened-heap`
 
 </details>
 
@@ -85,22 +95,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Apple macOS VideoToolbox Out-Of-Bounds Write Remote Code Execution Vulnerability](https://zerodayinitiative.com/advisories/ZDI-24-965) (Zero Day Initiative, 2024-07-26): Ties CVE-2024-27829 to this process, which Apple's release notes do not do.
 2. [ZDI-24-207: Apple macOS VideoToolbox HEIC flaw (CVE-2023-42902)](https://zerodayinitiative.com/advisories/ZDI-24-207) (Zero Day Initiative, 2024-02-26): Shows that this process also handles HEIC images.
 3. [Is VTDecoderXPCService supposed to be this high while editing](https://community.adobe.com/bug-reports-728/is-vtdecoderxpcservice-supposed-to-be-this-high-while-editing-1330843) (Adobe Community, 2024-02-16): Premiere Pro users compare high memory use, with Adobe staff replies. No fix was confirmed.
 4. [videotoolbox h264 decoder regression in iOS 15 / Apple Silicon](https://developer.apple.com/forums/thread/705674) (Apple Developer Forums, 2022-05): Log lines from this process when H.264 decoding fails on iOS 15 and macOS 12.3.
 5. [WWDC20 session 10090 (VideoToolbox decoding)](https://developer.apple.com/videos/play/wwdc2020/10090/) (developer.apple.com, 2020): Apple on why decoders run in a separate process and how apps control hardware decoding.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- What it connects to
-- Its files on disk
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss VTDecoderXPCService
+Do you know more, or did you see it misbehave? [Open an issue about VTDecoderXPCService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VTDecoderXPCService%3A%20&process=VTDecoderXPCService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VTDecoderXPCService%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about VTDecoderXPCService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VTDecoderXPCService%3A%20&process=VTDecoderXPCService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VTDecoderXPCService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/vtdecoderxpcservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

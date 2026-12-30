@@ -18,29 +18,43 @@ researched: 2026-12-30
 
 Adds and removes images in the shared macOS icon cache, so that apps such as Finder can show icons quickly.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_iconservices |
-| Starts | At startup |
-| Connected with | Finder icons, App icons, Document icons |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about iconservicesd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22iconservicesd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=iconservicesd%3A%20&process=iconservicesd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as \_iconservices
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/iconservicesd)
 
-This launchd daemon starts at load, runs as the \_iconservices user, not root, and offers the Mach service com.apple.iconservices.store. According to The Eclectic Light Company, Finder asks IconServices for an icon, IconServices calls iconservicesd to check the cache, and a separate process, iconservicesagent, reads icon resources and generates the images.
+## Why it gets busy
 
-## Is this the real one?
+- Probably when many icons must be stored again, for example after cache deletion, though the source describes iconservicesagent, not this daemon, as busy then. ([eclecticlight.co](https://eclecticlight.co/2019/01/30/why-doesnt-that-documents-icon-display-properly-beyond-quicklook/), inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If icons stay wrong or generic, the author suggests deleting /Library/Caches/com.apple.iconservices.store with administrator rights, then restarting so macOS rebuilds it. The instructions date from macOS Mojave. **Risk:** Needs a sudo delete command the author calls potentially dangerous; the author says to make a full backup first. Rebuilding takes plenty of time. One reader saw 'Operation not permitted' errors. ([eclecticlight.co](https://eclecticlight.co/2019/01/30/why-doesnt-that-documents-icon-display-properly-beyond-quicklook/), reported)
+
+## Is iconservicesd a virus?
+
+The genuine iconservicesd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.iconservicesd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/iconservicesd`.
+
+## Can I disable iconservicesd?
+
+- Probably the icon cache is not updated, so icons could load slowly or appear generic or out of date. (inferred)
+
+**`launchctl disable`** (`com.apple.iconservices.iconservicesd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does iconservicesd do?
+
+This launchd daemon starts at load, runs as the \_iconservices user, not root, and offers the Mach service com.apple.iconservices.store. According to The Eclectic Light Company, Finder asks IconServices for an icon, IconServices calls iconservicesd to check the cache, and a separate process, iconservicesagent, reads icon resources and generates the images.
+
+**Starts.** At startup.
+
+**Connected with.** Finder icons, App icons, Document icons.
 
 ## What it costs
 
@@ -54,21 +68,10 @@ Apple's file is at `/System/Library/CoreServices/iconservicesd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.iconservices.iconservicesd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- Probably the icon cache is not updated, so icons could load slowly or appear generic or out of date. (inferred)
-
-## Why it gets busy
-
-- Probably when many icons must be stored again, for example after cache deletion, though the source describes iconservicesagent, not this daemon, as busy then. ([inferred](https://eclecticlight.co/2019/01/30/why-doesnt-that-documents-icon-display-properly-beyond-quicklook/))
-
-## What you can do
-
-- If icons stay wrong or generic, the author suggests deleting /Library/Caches/com.apple.iconservices.store with administrator rights, then restarting so macOS rebuilds it. The instructions date from macOS Mojave. **Risk:** Needs a sudo delete command the author calls potentially dangerous; the author says to make a full backup first. Rebuilding takes plenty of time. One reader saw 'Operation not permitted' errors. ([reported](https://eclecticlight.co/2019/01/30/why-doesnt-that-documents-icon-display-properly-beyond-quicklook/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -90,18 +93,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Clearing the Icon Services Cache in Mojave](https://mjtsai.com/blog/2019/02/01/clearing-the-icon-services-cache-in-mojave/) (Michael Tsai, 2019-02-01): Reader results from Mojave to Monterey, including failed cache clearing.
 2. [Why doesn't that document's icon display properly? Beyond QuickLook](https://eclecticlight.co/2019/01/30/why-doesnt-that-documents-icon-display-properly-beyond-quicklook/) (The Eclectic Light Company, 2019-01-30): Traces how a document gets its icon and how to clear the caches, with warnings.
 3. [How QuickLook provides thumbnails and previews](https://eclecticlight.co/2026/05/18/how-quicklook-provides-thumbnails-and-previews/) (The Eclectic Light Company, 2026-05-18): Explains step by step how Icon Services, the thumbnail cache and QuickLook interact.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
-- How to tell normal work from a problem
-- What it connects to
+How to tell normal work from a problem, a supported way to turn it off, what it connects to.
 
-## Discuss iconservicesd
+Do you know more, or did you see it misbehave? [Open an issue about iconservicesd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=iconservicesd%3A%20&process=iconservicesd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22iconservicesd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about iconservicesd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=iconservicesd%3A%20&process=iconservicesd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22iconservicesd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/iconservicesd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

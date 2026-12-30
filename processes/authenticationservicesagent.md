@@ -18,29 +18,43 @@ researched: 2026-12-30
 
 Retrieves credentials, such as passwords and passkeys, when an app or browser requests sign-in through Apple's AuthenticationServices API.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Passkey sign-in in apps and browsers, Password AutoFill, Verification codes, Passwords app, Safari |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about AuthenticationServicesAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AuthenticationServicesAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AuthenticationServicesAgent%3A%20&process=AuthenticationServicesAgent) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/authenticationservicesagent)
 
-This launch agent runs as the logged-in user, and its man page says it has no configuration options and should not be run manually. Its launchd job also registers services named for AutoFill, verification codes, credential updates, credential exchange, credential sharing groups and FileVault recovery keys.
+## Why is AuthenticationServicesAgent using so much CPU?
 
-## Is this the real one?
+- In 2024 a user saw the Safari Technology Preview 201 copy (AuthenticationServicesAgent-STP) on macOS 14.6.1 use 120% CPU or more after a Bitwarden extension call, until force quit. ([github.com](https://github.com/bitwarden/clients/issues/10651), reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If the passkey sheet never appears in Zigzag, update the browser. The maintainer says 0.9.3 beta 3 fixes the stuck agent, and the reporter confirmed it. **Risk:** Confirmed for Zigzag only; other browsers may need their own fix. ([github.com](https://github.com/ZigaoWang/zigzag/issues/344), reported)
+- To clear a stuck passkey request, log out and back in, or end AuthenticationServicesAgent. Restarting only the browser did not help in the Ardia report. **Risk:** Logging out closes your apps. Ending the agent probably cancels any sign-in or AutoFill in progress. The problem can return on the next page offering passkey autofill. ([github.com](https://github.com/ardia-browser/ardia/issues/7026), reported)
+
+## Is AuthenticationServicesAgent a virus?
+
+The genuine AuthenticationServicesAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AuthenticationServicesCore.AuthenticationServicesAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Cryptexes/App/usr/libexec/AuthenticationServicesAgent`.
+
+## Can I disable AuthenticationServicesAgent?
+
+- Apps that use the AuthenticationServices API would not get sign-in credentials. (inferred)
+- When a request is stuck, later passkey requests from the same third-party browser fail and no passkey sheet appears. ([github.com](https://github.com/ZigaoWang/zigzag/issues/348), reported)
+
+**Supported way to turn it off.** System Settings \> General \> AutoFill & Passwords \> AutoFill Passwords and Passkeys turns off AutoFill. No source says that it stops the agent.
+
+## What does AuthenticationServicesAgent do?
+
+This launch agent runs as the logged-in user, and its man page says it has no configuration options and should not be run manually. Its launchd job also registers services named for AutoFill, verification codes, credential updates, credential exchange, credential sharing groups and FileVault recovery keys.
+
+**Starts.** On demand.
+
+**Connected with.** Passkey sign-in in apps and browsers, Password AutoFill, Verification codes, Passwords app, Safari.
 
 ## What it costs
 
@@ -53,21 +67,10 @@ Apple's file is at `/System/Cryptexes/App/usr/libexec/AuthenticationServicesAgen
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apps that use the AuthenticationServices API would not get sign-in credentials. (inferred)
-- When a request is stuck, later passkey requests from the same third-party browser fail and no passkey sheet appears. ([reported](https://github.com/ZigaoWang/zigzag/issues/348))
-
-**Supported way to turn it off.** System Settings \> General \> AutoFill & Passwords \> AutoFill Passwords and Passkeys turns off AutoFill. No source says that it stops the agent.
-
-## Why it gets busy
-
-- In 2024 a user saw the Safari Technology Preview 201 copy (AuthenticationServicesAgent-STP) on macOS 14.6.1 use 120% CPU or more after a Bitwarden extension call, until force quit. ([reported](https://github.com/bitwarden/clients/issues/10651))
-
-## What you can do
-
-- If the passkey sheet never appears in Zigzag, update the browser. The maintainer says 0.9.3 beta 3 fixes the stuck agent, and the reporter confirmed it. **Risk:** Confirmed for Zigzag only; other browsers may need their own fix. ([reported](https://github.com/ZigaoWang/zigzag/issues/344))
-- To clear a stuck passkey request, log out and back in, or end AuthenticationServicesAgent. Restarting only the browser did not help in the Ardia report. **Risk:** Logging out closes your apps. Ending the agent probably cancels any sign-in or AutoFill in progress. The problem can return on the next page offering passkey autofill. ([reported](https://github.com/ardia-browser/ardia/issues/7026))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -75,17 +78,64 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 42, among them private user data (3), protected system storage (1), credentials and keys (4), Network and iCloud (2). They show what it may do, not what it does.
 - **Mach services:** 8, for example `com.apple.AuthenticationServices.AuthenticationServicesAgent.AutomaticSecurityUpgrade`, `com.apple.AuthenticationServices.AuthenticationServicesAgent.CredentialUpdate`, `com.apple.AuthenticationServices.AuthenticationServicesAgent.FileVaultRecoveryKeys`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 42 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.private.tcc.manager.check-by-audit-token`, `com.apple.security.personal-information.addressbook`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.Safari`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.manager.check-by-audit-token`
+- `com.apple.security.personal-information.addressbook`
 
-**Credentials and keys:** `com.apple.keystore.sik.access`, `com.apple.private.keychain.inet_expansion_fields`, `com.apple.private.keychain.kcsharing.client`, `keychain-access-groups`
+**Protected system storage**
 
-**Network and iCloud:** `com.apple.private.network.socket-delegate`, `com.apple.security.network.client`
+- `com.apple.private.security.storage.Safari`
 
-**Other:** `com.apple.BTServer.rawBytesAdvertise`, `com.apple.CommCenter.fine-grained`, `com.apple.CompanionLink`, `com.apple.appattest.spi`, `com.apple.authentication-services.access-credential-identities`, `com.apple.authkit.client.internal`, `com.apple.authkit.siwa-list`, `com.apple.bluetooth.system`, `com.apple.developer.usernotifications.time-sensitive`, `com.apple.mobileactivationd.bridge`, `com.apple.mobileactivationd.spi`, `com.apple.private.AuthenticationServicesAgent`, `com.apple.private.MobileContainerManager.lookup`, `com.apple.private.RemoteServiceDiscovery.allow-sandbox`, `com.apple.private.RemoteServiceDiscovery.device-admin`, `com.apple.private.accounts.allaccounts`, `com.apple.private.associated-domains`, `com.apple.private.biome.read-write`, `com.apple.private.email`, `com.apple.private.familycircle`, `com.apple.private.imcore.imagent`, `com.apple.private.octagon`, `com.apple.private.personas.no.inherit`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.privatecloudcompute.bundleIdentifierOverride`, `com.apple.privatecloudcompute.knownRateLimits`, `com.apple.security.attestation.access`, `com.apple.security.device.usb`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.smartcard`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-write`
+**Credentials and keys**
+
+- `com.apple.keystore.sik.access`
+- `com.apple.private.keychain.inet_expansion_fields`
+- `com.apple.private.keychain.kcsharing.client`
+- `keychain-access-groups`
+
+**Network and iCloud**
+
+- `com.apple.private.network.socket-delegate`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `com.apple.BTServer.rawBytesAdvertise`
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.CompanionLink`
+- `com.apple.appattest.spi`
+- `com.apple.authentication-services.access-credential-identities`
+- `com.apple.authkit.client.internal`
+- `com.apple.authkit.siwa-list`
+- `com.apple.bluetooth.system`
+- `com.apple.developer.usernotifications.time-sensitive`
+- `com.apple.mobileactivationd.bridge`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.private.AuthenticationServicesAgent`
+- `com.apple.private.MobileContainerManager.lookup`
+- `com.apple.private.RemoteServiceDiscovery.allow-sandbox`
+- `com.apple.private.RemoteServiceDiscovery.device-admin`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.associated-domains`
+- `com.apple.private.biome.read-write`
+- `com.apple.private.email`
+- `com.apple.private.familycircle`
+- `com.apple.private.imcore.imagent`
+- `com.apple.private.octagon`
+- `com.apple.private.personas.no.inherit`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.privatecloudcompute.bundleIdentifierOverride`
+- `com.apple.privatecloudcompute.knownRateLimits`
+- `com.apple.security.attestation.access`
+- `com.apple.security.device.usb`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.smartcard`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
 
 </details>
 
@@ -105,21 +155,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Passkeys: a WebKit page asking for passkey autofill blocks every later passkey request, even after Ardia restarts](https://github.com/ardia-browser/ardia/issues/7026) (GitHub (ardia-browser/ardia), 2026-12-06): Agent log lines from macOS 27.2.1. Explains the one-request limit for apps without Apple's web browser entitlement.
 2. [Passkeys stop working on every site after a sign-in page offers one in its username field](https://github.com/ZigaoWang/zigzag/issues/348) (GitHub (ZigaoWang/zigzag), 2026-11-18): Traces the stuck request to WebKit code and gives a log command to check for it.
 3. [bug: Passkeys and Touch ID fail in both Chromium and WebKit on Crest 0.12.0](https://github.com/crest-browser/Crest/issues/1816) (GitHub (crest-browser/Crest), 2026-12-11): Similar errors in another browser on macOS 27.2.1. A reboot helped the reporter.
 4. [Passkeys don't work with Strongbox](https://github.com/ZigaoWang/zigzag/issues/344) (GitHub (ZigaoWang/zigzag), 2026-11-18): A user on macOS 27.0 with no passkey sheet confirms that the browser update fixed it.
 5. [Safari extension triggers high CPU authentication service in Safari Technology Preview 201 (Safari 18.0)](https://github.com/bitwarden/clients/issues/10651) (GitHub (bitwarden/clients), 2024-08-21): Steps and versions for the Technology Preview high CPU report, closed without a fix.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- What it connects to
-- Its files on disk
+How to tell normal work from a problem, result of removing it, what it connects to, its files on disk.
 
-## Discuss AuthenticationServicesAgent
+Do you know more, or did you see it misbehave? [Open an issue about AuthenticationServicesAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AuthenticationServicesAgent%3A%20&process=AuthenticationServicesAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AuthenticationServicesAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about AuthenticationServicesAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AuthenticationServicesAgent%3A%20&process=AuthenticationServicesAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AuthenticationServicesAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/authenticationservicesagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,48 @@ researched: 2026-12-30
 
 Sets up the runtime security policy for starting processes, in practice handling App Sandbox setup requests from sandboxed apps.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | App Sandbox, Launching sandboxed apps, App containers in ~/Library/Containers |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about secinitd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22secinitd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=secinitd%3A%20&process=secinitd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/secinitd)
 
-A third-party analysis says system library code inside the app sends the request and waits for the reply, while secinitd compiles the app's entitlements into sandbox rules. One instance runs as root and another as the logged-in user.
+## Why it gets busy
 
-**History.** Its man page is dated November 11, 2013. No source found says which macOS version first included it.
+- An app's container is missing at launch, so secinitd regenerates it and compiles its entitlements. This probably adds work. ([github.com](https://www.github.com/steven-michaud/HookCase/blob/master/examples-secinit.md), reported)
+- An app's container record holds thousands of code signing identities, which made launches very slow for a developer on High Sierra after many test builds. ([michelf.ca](https://michelf.ca/blog/2018/slow-load-time-code-sign-sandbox-container/), reported)
 
-## Is this the real one?
+**Normal or not?** It normally sits waiting for requests, according to a third-party analysis. One developer with very slow app launches saw a long run of secinitd error -67050 in the log.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If a sandboxed app crashes at launch in libsystem\_secinit, search the system log for secinitd entries at that moment, which can name the failed container check. **Risk:** None to your data. Some messages may be hidden as private. ([developer.apple.com](https://developer.apple.com/forums/thread/836638), documented, not rechecked)
+- If the crash report says "failed integrity checks for container", back up the app's folder in ~/Library/Containers, then remove its Data folder. One developer reported that this cleared the crash. **Risk:** Removes the app's local documents, settings and other container data. Cause not found, so the crash may return. ([developer.apple.com](https://developer.apple.com/forums/thread/836638), reported, not rechecked)
+- For developers: if launches slow with each build, check the Identity array in the app's Container.plist and turn on code signing for the unit test bundle target. **Risk:** Reported on High Sierra only; container layout may differ on current macOS. ([michelf.ca](https://michelf.ca/blog/2018/slow-load-time-code-sign-sandbox-container/), reported)
+- For developers: if the log says the message euid does not match the secinitd uid, check which user the sandboxed helper runs as. Apple says App Sandbox is for user programs, not daemons. **Risk:** A daemon without App Sandbox needs another way to limit access. ([developer.apple.com](https://developer.apple.com/forums/thread/118718), documented, not rechecked)
+
+## Is secinitd a virus?
+
+The genuine secinitd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.secinitd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/secinitd`.
+
+## Can I disable secinitd?
+
+- Sandboxed programs can hang before their own code runs, as a developer saw on macOS 27.2.1 when a sandboxed helper got no reply from secinitd. ([github.com](https://github.com/danieljustus/symaira-media/issues/15), reported)
+- Probably new launches of sandboxed apps in general, because they wait for secinitd during startup. (inferred)
+
+## What does secinitd do?
+
+A third-party analysis says system library code inside the app sends the request and waits for the reply, while secinitd compiles the app's entitlements into sandbox rules. One instance runs as root and another as the logged-in user.
+
+**Starts.** On demand.
+
+**Connected with.** App Sandbox, Launching sandboxed apps, App containers in ~/Library/Containers.
+
+**History.** Its man page is dated November 11, 2013. No source found says which macOS version first included it.
 
 ## What it costs
 
@@ -56,35 +73,28 @@ Apple's file is at `/usr/libexec/secinitd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Sandboxed programs can hang before their own code runs, as a developer saw on macOS 27.2.1 when a sandboxed helper got no reply from secinitd. ([reported](https://github.com/danieljustus/symaira-media/issues/15))
-- Probably new launches of sandboxed apps in general, because they wait for secinitd during startup. (inferred)
-
-## Why it gets busy
-
-- An app's container is missing at launch, so secinitd regenerates it and compiles its entitlements. This probably adds work. ([reported](https://www.github.com/steven-michaud/HookCase/blob/master/examples-secinit.md))
-- An app's container record holds thousands of code signing identities, which made launches very slow for a developer on High Sierra after many test builds. ([reported](https://michelf.ca/blog/2018/slow-load-time-code-sign-sandbox-container/))
-
-**Normal or not?** It normally sits waiting for requests, according to a third-party analysis. One developer with very slow app launches saw a long run of secinitd error -67050 in the log.
-
-## What you can do
-
-- If a sandboxed app crashes at launch in libsystem\_secinit, search the system log for secinitd entries at that moment, which can name the failed container check. **Risk:** None to your data. Some messages may be hidden as private. ([documented](https://developer.apple.com/forums/thread/836638), not rechecked)
-- If the crash report says "failed integrity checks for container", back up the app's folder in ~/Library/Containers, then remove its Data folder. One developer reported that this cleared the crash. **Risk:** Removes the app's local documents, settings and other container data. Cause not found, so the crash may return. ([reported](https://developer.apple.com/forums/thread/836638), not rechecked)
-- For developers: if launches slow with each build, check the Identity array in the app's Container.plist and turn on code signing for the unit test bundle target. **Risk:** Reported on High Sierra only; container layout may differ on current macOS. ([reported](https://michelf.ca/blog/2018/slow-load-time-code-sign-sandbox-container/))
-- For developers: if the log says the message euid does not match the secinitd uid, check which user the sandboxed helper runs as. Apple says App Sandbox is for user programs, not daemons. **Risk:** A daemon without App Sandbox needs another way to limit access. ([documented](https://developer.apple.com/forums/thread/118718), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 5, among them protected system storage (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.secinitd`, `com.apple.secinitd.fileoperations`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 5 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.containers`
+**Protected system storage**
 
-**Other:** `com.apple.private.MobileContainerManager.allowed`, `com.apple.private.MobileContainerManager.proxy`, `com.apple.private.MobileContainerManager.repair`, `com.apple.private.security.appcontainer-authority`
+- `com.apple.private.security.storage.containers`
+
+**Other**
+
+- `com.apple.private.MobileContainerManager.allowed`
+- `com.apple.private.MobileContainerManager.proxy`
+- `com.apple.private.MobileContainerManager.repair`
+- `com.apple.private.security.appcontainer-authority`
 
 </details>
 
@@ -103,20 +113,16 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Crash in libsystem\_secinit: failed integrity checks for container](https://developer.apple.com/forums/thread/836638) (Apple Developer Forums, 2026-07): Apple engineer explains the container ownership check and which secinitd log entries to look for.
 2. [Sandboxed RAR helper hangs in App Sandbox initialisation on macOS 27.2](https://github.com/danieljustus/symaira-media/issues/15) (GitHub, 2026-12-12): Stack samples and logs of a launch hang on 27.2.1, gone on 27.3, cause unknown.
 3. [HookCase examples: the secinit subsystem](https://www.github.com/steven-michaud/HookCase/blob/master/examples-secinit.md) (GitHub): Detailed third-party analysis of how apps and secinitd communicate during sandbox setup.
 4. [Slow load time, code signing, and the sandbox container](https://michelf.ca/blog/2018/slow-load-time-code-sign-sandbox-container/) (michelf.ca, 2018-08-31): Traces a 22 second app launch to a bloated container record, with before and after timings.
 5. [XPC between sandboxed launchd helper and app](https://developer.apple.com/forums/thread/118718) (Apple Developer Forums, 2019-06): Apple engineer explains the user ID mismatch error and why App Sandbox does not suit daemons.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss secinitd
+Do you know more, or did you see it misbehave? [Open an issue about secinitd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=secinitd%3A%20&process=secinitd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22secinitd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about secinitd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=secinitd%3A%20&process=secinitd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22secinitd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/secinitd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

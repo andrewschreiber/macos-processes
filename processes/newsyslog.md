@@ -18,31 +18,46 @@ researched: 2026-12-30
 
 Archives log files when they reach a set size or age, and deletes the oldest archives.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On a schedule |
-| Connected with | Log files in /var/log, Custom log rotation rules in /etc/newsyslog.d |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 27) |
-| Discuss | [GitHub issues about newsyslog](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22newsyslog%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=newsyslog%3A%20&process=newsyslog) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/newsyslog)
 
-launchd runs it as root for a short pass that checks each configured log against limits for size, elapsed time or a set hour. A due log becomes logfile.0, older copies move up one number, an empty log replaces it, and newsyslog can compress archives and signal the program that writes the log, syslogd by default.
+## Why it gets busy
 
-**History.** The manual says it originated from NetBSD, first appeared in FreeBSD 2.2, and credits Theodore Ts'o of MIT Project Athena, with a 1987 MIT copyright.
+- Apple's published launchd job starts it at 30 minutes past each hour, with low-priority disk access. ([raw.githubusercontent.com](https://raw.githubusercontent.com/apple-oss-distributions/crontabs/main/files/LaunchDaemons/com.apple.newsyslog.plist), documented)
+- Probably a very large log due for rotation with compression on, because the whole file must be read and compressed. (inferred)
 
-## Is this the real one?
+**Normal or not?** A brief run about once an hour, as root from /usr/sbin/newsyslog, matches Apple's published job. The manual calls it quite fast and says hourly runs have no ill effects.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- To see why each log is or is not rotated, without changing anything, run: sudo newsyslog -nv. **Risk:** Low; -n only prints what would be done. (documented)
+- If a service cannot write to its log after rotation, add its owner and group to that log's line in /etc/newsyslog.d. **Risk:** A wrong owner can block the service's log writes. ([patelhiren.com](https://patelhiren.com/blog/macos-newsyslog-openclaw-logs/), reported)
+- If a wildcard rule rotates its own archives, limit the pattern to \*.log and set the G flag. **Risk:** That rule no longer rotates logs with other extensions. ([richard-purves.com](https://richard-purves.com/2017/11/08/log-rotation-mac-admin-cheats-guide/), reported)
+
+## Is newsyslog a virus?
+
+The genuine newsyslog is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.newsyslog"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/sbin/newsyslog`.
+
+## Can I disable newsyslog?
+
+- Logs that depend on its rules, including custom ones in /etc/newsyslog.d, would keep growing without being archived. (inferred)
+
+## What does newsyslog do?
+
+launchd runs it as root for a short pass that checks each configured log against limits for size, elapsed time or a set hour. A due log becomes logfile.0, older copies move up one number, an empty log replaces it, and newsyslog can compress archives and signal the program that writes the log, syslogd by default.
+
+**Starts.** On a schedule.
+
+**Connected with.** Log files in /var/log, Custom log rotation rules in /etc/newsyslog.d.
+
+**History.** The manual says it originated from NetBSD, first appeared in FreeBSD 2.2, and credits Theodore Ts'o of MIT Project Athena, with a 1987 MIT copyright.
 
 ## What it costs
 
@@ -53,22 +68,10 @@ Apple's file is at `/usr/sbin/newsyslog`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Logs that depend on its rules, including custom ones in /etc/newsyslog.d, would keep growing without being archived. (inferred)
-
-## Why it gets busy
-
-- Apple's published launchd job starts it at 30 minutes past each hour, with low-priority disk access. ([documented](https://raw.githubusercontent.com/apple-oss-distributions/crontabs/main/files/LaunchDaemons/com.apple.newsyslog.plist))
-- Probably a very large log due for rotation with compression on, because the whole file must be read and compressed. (inferred)
-
-**Normal or not?** A brief run about once an hour, as root from /usr/sbin/newsyslog, matches Apple's published job. The manual calls it quite fast and says hourly runs have no ill effects.
-
-## What you can do
-
-- To see why each log is or is not rotated, without changing anything, run: sudo newsyslog -nv. **Risk:** Low; -n only prints what would be done. (documented)
-- If a service cannot write to its log after rotation, add its owner and group to that log's line in /etc/newsyslog.d. **Risk:** A wrong owner can block the service's log writes. ([reported](https://patelhiren.com/blog/macos-newsyslog-openclaw-logs/))
-- If a wildcard rule rotates its own archives, limit the pattern to \*.log and set the G flag. **Risk:** That rule no longer rotates logs with other extensions. ([reported](https://richard-purves.com/2017/11/08/log-rotation-mac-admin-cheats-guide/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -90,19 +93,15 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Using macOS newsyslog to Rotate Service Logs](https://patelhiren.com/blog/macos-newsyslog-openclaw-logs/) (patelhiren.com, 2026-02-25): Shows a service losing write access after rotation, and the owner and group fields that fixed it.
 2. [Log Rotation](https://richard-purves.com/2017/11/08/log-rotation-mac-admin-cheats-guide/) (richard-purves.com, 2017-11-08): A Mac admin explains one rule file for a whole log folder and the wildcard pitfall.
 3. [Managing the Log File](https://www.cougar.eu.com/useful-guides/weewx-guides/macOS/manage-macos-log-files.html) (cougar.eu.com): Daily and weekly rules, with a reason to skip compression while an app is still writing.
 4. [Example newsyslog configuration for rotating Rails log files on Mac OS X](https://gist.github.com/johncarney/fd72402a0c8119eb48f5) (gist.github.com): Explains a one-line rule's fields; comments ask about Rails failing to write after rotation.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss newsyslog
+Do you know more, or did you see it misbehave? [Open an issue about newsyslog](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=newsyslog%3A%20&process=newsyslog) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22newsyslog%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about newsyslog](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=newsyslog%3A%20&process=newsyslog) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22newsyslog%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/newsyslog.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

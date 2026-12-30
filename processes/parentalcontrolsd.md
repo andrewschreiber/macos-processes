@@ -18,31 +18,46 @@ researched: 2026-12-30
 
 Background helper for Parental Controls that manages and tracks restricted user accounts.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Parental Controls (older macOS versions), Parental Controls configuration profiles on managed Macs, Restricted user accounts |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about parentalcontrolsd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22parentalcontrolsd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=parentalcontrolsd%3A%20&process=parentalcontrolsd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/parentalcontrolsd)
 
-launchd runs it as root under the job com.apple.familycontrols; Apple's man page says it should not be started by hand. It still ships in macOS 27.3 and holds a private entitlement for Safari history.
+## Why is parentalcontrolsd using so much CPU?
 
-**History.** Apple says Screen Time, in macOS 10.15 or later, replaces Parental Controls. The daemon's man page is dated October 28, 2016.
+- Managed Macs with a Security & Privacy or Safari configuration profile, reported by two admins in 2017, one on macOS 10.13. ([community.jamf.com](https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854/index3.html), reported)
+- A managed com.apple.applicationaccess.new preference containing familyControlsEnabled, even set to false. One admin saw the high CPU use stop when it was not enforced (2016). ([community.jamf.com](https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854), reported)
+- Memory use that grows over time: admins reported about 6 GB to 39.5 GB on macOS versions up to 10.12.6. ([community.jamf.com](https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854/index2.html), reported)
+- A guest account on older macOS versions, where Parental Controls was on by default for guests. ([howtogeek.com](https://www.howtogeek.com/341041/what-is-parentalcontrolsd-and-why-is-it-running-on-my-mac), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- On a managed Mac, replace a bundled Security & Privacy profile with smaller ones that set only what you need. One admin, who set Safari preferences by script instead, reported in 2017 that this helped. **Risk:** Settings from the old profile may lapse until the new ones arrive. Another admin still saw the problem after excluding a Mac from these profiles. ([community.jamf.com](https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854/index3.html), reported)
+- In Jamf Pro, turn off plug-in collection in Computer Inventory Collection. One admin reported much lower CPU use in 2017. **Risk:** Plug-in data no longer appears in the Jamf inventory. The process kept running. ([community.jamf.com](https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854/index2.html), reported)
+- On older macOS versions with a Parental Controls pane, select the guest account in Users & Groups and clear "Enable parental controls". **Risk:** Guests are no longer restricted. ([howtogeek.com](https://www.howtogeek.com/341041/what-is-parentalcontrolsd-and-why-is-it-running-on-my-mac), reported)
+
+## Is parentalcontrolsd a virus?
+
+The genuine parentalcontrolsd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.parentalcontrolsd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/FamilyControls.framework/Resources/parentalcontrolsd`.
+
+## Can I disable parentalcontrolsd?
+
+- Probably the restrictions and tracking for restricted users, which the man page assigns to this process. (inferred)
+
+## What does parentalcontrolsd do?
+
+launchd runs it as root under the job com.apple.familycontrols; Apple's man page says it should not be started by hand. It still ships in macOS 27.3 and holds a private entitlement for Safari history.
+
+**Starts.** On demand.
+
+**Connected with.** Parental Controls (older macOS versions), Parental Controls configuration profiles on managed Macs, Restricted user accounts.
+
+**History.** Apple says Screen Time, in macOS 10.15 or later, replaces Parental Controls. The daemon's man page is dated October 28, 2016.
 
 ## What it costs
 
@@ -55,31 +70,23 @@ Apple's file is at `/System/Library/PrivateFrameworks/FamilyControls.framework/R
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably the restrictions and tracking for restricted users, which the man page assigns to this process. (inferred)
-
-## Why it gets busy
-
-- Managed Macs with a Security & Privacy or Safari configuration profile, reported by two admins in 2017, one on macOS 10.13. ([reported](https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854/index3.html))
-- A managed com.apple.applicationaccess.new preference containing familyControlsEnabled, even set to false. One admin saw the high CPU use stop when it was not enforced (2016). ([reported](https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854))
-- Memory use that grows over time: admins reported about 6 GB to 39.5 GB on macOS versions up to 10.12.6. ([reported](https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854/index2.html))
-- A guest account on older macOS versions, where Parental Controls was on by default for guests. ([reported](https://www.howtogeek.com/341041/what-is-parentalcontrolsd-and-why-is-it-running-on-my-mac))
-
-## What you can do
-
-- On a managed Mac, replace a bundled Security & Privacy profile with smaller ones that set only what you need. One admin, who set Safari preferences by script instead, reported in 2017 that this helped. **Risk:** Settings from the old profile may lapse until the new ones arrive. Another admin still saw the problem after excluding a Mac from these profiles. ([reported](https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854/index3.html))
-- In Jamf Pro, turn off plug-in collection in Computer Inventory Collection. One admin reported much lower CPU use in 2017. **Risk:** Plug-in data no longer appears in the Jamf inventory. The process kept running. ([reported](https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854/index2.html))
-- On older macOS versions with a Parental Controls pane, select the guest account in Users & Groups and clear "Enable parental controls". **Risk:** Guests are no longer restricted. ([reported](https://www.howtogeek.com/341041/what-is-parentalcontrolsd-and-why-is-it-running-on-my-mac))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 3. They show what it may do, not what it does.
 - **Mach services:** `com.apple.familycontrols`, `com.apple.familycontrols.authorizer`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Other:** `com.apple.private.Safari.History`, `com.apple.private.aqua.createSession`, `com.apple.private.logind.spi`
+**Other**
+
+- `com.apple.private.Safari.History`
+- `com.apple.private.aqua.createSession`
+- `com.apple.private.logind.spi`
 
 </details>
 
@@ -102,17 +109,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [parentalcontrolsd CPU/RAM Usage](https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854) (Jamf Nation, 2016-04-22): Long admin thread, 2016 to 2019, on profiles, macOS versions and workarounds for high CPU and memory use.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- What it connects to
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss parentalcontrolsd
+Do you know more, or did you see it misbehave? [Open an issue about parentalcontrolsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=parentalcontrolsd%3A%20&process=parentalcontrolsd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22parentalcontrolsd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about parentalcontrolsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=parentalcontrolsd%3A%20&process=parentalcontrolsd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22parentalcontrolsd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/parentalcontrolsd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

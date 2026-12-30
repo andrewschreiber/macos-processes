@@ -18,31 +18,33 @@ researched: 2026-12-30
 
 Manages iCloud subscription status in the background, according to its Apple man page.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | mobile |
-| Starts | On demand |
-| Connected with | iCloud subscription |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about FeatureAccessAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22FeatureAccessAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=FeatureAccessAgent%3A%20&process=FeatureAccessAgent) |
+macOS 26, 27 · Macs and VMs · agent, runs as mobile
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/featureaccessagent)
 
-This per-user launchd agent, which its man page says users should not launch by hand, sits in Apple's private CloudSubscriptionFeatures framework and offers the service com.apple.ind.cloudfeatures. Its entitlements cover Apple Account access, CloudKit, push connections and writing cloud subscription availability for Apple's generative features, which suggests it also helps decide which features an account can use, but Apple does not describe this.
+## Is FeatureAccessAgent a virus?
 
-**History.** First appeared in macOS 15.0, per its man page.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine FeatureAccessAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.FeatureAccessAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CloudSubscriptionFeatures.framework/FeatureAccessAgent`.
+
+## Can I disable FeatureAccessAgent?
+
+- Apps and system features could probably get missing or outdated iCloud subscription information. (inferred)
+
+## What does FeatureAccessAgent do?
+
+This per-user launchd agent, which its man page says users should not launch by hand, sits in Apple's private CloudSubscriptionFeatures framework and offers the service com.apple.ind.cloudfeatures. Its entitlements cover Apple Account access, CloudKit, push connections and writing cloud subscription availability for Apple's generative features, which suggests it also helps decide which features an account can use, but Apple does not describe this.
+
+**Starts.** On demand.
+
+**Connected with.** iCloud subscription.
+
+**History.** First appeared in macOS 15.0, per its man page.
 
 ## What it costs
 
@@ -55,22 +57,51 @@ Apple's file is at `/System/Library/PrivateFrameworks/CloudSubscriptionFeatures.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apps and system features could probably get missing or outdated iCloud subscription information. (inferred)
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 25, among them credentials and keys (1), Network and iCloud (4). They show what it may do, not what it does.
 - **Mach services:** `com.apple.ind.cloudfeatures`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 25 entitlements</summary>
 
-**Credentials and keys:** `com.apple.private.system-keychain`
+**Credentials and keys**
 
-**Network and iCloud:** `com.apple.developer.icloud-services`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cloudkit.masquerade`, `com.apple.private.cloudkit.spi`
+- `com.apple.private.system-keychain`
 
-**Other:** `application-identifier`, `com.apple.CommCenter.fine-grained`, `com.apple.TapToRadarKit.service-access`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.authkit.client.private`, `com.apple.developer.device-information.user-assigned-device-name`, `com.apple.generativeexperiences.availabilityService`, `com.apple.generativeexperiences.availabilityService.secureWriteCloudSubscriptionFeaturesAvailability`, `com.apple.mobileactivationd.bridge`, `com.apple.mobileactivationd.device-identifiers`, `com.apple.mobileactivationd.spi`, `com.apple.modelcatalog.full-access`, `com.apple.private.followup`, `com.apple.private.ind.client`, `com.apple.security.attestation.access`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-write`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-only`, `com.apple.timed`
+**Network and iCloud**
+
+- `com.apple.developer.icloud-services`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cloudkit.masquerade`
+- `com.apple.private.cloudkit.spi`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.authkit.client.private`
+- `com.apple.developer.device-information.user-assigned-device-name`
+- `com.apple.generativeexperiences.availabilityService`
+- `com.apple.generativeexperiences.availabilityService.secureWriteCloudSubscriptionFeaturesAvailability`
+- `com.apple.mobileactivationd.bridge`
+- `com.apple.mobileactivationd.device-identifiers`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.modelcatalog.full-access`
+- `com.apple.private.followup`
+- `com.apple.private.ind.client`
+- `com.apple.security.attestation.access`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-write`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-only`
+- `com.apple.timed`
 
 </details>
 
@@ -84,20 +115,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [FEATUREACCESSAGENT(8)](https://keith.github.io/xcode-man-pages/FeatureAccessAgent.8.html) (keith.github.io, 2024-01-10): Online copy of Apple's short man page.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss FeatureAccessAgent
+Do you know more, or did you see it misbehave? [Open an issue about FeatureAccessAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=FeatureAccessAgent%3A%20&process=FeatureAccessAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22FeatureAccessAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about FeatureAccessAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=FeatureAccessAgent%3A%20&process=FeatureAccessAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22FeatureAccessAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/featureaccessagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

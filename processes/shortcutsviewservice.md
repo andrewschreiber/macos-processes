@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably shows Shortcuts interface elements, such as the shortcut editor or action dialogs, inside other apps or system windows.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Shortcuts |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about ShortcutsViewService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ShortcutsViewService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ShortcutsViewService%3A%20&process=ShortcutsViewService) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/shortcutsviewservice)
 
-This sandboxed XPC service in Apple's private WorkflowKit framework has no launchd job, so another process probably starts it on demand. It links ViewBridge and the Shortcuts editor and action frameworks, and its entitlements cover the camera, microphone, contacts, calendars, photos and Apple events, probably reflecting what shortcut actions can ask for.
+## Is ShortcutsViewService a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine ShortcutsViewService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.WorkflowKit.ShortcutsViewService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/WorkflowKit.framework/XPCServices/ShortcutsViewService.xpc/Contents/MacOS/ShortcutsViewService`.
+
+## Can I disable ShortcutsViewService?
+
+- Shortcuts views in other apps or system windows would probably not appear. (inferred)
+
+## What does ShortcutsViewService do?
+
+This sandboxed XPC service in Apple's private WorkflowKit framework has no launchd job, so another process probably starts it on demand. It links ViewBridge and the Shortcuts editor and action frameworks, and its entitlements cover the camera, microphone, contacts, calendars, photos and Apple events, probably reflecting what shortcut actions can ask for.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Shortcuts.
 
 ## What it costs
 
@@ -53,24 +55,73 @@ Apple's file is at `/System/Library/PrivateFrameworks/WorkflowKit.framework/XPCS
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Shortcuts views in other apps or system windows would probably not appear. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Privacy:** Apple lets it use without asking you: contacts, `kTCCServiceAppleEvents`, calendars, camera, media library, microphone, `kTCCServiceMotion`, photos, `kTCCServicePhotosAdd`, reminders, `kTCCServiceSpeechRecognition`, `kTCCServiceWillow`.
 - **Entitlements:** 44, among them private user data (5), credentials and keys (1), Network and iCloud (2). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 44 entitlements</summary>
 
-**Private user data:** `com.apple.private.contacts`, `com.apple.private.tcc.allow`, `com.apple.security.personal-information.addressbook`, `com.apple.security.personal-information.calendars`, `com.apple.security.personal-information.photos-library`
+**Private user data**
 
-**Credentials and keys:** `keychain-access-groups`
+- `com.apple.private.contacts`
+- `com.apple.private.tcc.allow`
+- `com.apple.security.personal-information.addressbook`
+- `com.apple.security.personal-information.calendars`
+- `com.apple.security.personal-information.photos-library`
 
-**Network and iCloud:** `com.apple.private.network.socket-delegate`, `com.apple.security.network.client`
+**Credentials and keys**
 
-**Other:** `com.apple.application-identifier`, `com.apple.frontboard.launchapplications`, `com.apple.intents.extension.discovery`, `com.apple.intents.uiextension.discovery`, `com.apple.linkd.registry`, `com.apple.linkd.transcript.privileged`, `com.apple.private.appintents.connection`, `com.apple.private.appintents.extension-host`, `com.apple.private.appleevents.allowedtosend`, `com.apple.private.coreservices.canmaplsdatabase`, `com.apple.private.email`, `com.apple.private.feedback.drafting`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.sessionkit.bypassAuthorizationUI`, `com.apple.private.sessionkit.custom-platter-target`, `com.apple.private.sessionkit.permitMultipleProcessInputs`, `com.apple.private.sessionkit.presentationAssertionRequester`, `com.apple.private.sessionkit.remoteActivityAccessor`, `com.apple.private.sessionkit.sessionRequest`, `com.apple.runningboard.assertions.siri`, `com.apple.runningboard.launchprocess`, `com.apple.runningboard.process-state`, `com.apple.security.app-sandbox`, `com.apple.security.application-groups`, `com.apple.security.automation.apple-events`, `com.apple.security.device.audio-input`, `com.apple.security.device.camera`, `com.apple.security.files.user-selected.read-write`, `com.apple.security.print`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.sbpl`, `com.apple.security.temporary-exception.shared-preference.read-write`, `com.apple.shortcuts.file-access-helper`, `com.apple.shortcuts.file-bookmarks`, `com.apple.shortcuts.mac-helper`, `com.apple.siri.VoiceShortcuts.xpc`
+- `keychain-access-groups`
+
+**Network and iCloud**
+
+- `com.apple.private.network.socket-delegate`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.frontboard.launchapplications`
+- `com.apple.intents.extension.discovery`
+- `com.apple.intents.uiextension.discovery`
+- `com.apple.linkd.registry`
+- `com.apple.linkd.transcript.privileged`
+- `com.apple.private.appintents.connection`
+- `com.apple.private.appintents.extension-host`
+- `com.apple.private.appleevents.allowedtosend`
+- `com.apple.private.coreservices.canmaplsdatabase`
+- `com.apple.private.email`
+- `com.apple.private.feedback.drafting`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.sessionkit.bypassAuthorizationUI`
+- `com.apple.private.sessionkit.custom-platter-target`
+- `com.apple.private.sessionkit.permitMultipleProcessInputs`
+- `com.apple.private.sessionkit.presentationAssertionRequester`
+- `com.apple.private.sessionkit.remoteActivityAccessor`
+- `com.apple.private.sessionkit.sessionRequest`
+- `com.apple.runningboard.assertions.siri`
+- `com.apple.runningboard.launchprocess`
+- `com.apple.runningboard.process-state`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.application-groups`
+- `com.apple.security.automation.apple-events`
+- `com.apple.security.device.audio-input`
+- `com.apple.security.device.camera`
+- `com.apple.security.files.user-selected.read-write`
+- `com.apple.security.print`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.sbpl`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
+- `com.apple.shortcuts.file-access-helper`
+- `com.apple.shortcuts.file-bookmarks`
+- `com.apple.shortcuts.mac-helper`
+- `com.apple.siri.VoiceShortcuts.xpc`
 
 </details>
 
@@ -78,20 +129,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about ShortcutsViewService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ShortcutsViewService%3A%20&process=ShortcutsViewService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ShortcutsViewService%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss ShortcutsViewService
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about ShortcutsViewService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ShortcutsViewService%3A%20&process=ShortcutsViewService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ShortcutsViewService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/shortcutsviewservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

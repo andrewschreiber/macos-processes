@@ -18,30 +18,27 @@ researched: 2026-12-30
 
 Probably registers apps and system components as clients of Apple's performance and power telemetry; Apple has published no description.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | root |
-| Starts | No launchd job of its own: another program or the system starts it |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about PerfPowerTelemetryClientRegistrationService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PerfPowerTelemetryClientRegistrationService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PerfPowerTelemetryClientRegistrationService%3A%20&process=PerfPowerTelemetryClientRegistrationService) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/perfpowertelemetryclientregistrationservice)
 
-This XPC service in Apple's private PowerLog framework links the private PerfPowerServicesMetadata framework and has an entitlement for system group containers, storage that system processes can share. No launchd job was found, so it probably starts when another process connects to it, as XPC services inside a framework normally do.
+## Is PerfPowerTelemetryClientRegistrationService a virus?
 
-**History.** A macOS 13.6 user's log on the Obsidian forum names it in September 2023, and it is present in macOS 27.3.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine PerfPowerTelemetryClientRegistrationService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.PerfPowerTelemetryClientRegistrationService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/PowerLog.framework/Versions/A/XPCServices/PerfPowerTelemetryClientRegistrationService.xpc/Contents/MacOS/PerfPowerTelemetryClientRegistrationService`.
+
+## What does PerfPowerTelemetryClientRegistrationService do?
+
+This XPC service in Apple's private PowerLog framework links the private PerfPowerServicesMetadata framework and has an entitlement for system group containers, storage that system processes can share. No launchd job was found, so it probably starts when another process connects to it, as XPC services inside a framework normally do.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**History.** A macOS 13.6 user's log on the Obsidian forum names it in September 2023, and it is present in macOS 27.3.
 
 ## What it costs
 
@@ -54,13 +51,22 @@ Apple's file is at `/System/Library/PrivateFrameworks/PowerLog.framework/Version
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
+
 ## What it can reach
 
 - **Entitlements:** 3. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Other:** `application-identifier`, `com.apple.application-identifier`, `com.apple.security.system-groups`
+**Other**
+
+- `application-identifier`
+- `com.apple.application-identifier`
+- `com.apple.security.system-groups`
 
 </details>
 
@@ -70,21 +76,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [PerfPowerTelemetryClientRegistrationService is missing from my system](https://developer.apple.com/forums/thread/757239) (Apple Developer Forums): A user reports it missing after upgrading to macOS 15 and iOS 18; we saw no answer.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss PerfPowerTelemetryClientRegistrationService
+Do you know more, or did you see it misbehave? [Open an issue about PerfPowerTelemetryClientRegistrationService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PerfPowerTelemetryClientRegistrationService%3A%20&process=PerfPowerTelemetryClientRegistrationService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PerfPowerTelemetryClientRegistrationService%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about PerfPowerTelemetryClientRegistrationService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PerfPowerTelemetryClientRegistrationService%3A%20&process=PerfPowerTelemetryClientRegistrationService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PerfPowerTelemetryClientRegistrationService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/perfpowertelemetryclientregistrationservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

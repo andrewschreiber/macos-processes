@@ -18,31 +18,56 @@ researched: 2026-12-30
 
 Time Machine's backup daemon, which creates backups and manages the backup history.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Time Machine, System Settings \> General \> Time Machine, Time Machine local snapshots, Backups to a network drive or NAS |
-| macOS versions | 13, 14, 15, 26, 27. In 13, 14 at `/System/Library/CoreServices/backupd.bundle/Contents/Resources/backupd` |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about backupd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22backupd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=backupd%3A%20&process=backupd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/backupd)
 
-It runs as root from a launchd daemon job, with entitlements for APFS snapshots, the protected Time Machine storage class and SMB Time Machine control. Apple's man page says it has no configuration aside from exclusions and that users should not run it manually.
+## Why it gets busy
 
-**History.** Time Machine arrived with Mac OS X 10.5 Leopard on October 26, 2007. macOS 11 Big Sur added backups to APFS storage, and macOS 14 Sonoma less frequent schedules. macOS 27 removed AFP, ending backups to Time Capsules with Apple's original software.
+- The first backup copies much more data than later ones, which include only changed files. ([support.apple.com](https://support.apple.com/en-us/104984), documented)
+- Antivirus scans of the backup disk can make backups very slow. ([support.apple.com](https://support.apple.com/guide/mac-help/mh15140/mac), documented)
+- Folders with very many small files, such as Xcode, slow copying sharply, as reported on older macOS versions. ([eclecticlight.co](https://eclecticlight.co/2022/01/09/last-week-on-my-mac-has-time-machine-slowed/), reported)
+- Before a backup, it writes test files to the backup volume to measure disk speed, as observed on macOS 12. ([eclecticlight.co](https://eclecticlight.co/2022/02/28/does-removing-i-o-throttling-make-backups-faster/), reported)
 
-## Is this the real one?
+**Normal or not?** Expect bursts of activity at the chosen backup interval. Apple says Time Machine slows itself when the Mac is busy, hot or low on battery, so a slow backup is not always a fault. With Time Machine off, it still runs briefly and logs that the scheduled backup was skipped because automatic backups are disabled.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- Exclude Xcode and other folders with very many small files from backups. **Risk:** Excluded items cannot be restored from the backup disk. ([eclecticlight.co](https://eclecticlight.co/2022/01/09/last-week-on-my-mac-has-time-machine-slowed/), reported)
+- Exclude the backup disk from your antivirus software's automatic scans. **Risk:** Files on the backup disk are no longer scanned automatically. ([support.apple.com](https://support.apple.com/guide/mac-help/mh15140/mac), documented)
+- Choose a longer interval in System Settings \> General \> Time Machine \> Options \> Backup Frequency. **Risk:** More recent work can be lost if the disk fails. ([support.apple.com](https://support.apple.com/guide/mac-help/mh14037/mac), documented)
+- If network backups fail with error 80 on macOS 26.4, update macOS. Reports say the 26.5 beta fixed it. **Risk:** Fix reported by the press; we found no Apple confirmation. ([cultofmac.com](https://www.cultofmac.com/news/macos-tahoe-26-4-breaks-time-machine-network-backups), reported)
+
+## Is backupd a virus?
+
+The genuine backupd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.backupd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/TimeMachine/backupd`.
+
+## Can I disable backupd?
+
+- Backups are not created, and the backup history is not managed. (documented)
+- Hourly local snapshots probably stop too, so recent file versions could not be restored without the backup disk. (inferred)
+
+**Supported way to turn it off.** System Settings \> General \> Time Machine \> Options \> Backup Frequency \> Manually. This stops automatic backups. The process can still run briefly.
+
+**`launchctl disable`** (`com.apple.backupd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does backupd do?
+
+It runs as root from a launchd daemon job, with entitlements for APFS snapshots, the protected Time Machine storage class and SMB Time Machine control. Apple's man page says it has no configuration aside from exclusions and that users should not run it manually.
+
+**Starts.** On demand.
+
+**Connected with.** Time Machine, System Settings \> General \> Time Machine, Time Machine local snapshots, Backups to a network drive or NAS.
+
+**History.** Time Machine arrived with Mac OS X 10.5 Leopard on October 26, 2007. macOS 11 Big Sur added backups to APFS storage, and macOS 14 Sonoma less frequent schedules. macOS 27 removed AFP, ending backups to Time Capsules with Apple's original software.
 
 ## What it costs
 
@@ -56,32 +81,10 @@ Apple's file is at `/System/Library/CoreServices/TimeMachine/backupd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.backupd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- Backups are not created, and the backup history is not managed. (documented)
-- Hourly local snapshots probably stop too, so recent file versions could not be restored without the backup disk. (inferred)
-
-**Supported way to turn it off.** System Settings \> General \> Time Machine \> Options \> Backup Frequency \> Manually. This stops automatic backups. The process can still run briefly.
-
-## Why it gets busy
-
-- The first backup copies much more data than later ones, which include only changed files. ([documented](https://support.apple.com/en-us/104984))
-- Antivirus scans of the backup disk can make backups very slow. ([documented](https://support.apple.com/guide/mac-help/mh15140/mac))
-- Folders with very many small files, such as Xcode, slow copying sharply, as reported on older macOS versions. ([reported](https://eclecticlight.co/2022/01/09/last-week-on-my-mac-has-time-machine-slowed/))
-- Before a backup, it writes test files to the backup volume to measure disk speed, as observed on macOS 12. ([reported](https://eclecticlight.co/2022/02/28/does-removing-i-o-throttling-make-backups-faster/))
-
-**Normal or not?** Expect bursts of activity at the chosen backup interval. Apple says Time Machine slows itself when the Mac is busy, hot or low on battery, so a slow backup is not always a fault. With Time Machine off, it still runs briefly and logs that the scheduled backup was skipped because automatic backups are disabled.
-
-## What you can do
-
-- Exclude Xcode and other folders with very many small files from backups. **Risk:** Excluded items cannot be restored from the backup disk. ([reported](https://eclecticlight.co/2022/01/09/last-week-on-my-mac-has-time-machine-slowed/))
-- Exclude the backup disk from your antivirus software's automatic scans. **Risk:** Files on the backup disk are no longer scanned automatically. ([documented](https://support.apple.com/guide/mac-help/mh15140/mac))
-- Choose a longer interval in System Settings \> General \> Time Machine \> Options \> Backup Frequency. **Risk:** More recent work can be lost if the disk fails. ([documented](https://support.apple.com/guide/mac-help/mh14037/mac))
-- If network backups fail with error 80 on macOS 26.4, update macOS. Reports say the 26.5 beta fixed it. **Risk:** Fix reported by the press; we found no Apple confirmation. ([reported](https://www.cultofmac.com/news/macos-tahoe-26-4-breaks-time-machine-network-backups))
+- **macOS versions:** 13, 14, 15, 26, 27. In 13, 14 at `/System/Library/CoreServices/backupd.bundle/Contents/Resources/backupd`
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -90,15 +93,31 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** 6, for example `com.apple.backupd`, `com.apple.backupd-status`, `com.apple.backupd.sandbox.xpc`.
 - **Network:** It connects to the server or NAS chosen as a network backup destination. On macOS 27 it uses SMB only, because AFP support was removed.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 12 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.TimeMachine.heritable`, `com.apple.rootless.datavault.controller`
+- `com.apple.private.tcc.allow`
 
-**Credentials and keys:** `com.apple.keystore.lockassertion.time_machine`
+**Protected system storage**
 
-**Other:** `com.apple.netauth.user.auth`, `com.apple.private.apfs.revert-to-snapshot`, `com.apple.private.diskarbitrationd.disk_set_adoption`, `com.apple.private.smb.timemachine-control`, `com.apple.private.vfs.snapshot`, `com.apple.security.hardened-process`, `com.apple.security.hardened-process.checked-allocations`, `com.apple.security.hardened-process.enhanced-security-version`
+- `com.apple.private.security.storage.TimeMachine.heritable`
+- `com.apple.rootless.datavault.controller`
+
+**Credentials and keys**
+
+- `com.apple.keystore.lockassertion.time_machine`
+
+**Other**
+
+- `com.apple.netauth.user.auth`
+- `com.apple.private.apfs.revert-to-snapshot`
+- `com.apple.private.diskarbitrationd.disk_set_adoption`
+- `com.apple.private.smb.timemachine-control`
+- `com.apple.private.vfs.snapshot`
+- `com.apple.security.hardened-process`
+- `com.apple.security.hardened-process.checked-allocations`
+- `com.apple.security.hardened-process.enhanced-security-version`
 
 </details>
 
@@ -122,14 +141,14 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Time Machine backup fails with Authentication Error 80 on TBS-h574TX](https://community.qnap.com/t/time-machine-backup-fails-with-authentication-error-80-on-tbs-h574tx/5613) (QNAP Community, 2026-03-20): Log analysis of the macOS 26.4 network backup failure, with one user's detailed repair.
 2. [Can you slim macOS down?](https://eclecticlight.co/2026/01/21/can-you-slim-macos-down/) (The Eclectic Light Company, 2026-01-21): Log entries showing why backupd still runs when Time Machine is off.
 3. [Why Time Machine backups can be interminably slow](https://eclecticlight.co/2022/01/20/why-time-machine-backups-can-be-interminably-slow/) (The Eclectic Light Company, 2022-01-20): Measures how disk throttling and efficiency cores limit backup speed on M1 Macs.
 4. [How does Time Machine make a backup?](https://eclecticlight.co/2023/03/01/how-does-time-machine-make-a-backup/) (The Eclectic Light Company, 2023-03-01): Each phase of a backup to local storage in macOS Ventura 13.2.1.
 5. [Does removing I/O throttling make backups faster?](https://eclecticlight.co/2022/02/28/does-removing-i-o-throttling-make-backups-faster/) (The Eclectic Light Company, 2022-02-28): Compares backup speeds with throttling on and off, and warns that the change affects all processes.
 
-## Discuss backupd
+## What is missing
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about backupd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=backupd%3A%20&process=backupd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22backupd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/backupd.md)
+Do you know more, or did you see it misbehave? [Open an issue about backupd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=backupd%3A%20&process=backupd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22backupd%22).
+
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

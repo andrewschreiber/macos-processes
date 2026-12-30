@@ -18,31 +18,43 @@ researched: 2026-12-30
 
 Carries out Mac migrations, serving Setup Assistant requests to move accounts, apps, files and settings to a Mac.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Migration Assistant, Setup Assistant, Time Machine |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about systemmigrationd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22systemmigrationd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=systemmigrationd%3A%20&process=systemmigrationd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/systemmigrationd)
 
-It runs as root, offers several Mach services and only accepts callers with a private Apple entitlement; Microsoft researchers found that Migration Assistant reaches it only through Setup Assistant. Its com.apple.rootless.install.heritable entitlement lets child processes write to locations protected by System Integrity Protection, so unexpected child processes deserve attention.
+## Why it gets busy
 
-**History.** In May 2023 Microsoft described Migraine, a System Integrity Protection bypass through this daemon's child processes, which Apple had fixed on May 18, 2023.
+- A migration may be running; Apple says large transfers might need hours and might seem to pause occasionally. ([support.apple.com](https://support.apple.com/en-us/102613), inferred)
+- One user sees it running after starting up with a Time Machine drive connected, which then may refuse to eject; another user with a drive attached does not. ([mac-forums.com](https://www.mac-forums.com/threads/ejecting-external-drive.380385/), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If a Time Machine drive will not eject and no migration or backup is running, try stopping systemmigrationd in Activity Monitor, then eject it. This worked for one user. **Risk:** May interrupt a running migration. One user saw it return after starting up with the drive connected. ([mac-forums.com](https://www.mac-forums.com/threads/ejecting-external-drive.380385/), reported)
+- If a migration seems to pause, give it time: large transfers might need hours. Before a transfer, turn off any antivirus, firewall or VPN software on both Macs until you are done. **Risk:** The Macs may have less protection until you turn that software on again after the transfer. ([support.apple.com](https://support.apple.com/en-us/102613), documented)
+
+## Is systemmigrationd a virus?
+
+The genuine systemmigrationd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.installandsetup.systemmigrationd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/SystemMigration.framework/Resources/systemmigrationd`.
+
+## Can I disable systemmigrationd?
+
+- Transfers with Migration Assistant or Setup Assistant would probably fail. ([microsoft.com](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/), inferred)
+
+## What does systemmigrationd do?
+
+It runs as root, offers several Mach services and only accepts callers with a private Apple entitlement; Microsoft researchers found that Migration Assistant reaches it only through Setup Assistant. Its com.apple.rootless.install.heritable entitlement lets child processes write to locations protected by System Integrity Protection, so unexpected child processes deserve attention.
+
+**Starts.** On demand.
+
+**Connected with.** Migration Assistant, Setup Assistant, Time Machine.
+
+**History.** In May 2023 Microsoft described Migraine, a System Integrity Protection bypass through this daemon's child processes, which Apple had fixed on May 18, 2023.
 
 ## What it costs
 
@@ -55,19 +67,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/SystemMigration.framework/
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Transfers with Migration Assistant or Setup Assistant would probably fail. ([inferred](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/))
-
-## Why it gets busy
-
-- A migration may be running; Apple says large transfers might need hours and might seem to pause occasionally. ([inferred](https://support.apple.com/en-us/102613))
-- One user sees it running after starting up with a Time Machine drive connected, which then may refuse to eject; another user with a drive attached does not. ([reported](https://www.mac-forums.com/threads/ejecting-external-drive.380385/))
-
-## What you can do
-
-- If a Time Machine drive will not eject and no migration or backup is running, try stopping systemmigrationd in Activity Monitor, then eject it. This worked for one user. **Risk:** May interrupt a running migration. One user saw it return after starting up with the drive connected. ([reported](https://www.mac-forums.com/threads/ejecting-external-drive.380385/))
-- If a migration seems to pause, give it time: large transfers might need hours. Before a transfer, turn off any antivirus, firewall or VPN software on both Macs until you are done. **Risk:** The Macs may have less protection until you turn that software on again after the transfer. ([documented](https://support.apple.com/en-us/102613))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -76,17 +79,69 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** 8, for example `com.apple.installandsetup.systemmigrationd.Customize`, `com.apple.installandsetup.systemmigrationd.Debug`, `com.apple.installandsetup.systemmigrationd.Management`.
 - **Network:** Apple says Migration Assistant picks the fastest link: direct Wi-Fi, infrastructure Wi-Fi, Ethernet or Thunderbolt. The daemon's Wi-Fi entitlements fit this, but no source shows which process opens the connections.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 47 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.private.tcc.manager.access.modify`, `com.apple.private.tcc.manager.access.read`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.wifi`, `com.apple.rootless.datavault.controller`, `com.apple.rootless.install.heritable`, `com.apple.rootless.volume.Preboot`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.manager.access.modify`
+- `com.apple.private.tcc.manager.access.read`
 
-**Credentials and keys:** `com.apple.keystore.filevault`, `com.apple.private.LocalAuthentication.Storage`, `com.apple.private.LocalAuthentication.Storage.SetLockdownMode`, `keychain-access-groups`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.private.driverkit.driver-access`, `com.apple.security.temporary-exception.iokit-user-client-class`
+- `com.apple.private.security.storage.wifi`
+- `com.apple.rootless.datavault.controller`
+- `com.apple.rootless.install.heritable`
+- `com.apple.rootless.volume.Preboot`
 
-**Other:** `com.apple.MobileAsset.SoftwareUpdate`, `com.apple.apfs.wvek`, `com.apple.bluetooth.system`, `com.apple.fileprovider.import-cookie`, `com.apple.private.AuthorizationServices`, `com.apple.private.CoreAnalytics.ManagementCommands.allow`, `com.apple.private.CoreAnalytics.RolloverEvents.allow`, `com.apple.private.admin.writeconfig`, `com.apple.private.assets.change-daemon-config`, `com.apple.private.backupd.session`, `com.apple.private.bmk.allow`, `com.apple.private.boot-time-install`, `com.apple.private.configurationprofiles.bootstraptoken.readonly`, `com.apple.private.corewifi`, `com.apple.private.migrationhelper.allow`, `com.apple.private.opendirectoryd.BootstrapToken`, `com.apple.private.opendirectoryd.auth-hint`, `com.apple.private.opendirectoryd.identity`, `com.apple.private.opendirectoryd.securetoken`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.smb.timemachine-control`, `com.apple.private.storagekitd.destructive`, `com.apple.private.system_installd.connection`, `com.apple.securebackupd.access`, `com.apple.security.application-groups`, `com.apple.security.lockdownmode.read`, `com.apple.softwareupdate.manage_daemon`, `com.apple.wifi.autojoin`, `com.apple.wifi.events`, `com.apple.wifi.events.private`, `com.apple.wifi.hostap`, `com.apple.wifi.restore_join_configuration`, `com.apple.wifip2pd`, `com.apple.wlan.authentication`
+**Credentials and keys**
+
+- `com.apple.keystore.filevault`
+- `com.apple.private.LocalAuthentication.Storage`
+- `com.apple.private.LocalAuthentication.Storage.SetLockdownMode`
+- `keychain-access-groups`
+
+**Kernel and hardware**
+
+- `com.apple.private.driverkit.driver-access`
+- `com.apple.security.temporary-exception.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.MobileAsset.SoftwareUpdate`
+- `com.apple.apfs.wvek`
+- `com.apple.bluetooth.system`
+- `com.apple.fileprovider.import-cookie`
+- `com.apple.private.AuthorizationServices`
+- `com.apple.private.CoreAnalytics.ManagementCommands.allow`
+- `com.apple.private.CoreAnalytics.RolloverEvents.allow`
+- `com.apple.private.admin.writeconfig`
+- `com.apple.private.assets.change-daemon-config`
+- `com.apple.private.backupd.session`
+- `com.apple.private.bmk.allow`
+- `com.apple.private.boot-time-install`
+- `com.apple.private.configurationprofiles.bootstraptoken.readonly`
+- `com.apple.private.corewifi`
+- `com.apple.private.migrationhelper.allow`
+- `com.apple.private.opendirectoryd.BootstrapToken`
+- `com.apple.private.opendirectoryd.auth-hint`
+- `com.apple.private.opendirectoryd.identity`
+- `com.apple.private.opendirectoryd.securetoken`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.smb.timemachine-control`
+- `com.apple.private.storagekitd.destructive`
+- `com.apple.private.system_installd.connection`
+- `com.apple.securebackupd.access`
+- `com.apple.security.application-groups`
+- `com.apple.security.lockdownmode.read`
+- `com.apple.softwareupdate.manage_daemon`
+- `com.apple.wifi.autojoin`
+- `com.apple.wifi.events`
+- `com.apple.wifi.events.private`
+- `com.apple.wifi.hostap`
+- `com.apple.wifi.restore_join_configuration`
+- `com.apple.wifip2pd`
+- `com.apple.wlan.authentication`
 
 </details>
 
@@ -109,18 +164,14 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [New macOS vulnerability, Migraine, could bypass System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/) (Microsoft Security Blog, 2023-05-30): Explains how requests reach the daemon, why its child processes matter, and what defenders can watch for.
 2. [Ejecting external drive](https://www.mac-forums.com/threads/ejecting-external-drive.380385/) (Mac-Forums, 2026-06-27): Users compare when it returns after a restart and whether macOS 26.5 updates changed the eject problem.
 3. [Why do I have to "Force Eject" my Time Machine backup?](https://www.mac-forums.com/threads/why-do-i-have-to-force-eject-my-time-machine-backup.380328/) (Mac-Forums, 2026-05-22): One user's step-by-step tests of a Time Machine drive kept busy by the daemon.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
+How to tell normal work from a problem, a supported way to turn it off, result of removing it.
 
-## Discuss systemmigrationd
+Do you know more, or did you see it misbehave? [Open an issue about systemmigrationd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=systemmigrationd%3A%20&process=systemmigrationd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22systemmigrationd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about systemmigrationd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=systemmigrationd%3A%20&process=systemmigrationd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22systemmigrationd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/systemmigrationd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

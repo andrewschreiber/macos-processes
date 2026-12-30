@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably helps macOS find and download firmware for Apple accessories, such as AirPods, through Apple's MobileAsset system.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | \_accessoryupdater |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Firmware updates for Apple accessories (probable) |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about UARPAssetManagerServiceMobileAsset](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22UARPAssetManagerServiceMobileAsset%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=UARPAssetManagerServiceMobileAsset%3A%20&process=UARPAssetManagerServiceMobileAsset) |
+macOS 26, 27 · Macs and VMs · XPC service, runs as \_accessoryupdater
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/uarpassetmanagerservicemobileasset)
 
-This XPC service in Apple's private UARPAssetManager framework links the MobileAsset and SoftwareUpdate frameworks, and its entitlements cover certain asset types. The Apple Wiki, a community site, lists asset types named com.apple.MobileAsset.UARP plus a model number, and says the one for A3454 holds AirPods Max 2 firmware, but no source found describes this exact process, so its link to them is an inference.
+## Is UARPAssetManagerServiceMobileAsset a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine UARPAssetManagerServiceMobileAsset is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.UARPAssetManagerServiceMobileAsset"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/UARPAssetManager.framework/XPCServices/UARPAssetManagerServiceMobileAsset.xpc/Contents/MacOS/UARPAssetManagerServiceMobileAsset`.
+
+## Can I disable UARPAssetManagerServiceMobileAsset?
+
+- Probably firmware update lookup or download for some Apple accessories; no source found confirms this. (inferred)
+
+## What does UARPAssetManagerServiceMobileAsset do?
+
+This XPC service in Apple's private UARPAssetManager framework links the MobileAsset and SoftwareUpdate frameworks, and its entitlements cover certain asset types. The Apple Wiki, a community site, lists asset types named com.apple.MobileAsset.UARP plus a model number, and says the one for A3454 holds AirPods Max 2 firmware, but no source found describes this exact process, so its link to them is an inference.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Firmware updates for Apple accessories (probable).
 
 ## What it costs
 
@@ -53,22 +55,41 @@ Apple's file is at `/System/Library/PrivateFrameworks/UARPAssetManager.framework
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably firmware update lookup or download for some Apple accessories; no source found confirms this. (inferred)
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 15, among them kernel and hardware (1), Network and iCloud (1). They show what it may do, not what it does.
 - **Network:** Its com.apple.security.network.client entitlement allows outgoing connections, probably for accessory firmware assets, but no source found confirms which servers it contacts.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 15 entitlements</summary>
 
-**Kernel and hardware:** `com.apple.system.diagnostics.iokit-properties`
+**Kernel and hardware**
 
-**Network and iCloud:** `com.apple.security.network.client`
+- `com.apple.system.diagnostics.iokit-properties`
 
-**Other:** `application-identifier`, `com.apple.CommCenter.fine-grained`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.assets.change-daemon-config`, `com.apple.private.xpc.launchd.per-user-lookup`, `com.apple.security.exception.files.absolute-path.read-write`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.exception.shared-preference.read-write`, `com.apple.security.ts.asset-access`, `com.apple.springboard.CFUserNotification`, `platform-application`
+**Network and iCloud**
+
+- `com.apple.security.network.client`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.assets.change-daemon-config`
+- `com.apple.private.xpc.launchd.per-user-lookup`
+- `com.apple.security.exception.files.absolute-path.read-write`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.exception.shared-preference.read-write`
+- `com.apple.security.ts.asset-access`
+- `com.apple.springboard.CFUserNotification`
+- `platform-application`
 
 </details>
 
@@ -76,19 +97,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about UARPAssetManagerServiceMobileAsset](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=UARPAssetManagerServiceMobileAsset%3A%20&process=UARPAssetManagerServiceMobileAsset) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22UARPAssetManagerServiceMobileAsset%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss UARPAssetManagerServiceMobileAsset
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about UARPAssetManagerServiceMobileAsset](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=UARPAssetManagerServiceMobileAsset%3A%20&process=UARPAssetManagerServiceMobileAsset) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22UARPAssetManagerServiceMobileAsset%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/uarpassetmanagerservicemobileasset.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

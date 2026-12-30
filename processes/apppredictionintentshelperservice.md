@@ -18,28 +18,25 @@ researched: 2026-12-30
 
 Probably helps Apple's app prediction system build intents, such as for a calendar event, and look up app link text.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about AppPredictionIntentsHelperService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppPredictionIntentsHelperService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppPredictionIntentsHelperService%3A%20&process=AppPredictionIntentsHelperService) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/apppredictionintentshelperservice)
 
-This XPC service in the private AppPredictionFoundation framework has no launchd job of its own. A 2025 third-party interface analysis found methods that create an event intent from start and end dates and return a localized string for a link; its links to EventKit, Intents and LinkMetadata fit that, but no Apple description was found.
+## Is AppPredictionIntentsHelperService a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine AppPredictionIntentsHelperService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.proactive.AppPredictionIntentsHelperService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/AppPredictionFoundation.framework/Versions/A/XPCServices/AppPredictionIntentsHelperService.xpc/Contents/MacOS/AppPredictionIntentsHelperService`.
+
+## What does AppPredictionIntentsHelperService do?
+
+This XPC service in the private AppPredictionFoundation framework has no launchd job of its own. A 2025 third-party interface analysis found methods that create an event intent from start and end dates and return a localized string for a link; its links to EventKit, Intents and LinkMetadata fit that, but no Apple description was found.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
 
 ## What it costs
 
@@ -52,13 +49,28 @@ Apple's file is at `/System/Library/PrivateFrameworks/AppPredictionFoundation.fr
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** 9. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 9 entitlements</summary>
 
-**Other:** `com.apple.intents.extension.discovery`, `com.apple.private.coreservices.canmaplsdatabase`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.exception.files.home-relative-path.read-only`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.ts.geoservices`, `platform-application`, `seatbelt-profiles`
+**Other**
+
+- `com.apple.intents.extension.discovery`
+- `com.apple.private.coreservices.canmaplsdatabase`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.exception.files.home-relative-path.read-only`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.ts.geoservices`
+- `platform-application`
+- `seatbelt-profiles`
 
 </details>
 
@@ -66,21 +78,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about AppPredictionIntentsHelperService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppPredictionIntentsHelperService%3A%20&process=AppPredictionIntentsHelperService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppPredictionIntentsHelperService%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss AppPredictionIntentsHelperService
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about AppPredictionIntentsHelperService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppPredictionIntentsHelperService%3A%20&process=AppPredictionIntentsHelperService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppPredictionIntentsHelperService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/apppredictionintentshelperservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

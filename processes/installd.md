@@ -18,29 +18,43 @@ researched: 2026-12-30
 
 Installs software packages (.pkg files) when an installer package runs. Apple says it should not be started by hand.
 
-| | |
-|---|---|
-| Kind | daemon and agent |
-| Runs as | the logged-in user, root |
-| Starts | On demand |
-| Connected with | Installer app and .pkg files, installer command, App installs and updates |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about installd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22installd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=installd%3A%20&process=installd) |
+macOS 13 to 27 · Macs and VMs · daemon and agent, runs as the logged-in user or root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/installd)
 
-Part of Apple's private PackageKit framework, it has two launchd jobs: a root daemon and an agent that runs as the logged-in user. Security researchers report that a second daemon, system\_installd, handles Apple-signed packages and has an entitlement, which installd lacks, to write to protected system locations.
+## Why it gets busy
 
-## Is this the real one?
+- Installing a large app or game. ([sir-apfelot.de](https://www.sir-apfelot.de/was-ist-installd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-57954/), reported)
+- Downloading or installing app updates, especially several apps of a suite at once. ([sir-apfelot.de](https://www.sir-apfelot.de/was-ist-installd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-57954/), reported)
+- Uninstalling a large app. ([sir-apfelot.de](https://www.sir-apfelot.de/was-ist-installd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-57954/), reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** One Mac blog reports that temporary CPU and memory use is normal during installs, updates and uninstalls. Look closer if it continues afterward.
+
+## What you can do
+
+- If a package install fails on macOS 13 because files cannot be moved to a protected folder, give Full Disk Access to the app that starts it, such as Terminal or Installer. **Risk:** Exposes protected data, such as mail and messages, to that app. Remove the access after the install. ([developer.apple.com](https://developer.apple.com/forums/thread/724202), reported)
+
+## Is installd a virus?
+
+The genuine installd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.installd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/PackageKit.framework/Resources/installd`.
+
+## Can I disable installd?
+
+- Installer packages that depend on it would probably fail to install, including third-party .pkg files. (inferred)
+
+## What does installd do?
+
+Part of Apple's private PackageKit framework, it has two launchd jobs: a root daemon and an agent that runs as the logged-in user. Security researchers report that a second daemon, system\_installd, handles Apple-signed packages and has an entitlement, which installd lacks, to write to protected system locations.
+
+**Starts.** On demand.
+
+**Connected with.** Installer app and .pkg files, installer command, App installs and updates.
 
 ## What it costs
 
@@ -53,36 +67,39 @@ Apple's file is at `/System/Library/PrivateFrameworks/PackageKit.framework/Resou
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Installer packages that depend on it would probably fail to install, including third-party .pkg files. (inferred)
-
-## Why it gets busy
-
-- Installing a large app or game. ([reported](https://www.sir-apfelot.de/was-ist-installd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-57954/))
-- Downloading or installing app updates, especially several apps of a suite at once. ([reported](https://www.sir-apfelot.de/was-ist-installd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-57954/))
-- Uninstalling a large app. ([reported](https://www.sir-apfelot.de/was-ist-installd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-57954/))
-
-**Normal or not?** One Mac blog reports that temporary CPU and memory use is normal during installs, updates and uninstalls. Look closer if it continues afterward.
-
-## What you can do
-
-- If a package install fails on macOS 13 because files cannot be moved to a protected folder, give Full Disk Access to the app that starts it, such as Terminal or Installer. **Risk:** Exposes protected data, such as mail and messages, to that app. Remove the access after the install. ([reported](https://developer.apple.com/forums/thread/724202))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 10, among them private user data (2), protected system storage (2), security controls (2). They show what it may do, not what it does.
 - **Mach services:** `com.apple.installd.user`, `com.apple.installd`, `com.apple.installd.CacheDelete`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 10 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.check-allow-on-responsible-process`, `com.apple.private.tcc.manager.access.delete`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.AppStoreSandboxes`, `com.apple.private.security.storage.InstallerSandboxes`
+- `com.apple.private.tcc.check-allow-on-responsible-process`
+- `com.apple.private.tcc.manager.access.delete`
 
-**Security controls:** `com.apple.private.security.syspolicy.package-installation`, `com.apple.private.security.syspolicy.package-verification`
+**Protected system storage**
 
-**Other:** `com.apple.private.package_script_service.allow`, `com.apple.private.responsibility.set-arbitrary`, `com.apple.private.responsibility.set-hosted-properties`, `com.apple.private.spindump.generatespindump`
+- `com.apple.private.security.storage.AppStoreSandboxes`
+- `com.apple.private.security.storage.InstallerSandboxes`
+
+**Security controls**
+
+- `com.apple.private.security.syspolicy.package-installation`
+- `com.apple.private.security.syspolicy.package-verification`
+
+**Other**
+
+- `com.apple.private.package_script_service.allow`
+- `com.apple.private.responsibility.set-arbitrary`
+- `com.apple.private.responsibility.set-hosted-properties`
+- `com.apple.private.spindump.generatespindump`
 
 </details>
 
@@ -105,17 +122,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [How Apple Mitigates Vulnerabilities in Installer Scripts](https://www.iru.com/blog/apple-mitigates-vulnerabilities-installer-scripts) (Iru, 2024-03-15): How installd differs from system\_installd, and how PackageKit restricts or rewrites risky installer scripts.
 2. [\[installd/PackageKit\] Known issue with trashed sandbox?](https://developer.apple.com/forums/thread/724202) (Apple Developer Forums): Package installs that fail when the installer sandbox disappears, and Ventura's Full Disk Access requirement.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss installd
+Do you know more, or did you see it misbehave? [Open an issue about installd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=installd%3A%20&process=installd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22installd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about installd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=installd%3A%20&process=installd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22installd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/installd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

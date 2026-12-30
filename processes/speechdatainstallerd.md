@@ -18,31 +18,46 @@ researched: 2026-12-30
 
 Downloads speech assets, such as system voices, and removes voices no longer needed.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On a schedule |
-| Connected with | System voices in Accessibility settings, Dictation settings, Speech Downloader prompts |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about SpeechDataInstallerd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SpeechDataInstallerd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SpeechDataInstallerd%3A%20&process=SpeechDataInstallerd) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/speechdatainstallerd)
 
-A launchd agent for the logged-in user, it queues download requests and passes them on one at a time. This lets the Speech and Dictation settings show progress and error alerts.
+## Why it gets busy
 
-**History.** Its man page is dated April 1, 2017; no source found says when it first appeared.
+- A speech asset is downloading. ([keith.github.io](https://keith.github.io/xcode-man-pages/SpeechDataInstallerd.8.html), documented)
+- The weekly run removes purged assets, such as voices a client marked as no longer needed. ([keith.github.io](https://keith.github.io/xcode-man-pages/SpeechDataInstallerd.8.html), documented)
 
-## Is this the real one?
+**Normal or not?** The man page says it normally runs only while speech assets download, plus once a week to remove purged ones. Activity at other times does not match that, but does not prove a problem.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If "Speech Downloader is trying to modify your system settings" keeps appearing on an older macOS, uncheck voices set to upgrade to enhanced quality in Accessibility \> Speech \> System Voice \> Customize. **Risk:** Those voices stay at standard quality. Newer macOS menus differ, and the prompt did not stop for everyone. ([discussions.apple.com](https://web.archive.org/web/20261118031823/https://discussions.apple.com/thread/250057484), reported, not rechecked)
+- To remove a downloaded voice in macOS 27, open System Settings \> Accessibility \> Read & Speak. Click the Info button next to System voice, click the voice name, swipe left on the voice, then click Delete. **Risk:** Voice unavailable until downloaded again. ([support.apple.com](https://support.apple.com/guide/mac-help/mchlp2290), documented)
+
+## Is SpeechDataInstallerd a virus?
+
+The genuine SpeechDataInstallerd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.speech.SpeechDataInstallerd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/SpeechObjects.framework/Versions/A/SpeechDataInstallerd.app/Contents/MacOS/SpeechDataInstallerd`.
+
+## Can I disable SpeechDataInstallerd?
+
+- Speech asset downloads that use its queue would probably fail or not start, and settings could not show their progress. (inferred)
+- Voices marked as no longer needed would probably not be removed weekly and could stay on disk. (inferred)
+
+## What does SpeechDataInstallerd do?
+
+A launchd agent for the logged-in user, it queues download requests and passes them on one at a time. This lets the Speech and Dictation settings show progress and error alerts.
+
+**Starts.** On a schedule.
+
+**Connected with.** System voices in Accessibility settings, Dictation settings, Speech Downloader prompts.
+
+**History.** Its man page is dated April 1, 2017; no source found says when it first appeared.
 
 ## What it costs
 
@@ -52,22 +67,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/SpeechObjects.framework/Ve
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Speech asset downloads that use its queue would probably fail or not start, and settings could not show their progress. (inferred)
-- Voices marked as no longer needed would probably not be removed weekly and could stay on disk. (inferred)
-
-## Why it gets busy
-
-- A speech asset is downloading. ([documented](https://keith.github.io/xcode-man-pages/SpeechDataInstallerd.8.html))
-- The weekly run removes purged assets, such as voices a client marked as no longer needed. ([documented](https://keith.github.io/xcode-man-pages/SpeechDataInstallerd.8.html))
-
-**Normal or not?** The man page says it normally runs only while speech assets download, plus once a week to remove purged ones. Activity at other times does not match that, but does not prove a problem.
-
-## What you can do
-
-- If "Speech Downloader is trying to modify your system settings" keeps appearing on an older macOS, uncheck voices set to upgrade to enhanced quality in Accessibility \> Speech \> System Voice \> Customize. **Risk:** Those voices stay at standard quality. Newer macOS menus differ, and the prompt did not stop for everyone. ([reported](https://web.archive.org/web/20261118031823/https://discussions.apple.com/thread/250057484), not rechecked)
-- To remove a downloaded voice in macOS 27, open System Settings \> Accessibility \> Read & Speak. Click the Info button next to System voice, click the voice name, swipe left on the voice, then click Delete. **Risk:** Voice unavailable until downloaded again. ([documented](https://support.apple.com/guide/mac-help/mchlp2290))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
 
 ## What it can reach
 
@@ -75,9 +78,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.speech.speechdatainstallerd`.
 - **Network:** It requests downloads through Apple's private Software Update interface. Apple says system voices are downloaded from Apple and need an internet connection. No source found names the exact servers.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Other:** `com.apple.private.AuthorizationServices`, `com.apple.private.admin.writeconfig`, `com.apple.private.speech.synthesis.custom.voices.allow`
+**Other**
+
+- `com.apple.private.AuthorizationServices`
+- `com.apple.private.admin.writeconfig`
+- `com.apple.private.speech.synthesis.custom.voices.allow`
 
 </details>
 
@@ -91,17 +98,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [As of 9.30.25 Speech Downloader popups continue](https://web.archive.org/web/20261119082202/https://discussions.apple.com/thread/256152635) (Apple Community, 2025, archived copy): Shows the prompt still being reported on macOS Tahoe 26.0.1.
 2. [Speech downloader is trying to modify your system settings](https://web.archive.org/web/20261118031823/https://discussions.apple.com/thread/250057484) (Apple Community, archived copy): Users trace the repeated prompt to this process and share the voice setting that stopped it for some.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Its files on disk
+A supported way to turn it off, result of removing it, its files on disk.
 
-## Discuss SpeechDataInstallerd
+Do you know more, or did you see it misbehave? [Open an issue about SpeechDataInstallerd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SpeechDataInstallerd%3A%20&process=SpeechDataInstallerd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SpeechDataInstallerd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about SpeechDataInstallerd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SpeechDataInstallerd%3A%20&process=SpeechDataInstallerd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SpeechDataInstallerd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/speechdatainstallerd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

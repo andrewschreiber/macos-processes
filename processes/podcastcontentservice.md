@@ -18,29 +18,37 @@ researched: 2026-12-30
 
 Probably a background helper for podcast content in the Podcasts app; one user reports it downloads episodes and ads.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Podcasts app |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about PodcastContentService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PodcastContentService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PodcastContentService%3A%20&process=PodcastContentService) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/podcastcontentservice)
 
-This XPC service in Apple's private PodcastServices framework links PodcastsFoundation, iTunesLibrary, CoreData and AVFoundation, and has an entitlement for Apple's media library service. Apple does not document it and has no man page for it, so its exact duties are not confirmed.
+## Why it gets busy
 
-## Is this the real one?
+- Podcast downloads, which a MacRumors user believed this process handles, in a thread about ads downloaded while the app was not in use. ([forums.macrumors.com](https://forums.macrumors.com/threads/podcast-app-downloading-ads-in-the-background.2444872/), reported, not rechecked)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** One MacRumors user on macOS Sonoma reported that it starts with Podcasts and keeps running after the app quits, so by that report its presence alone is not unusual.
+
+## What you can do
+
+- If it seems busy with downloads, turn off automatic downloads in Podcasts \> Settings \> General, in the Automatically Download menu. That this reduces its work is an inference. **Risk:** New episodes of followed shows no longer download automatically for offline listening. ([support.apple.com](https://support.apple.com/guide/podcasts/change-settings-pod4130f48/mac), inferred)
+
+## Is PodcastContentService a virus?
+
+The genuine PodcastContentService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.podcasts.PodcastContentService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/PodcastServices.framework/XPCServices/PodcastContentService.xpc/Contents/MacOS/PodcastContentService`.
+
+## What does PodcastContentService do?
+
+This XPC service in Apple's private PodcastServices framework links PodcastsFoundation, iTunesLibrary, CoreData and AVFoundation, and has an entitlement for Apple's media library service. Apple does not document it and has no man page for it, so its exact duties are not confirmed.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Podcasts app.
 
 ## What it costs
 
@@ -53,26 +61,28 @@ Apple's file is at `/System/Library/PrivateFrameworks/PodcastServices.framework/
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## Why it gets busy
+## Where it runs
 
-- Podcast downloads, which a MacRumors user believed this process handles, in a thread about ads downloaded while the app was not in use. ([reported](https://forums.macrumors.com/threads/podcast-app-downloading-ads-in-the-background.2444872/), not rechecked)
-
-**Normal or not?** One MacRumors user on macOS Sonoma reported that it starts with Podcasts and keeps running after the app quits, so by that report its presence alone is not unusual.
-
-## What you can do
-
-- If it seems busy with downloads, turn off automatic downloads in Podcasts \> Settings \> General, in the Automatically Download menu. That this reduces its work is an inference. **Risk:** New episodes of followed shows no longer download automatically for offline listening. ([inferred](https://support.apple.com/guide/podcasts/change-settings-pod4130f48/mac))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Privacy:** Apple lets it use without asking you: all files (Full Disk Access), `kTCCServiceSystemPolicyNetworkVolumes`, `kTCCServiceSystemPolicyRemovableVolumes`.
 - **Entitlements:** 5, among them private user data (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 5 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Other:** `com.apple.amp.library.client`, `com.apple.private.security.restricted-application-groups`, `com.apple.security.application-groups`, `com.apple.security.exception.shared-preference.read-write`
+- `com.apple.private.tcc.allow`
+
+**Other**
+
+- `com.apple.amp.library.client`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.shared-preference.read-write`
 
 </details>
 
@@ -80,18 +90,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+What stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about PodcastContentService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PodcastContentService%3A%20&process=PodcastContentService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PodcastContentService%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- What it connects to
-- Its files on disk
-
-## Discuss PodcastContentService
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about PodcastContentService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PodcastContentService%3A%20&process=PodcastContentService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PodcastContentService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/podcastcontentservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

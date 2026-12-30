@@ -18,31 +18,43 @@ researched: 2026-12-30
 
 Probably the background agent that downloads Apple Books purchases and manages the book files.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Apple Books app, Book Store purchases and downloads, Audiobooks in Books, Automatic download of new book purchases |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about bookassetd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22bookassetd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=bookassetd%3A%20&process=bookassetd) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/bookassetd)
 
-It runs as the logged-in user, offers the Mach service com.apple.ibooks.BLService, and has entitlements for media downloads, in-app payments, Apple Accounts and iCloud containers. A security researcher who studied the iOS version described it as managing the download and handling of iBooks on the device.
+## Why it gets busy
 
-**History.** In November 2025 a researcher described a sandbox escape using the iOS version, on iOS 26.2 beta 1 and earlier; the post does not list macOS as affected.
+- Probably when books or audiobooks download, including purchases from other devices if automatic downloads are on. (inferred)
+- Probably when macOS runs low on space and asks it to free Books cache, since it registers a cache\_delete service. (inferred)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If it seems to download unrequested books, open Books \> Settings \> General and turn off "Download new purchases automatically". **Risk:** Books bought on other devices must be downloaded by hand. ([support.apple.com](https://support.apple.com/en-my/guide/books/ibks888f2d84/mac), inferred)
+
+## Is bookassetd a virus?
+
+The genuine bookassetd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.bookassetd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/BookLibraryCore.framework/Support/bookassetd`.
+
+## Can I disable bookassetd?
+
+- With iOS run on an Android phone (iDroid), a developer reported that disabling it stopped Apple Books from opening local EPUBs. No macOS test was found. ([github.com](https://github.com/tiann/iDroid/pull/2015), reported)
+- Probably book and audiobook downloads in Books. (inferred)
+
+## What does bookassetd do?
+
+It runs as the logged-in user, offers the Mach service com.apple.ibooks.BLService, and has entitlements for media downloads, in-app payments, Apple Accounts and iCloud containers. A security researcher who studied the iOS version described it as managing the download and handling of iBooks on the device.
+
+**Starts.** On demand.
+
+**Connected with.** Apple Books app, Book Store purchases and downloads, Audiobooks in Books, Automatic download of new book purchases.
+
+**History.** In November 2025 a researcher described a sandbox escape using the iOS version, on iOS 26.2 beta 1 and earlier; the post does not list macOS as affected.
 
 ## What it costs
 
@@ -52,19 +64,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/BookLibraryCore.framework/
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- With iOS run on an Android phone (iDroid), a developer reported that disabling it stopped Apple Books from opening local EPUBs. No macOS test was found. ([reported](https://github.com/tiann/iDroid/pull/2015))
-- Probably book and audiobook downloads in Books. (inferred)
-
-## Why it gets busy
-
-- Probably when books or audiobooks download, including purchases from other devices if automatic downloads are on. (inferred)
-- Probably when macOS runs low on space and asks it to free Books cache, since it registers a cache\_delete service. (inferred)
-
-## What you can do
-
-- If it seems to download unrequested books, open Books \> Settings \> General and turn off "Download new purchases automatically". **Risk:** Books bought on other devices must be downloaded by hand. ([inferred](https://support.apple.com/en-my/guide/books/ibks888f2d84/mac))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -73,17 +76,66 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.aps.bookassetd`, `com.apple.ibooks.BLService`, `com.apple.mobile.cache_delete_ibooks`, `com.apple.usernotifications.delegate.com.apple.iBooksX`.
 - **Network:** Probably connects to Apple's store, download and push servers, and may use a local network content cache, since it links AssetCacheServices. This is inferred from its entitlements, frameworks and Mach services.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 44 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Credentials and keys:** `com.apple.private.LocalAuthentication.CallerName`, `keychain-access-groups`
+- `com.apple.private.tcc.allow`
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+**Credentials and keys**
 
-**Network and iCloud:** `com.apple.developer.icloud-container-identifiers`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cfnetwork.har-capture-amp`, `com.apple.private.ids.remoteurlconnection`, `com.apple.symptoms.NetworkOfInterest`
+- `com.apple.private.LocalAuthentication.CallerName`
+- `keychain-access-groups`
 
-**Other:** `adi-client`, `application-identifier`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.application-identifier`, `com.apple.asd.client`, `com.apple.authkit.client.private`, `com.apple.cards.all-access`, `com.apple.developer.pass-type-identifiers`, `com.apple.developer.ubiquity-container-identifiers`, `com.apple.iBooks.BDSService.private`, `com.apple.mobileactivationd.spi`, `com.apple.odi.internal`, `com.apple.payment.all-access`, `com.apple.payment.amp-card-enrollment`, `com.apple.payment.card-on-file`, `com.apple.private.CoreAuthentication.SPI`, `com.apple.private.MobileContainerManager.stageSharedContent`, `com.apple.private.accounts.allaccounts`, `com.apple.private.applemediaservices`, `com.apple.private.biometrickit.allow-default`, `com.apple.private.bmk.allow`, `com.apple.private.bookkit`, `com.apple.private.coreservices.canmaplsdatabase`, `com.apple.private.fpsd.client`, `com.apple.private.imcore.imremoteurlconnection`, `com.apple.private.in-app-payments`, `com.apple.private.nsurlsession.impersonate`, `com.apple.private.nsurlsession.media-asset-download.can-specify-destination-url`, `com.apple.private.nsurlsession.perform-media-downloads`, `com.apple.private.nsurlsession.set-task-priority`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.security.application-groups`, `com.apple.security.system-groups`, `com.apple.symptom_analytics.query`
+**Kernel and hardware**
+
+- `com.apple.security.iokit-user-client-class`
+
+**Network and iCloud**
+
+- `com.apple.developer.icloud-container-identifiers`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cfnetwork.har-capture-amp`
+- `com.apple.private.ids.remoteurlconnection`
+- `com.apple.symptoms.NetworkOfInterest`
+
+**Other**
+
+- `adi-client`
+- `application-identifier`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.application-identifier`
+- `com.apple.asd.client`
+- `com.apple.authkit.client.private`
+- `com.apple.cards.all-access`
+- `com.apple.developer.pass-type-identifiers`
+- `com.apple.developer.ubiquity-container-identifiers`
+- `com.apple.iBooks.BDSService.private`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.odi.internal`
+- `com.apple.payment.all-access`
+- `com.apple.payment.amp-card-enrollment`
+- `com.apple.payment.card-on-file`
+- `com.apple.private.CoreAuthentication.SPI`
+- `com.apple.private.MobileContainerManager.stageSharedContent`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.biometrickit.allow-default`
+- `com.apple.private.bmk.allow`
+- `com.apple.private.bookkit`
+- `com.apple.private.coreservices.canmaplsdatabase`
+- `com.apple.private.fpsd.client`
+- `com.apple.private.imcore.imremoteurlconnection`
+- `com.apple.private.in-app-payments`
+- `com.apple.private.nsurlsession.impersonate`
+- `com.apple.private.nsurlsession.media-asset-download.can-specify-destination-url`
+- `com.apple.private.nsurlsession.perform-media-downloads`
+- `com.apple.private.nsurlsession.set-task-priority`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.security.application-groups`
+- `com.apple.security.system-groups`
+- `com.apple.symptom_analytics.query`
 
 </details>
 
@@ -102,17 +154,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [fwprep: keep com.apple.bookassetd on demand for Apple Books](https://github.com/tiann/iDroid/pull/2015) (GitHub, 2026-12-14): Reports that Books could not open local EPUBs with this service disabled, in iOS 27 run on an Android phone.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Its files on disk
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, its files on disk.
 
-## Discuss bookassetd
+Do you know more, or did you see it misbehave? [Open an issue about bookassetd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=bookassetd%3A%20&process=bookassetd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22bookassetd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about bookassetd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=bookassetd%3A%20&process=bookassetd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22bookassetd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/bookassetd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

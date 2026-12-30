@@ -18,29 +18,42 @@ researched: 2026-12-30
 
 Manages the user's media library for the Music and TV apps, in the background as the logged-in user.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Music app, TV app |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about AMPLibraryAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AMPLibraryAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AMPLibraryAgent%3A%20&process=AMPLibraryAgent) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/amplibraryagent)
 
-launchd starts it for each user as com.apple.AMPLibraryAgent, with separate Mach services for the library and for sharing; Apple's man page says users should not run it manually, and it has no configuration options. User reports say it can keep working after you quit Music.
+## Why is AMPLibraryAgent using so much CPU?
 
-## Is this the real one?
+- A Music library that is not fully indexed yet, which Serato links to heavy CPU use by this process. ([support.serato.com](https://support.serato.com/hc/en-us/articles/360001243735), reported, not rechecked)
+- The first period after a macOS upgrade, as users described after moving to Catalina. ([discussions.apple.com](https://web.archive.org/web/20261116185946/https://discussions.apple.com/thread/250715244), reported, not rechecked)
+- A Music library on an external drive, which one user saw it access continuously, even after quitting Music. ([macmost.com](https://macmost.com/how-to-store-your-music-on-an-external-drive.html), reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If an external drive with your Music library will not eject, quit Music, log out and back in, then eject it. **Risk:** Closes all open apps, so save first. One user's workaround. ([macmost.com](https://macmost.com/how-to-store-your-music-on-an-external-drive.html), reported)
+- If CPU use stays high, turn off Media Sharing in System Settings \> General \> Sharing, then restart. One user later turned it back on without the problem returning. **Risk:** Other devices cannot reach your shared library while it is off. Catalina-era report. ([discussions.apple.com](https://web.archive.org/web/20261116185946/https://discussions.apple.com/thread/250715244), reported, not rechecked)
+
+## Is AMPLibraryAgent a virus?
+
+The genuine AMPLibraryAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AMPLibraryAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/AMPLibrary.framework/Versions/A/Support/AMPLibraryAgent`.
+
+## Can I disable AMPLibraryAgent?
+
+- Probably library access in the Music and TV apps. (inferred)
+
+## What does AMPLibraryAgent do?
+
+launchd starts it for each user as com.apple.AMPLibraryAgent, with separate Mach services for the library and for sharing; Apple's man page says users should not run it manually, and it has no configuration options. User reports say it can keep working after you quit Music.
+
+**Starts.** On demand.
+
+**Connected with.** Music app, TV app.
 
 ## What it costs
 
@@ -53,20 +66,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/AMPLibrary.framework/Versi
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably library access in the Music and TV apps. (inferred)
-
-## Why it gets busy
-
-- A Music library that is not fully indexed yet, which Serato links to heavy CPU use by this process. ([reported](https://support.serato.com/hc/en-us/articles/360001243735), not rechecked)
-- The first period after a macOS upgrade, as users described after moving to Catalina. ([reported](https://web.archive.org/web/20261116185946/https://discussions.apple.com/thread/250715244), not rechecked)
-- A Music library on an external drive, which one user saw it access continuously, even after quitting Music. ([reported](https://macmost.com/how-to-store-your-music-on-an-external-drive.html))
-
-## What you can do
-
-- If an external drive with your Music library will not eject, quit Music, log out and back in, then eject it. **Risk:** Closes all open apps, so save first. One user's workaround. ([reported](https://macmost.com/how-to-store-your-music-on-an-external-drive.html))
-- If CPU use stays high, turn off Media Sharing in System Settings \> General \> Sharing, then restart. One user later turned it back on without the problem returning. **Risk:** Other devices cannot reach your shared library while it is off. Catalina-era report. ([reported](https://web.archive.org/web/20261116185946/https://discussions.apple.com/thread/250715244), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -74,17 +77,59 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 37, among them private user data (2), protected system storage (1), credentials and keys (1), Network and iCloud (2). They show what it may do, not what it does.
 - **Mach services:** `com.apple.amp.library`, `com.apple.amp.library.framework`, `com.apple.amp.library.sharing`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 37 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.private.tcc.manager.check-by-audit-token`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.mobilesync.heritable`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.manager.check-by-audit-token`
 
-**Credentials and keys:** `keychain-access-groups`
+**Protected system storage**
 
-**Network and iCloud:** `com.apple.private.aps-connection-initiate`, `com.apple.private.network.system-token-fetch`
+- `com.apple.private.security.storage.mobilesync.heritable`
 
-**Other:** `adi-client`, `com.apple.PairingManager.Read`, `com.apple.PairingManager.RemovePeer`, `com.apple.PairingManager.Write`, `com.apple.amp.artwork.client`, `com.apple.amp.mediasharingd.client`, `com.apple.application-identifier`, `com.apple.authkit.client.internal`, `com.apple.avfoundation.allow-system-wide-context`, `com.apple.avfoundation.allows-access-to-device-list`, `com.apple.avfoundation.allows-set-output-device`, `com.apple.cdp.recoverykey`, `com.apple.corespotlight.search.allowed.bundleIDs`, `com.apple.mediaremote.allow`, `com.apple.private.DeviceSupportUpdater.requestor`, `com.apple.private.accounts.allaccounts`, `com.apple.private.appintents.allowed-bundle-identifiers`, `com.apple.private.applemediaservices`, `com.apple.private.audio.notification-wake-audio`, `com.apple.private.bmk.allow`, `com.apple.private.bookkit`, `com.apple.private.commerce`, `com.apple.private.corespotlight.internal`, `com.apple.private.fpsd.client`, `com.apple.private.podcasts.PodcastContentService.client`, `com.apple.private.rtcreportingd`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.sqlite.sqlite-encryption`, `com.apple.security.application-groups`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.mach-lookup.global-name`
+**Credentials and keys**
+
+- `keychain-access-groups`
+
+**Network and iCloud**
+
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.network.system-token-fetch`
+
+**Other**
+
+- `adi-client`
+- `com.apple.PairingManager.Read`
+- `com.apple.PairingManager.RemovePeer`
+- `com.apple.PairingManager.Write`
+- `com.apple.amp.artwork.client`
+- `com.apple.amp.mediasharingd.client`
+- `com.apple.application-identifier`
+- `com.apple.authkit.client.internal`
+- `com.apple.avfoundation.allow-system-wide-context`
+- `com.apple.avfoundation.allows-access-to-device-list`
+- `com.apple.avfoundation.allows-set-output-device`
+- `com.apple.cdp.recoverykey`
+- `com.apple.corespotlight.search.allowed.bundleIDs`
+- `com.apple.mediaremote.allow`
+- `com.apple.private.DeviceSupportUpdater.requestor`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.appintents.allowed-bundle-identifiers`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.audio.notification-wake-audio`
+- `com.apple.private.bmk.allow`
+- `com.apple.private.bookkit`
+- `com.apple.private.commerce`
+- `com.apple.private.corespotlight.internal`
+- `com.apple.private.fpsd.client`
+- `com.apple.private.podcasts.PodcastContentService.client`
+- `com.apple.private.rtcreportingd`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.sqlite.sqlite-encryption`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
 
 </details>
 
@@ -103,19 +148,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [After upgrading, process AMPLibraryAgent is taking up 100% of CPU](https://web.archive.org/web/20261116185946/https://discussions.apple.com/thread/250715244) (Apple Community, archived copy): Users compare causes of high CPU after an upgrade, including Media Sharing.
 2. [AMPUnplugged](https://strawberrysw.com/ampunplugged/) (Strawberry Software): Vendor page for a tool that stops the agents before ejecting; claims not tested here.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- What it connects to
-- Its files on disk
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss AMPLibraryAgent
+Do you know more, or did you see it misbehave? [Open an issue about AMPLibraryAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AMPLibraryAgent%3A%20&process=AMPLibraryAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AMPLibraryAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about AMPLibraryAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AMPLibraryAgent%3A%20&process=AMPLibraryAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AMPLibraryAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/amplibraryagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,39 @@ researched: 2026-12-30
 
 Makes privileged changes to 802.1X (EAPOL) network login settings for authorized processes, such as the credentials used in system mode.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | 802.1X network authentication, Enterprise Wi-Fi and wired Ethernet login in system mode |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about eapolcfg\_auth](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22eapolcfg_auth%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=eapolcfg_auth%3A%20&process=eapolcfg_auth) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/eapolcfg_auth)
 
-launchd starts this root daemon on demand, and Apple's published source shows it checks the caller against the system.preferences authorization right before acting. It can set an identity, set or remove a name and password, or check whether a password is stored, all in the system domain.
+## Why it gets busy
 
-**History.** Apple's source file lists its initial revision as February 22, 2010.
+- A process asks it to set, remove or check system domain 802.1X credentials. ([raw.githubusercontent.com](https://raw.githubusercontent.com/apple-oss-distributions/eap8021x/main/eapolcfg_auth.tproj/eapolcfg_auth.c), documented)
 
-## Is this the real one?
+**Normal or not?** Usually absent: in Apple's published source, it exits after a 15-second interval with no request.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is eapolcfg\_auth a virus?
+
+The genuine eapolcfg\_auth is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.eapolcfg_auth"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/EAP8021X.framework/Resources/eapolcfg_auth`.
+
+## Can I disable eapolcfg\_auth?
+
+- Apps that rely on it to set, remove or check system domain 802.1X credentials would probably fail to do so. ([raw.githubusercontent.com](https://raw.githubusercontent.com/apple-oss-distributions/eap8021x/main/eapolcfg_auth.tproj/eapolcfg_auth.c), inferred)
+
+## What does eapolcfg\_auth do?
+
+launchd starts this root daemon on demand, and Apple's published source shows it checks the caller against the system.preferences authorization right before acting. It can set an identity, set or remove a name and password, or check whether a password is stored, all in the system domain.
+
+**Starts.** On demand.
+
+**Connected with.** 802.1X network authentication, Enterprise Wi-Fi and wired Ethernet login in system mode.
+
+**History.** Apple's source file lists its initial revision as February 22, 2010.
 
 ## What it costs
 
@@ -52,15 +60,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/EAP8021X.framework/Resourc
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apps that rely on it to set, remove or check system domain 802.1X credentials would probably fail to do so. ([inferred](https://raw.githubusercontent.com/apple-oss-distributions/eap8021x/main/eapolcfg_auth.tproj/eapolcfg_auth.c))
-
-## Why it gets busy
-
-- A process asks it to set, remove or check system domain 802.1X credentials. ([documented](https://raw.githubusercontent.com/apple-oss-distributions/eap8021x/main/eapolcfg_auth.tproj/eapolcfg_auth.c))
-
-**Normal or not?** Usually absent: in Apple's published source, it exits after a 15-second interval with no request.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -78,17 +81,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [eapolcfg\_auth.c](https://raw.githubusercontent.com/apple-oss-distributions/eap8021x/main/eapolcfg_auth.tproj/eapolcfg_auth.c) (Apple open source on GitHub): Apple's source code shows each request, the authorization check and the idle exit.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Fixes specific to this process
-- Its files on disk
+Fixes specific to this process, a supported way to turn it off, result of removing it, its files on disk.
 
-## Discuss eapolcfg\_auth
+Do you know more, or did you see it misbehave? [Open an issue about eapolcfg\_auth](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=eapolcfg_auth%3A%20&process=eapolcfg_auth) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22eapolcfg_auth%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about eapolcfg\_auth](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=eapolcfg_auth%3A%20&process=eapolcfg_auth) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22eapolcfg_auth%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/eapolcfg_auth.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

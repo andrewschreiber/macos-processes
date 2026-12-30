@@ -18,29 +18,37 @@ researched: 2026-12-30
 
 Changes network and system configuration preferences for apps that cannot write those files, after checking the caller's authorization or entitlement.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Network settings, Network locations, VPN configurations |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about SCHelper](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SCHelper%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SCHelper%3A%20&process=SCHelper) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/schelper)
 
-It is the root side of Apple's SystemConfiguration framework, which passes it the work when an authorized app lacks file permission. Apple's source shows that it can open, read, lock, commit and apply preferences, refresh a network interface's configuration, and read, set or remove system keychain password items.
+## Why it gets busy
 
-## Is this the real one?
+- An app or tool with an authorization opens or reads system configuration preferences that it lacks permission to read directly. ([raw.githubusercontent.com](https://raw.githubusercontent.com/apple-oss-distributions/configd/main/SystemConfiguration.fproj/SCPOpen.c), documented)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** It normally appears and then goes away: in Apple's source, its main loop wakes about every 15 seconds and it exits once no client sessions remain.
+
+## Is SCHelper a virus?
+
+The genuine SCHelper is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.SCHelper"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/Helpers/SCHelper`.
+
+## Can I disable SCHelper?
+
+- Apps without direct file permission would probably fail to open protected network configuration preferences, even with an authorization. ([raw.githubusercontent.com](https://raw.githubusercontent.com/apple-oss-distributions/configd/main/SystemConfiguration.fproj/SCPOpen.c), inferred)
+
+## What does SCHelper do?
+
+It is the root side of Apple's SystemConfiguration framework, which passes it the work when an authorized app lacks file permission. Apple's source shows that it can open, read, lock, commit and apply preferences, refresh a network interface's configuration, and read, set or remove system keychain password items.
+
+**Starts.** On demand.
+
+**Connected with.** Network settings, Network locations, VPN configurations.
 
 ## What it costs
 
@@ -51,15 +59,10 @@ Apple's file is at `/System/Library/Frameworks/SystemConfiguration.framework/Ver
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apps without direct file permission would probably fail to open protected network configuration preferences, even with an authorization. ([inferred](https://raw.githubusercontent.com/apple-oss-distributions/configd/main/SystemConfiguration.fproj/SCPOpen.c))
-
-## Why it gets busy
-
-- An app or tool with an authorization opens or reads system configuration preferences that it lacks permission to read directly. ([documented](https://raw.githubusercontent.com/apple-oss-distributions/configd/main/SystemConfiguration.fproj/SCPOpen.c))
-
-**Normal or not?** It normally appears and then goes away: in Apple's source, its main loop wakes about every 15 seconds and it exits once no client sessions remain.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -76,19 +79,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [SCHelper\_server.c](https://github.com/apple-oss-distributions/configd/blob/main/SystemConfiguration.fproj/helper/SCHelper_server.c) (Apple open source on GitHub): Apple's source for the helper: accepted commands, access checks and denial log messages.
 2. [SCHelper\_client.c](https://raw.githubusercontent.com/apple-oss-distributions/configd/main/SystemConfiguration.fproj/helper/SCHelper_client.c) (Apple open source on GitHub): How apps reach the helper, and the messages logged when it cannot be contacted or started.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss SCHelper
+Do you know more, or did you see it misbehave? [Open an issue about SCHelper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SCHelper%3A%20&process=SCHelper) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SCHelper%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about SCHelper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SCHelper%3A%20&process=SCHelper) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SCHelper%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/schelper.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

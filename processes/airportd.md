@@ -18,31 +18,51 @@ researched: 2026-12-30
 
 Manages the Mac's Wi-Fi interfaces, runs network scans and answers Wi-Fi requests from apps and macOS.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Restarted under conditions |
-| Connected with | Wi-Fi, Wi-Fi settings in System Settings, Wi-Fi status menu in the menu bar, Apps that show Wi-Fi name, signal or speed |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about airportd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22airportd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=airportd%3A%20&process=airportd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/airportd)
 
-Apple's manual page says not to run it directly; launchd keeps it running as root and registers its CoreWLAN and CoreWiFi services. Published logs show it receiving scan and transmit rate requests and recording which process sent each one.
+## Why is airportd using so much CPU?
 
-**History.** The manual page in macOS 27.3 is still dated July 5, 2006.
+- The Stats menu bar app on macOS 27. Users logged about 13,700 to 17,000 rejected connections per second, with reports continuing in December 2026 on Stats 3.1.5. ([github.com](https://github.com/exelban/stats/issues/3629), reported)
+- OrbStack with network\_bridge on. One user on macOS 26.4.1 saw about 100% CPU while airportd kept listing bridge interfaces. ([github.com](https://github.com/orbstack/orbstack/issues/2461), reported)
+- A live scan started by system\_profiler SPAirPortDataType. One user measured about 7.6 seconds over 97 channels, with packet loss during calls. ([github.com](https://github.com/pokowaka/stats/issues/1), reported)
+- Repeated network configuration changes. One user on macOS 15.7.7 traced CPU spikes to a DNS option in wg-quick, a WireGuard tool. ([github.com](https://github.com/exelban/stats/issues/3536), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If Stats is running on macOS 27, quit it and see whether airportd calms down. Users report that reopening it ends the loop. **Risk:** No Stats readings while it is closed. The loop can return after reopening. ([github.com](https://github.com/exelban/stats/issues/3629), reported)
+- If OrbStack is installed, run: orb config set network\_bridge false. Then run orb stop and orb start. **Risk:** Stops running containers and breaks direct access to container IP addresses and container domains that need it. Localhost port forwarding still works. ([github.com](https://github.com/orbstack/orbstack/issues/2461), reported)
+- Search the system log for airportd lines with "SCAN request received from pid", which name the process that asked for the scan. **Risk:** Changes nothing. The log can contain private details, so check it before sharing. ([github.com](https://github.com/pokowaka/stats/issues/1), reported)
+
+## Is airportd a virus?
+
+The genuine airportd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.airport.airportd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/airportd`.
+
+## Can I disable airportd?
+
+- Probably Wi-Fi scanning, joining and network changes. (inferred)
+- Probably Wi-Fi details in apps that use CoreWLAN. (inferred)
+
+**Supported way to turn it off.** System Settings \> Wi-Fi, then turn Wi-Fi off. This turns off Wi-Fi itself. launchd is set to keep airportd running.
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does airportd do?
+
+Apple's manual page says not to run it directly; launchd keeps it running as root and registers its CoreWLAN and CoreWiFi services. Published logs show it receiving scan and transmit rate requests and recording which process sent each one.
+
+**Starts.** Restarted under conditions.
+
+**Connected with.** Wi-Fi, Wi-Fi settings in System Settings, Wi-Fi status menu in the menu bar, Apps that show Wi-Fi name, signal or speed.
+
+**History.** The manual page in macOS 27.3 is still dated July 5, 2006.
 
 ## What it costs
 
@@ -56,44 +76,85 @@ Apple's file is at `/usr/libexec/airportd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-- Probably Wi-Fi scanning, joining and network changes. (inferred)
-- Probably Wi-Fi details in apps that use CoreWLAN. (inferred)
-
-**Supported way to turn it off.** System Settings \> Wi-Fi, then turn Wi-Fi off. This turns off Wi-Fi itself. launchd is set to keep airportd running.
-
-## Why it gets busy
-
-- The Stats menu bar app on macOS 27. Users logged about 13,700 to 17,000 rejected connections per second, with reports continuing in December 2026 on Stats 3.1.5. ([reported](https://github.com/exelban/stats/issues/3629))
-- OrbStack with network\_bridge on. One user on macOS 26.4.1 saw about 100% CPU while airportd kept listing bridge interfaces. ([reported](https://github.com/orbstack/orbstack/issues/2461))
-- A live scan started by system\_profiler SPAirPortDataType. One user measured about 7.6 seconds over 97 channels, with packet loss during calls. ([reported](https://github.com/pokowaka/stats/issues/1))
-- Repeated network configuration changes. One user on macOS 15.7.7 traced CPU spikes to a DNS option in wg-quick, a WireGuard tool. ([reported](https://github.com/exelban/stats/issues/3536))
-
-## What you can do
-
-- If Stats is running on macOS 27, quit it and see whether airportd calms down. Users report that reopening it ends the loop. **Risk:** No Stats readings while it is closed. The loop can return after reopening. ([reported](https://github.com/exelban/stats/issues/3629))
-- If OrbStack is installed, run: orb config set network\_bridge false. Then run orb stop and orb start. **Risk:** Stops running containers and breaks direct access to container IP addresses and container domains that need it. Localhost port forwarding still works. ([reported](https://github.com/orbstack/orbstack/issues/2461))
-- Search the system log for airportd lines with "SCAN request received from pid", which name the process that asked for the scan. **Risk:** Changes nothing. The log can contain private details, so check it before sharing. ([reported](https://github.com/pokowaka/stats/issues/1))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 53, among them protected system storage (4), credentials and keys (5), kernel and hardware (5), Network and iCloud (5). They show what it may do, not what it does.
 - **Mach services:** 10, for example `com.apple.airportd`, `com.apple.corewlan-xpc`, `com.apple.private.corewifi-xpc`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 53 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.airportd`, `com.apple.private.security.storage.os_eligibility.readonly`, `com.apple.private.security.storage.wifi`, `com.apple.rootless.volume.iSCPreboot`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.keystore.access-keychain-keys`, `com.apple.keystore.fdr-access`, `com.apple.keystore.sik.access`, `com.apple.private.system-keychain`, `keychain-access-groups`
+- `com.apple.private.security.storage.airportd`
+- `com.apple.private.security.storage.os_eligibility.readonly`
+- `com.apple.private.security.storage.wifi`
+- `com.apple.rootless.volume.iSCPreboot`
 
-**Kernel and hardware:** `com.apple.private.driverkit.driver-access`, `com.apple.private.iokit.system-nvram-allow`, `com.apple.private.security.nvram.wifi-psks`, `com.apple.security.iokit-user-client-class`, `com.apple.security.temporary-exception.iokit-user-client-class`
+**Credentials and keys**
 
-**Network and iCloud:** `com.apple.networkd.modify_settings`, `com.apple.networkd_privileged`, `com.apple.private.dark-wake-network-reachability`, `com.apple.private.wifid.host.network`, `com.apple.security.network.server`
+- `com.apple.keystore.access-keychain-keys`
+- `com.apple.keystore.fdr-access`
+- `com.apple.keystore.sik.access`
+- `com.apple.private.system-keychain`
+- `keychain-access-groups`
 
-**Other:** `com.apple.AppleNVMeEAN.allow`, `com.apple.CompanionLink`, `com.apple.IPConfiguration.get-information`, `com.apple.centaurid.xpc`, `com.apple.countryd.access`, `com.apple.countryd.contribute`, `com.apple.developer.hardened-process`, `com.apple.locationd.effective_bundle`, `com.apple.locationd.spectator`, `com.apple.private.SkyLight.displaycontrol`, `com.apple.private.SkyLight.event.monitor`, `com.apple.private.ZhuGeSupport.CopyValue`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.corewifi.bssid`, `com.apple.private.corewifi.countrycode`, `com.apple.private.corewifi.internal`, `com.apple.private.corewifi.mac-addr`, `com.apple.private.corewifi.user-agent`, `com.apple.private.lockdownmoded.read`, `com.apple.private.managedclient.configurationprofiles`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.wifianalytics`, `com.apple.private.wifid.interface.management`, `com.apple.private.wifivelocity`, `com.apple.runningboard.process-state`, `com.apple.security.application-groups`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.symptom_diagnostics.report`, `com.apple.wifi.bypass-location-services`, `com.apple.wifi.cloudasset-access`, `com.apple.wifip2pd`, `com.apple.wlan.authentication`
+**Kernel and hardware**
+
+- `com.apple.private.driverkit.driver-access`
+- `com.apple.private.iokit.system-nvram-allow`
+- `com.apple.private.security.nvram.wifi-psks`
+- `com.apple.security.iokit-user-client-class`
+- `com.apple.security.temporary-exception.iokit-user-client-class`
+
+**Network and iCloud**
+
+- `com.apple.networkd.modify_settings`
+- `com.apple.networkd_privileged`
+- `com.apple.private.dark-wake-network-reachability`
+- `com.apple.private.wifid.host.network`
+- `com.apple.security.network.server`
+
+**Other**
+
+- `com.apple.AppleNVMeEAN.allow`
+- `com.apple.CompanionLink`
+- `com.apple.IPConfiguration.get-information`
+- `com.apple.centaurid.xpc`
+- `com.apple.countryd.access`
+- `com.apple.countryd.contribute`
+- `com.apple.developer.hardened-process`
+- `com.apple.locationd.effective_bundle`
+- `com.apple.locationd.spectator`
+- `com.apple.private.SkyLight.displaycontrol`
+- `com.apple.private.SkyLight.event.monitor`
+- `com.apple.private.ZhuGeSupport.CopyValue`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.corewifi.bssid`
+- `com.apple.private.corewifi.countrycode`
+- `com.apple.private.corewifi.internal`
+- `com.apple.private.corewifi.mac-addr`
+- `com.apple.private.corewifi.user-agent`
+- `com.apple.private.lockdownmoded.read`
+- `com.apple.private.managedclient.configurationprofiles`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.wifianalytics`
+- `com.apple.private.wifid.interface.management`
+- `com.apple.private.wifivelocity`
+- `com.apple.runningboard.process-state`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.symptom_diagnostics.report`
+- `com.apple.wifi.bypass-location-services`
+- `com.apple.wifi.cloudasset-access`
+- `com.apple.wifip2pd`
+- `com.apple.wlan.authentication`
 
 </details>
 
@@ -117,18 +178,15 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [\[Network\] Stats drives airportd into a ~13,700/s XPC rejection loop on macOS 27 (Network module disabled)](https://github.com/exelban/stats/issues/3629) (GitHub, 2026-09-20): Log lines, affected macOS and Stats versions, and several users testing the cause.
 2. [\`network\_bridge=true\` creates macOS bridge interfaces that trigger sustained \`airportd\` high CPU via Apple SystemConfiguration/IOKit](https://github.com/orbstack/orbstack/issues/2461) (GitHub, 2026-05-12): Process samples showing where airportd spends its time, plus a workaround and its cost.
 3. [\[Bug\] system\_profiler SPAirPortDataType fallback triggers 7.6s 97-channel active Wi-Fi scans (causing WebRTC packet loss & 5s timeouts) and always returns \<redacted\>](https://github.com/pokowaka/stats/issues/1) (GitHub, 2026-09-29): How one command triggers a full live scan, with timings per band.
 4. [\[Network\] Stats polls airportd 3x per sec for GET TX RATE in background](https://github.com/exelban/stats/issues/3536) (GitHub, 2026-08-14): The reporter first blamed Stats, then a wg-quick DNS option.
 
-## Not known yet
+## What is missing
 
-- How to tell normal work from a problem
-- What it connects to
+How to tell normal work from a problem, what it connects to.
 
-## Discuss airportd
+Do you know more, or did you see it misbehave? [Open an issue about airportd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=airportd%3A%20&process=airportd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22airportd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about airportd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=airportd%3A%20&process=airportd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22airportd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/airportd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,30 +18,27 @@ researched: 2026-12-30
 
 Probably relays Apple push notifications for Apple Account or iCloud features to other parts of macOS; Apple does not document it.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about AOSPushRelay](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AOSPushRelay%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AOSPushRelay%3A%20&process=AOSPushRelay) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/aospushrelay)
 
-This helper app in Apple's private AOSKit framework is run by a launchd agent as the logged-in user and registers Mach services for push, including separate "dev" and "demo" ones, and for a notifier. Its entitlements cover access to accounts and starting an Apple push connection; some user-made lists of launchd jobs label it part of Find My Mac, without evidence.
+## Is AOSPushRelay a virus?
 
-**History.** A user-made list posted in June 2019 already includes com.apple.AOSPushRelay.plist; no source found says when it first appeared.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine AOSPushRelay is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AOSPushRelay"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/AOSKit.framework/Helpers/AOSPushRelay.app/Contents/MacOS/AOSPushRelay`.
+
+## What does AOSPushRelay do?
+
+This helper app in Apple's private AOSKit framework is run by a launchd agent as the logged-in user and registers Mach services for push, including separate "dev" and "demo" ones, and for a notifier. Its entitlements cover access to accounts and starting an Apple push connection; some user-made lists of launchd jobs label it part of Find My Mac, without evidence.
+
+**Starts.** On demand.
+
+**History.** A user-made list posted in June 2019 already includes com.apple.AOSPushRelay.plist; no source found says when it first appeared.
 
 ## What it costs
 
@@ -51,17 +48,28 @@ Apple's file is at `/System/Library/PrivateFrameworks/AOSKit.framework/Helpers/A
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
+
 ## What it can reach
 
 - **Entitlements:** 4, among them Network and iCloud (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.AOSPushRelay`, `com.apple.AOSPushRelay.notifier`, `com.apple.AOSPushRelay.push`, `com.apple.AOSPushRelay.push.demo`, `com.apple.AOSPushRelay.push.dev`.
 - **Network:** Probably uses the Apple Push Notification service, inferred from its ApplePushService framework and push connection entitlement; no source describes its actual traffic.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Network and iCloud:** `com.apple.private.aps-connection-initiate`
+**Network and iCloud**
 
-**Other:** `com.apple.authkit.client.private`, `com.apple.private.accounts.allaccounts`, `com.apple.private.iaaccounts`
+- `com.apple.private.aps-connection-initiate`
+
+**Other**
+
+- `com.apple.authkit.client.private`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.iaaccounts`
 
 </details>
 
@@ -73,20 +81,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about AOSPushRelay](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AOSPushRelay%3A%20&process=AOSPushRelay) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AOSPushRelay%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss AOSPushRelay
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about AOSPushRelay](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AOSPushRelay%3A%20&process=AOSPushRelay) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AOSPushRelay%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/aospushrelay.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

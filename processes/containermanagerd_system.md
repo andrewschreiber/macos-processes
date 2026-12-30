@@ -18,31 +18,37 @@ researched: 2026-12-30
 
 Creates, removes and manages system containers, the directories macOS keeps for application bundles handled by the app installer daemon, appinstalld.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | App installation |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about containermanagerd\_system](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22containermanagerd_system%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=containermanagerd_system%3A%20&process=containermanagerd_system) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/containermanagerd_system)
 
-This launch daemon runs as root under launchd, provides the Mach services com.apple.containermanagerd and com.apple.containermanagerd.system, and Apple says users should not run it by hand or change its arguments. Its entitlements cover protected storage for app bundles and containers, and allow writes when disk space is low.
+## Why it gets busy
 
-**History.** The man page says it was introduced in macOS 13 and first used in macOS 14.
+- Probably when apps are installed, updated or removed. ([manp.gs](https://manp.gs/mac/8/containermanagerd_system), inferred)
 
-## Is this the real one?
+## Is containermanagerd\_system a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine containermanagerd\_system is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.containermanagerd_system"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/containermanagerd_system`.
+
+## Can I disable containermanagerd\_system?
+
+- App installs, updates or removals through appinstalld would probably fail, because they use its containers. ([manp.gs](https://manp.gs/mac/8/containermanagerd_system), inferred)
+
+## What does containermanagerd\_system do?
+
+This launch daemon runs as root under launchd, provides the Mach services com.apple.containermanagerd and com.apple.containermanagerd.system, and Apple says users should not run it by hand or change its arguments. Its entitlements cover protected storage for app bundles and containers, and allow writes when disk space is low.
+
+**Starts.** On demand.
+
+**Connected with.** App installation.
+
+**History.** The man page says it was introduced in macOS 13 and first used in macOS 14.
 
 ## What it costs
 
@@ -56,24 +62,33 @@ Apple's file is at `/usr/libexec/containermanagerd_system`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- App installs, updates or removals through appinstalld would probably fail, because they use its containers. ([inferred](https://manp.gs/mac/8/containermanagerd_system))
-
-## Why it gets busy
-
-- Probably when apps are installed, updated or removed. ([inferred](https://manp.gs/mac/8/containermanagerd_system))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 10, among them protected system storage (5). They show what it may do, not what it does.
 - **Mach services:** `com.apple.containermanagerd`, `com.apple.containermanagerd.system`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 10 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.AppBundles`, `com.apple.private.security.storage.MobileContainerManager`, `com.apple.private.security.storage.ProtectedSystemContainers`, `com.apple.private.security.storage.containers`, `com.apple.rootless.datavault.metadata`
+**Protected system storage**
 
-**Other:** `com.apple.private.memorystatus`, `com.apple.private.persona-proc-info`, `com.apple.private.persona-read-all`, `com.apple.private.security.appcontainer-authority`, `com.apple.private.vfs.allow-low-space-writes`
+- `com.apple.private.security.storage.AppBundles`
+- `com.apple.private.security.storage.MobileContainerManager`
+- `com.apple.private.security.storage.ProtectedSystemContainers`
+- `com.apple.private.security.storage.containers`
+- `com.apple.rootless.datavault.metadata`
+
+**Other**
+
+- `com.apple.private.memorystatus`
+- `com.apple.private.persona-proc-info`
+- `com.apple.private.persona-read-all`
+- `com.apple.private.security.appcontainer-authority`
+- `com.apple.private.vfs.allow-low-space-writes`
 
 </details>
 
@@ -93,18 +108,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [containermanagerd\_system(8)](https://manp.gs/mac/8/containermanagerd_system) (manp.gs): Web copy of Apple's man page, with full file list and history.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss containermanagerd\_system
+Do you know more, or did you see it misbehave? [Open an issue about containermanagerd\_system](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=containermanagerd_system%3A%20&process=containermanagerd_system) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22containermanagerd_system%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about containermanagerd\_system](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=containermanagerd_system%3A%20&process=containermanagerd_system) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22containermanagerd_system%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/containermanagerd_system.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

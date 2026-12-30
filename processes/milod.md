@@ -18,30 +18,37 @@ researched: 2026-12-30
 
 Provides Apple's MicroLocation services for the logged-in user. Apple's manual page does not explain MicroLocation or which features use it.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about milod](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22milod%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=milod%3A%20&process=milod) |
+macOS 15, 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/milod)
 
-This launchd agent offers the service com.apple.milod.xpc.service, and its manual page says it has no configuration and should not be run manually. Its entitlements (Bluetooth, Wi-Fi details, Nearby Interaction, place inference, Core Routine locations of interest) suggest it uses nearby wireless signals to locate the Mac on a small scale, but Apple does not confirm this.
+## Normal or not?
 
-**History.** The manual page is dated October 31, 2024. User reports of backup errors on its files go back to at least macOS Sequoia 15.1.1, in December 2024.
+Backup tools can report "operation not permitted" on milo.db, milo.db-wal or milo.db-shm. A restic maintainer says macOS itself returns this error, which alone does not show that milod is broken.
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If a third-party backup tool fails on milo.db files, try giving it Full Disk Access in System Settings \> Privacy & Security. A restic maintainer says this might help, but no user in that issue confirmed it. **Risk:** The tool can then read almost all of your data, including Mail and Messages, so it must be one you trust. ([github.com](https://github.com/restic/restic/issues/5178), reported)
+- If Time Machine fails on milo.db files, find the com.apple.milod folder path in the backup log and exclude it with sudo tmutil addexclusion -p and the quoted path. Forum reports differ on whether this lasts. **Risk:** Time Machine no longer backs up milod's data, and the exclusion stops matching if the container folder's path changes. ([forums.macrumors.com](https://forums.macrumors.com/threads/time-machine-error.2437741/page-8), reported, not rechecked)
+- If Time Machine warns that some files were unavailable, let the next backup run while the Mac is unlocked. One macOS 15.2 user said that backup then completed. **Risk:** No known risk to data. It is one user's observation, and the warning may return. ([github.com](https://github.com/restic/restic/issues/5178), reported)
+
+## Is milod a virus?
+
+The genuine milod is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.milod"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/milod`.
+
+## What does milod do?
+
+This launchd agent offers the service com.apple.milod.xpc.service, and its manual page says it has no configuration and should not be run manually. Its entitlements (Bluetooth, Wi-Fi details, Nearby Interaction, place inference, Core Routine locations of interest) suggest it uses nearby wireless signals to locate the Mac on a small scale, but Apple does not confirm this.
+
+**Starts.** On demand.
+
+**History.** The manual page is dated October 31, 2024. User reports of backup errors on its files go back to at least macOS Sequoia 15.1.1, in December 2024.
 
 ## What it costs
 
@@ -54,24 +61,52 @@ Apple's file is at `/usr/libexec/milod`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## Why it gets busy
+## Where it runs
 
-**Normal or not?** Backup tools can report "operation not permitted" on milo.db, milo.db-wal or milo.db-shm. A restic maintainer says macOS itself returns this error, which alone does not show that milod is broken.
-
-## What you can do
-
-- If a third-party backup tool fails on milo.db files, try giving it Full Disk Access in System Settings \> Privacy & Security. A restic maintainer says this might help, but no user in that issue confirmed it. **Risk:** The tool can then read almost all of your data, including Mail and Messages, so it must be one you trust. ([reported](https://github.com/restic/restic/issues/5178))
-- If Time Machine fails on milo.db files, find the com.apple.milod folder path in the backup log and exclude it with sudo tmutil addexclusion -p and the quoted path. Forum reports differ on whether this lasts. **Risk:** Time Machine no longer backs up milod's data, and the exclusion stops matching if the container folder's path changes. ([reported](https://forums.macrumors.com/threads/time-machine-error.2437741/page-8), not rechecked)
-- If Time Machine warns that some files were unavailable, let the next backup run while the Mac is unlocked. One macOS 15.2 user said that backup then completed. **Risk:** No known risk to data. It is one user's observation, and the warning may return. ([reported](https://github.com/restic/restic/issues/5178))
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 32. They show what it may do, not what it does.
 - **Mach services:** `com.apple.milod.xpc.service`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 32 entitlements</summary>
 
-**Other:** `com.apple.CompanionLink`, `com.apple.CoreRoutine.LocationOfInterest`, `com.apple.TapToRadarKit.service-access`, `com.apple.bluetooth.system`, `com.apple.coreduetd.allow`, `com.apple.duet.activityscheduler.allow`, `com.apple.frontboardservices.display-layout-monitor`, `com.apple.locationd.effective_bundle`, `com.apple.locationd.microlocation.export-db`, `com.apple.locationd.milo_purge_data`, `com.apple.locationd.place_inference`, `com.apple.locationd.private_info`, `com.apple.locationd.slv_configurer`, `com.apple.locationd.spectator`, `com.apple.nearbyd.diagnostics`, `com.apple.nearbyd.xpc`, `com.apple.nearbyinteraction.background`, `com.apple.private.SkyLight.displaycontrol`, `com.apple.private.biome.client-identifier`, `com.apple.private.biome.read-write`, `com.apple.private.corewifi`, `com.apple.private.corewifi-xpc`, `com.apple.private.corewifi.bssid`, `com.apple.private.corewifi.countrycode`, `com.apple.private.corewifi.internal`, `com.apple.private.nearbyinteraction.privileged`, `com.apple.private.security.daemon-container`, `com.apple.rapport.Client`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.wifi.manager-access`, `com.apple.wifi.priority.id`, `com.apple.wifi.priority.internal`
+**Other**
+
+- `com.apple.CompanionLink`
+- `com.apple.CoreRoutine.LocationOfInterest`
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.bluetooth.system`
+- `com.apple.coreduetd.allow`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.frontboardservices.display-layout-monitor`
+- `com.apple.locationd.effective_bundle`
+- `com.apple.locationd.microlocation.export-db`
+- `com.apple.locationd.milo_purge_data`
+- `com.apple.locationd.place_inference`
+- `com.apple.locationd.private_info`
+- `com.apple.locationd.slv_configurer`
+- `com.apple.locationd.spectator`
+- `com.apple.nearbyd.diagnostics`
+- `com.apple.nearbyd.xpc`
+- `com.apple.nearbyinteraction.background`
+- `com.apple.private.SkyLight.displaycontrol`
+- `com.apple.private.biome.client-identifier`
+- `com.apple.private.biome.read-write`
+- `com.apple.private.corewifi`
+- `com.apple.private.corewifi-xpc`
+- `com.apple.private.corewifi.bssid`
+- `com.apple.private.corewifi.countrycode`
+- `com.apple.private.corewifi.internal`
+- `com.apple.private.nearbyinteraction.privileged`
+- `com.apple.private.security.daemon-container`
+- `com.apple.rapport.Client`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.wifi.manager-access`
+- `com.apple.wifi.priority.id`
+- `com.apple.wifi.priority.internal`
 
 </details>
 
@@ -90,19 +125,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Backing up home folder on macOS Sequoia throws "operation not permitted" and "stale NFS file handle" errors](https://github.com/restic/restic/issues/5178) (GitHub (restic), 2024-12-14): Shows the exact errors, a maintainer's explanation, and a similar Time Machine report.
 2. [Does this file exist for you? ("milod" service)](https://forums.macrumors.com/threads/does-this-file-exist-for-you-milod-service.2430197/) (MacRumors Forums): Users discuss an Arq backup failure on milod's file and milod's activity in Console.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- What it connects to
+Why it gets busy, what stops working without it, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss milod
+Do you know more, or did you see it misbehave? [Open an issue about milod](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=milod%3A%20&process=milod) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22milod%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about milod](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=milod%3A%20&process=milod) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22milod%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/milod.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

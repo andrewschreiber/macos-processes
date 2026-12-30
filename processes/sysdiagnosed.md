@@ -18,29 +18,45 @@ researched: 2026-12-30
 
 Daemon for the sysdiagnose tool, which archives logs, reports and system state for troubleshooting and bug reports to Apple.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | sysdiagnose command in Terminal, Activity Monitor \> System Diagnostics, Control-Option-Command-Shift-Period shortcut, Bug reports to Apple |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about sysdiagnosed](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sysdiagnosed%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sysdiagnosed%3A%20&process=sysdiagnosed) |
+macOS 14, 15, 26, 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/sysdiagnosed)
 
-launchd starts it as root under the job com.apple.sysdiagnose, which also registers a CacheDelete service, so it probably takes part in macOS storage cleanup. Its man page says not to run it by hand, and a collection can include a spindump, several seconds of fs\_usage and top output, kernel zone data and network status.
+## Why it gets busy
 
-## Is this the real one?
+- Someone started a sysdiagnose from Terminal, Activity Monitor or the keyboard shortcut. ([eclecticlight.co](https://eclecticlight.co/2026/06/27/explainer-sysdiagnose-and-logarchives/), reported)
+- Control-Option-Command-Shift-Period was pressed, perhaps by accident, which starts a collection. ([unix.com](https://unix.com/man-page/mojave/1/sysdiagnose/), documented)
+- Archives pile up: one MacRumors user reported about 300 GB in /var/tmp, each roughly 295 MB. ([forums.macrumors.com](https://forums.macrumors.com/threads/sysdiagnose-is-killing-my-computer.2211571), reported, not rechecked)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** A requested collection takes several minutes, then macOS should show where the archive was saved, normally /var/tmp.
+
+## What you can do
+
+- Cancel a collection started from the command line with a Control key combination, listed in man sysdiagnose. **Risk:** The archive may be incomplete. ([unix.com](https://unix.com/man-page/mojave/1/sysdiagnose/), documented)
+- In /private/var/tmp, delete only the sysdiagnose\_\*.tar.gz files you no longer need, and leave other files alone. **Risk:** You lose their diagnostic evidence, so keep any that Apple or your support team still needs. (inferred)
+- When you need an archive, run sudo sysdiagnose -f with a folder you choose, so the file is easy to find and remove later. **Risk:** The archive holds extensive system data, including logs and crash reports. Choose a private folder. ([unix.com](https://unix.com/man-page/mojave/1/sysdiagnose/), documented)
+
+## Is sysdiagnosed a virus?
+
+The genuine sysdiagnosed is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.sysdiagnosed"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/sysdiagnosed`.
+
+## Can I disable sysdiagnosed?
+
+- Probably the sysdiagnose command, keyboard shortcut and System Diagnostics in Activity Monitor could not produce an archive. (inferred)
+
+## What does sysdiagnosed do?
+
+launchd starts it as root under the job com.apple.sysdiagnose, which also registers a CacheDelete service, so it probably takes part in macOS storage cleanup. Its man page says not to run it by hand, and a collection can include a spindump, several seconds of fs\_usage and top output, kernel zone data and network status.
+
+**Starts.** On demand.
+
+**Connected with.** sysdiagnose command in Terminal, Activity Monitor \> System Diagnostics, Control-Option-Command-Shift-Period shortcut, Bug reports to Apple.
 
 ## What it costs
 
@@ -53,36 +69,45 @@ Apple's file is at `/usr/libexec/sysdiagnosed`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably the sysdiagnose command, keyboard shortcut and System Diagnostics in Activity Monitor could not produce an archive. (inferred)
-
-## Why it gets busy
-
-- Someone started a sysdiagnose from Terminal, Activity Monitor or the keyboard shortcut. ([reported](https://eclecticlight.co/2026/06/27/explainer-sysdiagnose-and-logarchives/))
-- Control-Option-Command-Shift-Period was pressed, perhaps by accident, which starts a collection. ([documented](https://unix.com/man-page/mojave/1/sysdiagnose/))
-- Archives pile up: one MacRumors user reported about 300 GB in /var/tmp, each roughly 295 MB. ([reported](https://forums.macrumors.com/threads/sysdiagnose-is-killing-my-computer.2211571), not rechecked)
-
-**Normal or not?** A requested collection takes several minutes, then macOS should show where the archive was saved, normally /var/tmp.
-
-## What you can do
-
-- Cancel a collection started from the command line with a Control key combination, listed in man sysdiagnose. **Risk:** The archive may be incomplete. ([documented](https://unix.com/man-page/mojave/1/sysdiagnose/))
-- In /private/var/tmp, delete only the sysdiagnose\_\*.tar.gz files you no longer need, and leave other files alone. **Risk:** You lose their diagnostic evidence, so keep any that Apple or your support team still needs. (inferred)
-- When you need an archive, run sudo sysdiagnose -f with a folder you choose, so the file is easy to find and remove later. **Risk:** The archive holds extensive system data, including logs and crash reports. Choose a private folder. ([documented](https://unix.com/man-page/mojave/1/sysdiagnose/))
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 19, among them protected system storage (3), Network and iCloud (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.sysdiagnose.CacheDelete`, `com.apple.sysdiagnose.kernel.ipc`, `com.apple.sysdiagnose.service.xpc`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 19 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.appinstalld`, `com.apple.private.security.storage.sysdiagnose.sysdiagnose`, `com.apple.rootless.volume.iSCHardware`
+**Protected system storage**
 
-**Network and iCloud:** `com.apple.private.network.intcoproc.restricted`
+- `com.apple.private.security.storage.appinstalld`
+- `com.apple.private.security.storage.sysdiagnose.sysdiagnose`
+- `com.apple.rootless.volume.iSCHardware`
 
-**Other:** `com.apple.TapToRadarKit.service-access`, `com.apple.bluetooth.system`, `com.apple.private.MobileContainerManager.otherIdLookup`, `com.apple.private.clouddocs.read-diagnostic-metadata`, `com.apple.private.debug_port`, `com.apple.private.diagnostics`, `com.apple.private.fileprovider.read-diagnostic-metadata`, `com.apple.private.logging.diagnostic`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.sysdiagnose.remote`, `com.apple.private.sysdiagnose.remote.trusted`, `com.apple.private.sysdiagnose_helper`, `com.apple.security.application-groups`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.temporary-exception.mach-lookup.global-name`
+**Network and iCloud**
+
+- `com.apple.private.network.intcoproc.restricted`
+
+**Other**
+
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.bluetooth.system`
+- `com.apple.private.MobileContainerManager.otherIdLookup`
+- `com.apple.private.clouddocs.read-diagnostic-metadata`
+- `com.apple.private.debug_port`
+- `com.apple.private.diagnostics`
+- `com.apple.private.fileprovider.read-diagnostic-metadata`
+- `com.apple.private.logging.diagnostic`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.sysdiagnose.remote`
+- `com.apple.private.sysdiagnose.remote.trusted`
+- `com.apple.private.sysdiagnose_helper`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
 
 </details>
 
@@ -102,18 +127,14 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Explainer: sysdiagnose and logarchives](https://eclecticlight.co/2026/06/27/explainer-sysdiagnose-and-logarchives/) (The Eclectic Light Company, 2026-06-27): Explains the log archive inside a sysdiagnose, how entries are lost over time, and which macOS versions open it.
 2. [More useful information gleaned from sysdiagnose](https://eclecticlight.co/2016/02/08/more-useful-information-gleaned-from-sysdiagnose/) (The Eclectic Light Company, 2016-02-08): Explains which output files help with which problems. Old, so file names may differ.
 3. [sysdiagnose(1) man page, macOS Mojave](https://unix.com/man-page/mojave/1/sysdiagnose/) (unix.com): Lists options, including collecting only logs or skipping parts. It is from Mojave, so check your local copy.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss sysdiagnosed
+Do you know more, or did you see it misbehave? [Open an issue about sysdiagnosed](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sysdiagnosed%3A%20&process=sysdiagnosed) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sysdiagnosed%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about sysdiagnosed](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sysdiagnosed%3A%20&process=sysdiagnosed) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sysdiagnosed%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/sysdiagnosed.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

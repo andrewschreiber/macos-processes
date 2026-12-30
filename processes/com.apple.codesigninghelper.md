@@ -18,30 +18,35 @@ researched: 2026-12-30
 
 Security framework helper that returns a process's code location and, on request, its Info.plist, for code signing checks.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | root |
-| Starts | No launchd job of its own: another program or the system starts it |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about com.apple.CodeSigningHelper](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.CodeSigningHelper%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.CodeSigningHelper%3A%20&process=com.apple.CodeSigningHelper) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/com.apple.codesigninghelper)
 
-Apple's published source shows an XPC service with one command, fetchData, which takes a process ID, an optional audit token and an optional Info.plist hash. It replies with the bundle URL, adds the Info.plist if a hash was sent, and enters its own named sandbox before accepting requests.
+## Why it gets busy
 
-**History.** Already in the Security source published for OS X 10.9.
+- A program asks the Security framework for the Info.plist or path of a running process by process ID (dynamic code). ([raw.githubusercontent.com](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_codesigning/lib/piddiskrep.cpp), documented)
 
-## Is this the real one?
+## Is com.apple.CodeSigningHelper a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine com.apple.CodeSigningHelper is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.CodeSigningHelper"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/com.apple.CodeSigningHelper.xpc/Contents/MacOS/com.apple.CodeSigningHelper`.
+
+## Can I disable com.apple.CodeSigningHelper?
+
+- Dependent code signing lookups fail with errSecCSNoSuchCode when no bundle URL comes back. ([raw.githubusercontent.com](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_codesigning/lib/piddiskrep.cpp), documented)
+
+## What does com.apple.CodeSigningHelper do?
+
+Apple's published source shows an XPC service with one command, fetchData, which takes a process ID, an optional audit token and an optional Info.plist hash. It replies with the bundle URL, adds the Info.plist if a hash was sent, and enters its own named sandbox before accepting requests.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**History.** Already in the Security source published for OS X 10.9.
 
 ## What it costs
 
@@ -54,22 +59,21 @@ Apple's file is at `/System/Library/Frameworks/Security.framework/Versions/A/XPC
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Dependent code signing lookups fail with errSecCSNoSuchCode when no bundle URL comes back. ([documented](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_codesigning/lib/piddiskrep.cpp))
-
-## Why it gets busy
-
-- A program asks the Security framework for the Info.plist or path of a running process by process ID (dynamic code). ([documented](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_codesigning/lib/piddiskrep.cpp))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Privacy:** Apple lets it use without asking you: all files (Full Disk Access).
 - **Entitlements:** 1, among them private user data (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 1 entitlement</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
+
+- `com.apple.private.tcc.allow`
 
 </details>
 
@@ -79,21 +83,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [CodeSigningHelper/main.cpp](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_codesigning/CodeSigningHelper/main.cpp) (Apple open source on GitHub): The helper's complete source: requests, checks and returned data.
 2. [com.apple.CodeSigningHelper.sb](https://github.com/st3fan/osx-10.9/blob/master/Security-55471/libsecurity_codesigning/CodeSigningHelper/com.apple.CodeSigningHelper.sb) (GitHub mirror of OS X 10.9 source): The OS X 10.9 sandbox profile: denies by default, then allows file reads.
 3. [libsecurity\_codesigning/lib/piddiskrep.cpp](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_codesigning/lib/piddiskrep.cpp) (Apple open source on GitHub): The calling side: when the framework contacts the helper and what happens without an answer.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss com.apple.CodeSigningHelper
+Do you know more, or did you see it misbehave? [Open an issue about com.apple.CodeSigningHelper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.CodeSigningHelper%3A%20&process=com.apple.CodeSigningHelper) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.CodeSigningHelper%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about com.apple.CodeSigningHelper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.CodeSigningHelper%3A%20&process=com.apple.CodeSigningHelper) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.CodeSigningHelper%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/com.apple.codesigninghelper.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

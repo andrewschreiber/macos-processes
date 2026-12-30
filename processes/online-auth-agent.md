@@ -18,29 +18,40 @@ researched: 2026-12-30
 
 Reported, on iPhones rather than Macs, to ask an Apple server whether a developer-signed app and its profile may run.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Apps signed with a development, ad hoc or enterprise provisioning profile, Developer and enterprise app trust checks |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about online-auth-agent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22online-auth-agent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=online-auth-agent%3A%20&process=online-auth-agent) |
+macOS 14, 15, 26, 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/online-auth-agent)
 
-On macOS 27.3 it is a root launchd daemon with one Mach service, com.apple.online-auth-agent.xpc, and entitlements to write provisioning profile data, set trust, and set a denylist for AMFI, which enforces code signing. A developer who studied iPhone logs says it sends the device, profile, app and team IDs, and the answer can authorize the app or reject the profile; how often a Mac uses it is not documented.
+## Why it gets busy
 
-## Is this the real one?
+- Probably the first launch of an app signed with a development or ad hoc profile. Apple documents this check for iOS, iPadOS and tvOS apps from teams created after June 6, 2021, without naming this process. ([developer.apple.com](https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/), inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If a development or ad hoc signed iOS, iPadOS or tvOS app does not launch behind a firewall, allow https://ppq.apple.com. **Risk:** Opens one more outbound Apple host; no help if Apple's server rejects the profile. ([developer.apple.com](https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/), documented)
+- For short offline work on iOS, iPadOS or tvOS apps, teams created after June 6, 2021 can create an offline provisioning profile in Certificates, Identifiers & Profiles. **Risk:** Valid for only 7 days; then you need a new profile and must sign the app again. ([developer.apple.com](https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/), documented)
+
+## Is online-auth-agent a virus?
+
+The genuine online-auth-agent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.online-auth-agent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/online-auth-agent`.
+
+## Can I disable online-auth-agent?
+
+- Probably the online profile check, without which Apple says development or ad hoc signed iOS, iPadOS or tvOS apps from teams created after June 6, 2021 may not launch. Mac effect unknown. ([developer.apple.com](https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/), inferred)
+
+## What does online-auth-agent do?
+
+On macOS 27.3 it is a root launchd daemon with one Mach service, com.apple.online-auth-agent.xpc, and entitlements to write provisioning profile data, set trust, and set a denylist for AMFI, which enforces code signing. A developer who studied iPhone logs says it sends the device, profile, app and team IDs, and the answer can authorize the app or reject the profile; how often a Mac uses it is not documented.
+
+**Starts.** On demand.
+
+**Connected with.** Apps signed with a development, ad hoc or enterprise provisioning profile, Developer and enterprise app trust checks.
 
 ## What it costs
 
@@ -54,18 +65,10 @@ Apple's file is at `/usr/libexec/online-auth-agent`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably the online profile check, without which Apple says development or ad hoc signed iOS, iPadOS or tvOS apps from teams created after June 6, 2021 may not launch. Mac effect unknown. ([inferred](https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/))
-
-## Why it gets busy
-
-- Probably the first launch of an app signed with a development or ad hoc profile. Apple documents this check for iOS, iPadOS and tvOS apps from teams created after June 6, 2021, without naming this process. ([inferred](https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/))
-
-## What you can do
-
-- If a development or ad hoc signed iOS, iPadOS or tvOS app does not launch behind a firewall, allow https://ppq.apple.com. **Risk:** Opens one more outbound Apple host; no help if Apple's server rejects the profile. ([documented](https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/))
-- For short offline work on iOS, iPadOS or tvOS apps, teams created after June 6, 2021 can create an offline provisioning profile in Certificates, Identifiers & Profiles. **Risk:** Valid for only 7 days; then you need a new profile and must sign the app again. ([documented](https://developer.apple.com/help/account/manage-provisioning-profiles/provisioning-profile-updates/))
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -74,19 +77,49 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.online-auth-agent.xpc`.
 - **Network:** Reported to contact ppq.apple.com. Apple lists that host on TCP port 443 for "Enterprise App validation" on macOS, iOS, iPadOS, tvOS and visionOS, without naming this process.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 24 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.MobileIdentityService`
+- `com.apple.private.tcc.allow`
 
-**Security controls:** `com.apple.private.amfi.can-set-denylist`, `com.apple.private.amfi.garbage-collect-profiles`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.keystore.sik.access`, `com.apple.private.system-keychain`, `keychain-access-groups`
+- `com.apple.private.security.storage.MobileIdentityService`
 
-**Network and iCloud:** `com.apple.developer.icloud-services`, `com.apple.private.appleaccount.app-hidden-from-icloud-settings`, `com.apple.private.cloudkit.masquerade`, `com.apple.private.cloudkit.setEnvironment`, `com.apple.private.cloudkit.systemService`
+**Security controls**
 
-**Other:** `application-identifier`, `com.apple.mobileactivationd.spi`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.mis.online_auth_agent`, `com.apple.private.mis.profiles.write`, `com.apple.private.mis.trust.set`, `com.apple.private.mobileinstall.allowedSPI`, `com.apple.private.pvappidentity.spi`, `com.apple.runningboard.terminateprocess`, `com.apple.security.attestation.access`, `com.apple.security.exception.mach-lookup.global-name`, `seatbelt-profiles`
+- `com.apple.private.amfi.can-set-denylist`
+- `com.apple.private.amfi.garbage-collect-profiles`
+
+**Credentials and keys**
+
+- `com.apple.keystore.sik.access`
+- `com.apple.private.system-keychain`
+- `keychain-access-groups`
+
+**Network and iCloud**
+
+- `com.apple.developer.icloud-services`
+- `com.apple.private.appleaccount.app-hidden-from-icloud-settings`
+- `com.apple.private.cloudkit.masquerade`
+- `com.apple.private.cloudkit.setEnvironment`
+- `com.apple.private.cloudkit.systemService`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.mis.online_auth_agent`
+- `com.apple.private.mis.profiles.write`
+- `com.apple.private.mis.trust.set`
+- `com.apple.private.mobileinstall.allowedSPI`
+- `com.apple.private.pvappidentity.spi`
+- `com.apple.runningboard.terminateprocess`
+- `com.apple.security.attestation.access`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `seatbelt-profiles`
 
 </details>
 
@@ -100,17 +133,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [0xe8008024 / 0xe8008018: not certificate revocation, and enforced locally on the device](https://github.com/nab138/iloader/issues/653) (GitHub, 2026-09-04): iPhone logs show the server's reply and the rejected profile. Users discuss where the device keeps the rejection.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Its files on disk
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, its files on disk.
 
-## Discuss online-auth-agent
+Do you know more, or did you see it misbehave? [Open an issue about online-auth-agent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=online-auth-agent%3A%20&process=online-auth-agent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22online-auth-agent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about online-auth-agent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=online-auth-agent%3A%20&process=online-auth-agent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22online-auth-agent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/online-auth-agent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

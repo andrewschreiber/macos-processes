@@ -18,29 +18,46 @@ researched: 2026-12-30
 
 Checks for and installs firmware updates on supported Apple accessories, such as AirPods and Magic keyboards, mice and trackpads.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_accessoryupdater |
-| Starts | At startup |
-| Connected with | AirPods firmware updates, Magic Keyboard, Magic Mouse and Magic Trackpad firmware, Bluetooth accessories, USB-C and Thunderbolt accessories |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about accessoryupdaterd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22accessoryupdaterd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=accessoryupdaterd%3A%20&process=accessoryupdaterd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as \_accessoryupdater
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/accessoryupdaterd)
 
-launchd starts this daemon, part of Apple's private MobileAccessoryUpdater framework, at load under its own account, \_accessoryupdater. One third-party review of its updater plugins also lists some Beats products, Apple displays, and some USB-C, Thunderbolt and Lightning accessories; Apple has no man page for it.
+## Why is accessoryupdaterd using so much CPU?
 
-## Is this the real one?
+- A supported accessory is detected, connected or paired, or a periodic check runs. ([bytetally.app](https://bytetally.app/en/process/accessoryupdaterd/), reported)
+- Sustained CPU use with no disk or network activity, seen by one user on macOS 14.5 after upgrading from Ventura; no confirmed cause was found. ([forums.appleinsider.com](https://forums.appleinsider.com/discussion/comment/3448209), reported, not rechecked)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If it keeps using CPU, look at the devices listed in Bluetooth settings. Turn Bluetooth off briefly to see if the activity stops. This is a test, not a confirmed fix. **Risk:** Bluetooth keyboards, mice and headphones disconnect. Have a wired or built-in keyboard and pointer ready. ([forums.appleinsider.com](https://forums.appleinsider.com/discussion/comment/3448209), reported, not rechecked)
+- Look in Console for accessory update errors. **Risk:** None; reading the log only helps find the cause. ([forums.appleinsider.com](https://forums.appleinsider.com/discussion/comment/3448209), reported, not rechecked)
+- If AirPods firmware is not updating, connect them to the Mac with Bluetooth and Wi-Fi on, then leave them in the charging case, on power with the lid closed, for at least 30 minutes. **Risk:** AirPods are unusable while you wait. ([support.apple.com](https://support.apple.com/en-us/106340), documented)
+
+## Is accessoryupdaterd a virus?
+
+The genuine accessoryupdaterd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.accessoryupdaterd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/Support/accessoryupdaterd`.
+
+## Can I disable accessoryupdaterd?
+
+- Firmware updates for supported accessories can be delayed or fail, so they may miss security and compatibility fixes. ([bytetally.app](https://bytetally.app/en/process/accessoryupdaterd/), reported)
+
+**`launchctl disable`** (`com.apple.accessoryupdaterd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does accessoryupdaterd do?
+
+launchd starts this daemon, part of Apple's private MobileAccessoryUpdater framework, at load under its own account, \_accessoryupdater. One third-party review of its updater plugins also lists some Beats products, Apple displays, and some USB-C, Thunderbolt and Lightning accessories; Apple has no man page for it.
+
+**Starts.** At startup.
+
+**Connected with.** AirPods firmware updates, Magic Keyboard, Magic Mouse and Magic Trackpad firmware, Bluetooth accessories, USB-C and Thunderbolt accessories.
 
 ## What it costs
 
@@ -53,24 +70,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/MobileAccessoryUpdater.fra
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.accessoryupdaterd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- Firmware updates for supported accessories can be delayed or fail, so they may miss security and compatibility fixes. ([reported](https://bytetally.app/en/process/accessoryupdaterd/))
-
-## Why it gets busy
-
-- A supported accessory is detected, connected or paired, or a periodic check runs. ([reported](https://bytetally.app/en/process/accessoryupdaterd/))
-- Sustained CPU use with no disk or network activity, seen by one user on macOS 14.5 after upgrading from Ventura; no confirmed cause was found. ([reported](https://forums.appleinsider.com/discussion/comment/3448209), not rechecked)
-
-## What you can do
-
-- If it keeps using CPU, look at the devices listed in Bluetooth settings. Turn Bluetooth off briefly to see if the activity stops. This is a test, not a confirmed fix. **Risk:** Bluetooth keyboards, mice and headphones disconnect. Have a wired or built-in keyboard and pointer ready. ([reported](https://forums.appleinsider.com/discussion/comment/3448209), not rechecked)
-- Look in Console for accessory update errors. **Risk:** None; reading the log only helps find the cause. ([reported](https://forums.appleinsider.com/discussion/comment/3448209), not rechecked)
-- If AirPods firmware is not updating, connect them to the Mac with Bluetooth and Wi-Fi on, then leave them in the charging case, on power with the lid closed, for at least 30 minutes. **Risk:** AirPods are unusable while you wait. ([documented](https://support.apple.com/en-us/106340))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -79,17 +82,48 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** 7, for example `com.apple.MobileAccessoryUpdater`, `com.apple.MobileAccessoryUpdater.defaultClient`, `com.apple.accessoryupdater.launchauhelper`.
 - **Network:** It reportedly contacts Apple briefly for update metadata or firmware when an eligible device is connected. We found no published Apple list of its servers.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 26 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.rootless.restricted-nvram-variables.heritable`
+- `com.apple.private.tcc.allow`
 
-**Kernel and hardware:** `com.apple.hid.manager.user-access-privileged`, `com.apple.iokit.IOPort.TRM.user-access`, `com.apple.iokit.IOPort.user-access`, `com.apple.security.iokit-user-client-class`
+**Protected system storage**
 
-**Network and iCloud:** `com.apple.developer.icloud-services`, `com.apple.private.cloudkit.buddyAccess`, `com.apple.private.cloudkit.setEnvironment`, `com.apple.private.cloudkit.systemLaunchDaemonAccess`, `iCloud Services`
+- `com.apple.rootless.restricted-nvram-variables.heritable`
 
-**Other:** `com.apple.CommCenter.fine-grained`, `com.apple.OSUpdate.SUOSUUpdateController`, `com.apple.afu.userclientaccess`, `com.apple.application-identifier`, `com.apple.private.IASInstallerAuthAgent`, `com.apple.private.SoftwareUpdate.ExternalUpdateProvider`, `com.apple.private.accessories.transport-client`, `com.apple.private.accessoryupdater.client`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.corespeech.xpc`, `com.apple.private.externalaccessory.showallaccessories`, `com.apple.private.osanalytics.write-logs.allow`, `com.apple.private.softwareupdated.OSUpdate`, `com.apple.private.xpc.launchd.per-user-lookup`, `com.apple.security.exception.mach-lookup.global-name`
+**Kernel and hardware**
+
+- `com.apple.hid.manager.user-access-privileged`
+- `com.apple.iokit.IOPort.TRM.user-access`
+- `com.apple.iokit.IOPort.user-access`
+- `com.apple.security.iokit-user-client-class`
+
+**Network and iCloud**
+
+- `com.apple.developer.icloud-services`
+- `com.apple.private.cloudkit.buddyAccess`
+- `com.apple.private.cloudkit.setEnvironment`
+- `com.apple.private.cloudkit.systemLaunchDaemonAccess`
+- `iCloud Services`
+
+**Other**
+
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.OSUpdate.SUOSUUpdateController`
+- `com.apple.afu.userclientaccess`
+- `com.apple.application-identifier`
+- `com.apple.private.IASInstallerAuthAgent`
+- `com.apple.private.SoftwareUpdate.ExternalUpdateProvider`
+- `com.apple.private.accessories.transport-client`
+- `com.apple.private.accessoryupdater.client`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.corespeech.xpc`
+- `com.apple.private.externalaccessory.showallaccessories`
+- `com.apple.private.osanalytics.write-logs.allow`
+- `com.apple.private.softwareupdated.OSUpdate`
+- `com.apple.private.xpc.launchd.per-user-lookup`
+- `com.apple.security.exception.mach-lookup.global-name`
 
 </details>
 
@@ -104,17 +138,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [macOS Process Mobileassetupdaterd Hogging CPU](https://forums.appleinsider.com/discussion/comment/3448209) (AppleInsider Forums): User report of high CPU on macOS 14.5, with replies on narrowing down the cause.
 2. [accessoryupdaterd on macOS: Network Use and Safety](https://bytetally.app/en/process/accessoryupdaterd/) (Bytetally, 2026-08-08): Lists accessory types found in its updater plugins; also promotes the vendor's network monitoring app.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Its files on disk
+How to tell normal work from a problem, a supported way to turn it off, its files on disk.
 
-## Discuss accessoryupdaterd
+Do you know more, or did you see it misbehave? [Open an issue about accessoryupdaterd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=accessoryupdaterd%3A%20&process=accessoryupdaterd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22accessoryupdaterd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about accessoryupdaterd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=accessoryupdaterd%3A%20&process=accessoryupdaterd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22accessoryupdaterd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/accessoryupdaterd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

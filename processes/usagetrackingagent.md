@@ -18,29 +18,38 @@ researched: 2026-12-30
 
 Monitors and reports Screen Time limits, according to its man page.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Screen Time, App & Website Activity, App limits |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about UsageTrackingAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22UsageTrackingAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=UsageTrackingAgent%3A%20&process=UsageTrackingAgent) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/usagetrackingagent)
 
-This per-user launchd agent sits inside Apple's private UsageTracking framework, links DeviceActivity and ManagedSettings, and has entitlements that also cover Biome, so it probably reads local activity records. ScreenTimeAgent is a separate process, and many reports of high CPU use concern that one.
+## What you can do
 
-## Is this the real one?
+- If you do not use Screen Time, turn off App & Website Activity in System Settings \> Screen Time \> Manage Screen Time. **Risk:** Expect to lose usage reports and limits that depend on tracking. Apple does not say whether this stops the process. ([support.apple.com](https://support.apple.com/guide/mac-help/turn-off-screen-time-mchl7a0a2743/mac), documented)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is UsageTrackingAgent a virus?
+
+The genuine UsageTrackingAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.UsageTrackingAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/UsageTracking.framework/Versions/A/UsageTrackingAgent`.
+
+## Can I disable UsageTrackingAgent?
+
+- Screen Time limits would probably not be monitored or reported correctly. (inferred)
+- Apps using DeviceActivity may miss usage threshold events, as a developer reported on iOS 17.4 and later when the agent was killed for memory use; not confirmed on macOS. ([developer.apple.com](https://developer.apple.com/forums/thread/756959), reported)
+
+**Supported way to turn it off.** System Settings \> Screen Time \> Manage Screen Time \> App & Website Activity (off)
+
+## What does UsageTrackingAgent do?
+
+This per-user launchd agent sits inside Apple's private UsageTracking framework, links DeviceActivity and ManagedSettings, and has entitlements that also cover Biome, so it probably reads local activity records. ScreenTimeAgent is a separate process, and many reports of high CPU use concern that one.
+
+**Starts.** On demand.
+
+**Connected with.** Screen Time, App & Website Activity, App limits.
 
 ## What it costs
 
@@ -53,16 +62,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/UsageTracking.framework/Ve
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Screen Time limits would probably not be monitored or reported correctly. (inferred)
-- Apps using DeviceActivity may miss usage threshold events, as a developer reported on iOS 17.4 and later when the agent was killed for memory use; not confirmed on macOS. ([reported](https://developer.apple.com/forums/thread/756959))
-
-**Supported way to turn it off.** System Settings \> Screen Time \> Manage Screen Time \> App & Website Activity (off)
-
-## What you can do
-
-- If you do not use Screen Time, turn off App & Website Activity in System Settings \> Screen Time \> Manage Screen Time. **Risk:** Expect to lose usage reports and limits that depend on tracking. Apple does not say whether this stops the process. ([documented](https://support.apple.com/guide/mac-help/turn-off-screen-time-mchl7a0a2743/mac))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -70,13 +73,47 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.UsageTrackingAgent`, `com.apple.UsageTrackingAgent.private`, `com.apple.aps.UsageTrackingAgent`, `com.apple.private.alloy.usagetracking-idswake`.
 - **Network:** Probably connects to iCloud (CloudKit), Apple's push notification service and Apple's device messaging service (IDS) to exchange usage data between a user's devices, judging by its entitlements and Mach services.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 31 entitlements</summary>
 
-**Protected system storage:** `com.apple.rootless.critical`, `com.apple.rootless.storage.remotemanagementd`
+**Protected system storage**
 
-**Network and iCloud:** `aps-environment`, `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-extended-share-access`, `com.apple.developer.icloud-services`, `com.apple.private.appleaccount.app-hidden-from-icloud-settings`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cloudkit.serviceNameForContainerMap`, `com.apple.private.cloudkit.spi`, `com.apple.private.cloudkit.systemService`, `com.apple.private.ids.messaging`, `com.apple.private.ids.messaging.urgent-priority`, `com.apple.private.ids.remoteurlconnection`
+- `com.apple.rootless.critical`
+- `com.apple.rootless.storage.remotemanagementd`
 
-**Other:** `com.apple.application-identifier`, `com.apple.coreduetd.allow`, `com.apple.coreduetd.context`, `com.apple.developer.hardened-process`, `com.apple.private.accounts.allaccounts`, `com.apple.private.biome.read-only`, `com.apple.private.biome.read-write`, `com.apple.private.coreservices.canmaplsdatabase`, `com.apple.private.dprivacyd.allow`, `com.apple.private.familycircle`, `com.apple.private.intelligenceplatform.use-cases`, `com.apple.private.managed-settings.effective-read`, `com.apple.private.security.restricted-application-groups`, `com.apple.security.app-sandbox`, `com.apple.security.application-groups`, `com.apple.security.exception.shared-preference.read-write`, `com.apple.security.temporary-exception.mach-lookup.global-name`
+**Network and iCloud**
+
+- `aps-environment`
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-extended-share-access`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.appleaccount.app-hidden-from-icloud-settings`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cloudkit.serviceNameForContainerMap`
+- `com.apple.private.cloudkit.spi`
+- `com.apple.private.cloudkit.systemService`
+- `com.apple.private.ids.messaging`
+- `com.apple.private.ids.messaging.urgent-priority`
+- `com.apple.private.ids.remoteurlconnection`
+
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.coreduetd.allow`
+- `com.apple.coreduetd.context`
+- `com.apple.developer.hardened-process`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.biome.read-only`
+- `com.apple.private.biome.read-write`
+- `com.apple.private.coreservices.canmaplsdatabase`
+- `com.apple.private.dprivacyd.allow`
+- `com.apple.private.familycircle`
+- `com.apple.private.intelligenceplatform.use-cases`
+- `com.apple.private.managed-settings.effective-read`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.shared-preference.read-write`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
 
 </details>
 
@@ -94,16 +131,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Usage time tracking is being killed by jetsam](https://developer.apple.com/forums/thread/756959) (Apple Developer Forums, 2024-06): iOS logs show the agent killed for memory use; an Apple engineer says the issue is known, with no recommended workaround.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Why it gets busy
-- How to tell normal work from a problem
+Why it gets busy, how to tell normal work from a problem, result of removing it.
 
-## Discuss UsageTrackingAgent
+Do you know more, or did you see it misbehave? [Open an issue about UsageTrackingAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=UsageTrackingAgent%3A%20&process=UsageTrackingAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22UsageTrackingAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about UsageTrackingAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=UsageTrackingAgent%3A%20&process=UsageTrackingAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22UsageTrackingAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/usagetrackingagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

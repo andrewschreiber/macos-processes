@@ -18,31 +18,48 @@ researched: 2026-12-30
 
 Registers websites with Apple's push service for Safari, receives their push messages, and wakes the right app to process them.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Safari website notifications, Web apps added to the Dock from Safari, System Settings \> Notifications, Safari \> Settings \> Websites \> Notifications |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about webpushd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22webpushd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=webpushd%3A%20&process=webpushd) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/webpushd)
 
-Part of WebKit, it runs as a launch agent for the logged-in user.
+## Why it gets busy
 
-**History.** Introduced in macOS Ventura (13), with Safari 16.
+- A subscribed website sends a push message. ([webkit.org](https://webkit.org/?p=12945), documented)
+- A web page in Safari asks for a push subscription. ([webkit.org](https://webkit.org/?p=12945), documented)
 
-## Is this the real one?
+**Normal or not?** By Apple's design, webpushd works even while Safari is closed.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- To stop one website, open System Settings \> Notifications, click it under Application Notifications, then turn off Allow Notifications. **Risk:** No more notifications from that website, which stays listed until you deny it in Safari settings. ([support.apple.com](https://support.apple.com/guide/safari/sfri40734), documented)
+- If one website's notifications stopped, visit it in Safari and subscribe again. Apple revokes subscriptions when pushes repeatedly show no notification. **Risk:** Can be revoked again until the website shows a notification for every push. ([developer.apple.com](https://developer.apple.com/videos/play/wwdc2022/10098/), documented)
+
+## Is webpushd a virus?
+
+The genuine webpushd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.webpushd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Cryptexes/App/usr/libexec/webpushd`.
+
+## Can I disable webpushd?
+
+- Website push messages probably do not reach Safari, because webpushd receives them first. ([webkit.org](https://webkit.org/?p=12945), inferred)
+- Websites probably cannot create new push subscriptions in Safari. ([webkit.org](https://webkit.org/?p=12945), inferred)
+
+**Supported way to turn it off.** Safari \> Settings \> Websites \> Notifications: set listed websites to Deny, and deselect "Allow websites to ask for permission to send notifications". This does not control the process itself.
+
+## What does webpushd do?
+
+Part of WebKit, it runs as a launch agent for the logged-in user.
+
+**Starts.** On demand.
+
+**Connected with.** Safari website notifications, Web apps added to the Dock from Safari, System Settings \> Notifications, Safari \> Settings \> Websites \> Notifications.
+
+**History.** Introduced in macOS Ventura (13), with Safari 16.
 
 ## What it costs
 
@@ -52,24 +69,10 @@ Apple's file is at `/System/Cryptexes/App/usr/libexec/webpushd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Website push messages probably do not reach Safari, because webpushd receives them first. ([inferred](https://webkit.org/?p=12945))
-- Websites probably cannot create new push subscriptions in Safari. ([inferred](https://webkit.org/?p=12945))
-
-**Supported way to turn it off.** Safari \> Settings \> Websites \> Notifications: set listed websites to Deny, and deselect "Allow websites to ask for permission to send notifications". This does not control the process itself.
-
-## Why it gets busy
-
-- A subscribed website sends a push message. ([documented](https://webkit.org/?p=12945))
-- A web page in Safari asks for a push subscription. ([documented](https://webkit.org/?p=12945))
-
-**Normal or not?** By Apple's design, webpushd works even while Safari is closed.
-
-## What you can do
-
-- To stop one website, open System Settings \> Notifications, click it under Application Notifications, then turn off Allow Notifications. **Risk:** No more notifications from that website, which stays listed until you deny it in Safari settings. ([documented](https://support.apple.com/guide/safari/sfri40734))
-- If one website's notifications stopped, visit it in Safari and subscribe again. Apple revokes subscriptions when pushes repeatedly show no notification. **Risk:** Can be revoked again until the website shows a notification for every push. ([documented](https://developer.apple.com/videos/play/wwdc2022/10098/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -77,11 +80,23 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.aps.webkit.webpushd.incoming-push`, `com.apple.webkit.webpushd.service`.
 - **Network:** Uses the Apple Push Notification service. Websites send messages to push endpoints on subdomains of push.apple.com, not directly to the Mac.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 10 entitlements</summary>
 
-**Network and iCloud:** `com.apple.private.aps-connection-initiate`
+**Network and iCloud**
 
-**Other:** `com.apple.developer.hardened-process`, `com.apple.private.launchservices.entitledtoaccessothersessions`, `com.apple.private.security.restricted-application-groups`, `com.apple.security.application-groups`, `com.apple.security.hardened-process.checked-allocations.no-tagged-receive`, `com.apple.security.hardened-process.checked-allocations.soft-mode`, `com.apple.security.hardened-process.containment.ipc`, `com.apple.sqlite.defensive`, `com.apple.usernotification.notificationschedulerproxy`
+- `com.apple.private.aps-connection-initiate`
+
+**Other**
+
+- `com.apple.developer.hardened-process`
+- `com.apple.private.launchservices.entitledtoaccessothersessions`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.security.application-groups`
+- `com.apple.security.hardened-process.checked-allocations.no-tagged-receive`
+- `com.apple.security.hardened-process.checked-allocations.soft-mode`
+- `com.apple.security.hardened-process.containment.ipc`
+- `com.apple.sqlite.defensive`
+- `com.apple.usernotification.notificationschedulerproxy`
 
 </details>
 
@@ -100,18 +115,16 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [iOS web app: a question's notification doesn't always arrive](https://github.com/T0mSIlver/starbridge/issues/1363) (github.com, 2026-10-12): Log lines and a fix for a web app whose Safari subscriptions were removed after three silent pushes.
 2. [STP webpushd should not reuse system webpushd launchd label](https://bugs.webkit.org/show_bug.cgi?id=307710) (bugs.webkit.org, 2026-02-12): How the Safari Technology Preview copy of webpushd could break Web Push in system Safari. Marked fixed.
 3. [Crash in WebPushD::Connection::connectionReceivedEvent() from XPC reestablishment after webpushd interruption](https://bugs.webkit.org/show_bug.cgi?id=316362) (bugs.webkit.org, 2026-06-04): The crash signature seen after webpushd is interrupted, and the WebKit commit that fixed it.
 4. [Meet Web Push](https://webkit.org/?p=12945) (webkit.org, 2022-06-07): The WebKit team's announcement, with rules websites must follow to keep a subscription.
 5. [Improve webpushd sandbox](https://bugs.webkit.org/show_bug.cgi?id=240110) (bugs.webkit.org, 2022-05-04): Operations the Mac sandbox should allow, useful to defenders who judge its behavior.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
+Result of removing it.
 
-## Discuss webpushd
+Do you know more, or did you see it misbehave? [Open an issue about webpushd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=webpushd%3A%20&process=webpushd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22webpushd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about webpushd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=webpushd%3A%20&process=webpushd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22webpushd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/webpushd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

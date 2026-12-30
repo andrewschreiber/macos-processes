@@ -18,31 +18,50 @@ researched: 2026-12-30
 
 Serves Screen Sharing and Remote Management, listening for VNC connections so another computer can view and control this Mac.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Screen Sharing, Remote Management, Apple Remote Desktop, VNC viewers, High Performance screen sharing |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 26) |
-| Discuss | [GitHub issues about screensharingd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22screensharingd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=screensharingd%3A%20&process=screensharingd) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/screensharingd)
 
-launchd runs it as root under the job com.apple.screensharing, and its man page says not to run it directly. Security researchers describe sign-in by Mac account or the older separate VNC password, and SSFileCopySender and SSFileCopyReceiver handle file transfers.
+## Why it gets busy
 
-**History.** SANS says Apple added screen sharing, built on VNC, in Mac OS X 10.5. In August 2026 Apple fixed CVE-2026-65400, a sign-in bypass later reported as exploited in attacks.
+- A High Performance session is running. Apple recommends 75 Mbps for a single 4K display. ([support.apple.com](https://support.apple.com/guide/remote-desktop/use-high-performance-screen-sharing-apdf8e09f5a9/mac), documented)
+- Memory use grows to several gigabytes, as users reported on macOS Monterey and after the Ventura 13.4 update. No confirmed cause was found. ([discussions.apple.com](https://web.archive.org/web/20261116204416/https://discussions.apple.com/thread/253903775), reported, not rechecked)
 
-## Is this the real one?
+**Normal or not?** Expect activity while someone views or controls this Mac. Huntress says a session for root, which is disabled by default, is a strong warning sign. It also saw exploited sessions log the authentication type SRP, and legitimate ones RSA-SRP.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- Install macOS 26.6.1, 15.7.9, 14.8.9 or later. Earlier builds have a sign-in bypass with public exploit code. **Risk:** If you cannot update right away, Huntress says to disable Screen Sharing. Changing the VNC password or removing allowed accounts does not stop this flaw. ([huntress.com](https://www.huntress.com/blog/macos-screen-sharing-rce-patched), reported)
+- If remote connections hang, run: sudo pkill screensharingd. Edovia says it restarts automatically. **Risk:** Likely drops active sessions. If remote, have another way in, such as SSH. ([help.edovia.com](https://help.edovia.com/en/screens-5/troubleshooting/troubleshooting-screen-sharing-advanced), reported)
+- If you do not use remote access, turn off Screen Sharing and Remote Management in System Settings \> General \> Sharing. One user with high memory use said turning off Remote Management seemed to stop the process from launching. **Risk:** No remote viewing or control. Without a display, you can lose your only way in. ([discussions.apple.com](https://web.archive.org/web/20261118110840/https://discussions.apple.com/thread/253702754), reported, not rechecked)
+
+## Is screensharingd a virus?
+
+The genuine screensharingd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.screensharing.daemon"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/RemoteManagement/screensharingd.bundle/Contents/MacOS/screensharingd`.
+
+## Can I disable screensharingd?
+
+- Other computers cannot connect with Screen Sharing. ([support.apple.com](https://support.apple.com/guide/mac-help/turn-screen-sharing-on-or-off-mh11848/mac), documented)
+- VNC clients cannot connect. ([unix.com](https://unix.com/man-page/mojave/8/screensharingd/), documented)
+- Apple Remote Desktop probably cannot view or control this Mac either. (inferred)
+
+**Supported way to turn it off.** System Settings \> General \> Sharing \> Screen Sharing. Remote Management, in the same pane, also uses this service and cannot be on at the same time.
+
+## What does screensharingd do?
+
+launchd runs it as root under the job com.apple.screensharing, and its man page says not to run it directly. Security researchers describe sign-in by Mac account or the older separate VNC password, and SSFileCopySender and SSFileCopyReceiver handle file transfers.
+
+**Starts.** On demand.
+
+**Connected with.** Screen Sharing, Remote Management, Apple Remote Desktop, VNC viewers, High Performance screen sharing.
+
+**History.** SANS says Apple added screen sharing, built on VNC, in Mac OS X 10.5. In August 2026 Apple fixed CVE-2026-65400, a sign-in bypass later reported as exploited in attacks.
 
 ## What it costs
 
@@ -52,26 +71,10 @@ Apple's file is at `/System/Library/CoreServices/RemoteManagement/screensharingd
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Other computers cannot connect with Screen Sharing. ([documented](https://support.apple.com/guide/mac-help/turn-screen-sharing-on-or-off-mh11848/mac))
-- VNC clients cannot connect. ([documented](https://unix.com/man-page/mojave/8/screensharingd/))
-- Apple Remote Desktop probably cannot view or control this Mac either. (inferred)
-
-**Supported way to turn it off.** System Settings \> General \> Sharing \> Screen Sharing. Remote Management, in the same pane, also uses this service and cannot be on at the same time.
-
-## Why it gets busy
-
-- A High Performance session is running. Apple recommends 75 Mbps for a single 4K display. ([documented](https://support.apple.com/guide/remote-desktop/use-high-performance-screen-sharing-apdf8e09f5a9/mac))
-- Memory use grows to several gigabytes, as users reported on macOS Monterey and after the Ventura 13.4 update. No confirmed cause was found. ([reported](https://web.archive.org/web/20261116204416/https://discussions.apple.com/thread/253903775), not rechecked)
-
-**Normal or not?** Expect activity while someone views or controls this Mac. Huntress says a session for root, which is disabled by default, is a strong warning sign. It also saw exploited sessions log the authentication type SRP, and legitimate ones RSA-SRP.
-
-## What you can do
-
-- Install macOS 26.6.1, 15.7.9, 14.8.9 or later. Earlier builds have a sign-in bypass with public exploit code. **Risk:** If you cannot update right away, Huntress says to disable Screen Sharing. Changing the VNC password or removing allowed accounts does not stop this flaw. ([reported](https://www.huntress.com/blog/macos-screen-sharing-rce-patched))
-- If remote connections hang, run: sudo pkill screensharingd. Edovia says it restarts automatically. **Risk:** Likely drops active sessions. If remote, have another way in, such as SSH. ([reported](https://help.edovia.com/en/screens-5/troubleshooting/troubleshooting-screen-sharing-advanced))
-- If you do not use remote access, turn off Screen Sharing and Remote Management in System Settings \> General \> Sharing. One user with high memory use said turning off Remote Management seemed to stop the process from launching. **Risk:** No remote viewing or control. Without a display, you can lose your only way in. ([reported](https://web.archive.org/web/20261118110840/https://discussions.apple.com/thread/253702754), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 26)
 
 ## What it can reach
 
@@ -80,15 +83,37 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Listening sockets:** `Listener`.
 - **Network:** Accepts connections on TCP port 5900 by default; High Performance sessions also use UDP 5900, 5901 and 5902. Attacks in 2026 hit Macs with port 5900 open to the internet. SANS advises reaching it only through a VPN.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 18 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.manager.access.read`
+**Private user data**
 
-**Security controls:** `com.apple.private.endpoint-security.submit.screensharing`
+- `com.apple.private.tcc.manager.access.read`
 
-**Kernel and hardware:** `com.apple.private.hid.client.admin`, `com.apple.private.hid.client.event-dispatch`, `com.apple.private.hid.client.event-filter`, `com.apple.private.hid.client.event-monitor`, `com.apple.private.iokit.assertonlidclose`
+**Security controls**
 
-**Other:** `com.apple.avfoundation.allow-system-wide-context`, `com.apple.avfoundation.allows-access-to-device-list`, `com.apple.avfoundation.allows-set-output-device`, `com.apple.private.logind.spi`, `com.apple.private.opendirectory.GetAuthenticationData`, `com.apple.private.screensharing.xpcaccepted`, `com.apple.private.sessionagent.spi`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.user-preference.read`, `com.apple.security.exception.user-preference.read-write`, `com.apple.security.temporary-exception.sbpl`
+- `com.apple.private.endpoint-security.submit.screensharing`
+
+**Kernel and hardware**
+
+- `com.apple.private.hid.client.admin`
+- `com.apple.private.hid.client.event-dispatch`
+- `com.apple.private.hid.client.event-filter`
+- `com.apple.private.hid.client.event-monitor`
+- `com.apple.private.iokit.assertonlidclose`
+
+**Other**
+
+- `com.apple.avfoundation.allow-system-wide-context`
+- `com.apple.avfoundation.allows-access-to-device-list`
+- `com.apple.avfoundation.allows-set-output-device`
+- `com.apple.private.logind.spi`
+- `com.apple.private.opendirectory.GetAuthenticationData`
+- `com.apple.private.screensharing.xpcaccepted`
+- `com.apple.private.sessionagent.spi`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.user-preference.read`
+- `com.apple.security.exception.user-preference.read-write`
+- `com.apple.security.temporary-exception.sbpl`
 
 </details>
 
@@ -116,18 +141,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Inside the screensharingd bugs: how macOS Screen Sharing went from root file access to pre-auth compromise](https://www.iru.com/blog/inside-the-screensharingd-bugs-how-macos-screen-sharing-went-from-root-file-access-to-pre-auth-compromise) (Iru, 2026-09-02): Separates the related 2026 bugs, with a timeline and the macOS versions that fixed each.
 2. [Latest macOS Update Patches Pre-Auth Remote Code Execution Screen Sharing Vulnerability](https://www.huntress.com/blog/macos-screen-sharing-rce-patched) (Huntress, 2026-08-07): Explains the 2026 flaw and lists Endpoint Security events and fields for alerts.
 3. [No Country for Old Passwords](https://blog.calif.io/p/no-country-for-old-passwords) (Calif, 2026-08-10): Researchers describe two separate sign-in flaws. They explain the first and withhold details of the second, CVE-2026-65400.
 4. [Apple macOS Screen Sharing flaw](https://thehackernews.com/2026/08/apple-macos-screen-sharing-flaw.html) (The Hacker News, 2026-08): Describes attacks on compromised Macs, including SSH persistence and a hidden crypto miner.
 5. [Troubleshooting Screen Sharing (Advanced)](https://help.edovia.com/en/screens-5/troubleshooting/troubleshooting-screen-sharing-advanced) (Edovia): Terminal steps for a stuck service, plus a log command for failures.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
+Result of removing it.
 
-## Discuss screensharingd
+Do you know more, or did you see it misbehave? [Open an issue about screensharingd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=screensharingd%3A%20&process=screensharingd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22screensharingd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about screensharingd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=screensharingd%3A%20&process=screensharingd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22screensharingd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/screensharingd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,28 +18,33 @@ researched: 2026-12-30
 
 Lets another device or connected host query app install records and send app installs over Apple's RemoteXPC.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_installcoordinationd |
-| Starts | On demand |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about installcoordination\_proxy](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22installcoordination_proxy%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=installcoordination_proxy%3A%20&process=installcoordination_proxy) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as \_installcoordinationd
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/installcoordination_proxy)
 
-Part of Apple's private InstallCoordination framework, it runs as \_installcoordinationd, and its entitlements also cover uninstalling apps, though no source found describes when a Mac uses it. The developer of pymobiledevice3 reports that it returns an app's LaunchServices install record, including install path and a persistent identifier, and that the binary is shared with iOS, but the macOS version identifies apps by path instead of bundle ID.
+## Why it gets busy
 
-## Is this the real one?
+- Probably a remote app install, with the app payload streamed through a separate file transfer. ([github.com](https://github.com/doronz88/pymobiledevice3/pull/1823), inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is installcoordination\_proxy a virus?
+
+The genuine installcoordination\_proxy is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.installcoordination_proxy"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/InstallCoordination.framework/Support/installcoordination_proxy`.
+
+## Can I disable installcoordination\_proxy?
+
+- Probably remote app installs and install record queries. ([github.com](https://github.com/doronz88/pymobiledevice3/pull/1823), inferred)
+
+## What does installcoordination\_proxy do?
+
+Part of Apple's private InstallCoordination framework, it runs as \_installcoordinationd, and its entitlements also cover uninstalling apps, though no source found describes when a Mac uses it. The developer of pymobiledevice3 reports that it returns an app's LaunchServices install record, including install path and a persistent identifier, and that the binary is shared with iOS, but the macOS version identifies apps by path instead of bundle ID.
+
+**Starts.** On demand.
 
 ## What it costs
 
@@ -49,24 +54,30 @@ Apple's file is at `/System/Library/PrivateFrameworks/InstallCoordination.framew
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably remote app installs and install record queries. ([inferred](https://github.com/doronz88/pymobiledevice3/pull/1823))
-
-## Why it gets busy
-
-- Probably a remote app install, with the app payload streamed through a separate file transfer. ([inferred](https://github.com/doronz88/pymobiledevice3/pull/1823))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 7, among them protected system storage (1). They show what it may do, not what it does.
 - **Network:** On iOS, it is offered to a connected host as com.apple.remote.installcoordination\_proxy; an iOS 18 beta service list shows callers need the entitlement com.apple.private.InstallCoordinationRemote. No source found describes its connections on a Mac.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 7 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.installcoordinationd`
+**Protected system storage**
 
-**Other:** `com.apple.private.InstallCoordination.allowed`, `com.apple.private.InstallCoordination.overridePlaceholderDisposition`, `com.apple.private.InstallCoordination.uninstall`, `com.apple.private.MobileInstallationHelperService.InstallCoordinationProxyOpsEnabled`, `com.apple.private.MobileInstallationHelperService.allowed`, `com.apple.private.mobileinstall.allowedSPI`
+- `com.apple.private.security.storage.installcoordinationd`
+
+**Other**
+
+- `com.apple.private.InstallCoordination.allowed`
+- `com.apple.private.InstallCoordination.overridePlaceholderDisposition`
+- `com.apple.private.InstallCoordination.uninstall`
+- `com.apple.private.MobileInstallationHelperService.InstallCoordinationProxyOpsEnabled`
+- `com.apple.private.MobileInstallationHelperService.allowed`
+- `com.apple.private.mobileinstall.allowedSPI`
 
 </details>
 
@@ -80,18 +91,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [pymobiledevice3 pull request \#1823](https://github.com/doronz88/pymobiledevice3/pull/1823) (GitHub, 2026-08-07): Describes the service's requests and replies, and macOS and iOS differences.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, its files on disk.
 
-## Discuss installcoordination\_proxy
+Do you know more, or did you see it misbehave? [Open an issue about installcoordination\_proxy](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=installcoordination_proxy%3A%20&process=installcoordination_proxy) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22installcoordination_proxy%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about installcoordination\_proxy](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=installcoordination_proxy%3A%20&process=installcoordination_proxy) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22installcoordination_proxy%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/installcoordination_proxy.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

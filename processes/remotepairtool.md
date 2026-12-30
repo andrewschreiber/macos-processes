@@ -18,31 +18,33 @@ researched: 2026-12-30
 
 Probably handles pairing between a Mac and an infrared Apple Remote, used with older Macs that have an infrared receiver.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Apple Remote (infrared) pairing |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about RemotePairTool](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22RemotePairTool%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=RemotePairTool%3A%20&process=RemotePairTool) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/remotepairtool)
 
-This launchd daemon runs as root and offers one Mach service, com.apple.RemotePairTool; a comment in a user script calls it a daemon for pairing IR remotes. No Apple description was found, and what it does on current Macs is not confirmed.
+## Is RemotePairTool a virus?
 
-**History.** A list of launchd services generated on macOS 10.15 Catalina already includes it, with the job name in lowercase as com.apple.remotepairtool.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine RemotePairTool is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.RemotePairTool"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/RemotePairTool`.
+
+## Can I disable RemotePairTool?
+
+- Pairing an infrared Apple Remote. One user in the OS X Lion era could not pair a remote until this daemon's missing launchd file was put back. (reported)
+
+## What does RemotePairTool do?
+
+This launchd daemon runs as root and offers one Mach service, com.apple.RemotePairTool; a comment in a user script calls it a daemon for pairing IR remotes. No Apple description was found, and what it does on current Macs is not confirmed.
+
+**Starts.** On demand.
+
+**Connected with.** Apple Remote (infrared) pairing.
+
+**History.** A list of launchd services generated on macOS 10.15 Catalina already includes it, with the job name in lowercase as com.apple.remotepairtool.
 
 ## What it costs
 
@@ -52,9 +54,10 @@ Apple's file is at `/System/Library/CoreServices/RemotePairTool`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Pairing an infrared Apple Remote. One user in the OS X Lion era could not pair a remote until this daemon's missing launchd file was put back. (reported)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -69,20 +72,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about RemotePairTool](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=RemotePairTool%3A%20&process=RemotePairTool) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22RemotePairTool%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss RemotePairTool
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about RemotePairTool](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=RemotePairTool%3A%20&process=RemotePairTool) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22RemotePairTool%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/remotepairtool.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,29 +18,37 @@ researched: 2026-12-30
 
 Probably finds installed password manager extensions, so that Safari and system AutoFill can offer their passwords and passkeys.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | *Not known yet.* |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Password AutoFill, Third-party password manager extensions, Passkeys, AutoFill & Passwords in System Settings |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about CredentialProviderExtensionHelper](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CredentialProviderExtensionHelper%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CredentialProviderExtensionHelper%3A%20&process=CredentialProviderExtensionHelper) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · XPC service
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/credentialproviderextensionhelper)
 
-This sandboxed XPC service in Apple's private SafariFoundation framework asks PlugInKit for extensions of the type com.apple.authentication-services-credential-provider-ui. Its entitlements also cover credential identities and a protected storage class named CredentialProviders; Apple has no man page for it.
+## Why it gets busy
 
-## Is this the real one?
+- It searches for credential provider extensions, as a developer's macOS 26.5 log shows. ([developer.apple.com](https://developer.apple.com/forums/thread/828372), reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is CredentialProviderExtensionHelper a virus?
+
+The genuine CredentialProviderExtensionHelper is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.SafariFoundation.CredentialProviderExtensionHelper"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/SafariFoundation.framework/Versions/A/XPCServices/CredentialProviderExtensionHelper.xpc/Contents/MacOS/CredentialProviderExtensionHelper`.
+
+## Can I disable CredentialProviderExtensionHelper?
+
+- AutoFill probably could not find third-party password managers or offer their passwords and passkeys. (inferred)
+
+**Supported way to turn it off.** System Settings \> General \> AutoFill & Passwords. Under "AutoFill from", turn off a password app to stop AutoFill from using it; no source says this stops the process.
+
+## What does CredentialProviderExtensionHelper do?
+
+This sandboxed XPC service in Apple's private SafariFoundation framework asks PlugInKit for extensions of the type com.apple.authentication-services-credential-provider-ui. Its entitlements also cover credential identities and a protected storage class named CredentialProviders; Apple has no man page for it.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Password AutoFill, Third-party password manager extensions, Passkeys, AutoFill & Passwords in System Settings.
 
 ## What it costs
 
@@ -50,25 +58,31 @@ Apple's file is at `/System/Library/PrivateFrameworks/SafariFoundation.framework
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- AutoFill probably could not find third-party password managers or offer their passwords and passkeys. (inferred)
-
-**Supported way to turn it off.** System Settings \> General \> AutoFill & Passwords. Under "AutoFill from", turn off a password app to stop AutoFill from using it; no source says this stops the process.
-
-## Why it gets busy
-
-- It searches for credential provider extensions, as a developer's macOS 26.5 log shows. ([reported](https://developer.apple.com/forums/thread/828372))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 9, among them protected system storage (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 9 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.CredentialProviders`
+**Protected system storage**
 
-**Other:** `com.apple.authentication-services.access-credential-identities`, `com.apple.private.coreservices.canmaplsdatabase`, `com.apple.runningboard.process-state`, `com.apple.security.app-sandbox`, `com.apple.security.temporary-exception.files.home-relative-path.read-write`, `com.apple.security.temporary-exception.sbpl`, `platform-application`, `seatbelt-profiles`
+- `com.apple.private.security.storage.CredentialProviders`
+
+**Other**
+
+- `com.apple.authentication-services.access-credential-identities`
+- `com.apple.private.coreservices.canmaplsdatabase`
+- `com.apple.runningboard.process-state`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.temporary-exception.files.home-relative-path.read-write`
+- `com.apple.security.temporary-exception.sbpl`
+- `platform-application`
+- `seatbelt-profiles`
 
 </details>
 
@@ -78,18 +92,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [AutoFill extension loading woes](https://developer.apple.com/forums/thread/828372) (Apple Developer Forums, 2026-06): Shows the helper's discovery log on macOS 26.5, with an Apple engineer's reading; the problem stays unsolved.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+How to tell normal work from a problem, fixes specific to this process, result of removing it, what it connects to, its files on disk.
 
-## Discuss CredentialProviderExtensionHelper
+Do you know more, or did you see it misbehave? [Open an issue about CredentialProviderExtensionHelper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CredentialProviderExtensionHelper%3A%20&process=CredentialProviderExtensionHelper) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CredentialProviderExtensionHelper%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about CredentialProviderExtensionHelper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CredentialProviderExtensionHelper%3A%20&process=CredentialProviderExtensionHelper) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CredentialProviderExtensionHelper%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/credentialproviderextensionhelper.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

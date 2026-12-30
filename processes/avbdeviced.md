@@ -18,31 +18,37 @@ researched: 2026-12-30
 
 Manages the persistent AVB (Audio Video Bridging) entities the Mac advertises to exchange audio and video with AVB devices over Ethernet.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Restarted under conditions |
-| Connected with | AVB audio devices on Ethernet, Network Device Browser in Audio MIDI Setup, Virtual audio entity (the Mac as an AVB device) |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about avbdeviced](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22avbdeviced%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=avbdeviced%3A%20&process=avbdeviced) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/avbdeviced)
 
-On macOS 27.3 it is a launchd daemon that runs as root and is kept alive, so seeing it does not show that AVB hardware is in use; its man page says not to launch it by hand. Its Mach services cover AVB audio configuration, the audio driver, acquire mode and daemon configuration.
+## Is avbdeviced a virus?
 
-**History.** Introduced with OS X 10.7, according to its 2012 man page, which listed options to turn AVB on or off per interface. The 2014 man page, still shipped in macOS 27.3, lists none.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine avbdeviced is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.avbdeviced"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/sbin/avbdeviced`.
+
+## Can I disable avbdeviced?
+
+- The Mac would probably stop advertising its AVB entities, and AVB audio devices could become unavailable. (inferred)
+
+**`launchctl disable`** (`com.apple.avbdeviced`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does avbdeviced do?
+
+On macOS 27.3 it is a launchd daemon that runs as root and is kept alive, so seeing it does not show that AVB hardware is in use; its man page says not to launch it by hand. Its Mach services cover AVB audio configuration, the audio driver, acquire mode and daemon configuration.
+
+**Starts.** Restarted under conditions.
+
+**Connected with.** AVB audio devices on Ethernet, Network Device Browser in Audio MIDI Setup, Virtual audio entity (the Mac as an AVB device).
+
+**History.** Introduced with OS X 10.7, according to its 2012 man page, which listed options to turn AVB on or off per interface. The 2014 man page, still shipped in macOS 27.3, lists none.
 
 ## What it costs
 
@@ -52,13 +58,10 @@ Apple's file is at `/usr/sbin/avbdeviced`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.avbdeviced`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- The Mac would probably stop advertising its AVB entities, and AVB audio devices could become unavailable. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -81,17 +84,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [man page avbdeviced section 1](https://www.manpagez.com/man/1/avbdeviced/) (manpagez.com, 2012-08-19): OS X 10.8 man page, with options to list AVB-capable interfaces and enable or disable AVB on each.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off.
 
-## Discuss avbdeviced
+Do you know more, or did you see it misbehave? [Open an issue about avbdeviced](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=avbdeviced%3A%20&process=avbdeviced) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22avbdeviced%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about avbdeviced](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=avbdeviced%3A%20&process=avbdeviced) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22avbdeviced%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/avbdeviced.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

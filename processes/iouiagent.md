@@ -18,29 +18,44 @@ researched: 2026-12-30
 
 Shows system dialogs for hardware I/O events, such as the request to let a new USB or Thunderbolt accessory connect to a Mac laptop.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Allow accessories to connect (Privacy & Security), USB and Thunderbolt accessory approval on Apple silicon laptops |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about IOUIAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22IOUIAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=IOUIAgent%3A%20&process=IOUIAgent) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/iouiagent)
 
-Apple's man page calls it the I/O User Interface Launch Agent, which runs in the logged-in user's session, and does not list the other events it handles. In a log published by The Eclectic Light Company, IOUIAgent receives the user's answer to the accessory dialog, then IOAccessoryManager sets the port's authorization status.
+## Why it gets busy
 
-## Is this the real one?
+- The user answers the approval dialog for a new accessory on an Apple silicon laptop. This is a known time of activity, not a report of high load. ([eclecticlight.co](https://eclecticlight.co/2025/03/13/usb-ports-on-apple-silicon-macs-accessory-security-and-liquid-detection/), reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** On an Apple silicon laptop, a log entry from IOUIAgent about receiving a notification response is expected after someone answers the accessory approval dialog.
+
+## What you can do
+
+- If requests appear too often, check the menu in System Settings \> Privacy & Security \> Accessories. "Always ask" requests approval every time; "Ask for new accessories" is the default. **Risk:** "Automatically allow when unlocked" and "Always allow" skip approval, so an untrusted device can connect more easily. ([support.apple.com](https://support.apple.com/102282), documented)
+- If an accessory is not recognized after you clicked Don't Allow, reconnect it and the Mac asks again. **Risk:** Approve only devices you trust. ([support.apple.com](https://support.apple.com/102282), documented)
+
+## Is IOUIAgent a virus?
+
+The genuine IOUIAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.IOUIAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/IOUIAgent.app/Contents/MacOS/IOUIAgent`.
+
+## Can I disable IOUIAgent?
+
+- Probably the accessory approval dialog would not appear or its answer would not be recorded, so new accessories could stay unapproved on Apple silicon laptops. (inferred)
+
+**Supported way to turn it off.** On Apple silicon laptops: System Settings \> Privacy & Security \> Accessories \> Allow accessories to connect \> Always allow. This stops approval requests and lowers protection, but does not turn off IOUIAgent.
+
+## What does IOUIAgent do?
+
+Apple's man page calls it the I/O User Interface Launch Agent, which runs in the logged-in user's session, and does not list the other events it handles. In a log published by The Eclectic Light Company, IOUIAgent receives the user's answer to the accessory dialog, then IOAccessoryManager sets the port's authorization status.
+
+**Starts.** On demand.
+
+**Connected with.** Allow accessories to connect (Privacy & Security), USB and Thunderbolt accessory approval on Apple silicon laptops.
 
 ## What it costs
 
@@ -53,34 +68,35 @@ Apple's file is at `/System/Library/CoreServices/IOUIAgent.app/Contents/MacOS/IO
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably the accessory approval dialog would not appear or its answer would not be recorded, so new accessories could stay unapproved on Apple silicon laptops. (inferred)
-
-**Supported way to turn it off.** On Apple silicon laptops: System Settings \> Privacy & Security \> Accessories \> Allow accessories to connect \> Always allow. This stops approval requests and lowers protection, but does not turn off IOUIAgent.
-
-## Why it gets busy
-
-- The user answers the approval dialog for a new accessory on an Apple silicon laptop. This is a known time of activity, not a report of high load. ([reported](https://eclecticlight.co/2025/03/13/usb-ports-on-apple-silicon-macs-accessory-security-and-liquid-detection/))
-
-**Normal or not?** On an Apple silicon laptop, a log entry from IOUIAgent about receiving a notification response is expected after someone answers the accessory approval dialog.
-
-## What you can do
-
-- If requests appear too often, check the menu in System Settings \> Privacy & Security \> Accessories. "Always ask" requests approval every time; "Ask for new accessories" is the default. **Risk:** "Automatically allow when unlocked" and "Always allow" skip approval, so an untrusted device can connect more easily. ([documented](https://support.apple.com/102282))
-- If an accessory is not recognized after you clicked Don't Allow, reconnect it and the Mac asks again. **Risk:** Approve only devices you trust. ([documented](https://support.apple.com/102282))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 10, among them credentials and keys (2), kernel and hardware (3). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 10 entitlements</summary>
 
-**Credentials and keys:** `com.apple.private.applecredentialmanager.allow`, `com.apple.private.applecredentialmanager.devicerestrictedmode.allow`
+**Credentials and keys**
 
-**Kernel and hardware:** `com.apple.iokit.IOPort.TRM.user-access`, `com.apple.iokit.IOPort.user-access`, `com.apple.security.temporary-exception.iokit-user-client-class`
+- `com.apple.private.applecredentialmanager.allow`
+- `com.apple.private.applecredentialmanager.devicerestrictedmode.allow`
 
-**Other:** `com.apple.private.coreservices.canmaplsdatabase`, `com.apple.security.app-sandbox`, `com.apple.security.files.user-selected.read-only`, `com.apple.security.temporary-exception.files.absolute-path.read-only`, `com.apple.security.temporary-exception.mach-lookup.global-name`
+**Kernel and hardware**
+
+- `com.apple.iokit.IOPort.TRM.user-access`
+- `com.apple.iokit.IOPort.user-access`
+- `com.apple.security.temporary-exception.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.private.coreservices.canmaplsdatabase`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.files.user-selected.read-only`
+- `com.apple.security.temporary-exception.files.absolute-path.read-only`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
 
 </details>
 
@@ -98,16 +114,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [USB ports on Apple Silicon Macs: Accessory Security and liquid detection](https://eclecticlight.co/2025/03/13/usb-ports-on-apple-silicon-macs-accessory-security-and-liquid-detection/) (The Eclectic Light Company, 2025-03-13): Walks through an accessory approval log, including the IOUIAgent entry, and explains the separate liquid detection check.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- What it connects to
-- Its files on disk
+Result of removing it, what it connects to, its files on disk.
 
-## Discuss IOUIAgent
+Do you know more, or did you see it misbehave? [Open an issue about IOUIAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=IOUIAgent%3A%20&process=IOUIAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22IOUIAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about IOUIAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=IOUIAgent%3A%20&process=IOUIAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22IOUIAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/iouiagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

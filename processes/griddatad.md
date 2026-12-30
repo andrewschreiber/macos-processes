@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably supplies local electricity grid data to macOS features such as Grid Forecast in the Home app. Undocumented by Apple.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Probably Grid Forecast in the Home app (contiguous U.S. only) |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about griddatad](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22griddatad%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=griddatad%3A%20&process=griddatad) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/griddatad)
 
-launchd runs it as root, and it offers the Mach service com.apple.griddatad.registration. It links the private GridDataServices framework, CoreLocation and MapKit, so it probably matches grid data to a location; the Grid Forecast link is inferred from these names and frameworks.
+## Is griddatad a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine griddatad is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.griddatad"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/griddatad`.
+
+## Can I disable griddatad?
+
+- Probably features that need grid data, such as Grid Forecast; no source confirms this. (inferred)
+
+## What does griddatad do?
+
+launchd runs it as root, and it offers the Mach service com.apple.griddatad.registration. It links the private GridDataServices framework, CoreLocation and MapKit, so it probably matches grid data to a location; the Grid Forecast link is inferred from these names and frameworks.
+
+**Starts.** On demand.
+
+**Connected with.** Probably Grid Forecast in the Home app (contiguous U.S. only).
 
 ## What it costs
 
@@ -53,9 +55,10 @@ Apple's file is at `/usr/libexec/griddatad`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably features that need grid data, such as Grid Forecast; no source confirms this. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -63,11 +66,21 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.griddatad.registration`.
 - **Network:** It is entitled to make outgoing connections, probably to fetch grid data; no source found names the servers.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 8 entitlements</summary>
 
-**Network and iCloud:** `com.apple.security.network.client`
+**Network and iCloud**
 
-**Other:** `com.apple.griddata.allow`, `com.apple.locationd.effective_bundle`, `com.apple.security.exception.files.absolute-path.read-write`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-write`, `com.apple.security.ts.tmpdir`, `seatbelt-profiles`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `com.apple.griddata.allow`
+- `com.apple.locationd.effective_bundle`
+- `com.apple.security.exception.files.absolute-path.read-write`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-write`
+- `com.apple.security.ts.tmpdir`
+- `seatbelt-profiles`
 
 </details>
 
@@ -79,19 +92,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about griddatad](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=griddatad%3A%20&process=griddatad) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22griddatad%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss griddatad
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about griddatad](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=griddatad%3A%20&process=griddatad) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22griddatad%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/griddatad.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

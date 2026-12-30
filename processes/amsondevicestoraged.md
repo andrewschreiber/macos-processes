@@ -18,30 +18,31 @@ researched: 2026-12-30
 
 Probably manages encrypted on-device databases for Apple's media services software. Apple does not document it.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about amsondevicestoraged](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22amsondevicestoraged%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=amsondevicestoraged%3A%20&process=amsondevicestoraged) |
+macOS 15, 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/amsondevicestoraged)
 
-A launchd agent from Apple's private OnDeviceStorage framework, it runs as the logged-in user, links AppleMediaServices and has entitlements for SQLite encryption, iCloud containers, push connections and background activity scheduling. An unsourced page by the maker of the Bytetally network monitor says, unconfirmed, that it handles database access credentials, size limits, expiry and removal of data after apps are uninstalled.
+## Why it gets busy
 
-**History.** Its logging subsystem was present in macOS 15.4.1; no source found says which release first included it.
+- Scheduled launchd maintenance, roughly daily and weekly, according to an unsourced third-party page. ([bytetally.app](https://bytetally.app/en/process/amsondevicestoraged/), reported)
 
-## Is this the real one?
+## Is amsondevicestoraged a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine amsondevicestoraged is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.amsondevicestoraged"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/OnDeviceStorage.framework/Support/amsondevicestoraged`.
+
+## What does amsondevicestoraged do?
+
+A launchd agent from Apple's private OnDeviceStorage framework, it runs as the logged-in user, links AppleMediaServices and has entitlements for SQLite encryption, iCloud containers, push connections and background activity scheduling. An unsourced page by the maker of the Bytetally network monitor says, unconfirmed, that it handles database access credentials, size limits, expiry and removal of data after apps are uninstalled.
+
+**Starts.** On demand.
+
+**History.** Its logging subsystem was present in macOS 15.4.1; no source found says which release first included it.
 
 ## What it costs
 
@@ -54,9 +55,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/OnDeviceStorage.framework/
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## Why it gets busy
+## Where it runs
 
-- Scheduled launchd maintenance, roughly daily and weekly, according to an unsourced third-party page. ([reported](https://bytetally.app/en/process/amsondevicestoraged/))
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -64,13 +66,43 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.amsondevicestoraged.xpc`, `com.apple.aps.amsondevicestoraged`, `com.apple.servicesanalytics.xpc`.
 - **Network:** One Little Snitch user reported in December 2025 that it tried to contact bag.itunes.apple.com. A third-party page says it fetches an Apple Media Services configuration file, called a bag.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 27 entitlements</summary>
 
-**Credentials and keys:** `keychain-access-groups`
+**Credentials and keys**
 
-**Network and iCloud:** `aps-connection-initiate`, `com.apple.developer.icloud-container-identifiers`, `com.apple.developer.icloud-services`, `com.apple.private.aps-connection-initiate`, `com.apple.private.icloud-account-access`, `com.apple.private.network.socket-delegate`, `com.apple.security.network.client`, `com.apple.symptoms.NetworkOfInterest`
+- `keychain-access-groups`
 
-**Other:** `application-identifier`, `com.apple.authkit.client.internal`, `com.apple.duet.activityscheduler.allow`, `com.apple.private.accounts.allaccounts`, `com.apple.private.applemediaservices`, `com.apple.private.coreservices.canmaplsdatabase`, `com.apple.private.jetpackassetd`, `com.apple.private.jetpackassetd.system-client`, `com.apple.private.logging.diagnostic`, `com.apple.private.security.container-required`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.sqlite.sqlite-encryption`, `com.apple.runningboard.process-state`, `com.apple.security.application-groups`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.spaceattribution.private`, `com.apple.symptom_analytics.query`, `fairplay-client`
+**Network and iCloud**
+
+- `aps-connection-initiate`
+- `com.apple.developer.icloud-container-identifiers`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.icloud-account-access`
+- `com.apple.private.network.socket-delegate`
+- `com.apple.security.network.client`
+- `com.apple.symptoms.NetworkOfInterest`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.authkit.client.internal`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.coreservices.canmaplsdatabase`
+- `com.apple.private.jetpackassetd`
+- `com.apple.private.jetpackassetd.system-client`
+- `com.apple.private.logging.diagnostic`
+- `com.apple.private.security.container-required`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.sqlite.sqlite-encryption`
+- `com.apple.runningboard.process-state`
+- `com.apple.security.application-groups`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.spaceattribution.private`
+- `com.apple.symptom_analytics.query`
+- `fairplay-client`
 
 </details>
 
@@ -86,18 +118,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about amsondevicestoraged](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=amsondevicestoraged%3A%20&process=amsondevicestoraged) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22amsondevicestoraged%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-
-## Discuss amsondevicestoraged
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about amsondevicestoraged](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=amsondevicestoraged%3A%20&process=amsondevicestoraged) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22amsondevicestoraged%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/amsondevicestoraged.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

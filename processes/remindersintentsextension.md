@@ -18,29 +18,35 @@ researched: 2026-12-30
 
 Probably handles Reminders requests from Siri and Shortcuts without the full Reminders app.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Reminders, Siri, Shortcuts |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen in a VM, not yet on a Mac (VM: macOS 27) |
-| Discuss | [GitHub issues about RemindersIntentsExtension](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22RemindersIntentsExtension%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=RemindersIntentsExtension%3A%20&process=RemindersIntentsExtension) |
+macOS 13 to 27 · Seen in a VM, not yet on a Mac · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/remindersintentsextension)
 
-This extension inside Apple's Reminders app links the Intents framework, and Apple's developer documentation says SiriKit loads an app's Intents extension to handle the intents it supports. Its entitlements cover remindd, the Reminders background service, and invalidating timelines, which probably lets it refresh widgets; no Apple page describing this specific extension was found.
+## Why it gets busy
 
-## Is this the real one?
+- Probably starts when Siri or a shortcut asks to add, find or change reminders. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is RemindersIntentsExtension a virus?
+
+The genuine RemindersIntentsExtension is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.reminders.macOSIntentsExtension"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Applications/Reminders.app/Contents/PlugIns/RemindersIntentsExtension.appex/Contents/MacOS/RemindersIntentsExtension`.
+
+## Can I disable RemindersIntentsExtension?
+
+- Siri requests and Shortcuts actions that rely on it would probably fail. (inferred)
+
+## What does RemindersIntentsExtension do?
+
+This extension inside Apple's Reminders app links the Intents framework, and Apple's developer documentation says SiriKit loads an app's Intents extension to handle the intents it supports. Its entitlements cover remindd, the Reminders background service, and invalidating timelines, which probably lets it refresh widgets; no Apple page describing this specific extension was found.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Reminders, Siri, Shortcuts.
 
 ## What it costs
 
@@ -53,26 +59,41 @@ Apple's file is at `/System/Applications/Reminders.app/Contents/PlugIns/Reminder
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Siri requests and Shortcuts actions that rely on it would probably fail. (inferred)
-
-## Why it gets busy
-
-- Probably starts when Siri or a shortcut asks to add, find or change reminders. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen in a VM, not yet on a Mac (VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 15, among them private user data (3), Network and iCloud (1). They show what it may do, not what it does.
 - **Network:** Its sandbox entitlements allow outgoing connections; which servers it contacts, if any, is not known.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 15 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.private.tcc.allow.overridable`, `com.apple.security.personal-information.addressbook`
+**Private user data**
 
-**Network and iCloud:** `com.apple.security.network.client`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.allow.overridable`
+- `com.apple.security.personal-information.addressbook`
 
-**Other:** `com.apple.application-identifier`, `com.apple.chrono.invalidate-timelines`, `com.apple.private.accounts.allaccounts`, `com.apple.private.coreservices.cangetcurrentactivityinfo`, `com.apple.private.intents.extension`, `com.apple.private.remindd`, `com.apple.private.security.restricted-application-groups`, `com.apple.security.app-sandbox`, `com.apple.security.application-groups`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-only`
+**Network and iCloud**
+
+- `com.apple.security.network.client`
+
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.chrono.invalidate-timelines`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.coreservices.cangetcurrentactivityinfo`
+- `com.apple.private.intents.extension`
+- `com.apple.private.remindd`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.application-groups`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-only`
 
 </details>
 
@@ -80,18 +101,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about RemindersIntentsExtension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=RemindersIntentsExtension%3A%20&process=RemindersIntentsExtension) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22RemindersIntentsExtension%22).
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss RemindersIntentsExtension
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about RemindersIntentsExtension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=RemindersIntentsExtension%3A%20&process=RemindersIntentsExtension) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22RemindersIntentsExtension%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/remindersintentsextension.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

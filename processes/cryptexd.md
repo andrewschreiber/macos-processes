@@ -18,31 +18,39 @@ researched: 2026-12-30
 
 Manages cryptexes, sealed disk images that hold Safari, WebKit and other replaceable parts of macOS.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Restarted under conditions |
-| Connected with | Background Security Improvements, Rapid Security Response (the older name), Safari and WebKit updates |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about cryptexd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22cryptexd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=cryptexd%3A%20&process=cryptexd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/cryptexd)
 
-macOS grafts a cryptex, which has its own file system, into the file system instead of mounting it as a normal volume. The daemon's entitlements cover grafting disk images, loading and unloading trust caches, and access to Preboot, where Apple keeps the cryptexes that Background Security Improvements can patch.
+## Why it gets busy
 
-**History.** Cryptexes first appeared on Apple's Security Research Device, a customized iPhone. They came to macOS in late versions of Monterey, and Ventura moved Safari and the dyld caches into them. The man page is dated October 19, 2018.
+- Probably when a Background Security Improvement is installed or removed, which changes the system cryptexes. ([support.apple.com](https://support.apple.com/guide/security/sec87fc038c2/1/web/1), inferred)
 
-## Is this the real one?
+**Normal or not?** Its launchd job runs it as root and keeps it alive, so seeing it all the time is expected. The Apple copy is at /usr/libexec/cryptexd with the signing identifier com.apple.security.cryptexd.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is cryptexd a virus?
+
+The genuine cryptexd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.security.cryptexd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/cryptexd`.
+
+## Can I disable cryptexd?
+
+- Probably installing and removing Background Security Improvements. No source describes a Mac running without cryptexd. ([support.apple.com](https://support.apple.com/guide/security/sec87fc038c2/1/web/1), inferred)
+
+## What does cryptexd do?
+
+macOS grafts a cryptex, which has its own file system, into the file system instead of mounting it as a normal volume. The daemon's entitlements cover grafting disk images, loading and unloading trust caches, and access to Preboot, where Apple keeps the cryptexes that Background Security Improvements can patch.
+
+**Starts.** Restarted under conditions.
+
+**Connected with.** Background Security Improvements, Rapid Security Response (the older name), Safari and WebKit updates.
+
+**History.** Cryptexes first appeared on Apple's Security Research Device, a customized iPhone. They came to macOS in late versions of Monterey, and Ventura moved Safari and the dyld caches into them. The man page is dated October 19, 2018.
 
 ## What it costs
 
@@ -56,15 +64,10 @@ Apple's file is at `/usr/libexec/cryptexd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably installing and removing Background Security Improvements. No source describes a Mac running without cryptexd. ([inferred](https://support.apple.com/guide/security/sec87fc038c2/1/web/1))
-
-## Why it gets busy
-
-- Probably when a Background Security Improvement is installed or removed, which changes the system cryptexes. ([inferred](https://support.apple.com/guide/security/sec87fc038c2/1/web/1))
-
-**Normal or not?** Its launchd job runs it as root and keeps it alive, so seeing it all the time is expected. The Apple copy is at /usr/libexec/cryptexd with the signing identifier com.apple.security.cryptexd.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -72,19 +75,66 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 41, among them private user data (1), protected system storage (5), security controls (1), credentials and keys (4), kernel and hardware (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.security.cryptex.xpc`, `com.apple.security.cryptexd`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 41 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.Cryptex`, `com.apple.private.security.storage.dyld-closure`, `com.apple.rootless.install`, `com.apple.rootless.restricted-block-devices`, `com.apple.rootless.volume.Preboot`
+- `com.apple.private.tcc.allow`
 
-**Security controls:** `com.apple.private.amfi.can-load-trust-cache`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.keystore.device`, `com.apple.private.applecredentialmanager.allow`, `com.apple.private.system-keychain`, `keychain-access-groups`
+- `com.apple.private.security.storage.Cryptex`
+- `com.apple.private.security.storage.dyld-closure`
+- `com.apple.rootless.install`
+- `com.apple.rootless.restricted-block-devices`
+- `com.apple.rootless.volume.Preboot`
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+**Security controls**
 
-**Other:** `com.apple.private.RemoteServiceDiscovery.device-admin`, `com.apple.private.apfs.get-graft-info`, `com.apple.private.cryptexd-rsr-write`, `com.apple.private.diskimages.kext.user-client-access`, `com.apple.private.img4.nonce.cryptex`, `com.apple.private.img4.nonce.cryptex1.generic`, `com.apple.private.img4.nonce.cryptex1.generic.erm`, `com.apple.private.img4.nonce.cryptex1.simulator`, `com.apple.private.img4.nonce.cryptex1.supplemental`, `com.apple.private.img4.nonce.ddi`, `com.apple.private.img4.nonce.ephemeral-cryptex`, `com.apple.private.img4.nonce.pdi`, `com.apple.private.pmap.load-trust-cache`, `com.apple.private.security.AppleImage4.user-client`, `com.apple.private.security.disk-device-access`, `com.apple.private.security.register-profile`, `com.apple.private.unload-trust-cache`, `com.apple.private.vfs.graftdmg`, `com.apple.private.vfs.graftdmg-skip-auth`, `com.apple.private.xpc.allowed-launch-types`, `com.apple.private.xpc.cryptex.terminate`, `com.apple.private.xpc.launchd.job-manager`, `com.apple.private.xpc.launchd.load-jetsam-properties-path`, `com.apple.private.xpc.launchd.persist-to-boot-mode`, `com.apple.private.xpc.launchd.storage-mounter`, `com.apple.runningboard.terminateprocess`, `com.apple.security.hardened-process`, `com.apple.security.hardened-process.checked-allocations`, `com.apple.watchdogd.runtime-opt-in`
+- `com.apple.private.amfi.can-load-trust-cache`
+
+**Credentials and keys**
+
+- `com.apple.keystore.device`
+- `com.apple.private.applecredentialmanager.allow`
+- `com.apple.private.system-keychain`
+- `keychain-access-groups`
+
+**Kernel and hardware**
+
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.private.RemoteServiceDiscovery.device-admin`
+- `com.apple.private.apfs.get-graft-info`
+- `com.apple.private.cryptexd-rsr-write`
+- `com.apple.private.diskimages.kext.user-client-access`
+- `com.apple.private.img4.nonce.cryptex`
+- `com.apple.private.img4.nonce.cryptex1.generic`
+- `com.apple.private.img4.nonce.cryptex1.generic.erm`
+- `com.apple.private.img4.nonce.cryptex1.simulator`
+- `com.apple.private.img4.nonce.cryptex1.supplemental`
+- `com.apple.private.img4.nonce.ddi`
+- `com.apple.private.img4.nonce.ephemeral-cryptex`
+- `com.apple.private.img4.nonce.pdi`
+- `com.apple.private.pmap.load-trust-cache`
+- `com.apple.private.security.AppleImage4.user-client`
+- `com.apple.private.security.disk-device-access`
+- `com.apple.private.security.register-profile`
+- `com.apple.private.unload-trust-cache`
+- `com.apple.private.vfs.graftdmg`
+- `com.apple.private.vfs.graftdmg-skip-auth`
+- `com.apple.private.xpc.allowed-launch-types`
+- `com.apple.private.xpc.cryptex.terminate`
+- `com.apple.private.xpc.launchd.job-manager`
+- `com.apple.private.xpc.launchd.load-jetsam-properties-path`
+- `com.apple.private.xpc.launchd.persist-to-boot-mode`
+- `com.apple.private.xpc.launchd.storage-mounter`
+- `com.apple.runningboard.terminateprocess`
+- `com.apple.security.hardened-process`
+- `com.apple.security.hardened-process.checked-allocations`
+- `com.apple.watchdogd.runtime-opt-in`
 
 </details>
 
@@ -110,20 +160,15 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Which cryptexes does macOS Tahoe load?](https://eclecticlight.co/2026/01/19/which-cryptexes-does-macos-tahoe-load/) (The Eclectic Light Company, 2026-01-19): Lists the cryptexes macOS 26.2 loads, including 28 extra ones for Apple Intelligence.
 2. [Cryptexes, AI and Creedence Clearwater Revival](https://eclecticlight.co/2025/07/09/cryptexes-ai-and-creedence-clearwater-revival/) (The Eclectic Light Company, 2025-07-09): Shows log entries for grafting and explains the volumes named Creedence and Revival.
 3. [How Cryptexes are changing macOS Ventura](https://eclecticlight.co/2023/04/05/how-cryptexes-are-changing-macos-ventura/) (The Eclectic Light Company, 2023-04-05): Gives cryptex paths on disk and when they load during startup.
 4. [Cryptex: how a custom iPhone is changing macOS updates](https://eclecticlight.co/2022/11/16/cryptex-how-a-custom-iphone-is-changing-macos-updates/) (The Eclectic Light Company, 2022-11-16): Explains the origin of cryptexes and what each disk image held in macOS 13.0.1.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Fixes specific to this process
-- What it connects to
+Fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss cryptexd
+Do you know more, or did you see it misbehave? [Open an issue about cryptexd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=cryptexd%3A%20&process=cryptexd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22cryptexd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about cryptexd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=cryptexd%3A%20&process=cryptexd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22cryptexd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/cryptexd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,30 +18,31 @@ researched: 2026-12-30
 
 Stores and maintains data on a SPI NAND flash chip.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_spinandd |
-| Starts | On demand |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about spinandd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22spinandd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=spinandd%3A%20&process=spinandd) |
+macOS 27 · Not seen running yet · daemon, runs as \_spinandd
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/spinandd)
 
-launchd runs it as a system daemon under its own account, \_spinandd, and its man page says it takes no arguments and users should not launch it manually. Its entitlements let it talk to a SPI NAND driver and write to NVRAM, but Apple does not say what data it stores or which Macs have the chip.
+## Why it gets busy
 
-**History.** First appeared in macOS 14.0, per its man page.
+- Probably runs some scheduled background work, as it links BackgroundSystemTasks and has an activity scheduler entitlement; what that work is remains unknown. (inferred)
 
-## Is this the real one?
+## Is spinandd a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine spinandd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.spinandd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/spinandd`.
+
+## What does spinandd do?
+
+launchd runs it as a system daemon under its own account, \_spinandd, and its man page says it takes no arguments and users should not launch it manually. Its entitlements let it talk to a SPI NAND driver and write to NVRAM, but Apple does not say what data it stores or which Macs have the chip.
+
+**Starts.** On demand.
+
+**History.** First appeared in macOS 14.0, per its man page.
 
 ## What it costs
 
@@ -51,20 +52,27 @@ Apple's file is at `/usr/libexec/spinandd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## Why it gets busy
+## Where it runs
 
-- Probably runs some scheduled background work, as it links BackgroundSystemTasks and has an activity scheduler entitlement; what that work is remains unknown. (inferred)
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 4, among them kernel and hardware (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.storage.spinandd`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Kernel and hardware:** `com.apple.private.iokit.nvram-write-access`
+**Kernel and hardware**
 
-**Other:** `com.apple.TapToRadarKit.service-access`, `com.apple.driver.SPINandUserClient-allow`, `com.apple.duet.activityscheduler.allow`
+- `com.apple.private.iokit.nvram-write-access`
+
+**Other**
+
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.driver.SPINandUserClient-allow`
+- `com.apple.duet.activityscheduler.allow`
 
 </details>
 
@@ -76,20 +84,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about spinandd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=spinandd%3A%20&process=spinandd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22spinandd%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss spinandd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about spinandd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=spinandd%3A%20&process=spinandd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22spinandd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/spinandd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,45 @@ researched: 2026-12-30
 
 Processes app performance metrics and hands them to apps through Apple's MetricKit framework.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Third-party apps that use MetricKit, App crash and hang diagnostics for developers, App power and performance reports for developers |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about metrickitd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22metrickitd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=metrickitd%3A%20&process=metrickitd) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/metrickitd)
 
-MetricKit gives developers on-device diagnostics, plus power and performance metrics, for their own apps. An Apple engineer says it collects values from low-level subsystems and turns them into something coherent. Despite the name, metrickitd is a launchd agent. It runs as the logged-in user, so only programs in a login session can reach it.
+## Why it gets busy
 
-**History.** The man page is dated October 29, 2018. Apple lists MetricKit for macOS 12 and later, but Sentry's documentation says macOS delivers metric payloads only from macOS 26, to apps built with Xcode 26 or later.
+- A maintenance-priority background activity in its launchd job, which requires the screen to be asleep and allows battery power. ([developer.apple.com](https://developer.apple.com/forums/thread/821002), documented)
+- Delivery of metric reports, at most once per day for each app, covering the previous 24 hours. ([developer.apple.com](https://developer.apple.com/tutorials/data/documentation/metrickit.json), documented)
+- Relaunch of a MetricKit app after a crash, which promptly delivers the diagnostic report. ([developer.apple.com](https://developer.apple.com/forums/thread/821002), documented)
 
-## Is this the real one?
+**Normal or not?** For developers: a gap in metric reports is not proof of a fault, as an Apple engineer describes the background activity behind delivery as best effort.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- For developers whose app gets no reports: crash a test build, then relaunch it. A diagnostic report should arrive promptly if the basic setup works. **Risk:** Loses unsaved data in the test app; does not prove daily metric reports will arrive. ([developer.apple.com](https://developer.apple.com/forums/thread/821002), documented)
+
+## Is metrickitd a virus?
+
+The genuine metrickitd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.metrickitd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/metrickitd`.
+
+## Can I disable metrickitd?
+
+- Apps using MetricKit would probably stop receiving metric and diagnostic reports. (inferred)
+
+## What does metrickitd do?
+
+MetricKit gives developers on-device diagnostics, plus power and performance metrics, for their own apps. An Apple engineer says it collects values from low-level subsystems and turns them into something coherent. Despite the name, metrickitd is a launchd agent. It runs as the logged-in user, so only programs in a login session can reach it.
+
+**Starts.** On demand.
+
+**Connected with.** Third-party apps that use MetricKit, App crash and hang diagnostics for developers, App power and performance reports for developers.
+
+**History.** The man page is dated October 29, 2018. Apple lists MetricKit for macOS 12 and later, but Sentry's documentation says macOS delivers metric payloads only from macOS 26, to apps built with Xcode 26 or later.
 
 ## What it costs
 
@@ -55,32 +69,30 @@ Apple's file is at `/usr/libexec/metrickitd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apps using MetricKit would probably stop receiving metric and diagnostic reports. (inferred)
-
-## Why it gets busy
-
-- A maintenance-priority background activity in its launchd job, which requires the screen to be asleep and allows battery power. ([documented](https://developer.apple.com/forums/thread/821002))
-- Delivery of metric reports, at most once per day for each app, covering the previous 24 hours. ([documented](https://developer.apple.com/tutorials/data/documentation/metrickit.json))
-- Relaunch of a MetricKit app after a crash, which promptly delivers the diagnostic report. ([documented](https://developer.apple.com/forums/thread/821002))
-
-**Normal or not?** For developers: a gap in metric reports is not proof of a fault, as an Apple engineer describes the background activity behind delivery as best effort.
-
-## What you can do
-
-- For developers whose app gets no reports: crash a test build, then relaunch it. A diagnostic report should arrive promptly if the basic setup works. **Risk:** Loses unsaved data in the test app; does not prove daily metric reports will arrive. ([documented](https://developer.apple.com/forums/thread/821002))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 7, among them kernel and hardware (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.metrickit.xpc`, `com.apple.metrickitsource.xpc`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 7 entitlements</summary>
 
-**Kernel and hardware:** `com.apple.private.kernel.global-proc-info`
+**Kernel and hardware**
 
-**Other:** `com.apple.private.MobileContainerManager.otherIdLookup`, `com.apple.private.logging.diagnostic`, `com.apple.private.security.daemon-container`, `com.apple.security.system-container`, `platform-application`, `seatbelt-profiles`
+- `com.apple.private.kernel.global-proc-info`
+
+**Other**
+
+- `com.apple.private.MobileContainerManager.otherIdLookup`
+- `com.apple.private.logging.diagnostic`
+- `com.apple.private.security.daemon-container`
+- `com.apple.security.system-container`
+- `platform-application`
+- `seatbelt-profiles`
 
 </details>
 
@@ -94,17 +106,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Need MetricKit Implementation details for MacOS background Application](https://developer.apple.com/forums/thread/821002) (Apple Developer Forums, 2026-03): An Apple engineer shows the launchd job and explains why system extensions cannot use MetricKit.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
-- Its files on disk
+A supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss metrickitd
+Do you know more, or did you see it misbehave? [Open an issue about metrickitd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=metrickitd%3A%20&process=metrickitd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22metrickitd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about metrickitd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=metrickitd%3A%20&process=metrickitd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22metrickitd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/metrickitd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

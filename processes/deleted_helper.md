@@ -18,31 +18,42 @@ researched: 2026-12-30
 
 Root helper of deleted, the CacheDelete daemon, that deletes purgeable files on APFS volumes when macOS needs free space.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Purgeable space, Free space figures in Finder, Automatic cache purging |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about deleted\_helper](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22deleted_helper%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=deleted_helper%3A%20&process=deleted_helper) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/deleted_helper)
 
-Its man page calls it the APFS purge daemon; it waits for purge messages from deleted and is not meant to be started by hand. Eclectic Light reports that deleted also calls it to total a volume's purgeable file data.
+## Why it gets busy
 
-**History.** Its man page is dated February 5, 2019. No source found says which macOS version first included it.
+- The deleted daemon asks it to purge files because an operation, such as a large file copy, needs space. ([eclecticlight.co](https://eclecticlight.co/2026/09/02/caches-and-purging-in-macos-tahoe/), reported)
+- Emptying the Trash in Finder makes deleted refresh its purgeable space totals, which the helper works out. ([eclecticlight.co](https://eclecticlight.co/2023/04/27/where-does-macos-get-its-volume-free-space-figures-from/), reported)
+- Installing a macOS update, when purging is frequent even with plenty of free space. ([eclecticlight.co](https://eclecticlight.co/2026/09/02/caches-and-purging-in-macos-tahoe/), reported)
 
-## Is this the real one?
+**Normal or not?** Bursts of purging during a macOS update, or when a large copy needs space, are expected. In the log, this work appears under the subsystem com.apple.cache\_delete.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is deleted\_helper a virus?
+
+The genuine deleted\_helper is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.deleted_helper"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CacheDelete.framework/deleted_helper`.
+
+## Can I disable deleted\_helper?
+
+- Probably, macOS could not purge APFS files on demand, so some operations could fail for lack of space. (inferred)
+- Probably, the purgeable part of free space figures would be wrong or missing. (inferred)
+
+## What does deleted\_helper do?
+
+Its man page calls it the APFS purge daemon; it waits for purge messages from deleted and is not meant to be started by hand. Eclectic Light reports that deleted also calls it to total a volume's purgeable file data.
+
+**Starts.** On demand.
+
+**Connected with.** Purgeable space, Free space figures in Finder, Automatic cache purging.
+
+**History.** Its man page is dated February 5, 2019. No source found says which macOS version first included it.
 
 ## What it costs
 
@@ -55,27 +66,25 @@ Apple's file is at `/System/Library/PrivateFrameworks/CacheDelete.framework/dele
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably, macOS could not purge APFS files on demand, so some operations could fail for lack of space. (inferred)
-- Probably, the purgeable part of free space figures would be wrong or missing. (inferred)
-
-## Why it gets busy
-
-- The deleted daemon asks it to purge files because an operation, such as a large file copy, needs space. ([reported](https://eclecticlight.co/2026/09/02/caches-and-purging-in-macos-tahoe/))
-- Emptying the Trash in Finder makes deleted refresh its purgeable space totals, which the helper works out. ([reported](https://eclecticlight.co/2023/04/27/where-does-macos-get-its-volume-free-space-figures-from/))
-- Installing a macOS update, when purging is frequent even with plenty of free space. ([reported](https://eclecticlight.co/2026/09/02/caches-and-purging-in-macos-tahoe/))
-
-**Normal or not?** Bursts of purging during a macOS update, or when a large copy needs space, are expected. In the log, this work appears under the subsystem com.apple.cache\_delete.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 5. They show what it may do, not what it does.
 - **Mach services:** `com.apple.cache_delete_orphan_dir_handler`, `com.apple.deleted_helper`, `com.apple.deleted_helper.purge_specific_apps`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 5 entitlements</summary>
 
-**Other:** `com.apple.private.apfs.clonegroup`, `com.apple.private.apfs.get_purgeable_bulk_info`, `com.apple.private.osanalytics.SubmitLogs.allow`, `com.apple.private.security.datavault.controller`, `com.apple.private.vfs.entitled-reserve-access`
+**Other**
+
+- `com.apple.private.apfs.clonegroup`
+- `com.apple.private.apfs.get_purgeable_bulk_info`
+- `com.apple.private.osanalytics.SubmitLogs.allow`
+- `com.apple.private.security.datavault.controller`
+- `com.apple.private.vfs.entitled-reserve-access`
 
 </details>
 
@@ -93,20 +102,15 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Caches and purging in macOS Tahoe](https://eclecticlight.co/2026/09/02/caches-and-purging-in-macos-tahoe/) (eclecticlight.co, 2026-09-02): Shows log entries from a macOS 26 purge and explains urgency levels.
 2. [Where does macOS get its volume free space figures from?](https://eclecticlight.co/2023/04/27/where-does-macos-get-its-volume-free-space-figures-from/) (eclecticlight.co, 2023-04-27): Follows a free space refresh step by step, including when deleted calls its helper.
 3. [Ventura space management: what gets purged and how?](https://eclecticlight.co/2023/04/19/ventura-space-management-what-gets-purged-and-how/) (eclecticlight.co, 2023-04-19): Tests purging on a volume and shows the helper's log line with the result.
 4. [deleted\_helper(8)](https://keith.github.io/xcode-man-pages/deleted_helper.8.html) (keith.github.io, 2019-02-05): Mirror of Apple's short man page, not found on macOS 27.3.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Fixes specific to this process
-- What it connects to
+Fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss deleted\_helper
+Do you know more, or did you see it misbehave? [Open an issue about deleted\_helper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=deleted_helper%3A%20&process=deleted_helper) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22deleted_helper%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about deleted\_helper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=deleted_helper%3A%20&process=deleted_helper) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22deleted_helper%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/deleted_helper.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,50 @@ researched: 2026-12-30
 
 Carries out background downloads and uploads for apps and macOS services, even when the requesting app is not running.
 
-| | |
-|---|---|
-| Kind | daemon and agent |
-| Runs as | the logged-in user, \_nsurlsessiond |
-| Starts | On demand |
-| Connected with | Software Update, App Store downloads, iCloud Drive, iCloud sync for Photos, Notes and Reminders, Third-party apps with background transfers |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about nsurlsessiond](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22nsurlsessiond%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=nsurlsessiond%3A%20&process=nsurlsessiond) |
+macOS 13 to 27 · Macs and VMs · daemon and agent, runs as the logged-in user or \_nsurlsessiond
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/nsurlsessiond)
 
-macOS runs two copies: an agent for the logged-in user, and a privileged daemon under the \_nsurlsessiond account. Apple's man page says there are no configuration options and that users should not run it manually.
+## Why it gets busy
 
-**History.** The man page is dated February 11, 2013.
+- A macOS upgrade is downloading. One user on macOS 26.7.3 saw 17.80 GB on a single connection, which the log attributed to softwareupdated. ([github.com](https://github.com/kevinabouhanna/NetworkMonitor/issues/809), reported)
+- iCloud is syncing, or the App Store or macOS is downloading apps and system assets. ([monkeybreadsoftware.com](https://www.monkeybreadsoftware.com/URLSessionMonitor/), reported)
+- Transfers marked as not urgent start in good conditions, such as when the device is plugged in or on Wi-Fi. ([developer.apple.com](https://developer.apple.com/documentation/foundation/downloading-files-in-the-background.md), documented)
+- A third-party app may be the source. One user reported more than 75 GB of traffic that stopped after removing Microsoft Office. The cause was not confirmed. ([developer.apple.com](https://developer.apple.com/forums/thread/774246), reported)
 
-## Is this the real one?
+**Normal or not?** Large traffic can be normal during a macOS upgrade, because the download is counted here. The unified log can name the app or service that owns a connection.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- Find the owner first. In Terminal, run: log show --last 1h --info --predicate 'process == "nsurlsessiond"' and look for bundle IDs near the time of the traffic. **Risk:** Only reads the log. URLs and file paths may show as \<private\>. ([github.com](https://github.com/kevinabouhanna/NetworkMonitor/issues/809), inferred)
+- Use URLSession Monitor, a third-party app for macOS 14.4 or later, to list transfers by app. **Risk:** While installed, its optional logging profile writes full URLs of all apps' background transfers to the system log. ([monkeybreadsoftware.com](https://www.monkeybreadsoftware.com/URLSessionMonitor/), reported)
+- On a limited connection, open System Settings \> Wi-Fi, click Details next to the connected network, and turn on Low Data Mode. **Risk:** It applies to that network, not only to this process. Apple's page does not say how it affects nsurlsessiond. ([support.apple.com](https://support.apple.com/guide/mac-help/wi-fi-settings-on-mac-mh11935/mac), documented)
+- If the owner is a third-party app, ask its developer or remove the app as a test. Apple staff sent one user with heavy traffic to the vendor. **Risk:** You lose the app while it is removed. Save its data first. ([developer.apple.com](https://developer.apple.com/forums/thread/774246), reported)
+
+## Is nsurlsessiond a virus?
+
+The genuine nsurlsessiond is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.nsurlsessiond"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/nsurlsessiond`.
+
+## Can I disable nsurlsessiond?
+
+- Background downloads and uploads from apps would probably stop making progress. ([developer.apple.com](https://developer.apple.com/documentation/foundation/downloading-files-in-the-background.md), inferred)
+- App Store and iCloud transfers that use it would likely stall. ([monkeybreadsoftware.com](https://www.monkeybreadsoftware.com/URLSessionMonitor/), inferred)
+
+## What does nsurlsessiond do?
+
+macOS runs two copies: an agent for the logged-in user, and a privileged daemon under the \_nsurlsessiond account. Apple's man page says there are no configuration options and that users should not run it manually.
+
+**Starts.** On demand.
+
+**Connected with.** Software Update, App Store downloads, iCloud Drive, iCloud sync for Photos, Notes and Reminders, Third-party apps with background transfers.
+
+**History.** The man page is dated February 11, 2013.
 
 ## What it costs
 
@@ -56,26 +75,10 @@ Apple's file is at `/usr/libexec/nsurlsessiond`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Background downloads and uploads from apps would probably stop making progress. ([inferred](https://developer.apple.com/documentation/foundation/downloading-files-in-the-background.md))
-- App Store and iCloud transfers that use it would likely stall. ([inferred](https://www.monkeybreadsoftware.com/URLSessionMonitor/))
-
-## Why it gets busy
-
-- A macOS upgrade is downloading. One user on macOS 26.7.3 saw 17.80 GB on a single connection, which the log attributed to softwareupdated. ([reported](https://github.com/kevinabouhanna/NetworkMonitor/issues/809))
-- iCloud is syncing, or the App Store or macOS is downloading apps and system assets. ([reported](https://www.monkeybreadsoftware.com/URLSessionMonitor/))
-- Transfers marked as not urgent start in good conditions, such as when the device is plugged in or on Wi-Fi. ([documented](https://developer.apple.com/documentation/foundation/downloading-files-in-the-background.md))
-- A third-party app may be the source. One user reported more than 75 GB of traffic that stopped after removing Microsoft Office. The cause was not confirmed. ([reported](https://developer.apple.com/forums/thread/774246))
-
-**Normal or not?** Large traffic can be normal during a macOS upgrade, because the download is counted here. The unified log can name the app or service that owns a connection.
-
-## What you can do
-
-- Find the owner first. In Terminal, run: log show --last 1h --info --predicate 'process == "nsurlsessiond"' and look for bundle IDs near the time of the traffic. **Risk:** Only reads the log. URLs and file paths may show as \<private\>. ([inferred](https://github.com/kevinabouhanna/NetworkMonitor/issues/809))
-- Use URLSession Monitor, a third-party app for macOS 14.4 or later, to list transfers by app. **Risk:** While installed, its optional logging profile writes full URLs of all apps' background transfers to the system log. ([reported](https://www.monkeybreadsoftware.com/URLSessionMonitor/))
-- On a limited connection, open System Settings \> Wi-Fi, click Details next to the connected network, and turn on Low Data Mode. **Risk:** It applies to that network, not only to this process. Apple's page does not say how it affects nsurlsessiond. ([documented](https://support.apple.com/guide/mac-help/wi-fi-settings-on-mac-mh11935/mac))
-- If the owner is a third-party app, ask its developer or remove the app as a test. Apple staff sent one user with heavy traffic to the vendor. **Risk:** You lose the app while it is removed. Save its data first. ([reported](https://developer.apple.com/forums/thread/774246))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -83,13 +86,40 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.nsurlsessiond`, `com.apple.nsurlsessiond-launchondemand`.
 - **Network:** It connects over HTTP or HTTPS to whatever servers the requesting apps and services specify, so there is no single expected host.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 24 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.containers`, `com.apple.rootless.storage.MobileAssetDownload`, `com.apple.rootless.storage.com.apple.MobileAsset.DuetExpertCenterAsset`, `com.apple.rootless.storage.nsurlsessiond`, `com.apple.rootless.volume.Update`
+**Protected system storage**
 
-**Network and iCloud:** `com.apple.networkd.configure_connection_pool`, `com.apple.networkd.join_connection_pool`, `com.apple.networkd.set_account_identifier`, `com.apple.private.cfnetwork.har-capture-delegation`, `com.apple.private.dark-wake-network-reachability`, `com.apple.private.network.socket-delegate`, `com.apple.runningboard.assertions.cfnetwork`
+- `com.apple.private.security.storage.containers`
+- `com.apple.rootless.storage.MobileAssetDownload`
+- `com.apple.rootless.storage.com.apple.MobileAsset.DuetExpertCenterAsset`
+- `com.apple.rootless.storage.nsurlsessiond`
+- `com.apple.rootless.volume.Update`
 
-**Other:** `com.apple.TapToRadarKit.service-access`, `com.apple.application-identifier`, `com.apple.chronoservices`, `com.apple.duet.activityscheduler.allow`, `com.apple.private.MobileContainerManager.allowed`, `com.apple.private.MobileContainerManager.userManagedAssets`, `com.apple.private.STRemoteExtractor.privileged`, `com.apple.private.SZExtractor.privileged`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.vfs.entitled-reserve-access`, `com.apple.runningboard.process-state`, `com.apple.usermanagerd.persona.background`
+**Network and iCloud**
+
+- `com.apple.networkd.configure_connection_pool`
+- `com.apple.networkd.join_connection_pool`
+- `com.apple.networkd.set_account_identifier`
+- `com.apple.private.cfnetwork.har-capture-delegation`
+- `com.apple.private.dark-wake-network-reachability`
+- `com.apple.private.network.socket-delegate`
+- `com.apple.runningboard.assertions.cfnetwork`
+
+**Other**
+
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.application-identifier`
+- `com.apple.chronoservices`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.private.MobileContainerManager.allowed`
+- `com.apple.private.MobileContainerManager.userManagedAssets`
+- `com.apple.private.STRemoteExtractor.privileged`
+- `com.apple.private.SZExtractor.privileged`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.vfs.entitled-reserve-access`
+- `com.apple.runningboard.process-state`
+- `com.apple.usermanagerd.persona.background`
 
 </details>
 
@@ -108,19 +138,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Completed macOS upgrade stays under nsurlsessiond when the log names softwareupdated](https://github.com/kevinabouhanna/NetworkMonitor/issues/809) (GitHub, 2026-11-27): Traces a 17.8 GB connection to Software Update with log evidence.
 2. [Reproduce attribution of background URLSession sockets to their owners](https://github.com/kevinabouhanna/NetworkMonitor/pull/768) (GitHub, 2026-11-26): Shows by test that one daemon process serves several apps, and how to match each connection.
 3. [URLSession Monitor](https://www.monkeybreadsoftware.com/URLSessionMonitor/) (Monkeybread Software, 2026-12-29): Lists background transfers by app, with notes on hidden URLs in the log.
 4. [Excessive Data Consumption by nsurlsessiond on macOS When Microsoft Office is Installed](https://developer.apple.com/forums/thread/774246) (Apple Developer Forums, 2025-02): One report of heavy traffic linked to a third-party app, with a short Apple staff reply.
 5. [Energy Efficiency Guide for Mac Apps: Schedule Background Networking](https://developer.apple.com/legacy/library/documentation/Performance/Conceptual/power_efficiency_guidelines_osx/SchedulingNetworkActivity.html) (Apple Developer Documentation Archive, 2016-09-13): Explains why Apple moves transfers out of apps, and when the system retries or defers them.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
+A supported way to turn it off, result of removing it.
 
-## Discuss nsurlsessiond
+Do you know more, or did you see it misbehave? [Open an issue about nsurlsessiond](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=nsurlsessiond%3A%20&process=nsurlsessiond) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22nsurlsessiond%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about nsurlsessiond](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=nsurlsessiond%3A%20&process=nsurlsessiond) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22nsurlsessiond%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/nsurlsessiond.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

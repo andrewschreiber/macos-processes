@@ -18,31 +18,37 @@ researched: 2026-12-30
 
 Creates, removes and manages containers, the private data folders of sandboxed macOS apps and their plug-ins.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Sandboxed apps, App plug-ins and extensions, App groups that share data, The Containers and Group Containers folders in the user Library |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about containermanagerd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22containermanagerd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=containermanagerd%3A%20&process=containermanagerd) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/containermanagerd)
 
-Apple's man page says it works with the sandbox and secinitd, should not be run by hand, and that changing its arguments is unsupported. On this system a launchd agent runs it as the logged-in user, and the man page also lists a LaunchDaemon job file.
+## Why it gets busy
 
-**History.** Apple's man page says it was first introduced in macOS 11.
+- Probably the first launch of a sandboxed app, when macOS creates its container. ([eclecticlight.co](https://eclecticlight.co/2024/08/05/what-are-all-those-containers/), inferred)
 
-## Is this the real one?
+## Is containermanagerd a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine containermanagerd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.containermanagerd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/containermanagerd`.
+
+## Can I disable containermanagerd?
+
+- Probably the creation of containers for sandboxed apps and plug-ins. Apps that need a new container may then fail to start correctly. (inferred)
+
+## What does containermanagerd do?
+
+Apple's man page says it works with the sandbox and secinitd, should not be run by hand, and that changing its arguments is unsupported. On this system a launchd agent runs it as the logged-in user, and the man page also lists a LaunchDaemon job file.
+
+**Starts.** On demand.
+
+**Connected with.** Sandboxed apps, App plug-ins and extensions, App groups that share data, The Containers and Group Containers folders in the user Library.
+
+**History.** Apple's man page says it was first introduced in macOS 11.
 
 ## What it costs
 
@@ -56,24 +62,45 @@ Apple's file is at `/usr/libexec/containermanagerd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably the creation of containers for sandboxed apps and plug-ins. Apps that need a new container may then fail to start correctly. (inferred)
-
-## Why it gets busy
-
-- Probably the first launch of a sandboxed app, when macOS creates its container. ([inferred](https://eclecticlight.co/2024/08/05/what-are-all-those-containers/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 22, among them protected system storage (7). They show what it may do, not what it does.
 - **Mach services:** `com.apple.containermanagerd`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 22 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.AppBundles`, `com.apple.private.security.storage.DaemonContainers`, `com.apple.private.security.storage.Mail`, `com.apple.private.security.storage.MobileContainerManager`, `com.apple.private.security.storage.containers`, `com.apple.private.security.storage.locationd`, `com.apple.rootless.datavault.metadata`
+**Protected system storage**
 
-**Other:** `com.apple.mkb.usersession.info`, `com.apple.private.MobileContainerManager.proxy`, `com.apple.private.MobileContainerManager.repair`, `com.apple.private.container.debug`, `com.apple.private.memorystatus`, `com.apple.private.persona-proc-info`, `com.apple.private.persona-read-all`, `com.apple.private.security.appcontainer-authority`, `com.apple.private.vfs.allow-low-space-writes`, `com.apple.runningboard.terminateprocess`, `com.apple.security.enterprise-volume-access`, `com.apple.usermanagerd.persona.fetch`, `com.apple.usermanagerd.persona.fetchbundle`, `com.apple.usermanagerd.persona.grantSandboxExtension`, `com.apple.usermanagerd.persona.observer`
+- `com.apple.private.security.storage.AppBundles`
+- `com.apple.private.security.storage.DaemonContainers`
+- `com.apple.private.security.storage.Mail`
+- `com.apple.private.security.storage.MobileContainerManager`
+- `com.apple.private.security.storage.containers`
+- `com.apple.private.security.storage.locationd`
+- `com.apple.rootless.datavault.metadata`
+
+**Other**
+
+- `com.apple.mkb.usersession.info`
+- `com.apple.private.MobileContainerManager.proxy`
+- `com.apple.private.MobileContainerManager.repair`
+- `com.apple.private.container.debug`
+- `com.apple.private.memorystatus`
+- `com.apple.private.persona-proc-info`
+- `com.apple.private.persona-read-all`
+- `com.apple.private.security.appcontainer-authority`
+- `com.apple.private.vfs.allow-low-space-writes`
+- `com.apple.runningboard.terminateprocess`
+- `com.apple.security.enterprise-volume-access`
+- `com.apple.usermanagerd.persona.fetch`
+- `com.apple.usermanagerd.persona.fetchbundle`
+- `com.apple.usermanagerd.persona.grantSandboxExtension`
+- `com.apple.usermanagerd.persona.observer`
 
 </details>
 
@@ -94,18 +121,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [What are all those Containers?](https://eclecticlight.co/2024/08/05/what-are-all-those-containers/) (The Eclectic Light Company, 2024-08-05): Explains what containers hold, how Sonoma and Sequoia protect them, and why manual removal can lose data.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss containermanagerd
+Do you know more, or did you see it misbehave? [Open an issue about containermanagerd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=containermanagerd%3A%20&process=containermanagerd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22containermanagerd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about containermanagerd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=containermanagerd%3A%20&process=containermanagerd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22containermanagerd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/containermanagerd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

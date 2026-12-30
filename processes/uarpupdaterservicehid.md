@@ -18,28 +18,29 @@ researched: 2026-12-30
 
 Probably helps macOS update the firmware of HID (human interface) accessories, the class covering keyboards, mice and trackpads.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | \_accessoryupdater |
-| Starts | No launchd job of its own: another program or the system starts it |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about UARPUpdaterServiceHID](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22UARPUpdaterServiceHID%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=UARPUpdaterServiceHID%3A%20&process=UARPUpdaterServiceHID) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as \_accessoryupdater
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/uarpupdaterservicehid)
 
-This XPC service in Apple's private MobileAccessoryUpdater framework links CoreUARP and IOKit, with entitlements for accessory updating, privileged HID access and power logging. It has no launchd job, so another process probably starts it on demand; no Apple page or independent article explaining it was found.
+## Is UARPUpdaterServiceHID a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine UARPUpdaterServiceHID is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.UARPUpdaterServiceHID"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/XPCServices/UARPUpdaterServiceHID.xpc/Contents/MacOS/UARPUpdaterServiceHID`.
+
+## Can I disable UARPUpdaterServiceHID?
+
+- Firmware updates for accessories it handles would probably not install; which accessories is not confirmed. (inferred)
+
+## What does UARPUpdaterServiceHID do?
+
+This XPC service in Apple's private MobileAccessoryUpdater framework links CoreUARP and IOKit, with entitlements for accessory updating, privileged HID access and power logging. It has no launchd job, so another process probably starts it on demand; no Apple page or independent article explaining it was found.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
 
 ## What it costs
 
@@ -53,19 +54,26 @@ Apple's file is at `/System/Library/PrivateFrameworks/MobileAccessoryUpdater.fra
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Firmware updates for accessories it handles would probably not install; which accessories is not confirmed. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 4, among them kernel and hardware (2). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Kernel and hardware:** `com.apple.hid.manager.user-access-privileged`, `com.apple.security.iokit-user-client-class`
+**Kernel and hardware**
 
-**Other:** `com.apple.accessoryupdater.uarp`, `com.apple.powerlog.plxpclogger.xpc`
+- `com.apple.hid.manager.user-access-privileged`
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.accessoryupdater.uarp`
+- `com.apple.powerlog.plxpclogger.xpc`
 
 </details>
 
@@ -73,20 +81,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 - [CVE-2024-54536](https://support.apple.com/en-us/121839), fixed in macOS Sequoia 15.2: An app may be able to edit NVRAM variables. Apple names the framework that contains this service, not the service itself. Apple names the component MobileAccessoryUpdater, not this process.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about UARPUpdaterServiceHID](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=UARPUpdaterServiceHID%3A%20&process=UARPUpdaterServiceHID) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22UARPUpdaterServiceHID%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss UARPUpdaterServiceHID
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about UARPUpdaterServiceHID](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=UARPUpdaterServiceHID%3A%20&process=UARPUpdaterServiceHID) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22UARPUpdaterServiceHID%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/uarpupdaterservicehid.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

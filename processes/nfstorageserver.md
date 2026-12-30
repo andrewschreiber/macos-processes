@@ -18,28 +18,25 @@ researched: 2026-12-30
 
 Probably a small helper that stores data for Apple's private NFC and Secure Element software. Apple does not document it.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | *Not known yet.* |
-| Starts | No launchd job of its own: another program or the system starts it |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 26, 27) |
-| Discuss | [GitHub issues about NFStorageServer](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22NFStorageServer%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=NFStorageServer%3A%20&process=NFStorageServer) |
+macOS 15, 26, 27 · Seen on a Mac, not yet in a VM · XPC service
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/nfstorageserver)
 
-An XPC service in the private NearFieldPrivateServices framework, it has no launchd job and is started on request by another process, though which one, and what it stores, is not known. Its signing identifier contains "stockholm", which The Apple Wiki gives as Apple's internal name for the Secure Element chip used for NFC and Apple Pay, and nothing found links it to NFS, the network file system.
+## Is NFStorageServer a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine NFStorageServer is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.stockholm.services.NFStorageServer"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/NearFieldPrivateServices.framework/Versions/A/XPCServices/NFStorageServer.xpc/Contents/MacOS/NFStorageServer`.
+
+## What does NFStorageServer do?
+
+An XPC service in the private NearFieldPrivateServices framework, it has no launchd job and is started on request by another process, though which one, and what it stores, is not known. Its signing identifier contains "stockholm", which The Apple Wiki gives as Apple's internal name for the Secure Element chip used for NFC and Apple Pay, and nothing found links it to NFS, the network file system.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
 
 ## What it costs
 
@@ -49,6 +46,11 @@ Apple's file is at `/System/Library/PrivateFrameworks/NearFieldPrivateServices.f
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 26, 27)
+
 ## What it can reach
 
 - **Entitlements:** none.
@@ -57,21 +59,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about NFStorageServer](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=NFStorageServer%3A%20&process=NFStorageServer) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22NFStorageServer%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss NFStorageServer
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about NFStorageServer](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=NFStorageServer%3A%20&process=NFStorageServer) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22NFStorageServer%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/nfstorageserver.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

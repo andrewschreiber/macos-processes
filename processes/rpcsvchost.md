@@ -18,31 +18,49 @@ researched: 2026-12-30
 
 Hosts DCE/RPC services, the remote procedure calls that Windows networking uses, loading each as a plugin.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root, nobody |
-| Starts | On demand |
-| Connected with | SMB file sharing, Active Directory domain membership, Spotlight search over SMB |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen in a VM, not yet on a Mac (VM: macOS 26, 27) |
-| Discuss | [GitHub issues about rpcsvchost](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22rpcsvchost%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=rpcsvchost%3A%20&process=rpcsvchost) |
+macOS 13 to 27 · Seen in a VM, not yet on a Mac · daemon, runs as root or nobody
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/rpcsvchost)
 
-launchd has six separate jobs for it, so more than one copy can be present: wkssvc runs as nobody, and echosvc, lsarpc, mdssvc, netlogon and srvsvc run as root. Cisco Talos says that mdssvc is specific to Apple and implements Spotlight search.
+## Why is rpcsvchost using so much CPU?
 
-**History.** The man page says it first appeared in Mac OS 10.7.
+- TeamViewer was installed: one user traced heavy CPU use to it, and uninstalling it ended the problem (2021 or earlier). ([appuals.com](https://appuals.com/what-is-rpcsvchost-and-why-is-it-running-on-my-mac/), reported)
+- Trusteer Rapport, a banking security app, was installed: some users reported very high CPU use (2021 or earlier). ([appuals.com](https://appuals.com/what-is-rpcsvchost-and-why-is-it-running-on-my-mac/), reported)
+- Cause unknown: one writer saw about 150% CPU and 5 GB of memory after installing macOS 27.0.1, and said a third-party app could be the cause. ([osxdaily.com](https://osxdaily.com/2026/10/10/fix-rpcsvchost-process-using-excess-ram-cpu-on-macos/), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If its memory or CPU use keeps growing, quit it in Activity Monitor; the writer who did this says it relaunches by itself. **Risk:** Requests in progress from other computers or domain services may fail. The problem can return if an app causes it. ([osxdaily.com](https://osxdaily.com/2026/10/10/fix-rpcsvchost-process-using-excess-ram-cpu-on-macos/), reported)
+- If TeamViewer is installed, uninstall it and see if CPU use drops, which worked for one user. **Risk:** You lose TeamViewer remote access; do not do this on a Mac you can only reach that way. ([appuals.com](https://appuals.com/what-is-rpcsvchost-and-why-is-it-running-on-my-mac/), reported)
+
+## Is rpcsvchost a virus?
+
+The genuine rpcsvchost is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.rpcsvchost"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/rpcsvchost`.
+
+## Can I disable rpcsvchost?
+
+- Active Directory operations on a domain-joined Mac would probably fail. ([blog.talosintelligence.com](https://blog.talosintelligence.com/weaknesses-mac-os-vmware-msrpc/), inferred)
+- Spotlight searches that other computers send to this Mac over SMB would probably fail. ([blog.talosintelligence.com](https://blog.talosintelligence.com/weaknesses-mac-os-vmware-msrpc/), inferred)
+
+**`launchctl disable`** (`com.apple.msrpc.mdssvc`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed only some of its launchd jobs, in a group of 140. The image, a VM without a display, booted, stayed up and passed our checks. We did not test removing it alone or in full.
+
+## What does rpcsvchost do?
+
+launchd has six separate jobs for it, so more than one copy can be present: wkssvc runs as nobody, and echosvc, lsarpc, mdssvc, netlogon and srvsvc run as root. Cisco Talos says that mdssvc is specific to Apple and implements Spotlight search.
+
+**Starts.** On demand.
+
+**Connected with.** SMB file sharing, Active Directory domain membership, Spotlight search over SMB.
+
+**History.** The man page says it first appeared in Mac OS 10.7.
 
 ## What it costs
 
@@ -54,25 +72,10 @@ Apple's file is at `/usr/libexec/rpcsvchost`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed only some of its launchd jobs, in a group of 140. The image, a VM without a display, booted, stayed up and passed our checks. We did not test removing it alone or in full.
-
-**`launchctl disable`** (`com.apple.msrpc.mdssvc`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- Active Directory operations on a domain-joined Mac would probably fail. ([inferred](https://blog.talosintelligence.com/weaknesses-mac-os-vmware-msrpc/))
-- Spotlight searches that other computers send to this Mac over SMB would probably fail. ([inferred](https://blog.talosintelligence.com/weaknesses-mac-os-vmware-msrpc/))
-
-## Why it gets busy
-
-- TeamViewer was installed: one user traced heavy CPU use to it, and uninstalling it ended the problem (2021 or earlier). ([reported](https://appuals.com/what-is-rpcsvchost-and-why-is-it-running-on-my-mac/))
-- Trusteer Rapport, a banking security app, was installed: some users reported very high CPU use (2021 or earlier). ([reported](https://appuals.com/what-is-rpcsvchost-and-why-is-it-running-on-my-mac/))
-- Cause unknown: one writer saw about 150% CPU and 5 GB of memory after installing macOS 27.0.1, and said a third-party app could be the cause. ([reported](https://osxdaily.com/2026/10/10/fix-rpcsvchost-process-using-excess-ram-cpu-on-macos/))
-
-## What you can do
-
-- If its memory or CPU use keeps growing, quit it in Activity Monitor; the writer who did this says it relaunches by itself. **Risk:** Requests in progress from other computers or domain services may fail. The problem can return if an app causes it. ([reported](https://osxdaily.com/2026/10/10/fix-rpcsvchost-process-using-excess-ram-cpu-on-macos/))
-- If TeamViewer is installed, uninstall it and see if CPU use drops, which worked for one user. **Risk:** You lose TeamViewer remote access; do not do this on a Mac you can only reach that way. ([reported](https://appuals.com/what-is-rpcsvchost-and-why-is-it-running-on-my-mac/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen in a VM, not yet on a Mac (VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -101,18 +104,15 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Fix rpcsvchost Process Using Excess RAM & CPU on MacOS](https://osxdaily.com/2026/10/10/fix-rpcsvchost-process-using-excess-ram-cpu-on-macos/) (OS X Daily, 2026-10-10): Recent report of runaway memory and CPU use on macOS 27.0.1, with a workaround.
 2. [TALOS-2022-1688](https://www.talosintelligence.com/vulnerability_reports/TALOS-2022-1688) (Cisco Talos, 2023-07-13): Technical report on CVE-2023-27953, with the disclosure timeline and link to mdssvc.
 3. [Weaknesses in macOS and VMware MSRPC implementations](https://blog.talosintelligence.com/weaknesses-mac-os-vmware-msrpc/) (Cisco Talos, 2023-07-13): How macOS hosts RPC services, how they are reached, and which flaws Talos found.
 4. [What is 'rpcsvchost' and Why is it running on my Mac?](https://appuals.com/what-is-rpcsvchost-and-why-is-it-running-on-my-mac/) (Appuals, 2021-07-22): Older user reports that tie high CPU use to TeamViewer and Trusteer Rapport.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
-- How to tell normal work from a problem
+How to tell normal work from a problem, a supported way to turn it off.
 
-## Discuss rpcsvchost
+Do you know more, or did you see it misbehave? [Open an issue about rpcsvchost](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=rpcsvchost%3A%20&process=rpcsvchost) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22rpcsvchost%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about rpcsvchost](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=rpcsvchost%3A%20&process=rpcsvchost) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22rpcsvchost%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/rpcsvchost.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

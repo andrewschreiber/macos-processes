@@ -18,29 +18,27 @@ researched: 2026-12-30
 
 Probably a WidgetKit extension that supplies a widget or control tied to Apple's Voice Memos settings. No source found describes it.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Voice Memos |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about VoiceMemosSettingsWidgetExtension](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VoiceMemosSettingsWidgetExtension%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VoiceMemosSettingsWidgetExtension%3A%20&process=VoiceMemosSettingsWidgetExtension) |
+macOS 15, 26, 27 · Macs and VMs · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/voicememossettingswidgetextension)
 
-The sandboxed extension sits in the PlugIns folder of VoiceMemos.app, links WidgetKit, SwiftUI and AppIntents, and has entitlements for shared app group data and reading and writing some shared preferences. Which widget or control it provides, and where that appears, is not confirmed.
+## Is VoiceMemosSettingsWidgetExtension a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine VoiceMemosSettingsWidgetExtension is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.VoiceMemos.VoiceMemosSettingsWidget"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Applications/VoiceMemos.app/Contents/PlugIns/VoiceMemosSettingsWidgetExtension.appex/Contents/MacOS/VoiceMemosSettingsWidgetExtension`.
+
+## What does VoiceMemosSettingsWidgetExtension do?
+
+The sandboxed extension sits in the PlugIns folder of VoiceMemos.app, links WidgetKit, SwiftUI and AppIntents, and has entitlements for shared app group data and reading and writing some shared preferences. Which widget or control it provides, and where that appears, is not confirmed.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Voice Memos.
 
 ## What it costs
 
@@ -53,13 +51,25 @@ Apple's file is at `/System/Applications/VoiceMemos.app/Contents/PlugIns/VoiceMe
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** 6. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 6 entitlements</summary>
 
-**Other:** `com.apple.chrono.effectiveContainerBundleIdentifier`, `com.apple.private.appintents-attribution-override`, `com.apple.private.security.restricted-application-groups`, `com.apple.security.app-sandbox`, `com.apple.security.application-groups`, `com.apple.security.exception.shared-preference.read-write`
+**Other**
+
+- `com.apple.chrono.effectiveContainerBundleIdentifier`
+- `com.apple.private.appintents-attribution-override`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.shared-preference.read-write`
 
 </details>
 
@@ -67,21 +77,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about VoiceMemosSettingsWidgetExtension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VoiceMemosSettingsWidgetExtension%3A%20&process=VoiceMemosSettingsWidgetExtension) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VoiceMemosSettingsWidgetExtension%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss VoiceMemosSettingsWidgetExtension
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about VoiceMemosSettingsWidgetExtension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VoiceMemosSettingsWidgetExtension%3A%20&process=VoiceMemosSettingsWidgetExtension) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VoiceMemosSettingsWidgetExtension%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/voicememossettingswidgetextension.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

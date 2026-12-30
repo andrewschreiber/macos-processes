@@ -18,30 +18,31 @@ researched: 2026-12-30
 
 Manages identity verification operations in the background for the logged-in user, who should not launch it directly.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about coreidvd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22coreidvd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=coreidvd%3A%20&process=coreidvd) |
+macOS 26, 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/coreidvd)
 
-This per-user launchd agent offers one listed Mach service, com.apple.coreidvd.web-presentment.xpc, whose name suggests a part in presenting an ID to a website, though Apple's man page does not say so. It links Apple's CoreIDV frameworks, PassKitCore, LocalAuthentication and CoreBluetooth.
+## Is coreidvd a virus?
 
-**History.** The man page, dated January 8, 2024, says coreidvd first appeared in macOS 15.0.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine coreidvd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.coreidv.coreidvd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/coreidvd`.
+
+## Can I disable coreidvd?
+
+- Probably website requests to verify your identity with a digital ID, judging by its web-presentment service name, not a test. (inferred)
+
+## What does coreidvd do?
+
+This per-user launchd agent offers one listed Mach service, com.apple.coreidvd.web-presentment.xpc, whose name suggests a part in presenting an ID to a website, though Apple's man page does not say so. It links Apple's CoreIDV frameworks, PassKitCore, LocalAuthentication and CoreBluetooth.
+
+**Starts.** On demand.
+
+**History.** The man page, dated January 8, 2024, says coreidvd first appeared in macOS 15.0.
 
 ## What it costs
 
@@ -51,9 +52,10 @@ Apple's file is at `/usr/libexec/coreidvd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably website requests to verify your identity with a digital ID, judging by its web-presentment service name, not a test. (inferred)
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -61,11 +63,20 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.coreidvd.web-presentment.xpc`.
 - **Network:** Its connections are not documented. Its entitlements cover Bluetooth and Apple's private IDS messaging, and it links CloudKit and Network, which shows only what it may use.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 7 entitlements</summary>
 
-**Network and iCloud:** `com.apple.private.ids.messaging`
+**Network and iCloud**
 
-**Other:** `com.apple.application-identifier`, `com.apple.bluetooth.system`, `com.apple.private.application-service-browse`, `com.apple.private.security.restricted-application-groups`, `com.apple.security.application-groups`, `platform-application`
+- `com.apple.private.ids.messaging`
+
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.bluetooth.system`
+- `com.apple.private.application-service-browse`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.security.application-groups`
+- `platform-application`
 
 </details>
 
@@ -77,19 +88,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about coreidvd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=coreidvd%3A%20&process=coreidvd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22coreidvd%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss coreidvd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about coreidvd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=coreidvd%3A%20&process=coreidvd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22coreidvd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/coreidvd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

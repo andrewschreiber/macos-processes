@@ -18,31 +18,37 @@ researched: 2026-12-30
 
 Probably applies Extensible Single Sign-On settings that an organization sends to a managed Mac through declarative device management.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | \_rmd, logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Extensible Single Sign-On, Platform SSO, Declarative device management |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about ExtensibleSSOSubscriber](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ExtensibleSSOSubscriber%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ExtensibleSSOSubscriber%3A%20&process=ExtensibleSSOSubscriber) |
+macOS 27 · Macs and VMs · XPC service, runs as \_rmd or logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/extensiblessosubscriber)
 
-It is an XPC service inside Apple's private RemoteManagement framework. Its entitlements cover AppSSO configuration, a remote management subscriber role, and protected ExtensibleSSO storage. This suggests that it receives the Extensible SSO declaration and passes the settings to the system's single sign-on layer. Apple documents the declaration, but no page found in this research names the process.
+## Why it gets busy
 
-**History.** Apple lists the declaration as available from macOS 27.0; no source found says when this process first appeared.
+- Probably when a management service adds, changes, or removes an Extensible SSO configuration. (inferred)
 
-## Is this the real one?
+## Is ExtensibleSSOSubscriber a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine ExtensibleSSOSubscriber is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.remotemanagement.ExtensibleSSOSubscriber"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/ExtensibleSSOSubscriber.xpc/Contents/MacOS/ExtensibleSSOSubscriber`.
+
+## Can I disable ExtensibleSSOSubscriber?
+
+- Extensible SSO and Platform SSO declarations would probably not be applied or updated. (inferred)
+
+## What does ExtensibleSSOSubscriber do?
+
+It is an XPC service inside Apple's private RemoteManagement framework. Its entitlements cover AppSSO configuration, a remote management subscriber role, and protected ExtensibleSSO storage. This suggests that it receives the Extensible SSO declaration and passes the settings to the system's single sign-on layer. Apple documents the declaration, but no page found in this research names the process.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Extensible Single Sign-On, Platform SSO, Declarative device management.
+
+**History.** Apple lists the declaration as available from macOS 27.0; no source found says when this process first appeared.
 
 ## What it costs
 
@@ -55,23 +61,26 @@ Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Extensible SSO and Platform SSO declarations would probably not be applied or updated. (inferred)
-
-## Why it gets busy
-
-- Probably when a management service adds, changes, or removes an Extensible SSO configuration. (inferred)
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 4, among them protected system storage (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.ExtensibleSSO`
+**Protected system storage**
 
-**Other:** `com.apple.application-identifier`, `com.apple.private.AppSSO.configuration`, `com.apple.private.remotemanagement.subscriber`
+- `com.apple.private.security.storage.ExtensibleSSO`
+
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.private.AppSSO.configuration`
+- `com.apple.private.remotemanagement.subscriber`
 
 </details>
 
@@ -84,19 +93,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about ExtensibleSSOSubscriber](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ExtensibleSSOSubscriber%3A%20&process=ExtensibleSSOSubscriber) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ExtensibleSSOSubscriber%22).
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss ExtensibleSSOSubscriber
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about ExtensibleSSOSubscriber](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ExtensibleSSOSubscriber%3A%20&process=ExtensibleSSOSubscriber) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ExtensibleSSOSubscriber%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/extensiblessosubscriber.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

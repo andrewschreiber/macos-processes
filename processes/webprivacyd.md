@@ -18,31 +18,37 @@ researched: 2026-12-30
 
 Apple launch agent, run as the logged-in user, that updates macOS's web tracking protection lists in the background.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Safari tracking protection |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about webprivacyd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22webprivacyd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=webprivacyd%3A%20&process=webprivacyd) |
+macOS 14, 15, 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/webprivacyd)
 
-Apple's man page says that it has no configuration options and that users should not run it by hand. It is inside Apple's private WebPrivacy framework, whose list data WebKit, Safari's engine, also uses, as WebKit bug reports show.
+## Why it gets busy
 
-**History.** The man page is dated 14 November 2022; no source found names the first macOS version with the process.
+- A periodic background list update. ([manp.gs](https://manp.gs/mac/8/webprivacyd), documented)
 
-## Is this the real one?
+## Is webprivacyd a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine webprivacyd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.webprivacyd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/WebPrivacy.framework/webprivacyd`.
+
+## Can I disable webprivacyd?
+
+- The lists probably stop updating, so newer trackers may be missed. (inferred)
+
+## What does webprivacyd do?
+
+Apple's man page says that it has no configuration options and that users should not run it by hand. It is inside Apple's private WebPrivacy framework, whose list data WebKit, Safari's engine, also uses, as WebKit bug reports show.
+
+**Starts.** On demand.
+
+**Connected with.** Safari tracking protection.
+
+**History.** The man page is dated 14 November 2022; no source found names the first macOS version with the process.
 
 ## What it costs
 
@@ -55,13 +61,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/WebPrivacy.framework/webpr
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- The lists probably stop updating, so newer trackers may be missed. (inferred)
-
-## Why it gets busy
-
-- A periodic background list update. ([documented](https://manp.gs/mac/8/webprivacyd))
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -69,9 +72,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.webprivacyd`.
 - **Network:** It probably downloads its lists from Apple. The third-party site Bytetally reports the default address wps.apple.com/v1/getRemoteList, for lists of tracking domains and subnets; no Apple page confirming it was found.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 1 entitlement</summary>
 
-**Other:** `com.apple.private.imcore.imremoteurlconnection`
+**Other**
+
+- `com.apple.private.imcore.imremoteurlconnection`
 
 </details>
 
@@ -85,19 +90,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Bug 260569 - \[iOS 17+, Sonoma\] REGRESSION (267051@main): Safari no longer responds to WebPrivacy list changes](https://bugs.webkit.org/show_bug.cgi?id=260569) (WebKit Bugzilla, 2023-08-22): Shows that Safari is meant to react to WebPrivacy list changes, and records a fixed bug that broke this.
 2. [Bug 324589 - Block requests with a WebPrivacy provided content rule list instead of a network process check](https://bugs.webkit.org/show_bug.cgi?id=324589) (WebKit Bugzilla, 2026-09-18): Records a 2026 change in how WebKit blocks requests with WebPrivacy data, without naming the daemon.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, its files on disk.
 
-## Discuss webprivacyd
+Do you know more, or did you see it misbehave? [Open an issue about webprivacyd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=webprivacyd%3A%20&process=webprivacyd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22webprivacyd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about webprivacyd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=webprivacyd%3A%20&process=webprivacyd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22webprivacyd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/webprivacyd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

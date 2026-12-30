@@ -18,29 +18,27 @@ researched: 2026-12-30
 
 Probably a Siri helper that analyzes text, such as language, dates and topics, for Apple's private ContextKit framework. Apple does not document it.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Siri |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about ContextService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ContextService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ContextService%3A%20&process=ContextService) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/contextservice)
 
-This XPC service (signing identifier com.apple.siri.context.service) has no launchd job, so it probably starts when another process asks ContextKit for work. It links NaturalLanguage and DataDetectorsCore, which suggests text analysis, and its entitlements mention Apple's downloadable assets and proactive event tracking, but no public source found explains their use.
+## Is ContextService a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine ContextService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.siri.context.service"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/ContextKit.framework/Versions/A/XPCServices/ContextService.xpc/Contents/MacOS/ContextService`.
+
+## What does ContextService do?
+
+This XPC service (signing identifier com.apple.siri.context.service) has no launchd job, so it probably starts when another process asks ContextKit for work. It links NaturalLanguage and DataDetectorsCore, which suggests text analysis, and its entitlements mention Apple's downloadable assets and proactive event tracking, but no public source found explains their use.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Siri.
 
 ## What it costs
 
@@ -53,15 +51,26 @@ Apple's file is at `/System/Library/PrivateFrameworks/ContextKit.framework/Versi
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
+
 ## What it can reach
 
 - **Entitlements:** 4, among them kernel and hardware (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+**Kernel and hardware**
 
-**Other:** `com.apple.private.assets.accessible-asset-types`, `com.apple.private.assets.change-daemon-config`, `com.apple.proactive.eventtracker`
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.assets.change-daemon-config`
+- `com.apple.proactive.eventtracker`
 
 </details>
 
@@ -69,21 +78,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about ContextService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ContextService%3A%20&process=ContextService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ContextService%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss ContextService
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about ContextService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ContextService%3A%20&process=ContextService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ContextService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/contextservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

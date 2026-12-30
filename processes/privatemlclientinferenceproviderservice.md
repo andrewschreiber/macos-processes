@@ -18,29 +18,42 @@ researched: 2026-12-30
 
 Receives Apple Intelligence requests that need Apple's server-based models and passes them to the privatecloudcomputed daemon for Private Cloud Compute.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | \_modelmanagerd |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Apple Intelligence, Private Cloud Compute, Apple Intelligence Report |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about PrivateMLClientInferenceProviderService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PrivateMLClientInferenceProviderService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PrivateMLClientInferenceProviderService%3A%20&process=PrivateMLClientInferenceProviderService) |
+macOS 15, 26, 27 · Macs and VMs · app extension, runs as \_modelmanagerd
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/privatemlclientinferenceproviderservice)
 
-Apple's Private Cloud Compute security guide says the modelmanagerd daemon routes requests to this extension, and privatecloudcomputed then handles authentication and fetches attestations. It is an ExtensionKit extension with no launchd job of its own.
+## Why it gets busy
 
-## Is this the real one?
+- An Apple Intelligence request goes to a server-based model. ([security.apple.com](https://security.apple.com/documentation/private-cloud-compute/requestflow), documented)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** To see whether the Mac really sent requests, open the Apple Intelligence Report in System Settings \> Privacy & Security. It covers the last 15 minutes by default, or the last 7 days, and can be empty if nothing was sent since you changed the duration.
+
+## What you can do
+
+- If cloud requests fail on a managed network, allow apple-relay.cloudflare.com, apple-relay.fastly-edge.com and cp4.cloudflare.com on port 443, TCP and UDP. **Risk:** Opens outbound traffic to these hosts; check your network policy first. ([support.apple.com](https://support.apple.com/en-us/101555), documented)
+- To see what was sent, open System Settings \> Privacy & Security \> Apple Intelligence Report, choose a duration, then click Export Activity. **Risk:** The file records your requests and may hold private content; store it with care. ([support.apple.com](https://support.apple.com/guide/mac-help/mchlfc0d4779), documented)
+
+## Is PrivateMLClientInferenceProviderService a virus?
+
+The genuine PrivateMLClientInferenceProviderService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.cloudml.inference.PrivateMLClientInferenceProviderService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/ExtensionKit/Extensions/PrivateMLClientInferenceProviderService.appex/Contents/MacOS/PrivateMLClientInferenceProviderService`.
+
+## Can I disable PrivateMLClientInferenceProviderService?
+
+- Apple Intelligence requests that need server-based models would probably fail. ([security.apple.com](https://security.apple.com/documentation/private-cloud-compute/requestflow), inferred)
+
+## What does PrivateMLClientInferenceProviderService do?
+
+Apple's Private Cloud Compute security guide says the modelmanagerd daemon routes requests to this extension, and privatecloudcomputed then handles authentication and fetches attestations. It is an ExtensionKit extension with no launchd job of its own.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Apple Intelligence, Private Cloud Compute, Apple Intelligence Report.
 
 ## What it costs
 
@@ -53,29 +66,46 @@ Apple's file is at `/System/Library/ExtensionKit/Extensions/PrivateMLClientInfer
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apple Intelligence requests that need server-based models would probably fail. ([inferred](https://security.apple.com/documentation/private-cloud-compute/requestflow))
-
-## Why it gets busy
-
-- An Apple Intelligence request goes to a server-based model. ([documented](https://security.apple.com/documentation/private-cloud-compute/requestflow))
-
-**Normal or not?** To see whether the Mac really sent requests, open the Apple Intelligence Report in System Settings \> Privacy & Security. It covers the last 15 minutes by default, or the last 7 days, and can be empty if nothing was sent since you changed the duration.
-
-## What you can do
-
-- If cloud requests fail on a managed network, allow apple-relay.cloudflare.com, apple-relay.fastly-edge.com and cp4.cloudflare.com on port 443, TCP and UDP. **Risk:** Opens outbound traffic to these hosts; check your network policy first. ([documented](https://support.apple.com/en-us/101555))
-- To see what was sent, open System Settings \> Privacy & Security \> Apple Intelligence Report, choose a duration, then click Export Activity. **Risk:** The file records your requests and may hold private content; store it with care. ([documented](https://support.apple.com/guide/mac-help/mchlfc0d4779))
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 26. They show what it may do, not what it does.
 - **Network:** Whether the extension opens connections itself is not known. For Private Cloud Compute, Apple lists apple-relay.cloudflare.com, apple-relay.fastly-edge.com and cp4.cloudflare.com on port 443, TCP and UDP.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 26 entitlements</summary>
 
-**Other:** `application-identifier`, `com.apple.PerfPowerServices.data-donation`, `com.apple.cloudtelemetryd`, `com.apple.modelcatalog.full-access`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.biome.client-identifier`, `com.apple.private.biome.read-write`, `com.apple.private.cloudtelemetry`, `com.apple.private.intelligenceplatform.use-cases`, `com.apple.private.xpc.launchd.per-user-lookup`, `com.apple.privatecloudcompute.bundleIdentifierOverride`, `com.apple.privatecloudcompute.knownRateLimits`, `com.apple.privatecloudcompute.prefetchRequest`, `com.apple.privatecloudcompute.requests`, `com.apple.privatecloudcompute.usage`, `com.apple.security.attestation.access`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.exception.files.absolute-path.read-write`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.exception.shared-preference.read-write`, `com.apple.security.temporary-exception.files.absolute-path.read-only`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-only`, `com.apple.security.temporary-exception.shared-preference.read-write`, `com.apple.springboard.opensensitiveurl`
+**Other**
+
+- `application-identifier`
+- `com.apple.PerfPowerServices.data-donation`
+- `com.apple.cloudtelemetryd`
+- `com.apple.modelcatalog.full-access`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.biome.client-identifier`
+- `com.apple.private.biome.read-write`
+- `com.apple.private.cloudtelemetry`
+- `com.apple.private.intelligenceplatform.use-cases`
+- `com.apple.private.xpc.launchd.per-user-lookup`
+- `com.apple.privatecloudcompute.bundleIdentifierOverride`
+- `com.apple.privatecloudcompute.knownRateLimits`
+- `com.apple.privatecloudcompute.prefetchRequest`
+- `com.apple.privatecloudcompute.requests`
+- `com.apple.privatecloudcompute.usage`
+- `com.apple.security.attestation.access`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.exception.files.absolute-path.read-write`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.exception.shared-preference.read-write`
+- `com.apple.security.temporary-exception.files.absolute-path.read-only`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-only`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
+- `com.apple.springboard.opensensitiveurl`
 
 </details>
 
@@ -89,17 +119,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Anonymous Request Routing](https://security.apple.com/documentation/private-cloud-compute/requestflow) (Apple Security Research): Apple's description of the full request path, including authentication, one-time tokens and rate limits.
 2. [Unlocking Apple's Private Cloud Compute: An Analysis of Privacy-Preserving Artificial Intelligence](https://arxiv.org/html/2605.24239v1) (arXiv, 2026): Independent study of the Private Cloud Compute client on macOS 15.5, covering related daemons.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Its files on disk
+A supported way to turn it off, result of removing it, its files on disk.
 
-## Discuss PrivateMLClientInferenceProviderService
+Do you know more, or did you see it misbehave? [Open an issue about PrivateMLClientInferenceProviderService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PrivateMLClientInferenceProviderService%3A%20&process=PrivateMLClientInferenceProviderService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PrivateMLClientInferenceProviderService%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about PrivateMLClientInferenceProviderService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PrivateMLClientInferenceProviderService%3A%20&process=PrivateMLClientInferenceProviderService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PrivateMLClientInferenceProviderService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/privatemlclientinferenceproviderservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

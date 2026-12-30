@@ -18,29 +18,43 @@ researched: 2026-12-30
 
 Rebuilds the mail alias database that Postfix, macOS's built-in mail server, uses to redirect mail addressed to local accounts.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Restarted under conditions |
-| Connected with | Postfix, the built-in mail server, Local mail between accounts on the Mac, sendmail command |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about newaliases](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22newaliases%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=newaliases%3A%20&process=newaliases) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/newaliases)
 
-It is one of the command names of the Postfix sendmail compatibility program, and it does its work by running postalias. A person can run it by hand after editing the alias file. A launchd job also runs it as root. One user who described that job on Big Sur said it starts when /etc/aliases.db is missing or when /etc/postfix/aliases is modified.
+## Why it gets busy
 
-## Is this the real one?
+- The file /etc/aliases.db does not exist, so the launchd job runs the command to create it (described on Big Sur). ([talk.tidbits.com](https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704), reported)
+- The file /etc/postfix/aliases was modified, so the database is built again (described on Big Sur). ([talk.tidbits.com](https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704), reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** A TidBITS Talk user says it should not run at all unless you are modifying /etc/postfix/aliases or /etc/aliases.db is missing.
+
+## What you can do
+
+- If an alias change does not take effect, run "sudo newaliases", then "sudo postfix reload". The man page says an update can take a minute or so to become visible without the reload. **Risk:** A mistake in the alias file changes where local mail goes. (documented)
+- If it runs repeatedly, check that /etc/aliases.db exists after a run, since a missing file is reported to start the job. **Risk:** None from looking; checks only one possible cause. ([talk.tidbits.com](https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704), inferred)
+
+## Is newaliases a virus?
+
+The genuine newaliases is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.sendmail"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/bin/newaliases`.
+
+## Can I disable newaliases?
+
+- Alias file edits do not reach the database the mail system uses for lookups. ([leopard-adc.pepas.com](https://leopard-adc.pepas.com/documentation/Darwin/Reference/ManPages/man5/aliases.5.html), documented)
+
+## What does newaliases do?
+
+It is one of the command names of the Postfix sendmail compatibility program, and it does its work by running postalias. A person can run it by hand after editing the alias file. A launchd job also runs it as root. One user who described that job on Big Sur said it starts when /etc/aliases.db is missing or when /etc/postfix/aliases is modified.
+
+**Starts.** Restarted under conditions.
+
+**Connected with.** Postfix, the built-in mail server, Local mail between accounts on the Mac, sendmail command.
 
 ## What it costs
 
@@ -50,21 +64,10 @@ Apple's file is at `/usr/bin/newaliases`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Alias file edits do not reach the database the mail system uses for lookups. ([documented](https://leopard-adc.pepas.com/documentation/Darwin/Reference/ManPages/man5/aliases.5.html))
-
-## Why it gets busy
-
-- The file /etc/aliases.db does not exist, so the launchd job runs the command to create it (described on Big Sur). ([reported](https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704))
-- The file /etc/postfix/aliases was modified, so the database is built again (described on Big Sur). ([reported](https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704))
-
-**Normal or not?** A TidBITS Talk user says it should not run at all unless you are modifying /etc/postfix/aliases or /etc/aliases.db is missing.
-
-## What you can do
-
-- If an alias change does not take effect, run "sudo newaliases", then "sudo postfix reload". The man page says an update can take a minute or so to become visible without the reload. **Risk:** A mistake in the alias file changes where local mail goes. (documented)
-- If it runs repeatedly, check that /etc/aliases.db exists after a run, since a missing file is reported to start the job. **Risk:** None from looking; checks only one possible cause. ([inferred](https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -86,17 +89,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Why is postfix running on my Mac?](https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704) (TidBITS Talk, 2022-08): Covers the Postfix launchd jobs and why the main Postfix process may start.
 2. [Mac OS X Manual Page For aliases(5)](https://leopard-adc.pepas.com/documentation/Darwin/Reference/ManPages/man5/aliases.5.html) (Apple Developer Connection mirror): Explains the alias file format and the settings for which databases are updated.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss newaliases
+Do you know more, or did you see it misbehave? [Open an issue about newaliases](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=newaliases%3A%20&process=newaliases) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22newaliases%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about newaliases](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=newaliases%3A%20&process=newaliases) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22newaliases%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/newaliases.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,50 @@ researched: 2026-12-30
 
 The Core Audio system daemon, which connects apps to speakers, microphones, audio plug-ins and sound settings.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_coreaudiod |
-| Starts | On demand |
-| Connected with | Sound settings, Audio MIDI Setup, Speakers, headphones and microphones, Bluetooth audio, Third-party virtual audio devices |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about coreaudiod](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22coreaudiod%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=coreaudiod%3A%20&process=coreaudiod) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as \_coreaudiod
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/coreaudiod)
 
-Google Project Zero describes its Mach service, com.apple.audio.audiohald, as the interface to the Hardware Abstraction Layer. launchd runs it as the \_coreaudiod user, not root, and its entitlements and service names also point to AirPlay, Bluetooth audio, voice trigger and virtual machine sound.
+## Why is coreaudiod using so much CPU?
 
-**History.** Introduced with Mac OS X 10.4, per its man page. Users and driver developers report that launchctl kickstart can no longer restart it since macOS 14.4.
+- An app keeps an audio stream open. A Firefox bug describes coreaudiod staying active after the tab that played audio was closed. ([bugzilla.mozilla.org](https://bugzilla.mozilla.org/show_bug.cgi?id=1821102), reported)
+- A crashed Bluetooth daemon. A MacStadium customer saw high CPU in coreaudiod and launchd until blued ran again (macOS version not stated). ([docs.macstadium.com](https://docs.macstadium.com/iaas/iaas-faqs/why-are-coreaudiod-and-launchd-using-a-high-amount-of-resources.md), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If sound stops completely, restart Core Audio with: sudo killall coreaudiod. The cited guide gives this for macOS 14.4 and later, and a launchctl kickstart command for earlier versions. **Risk:** Cuts sound in all apps and can interrupt calls or recordings. The problem can return if its cause remains. ([bluetomatomedia.com](https://bluetomatomedia.com/tools/restarting-the-macos-audio-drivers), reported)
+- For crackling while Xcode simulators run on macOS 26, delete unused virtual devices in Xcode. **Risk:** Also deletes the apps and data in the simulator. ([macg.co](https://www.macg.co/macos/2025/10/xcode-fait-craquer-macos-tahoe-304617), reported)
+- If it stays active with no sound playing, quit Firefox and other audio apps one at a time until it settles. **Risk:** Unsaved work can be lost. (inferred)
+- If trouble began after installing an audio driver, find it in /Library/Audio/Plug-Ins/HAL, remove it with its vendor's uninstaller, then reboot. **Risk:** Apps that depend on the virtual device lose that input or output. (inferred)
+
+## Is coreaudiod a virus?
+
+The genuine coreaudiod is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.audio.coreaudiod"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/sbin/coreaudiod`.
+
+## Can I disable coreaudiod?
+
+- Playback and recording in apps that use Core Audio. (inferred)
+- Audio devices from third-party HAL plug-in drivers. (inferred)
+
+**`launchctl disable`** (`com.apple.audio.coreaudiod`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does coreaudiod do?
+
+Google Project Zero describes its Mach service, com.apple.audio.audiohald, as the interface to the Hardware Abstraction Layer. launchd runs it as the \_coreaudiod user, not root, and its entitlements and service names also point to AirPlay, Bluetooth audio, voice trigger and virtual machine sound.
+
+**Starts.** On demand.
+
+**Connected with.** Sound settings, Audio MIDI Setup, Speakers, headphones and microphones, Bluetooth audio, Third-party virtual audio devices.
+
+**History.** Introduced with Mac OS X 10.4, per its man page. Users and driver developers report that launchctl kickstart can no longer restart it since macOS 14.4.
 
 ## What it costs
 
@@ -56,43 +75,64 @@ Apple's file is at `/usr/sbin/coreaudiod`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.audio.coreaudiod`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- Playback and recording in apps that use Core Audio. (inferred)
-- Audio devices from third-party HAL plug-in drivers. (inferred)
-
-## Why it gets busy
-
-- An app keeps an audio stream open. A Firefox bug describes coreaudiod staying active after the tab that played audio was closed. ([reported](https://bugzilla.mozilla.org/show_bug.cgi?id=1821102))
-- A crashed Bluetooth daemon. A MacStadium customer saw high CPU in coreaudiod and launchd until blued ran again (macOS version not stated). ([reported](https://docs.macstadium.com/iaas/iaas-faqs/why-are-coreaudiod-and-launchd-using-a-high-amount-of-resources.md))
-
-## What you can do
-
-- If sound stops completely, restart Core Audio with: sudo killall coreaudiod. The cited guide gives this for macOS 14.4 and later, and a launchctl kickstart command for earlier versions. **Risk:** Cuts sound in all apps and can interrupt calls or recordings. The problem can return if its cause remains. ([reported](https://bluetomatomedia.com/tools/restarting-the-macos-audio-drivers))
-- For crackling while Xcode simulators run on macOS 26, delete unused virtual devices in Xcode. **Risk:** Also deletes the apps and data in the simulator. ([reported](https://www.macg.co/macos/2025/10/xcode-fait-craquer-macos-tahoe-304617))
-- If it stays active with no sound playing, quit Firefox and other audio apps one at a time until it settles. **Risk:** Unsaved work can be lost. (inferred)
-- If trouble began after installing an audio driver, find it in /Library/Audio/Plug-Ins/HAL, remove it with its vendor's uninstaller, then reboot. **Risk:** Apps that depend on the virtual device lose that input or output. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 32, among them private user data (1), protected system storage (1), security controls (1), kernel and hardware (5). They show what it may do, not what it does.
 - **Mach services:** 6, for example `com.apple.BTAudioHALPluginAccessories`, `com.apple.audio.audiohald`, `com.apple.audio.coreaudiod`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 32 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.manager.check-by-audit-token`
+**Private user data**
 
-**Protected system storage:** `com.apple.rootless.storage.AudioSettings`
+- `com.apple.private.tcc.manager.check-by-audit-token`
 
-**Security controls:** `com.apple.private.security.syspolicy.kext-management`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.private.driverkit.driver-access`, `com.apple.private.exclaves.kernel-domain`, `com.apple.private.kernel.audio_latency`, `com.apple.private.kernel.work-interval`, `com.apple.security.iokit-user-client-class`
+- `com.apple.rootless.storage.AudioSettings`
 
-**Other:** `com.apple.TapToRadarKit.service-access`, `com.apple.modelmanager.inferenceMonitor`, `com.apple.private.AppleProcessorTrace.Trace`, `com.apple.private.ZhuGeInternalSupport.CopyValue`, `com.apple.private.ZhuGeSupport.CopyValue`, `com.apple.private.airplay.mangrove.client`, `com.apple.private.aop-audio.user-access`, `com.apple.private.aop-voicetrigger.user-access`, `com.apple.private.audio.coreaudiod`, `com.apple.private.audio.driver-host`, `com.apple.private.coreaudio.rpbserver`, `com.apple.private.ppm.client`, `com.apple.private.security.clear-library-validation`, `com.apple.private.stackshot.stats`, `com.apple.private.virtio.sound.user-access`, `com.apple.private.xpc.launchd.job-manager`, `com.apple.security.hardened-process`, `com.apple.security.hardened-process.checked-allocations`, `com.apple.security.hardened-process.checked-allocations.soft-mode`, `com.apple.security.hardened-process.enhanced-security-version`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.systemstatus.publisher.domains`, `com.apple.tailspin.cputrace`, `com.apple.tailspin.dump-output`
+**Security controls**
+
+- `com.apple.private.security.syspolicy.kext-management`
+
+**Kernel and hardware**
+
+- `com.apple.private.driverkit.driver-access`
+- `com.apple.private.exclaves.kernel-domain`
+- `com.apple.private.kernel.audio_latency`
+- `com.apple.private.kernel.work-interval`
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.modelmanager.inferenceMonitor`
+- `com.apple.private.AppleProcessorTrace.Trace`
+- `com.apple.private.ZhuGeInternalSupport.CopyValue`
+- `com.apple.private.ZhuGeSupport.CopyValue`
+- `com.apple.private.airplay.mangrove.client`
+- `com.apple.private.aop-audio.user-access`
+- `com.apple.private.aop-voicetrigger.user-access`
+- `com.apple.private.audio.coreaudiod`
+- `com.apple.private.audio.driver-host`
+- `com.apple.private.coreaudio.rpbserver`
+- `com.apple.private.ppm.client`
+- `com.apple.private.security.clear-library-validation`
+- `com.apple.private.stackshot.stats`
+- `com.apple.private.virtio.sound.user-access`
+- `com.apple.private.xpc.launchd.job-manager`
+- `com.apple.security.hardened-process`
+- `com.apple.security.hardened-process.checked-allocations`
+- `com.apple.security.hardened-process.checked-allocations.soft-mode`
+- `com.apple.security.hardened-process.enhanced-security-version`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.systemstatus.publisher.domains`
+- `com.apple.tailspin.cputrace`
+- `com.apple.tailspin.dump-output`
 
 </details>
 
@@ -112,20 +152,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Breaking the Sound Barrier, Part I: Fuzzing](https://projectzero.google/2025/05/breaking-sound-barrier-part-i-fuzzing.html) (Google Project Zero, 2025-05): Explains the Mach service, which sandboxed apps can reach it, and how a since-fixed flaw was found.
 2. [Firefox keeps coreaudiod active, which prevents sleep on MacOS](https://bugzilla.mozilla.org/show_bug.cgi?id=1821102) (Mozilla Bugzilla): Tracks why Firefox can hold streams open, with reports up to macOS 26.6.2.
 3. [Xcode fait craquer macOS Tahoe](https://www.macg.co/macos/2025/10/xcode-fait-craquer-macos-tahoe-304617) (MacGeneration, 2025-10-29): French report on crackling when iPhone simulators overload the Mac on macOS 26.
 4. [Install fails on macOS 14](https://github.com/kyleneideck/BackgroundMusic/issues/705) (GitHub, 2023-12-05): Shows how a driver installer handled the macOS 14.4 restart change.
 5. [Why are coreaudiod and launchd using a high amount of resources?](https://docs.macstadium.com/iaas/iaas-faqs/why-are-coreaudiod-and-launchd-using-a-high-amount-of-resources.md) (MacStadium): One hosted Mac case linking high CPU to a crashed Bluetooth daemon. Its commands may not suit current macOS.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
-- How to tell normal work from a problem
-- What it connects to
+How to tell normal work from a problem, a supported way to turn it off, what it connects to.
 
-## Discuss coreaudiod
+Do you know more, or did you see it misbehave? [Open an issue about coreaudiod](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=coreaudiod%3A%20&process=coreaudiod) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22coreaudiod%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about coreaudiod](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=coreaudiod%3A%20&process=coreaudiod) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22coreaudiod%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/coreaudiod.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,35 @@ researched: 2026-12-30
 
 Collects diagnostics and usage data from the logged-in user's session and passes it to analyticsd, the system analytics daemon.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Mac Analytics, Analytics & Improvements settings |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about analyticsagent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22analyticsagent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=analyticsagent%3A%20&process=analyticsagent) |
+macOS 15, 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/analyticsagent)
 
-Part of Apple's CoreAnalytics framework, it is a launchd agent that takes no arguments and, per its man page, should not be launched manually by users. Its entitlements allow, but do not prove, access to location, Apple account information, Bluetooth and read-only Biome data.
+## Is analyticsagent a virus?
 
-**History.** First appeared in macOS 15.1 and iOS 18.1, per its man page.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine analyticsagent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.analyticsagent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CoreAnalytics.framework/Support/analyticsagent`.
+
+## Can I disable analyticsagent?
+
+- Session diagnostics and usage data would probably not reach analyticsd. (inferred)
+
+**Supported way to turn it off.** System Settings \> Privacy & Security \> Analytics & Improvements \> Share Mac Analytics. Turning it off stops sharing with Apple, but Apple does not say it stops this process, and Console can still show analytics data.
+
+## What does analyticsagent do?
+
+Part of Apple's CoreAnalytics framework, it is a launchd agent that takes no arguments and, per its man page, should not be launched manually by users. Its entitlements allow, but do not prove, access to location, Apple account information, Bluetooth and read-only Biome data.
+
+**Starts.** On demand.
+
+**Connected with.** Mac Analytics, Analytics & Improvements settings.
+
+**History.** First appeared in macOS 15.1 and iOS 18.1, per its man page.
 
 ## What it costs
 
@@ -55,22 +59,40 @@ Apple's file is at `/System/Library/PrivateFrameworks/CoreAnalytics.framework/Su
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Session diagnostics and usage data would probably not reach analyticsd. (inferred)
-
-**Supported way to turn it off.** System Settings \> Privacy & Security \> Analytics & Improvements \> Share Mac Analytics. Turning it off stops sharing with Apple, but Apple does not say it stops this process, and Console can still show analytics data.
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 17, among them private user data (1). They show what it may do, not what it does.
 - **Network:** The man page describes only a local handoff to analyticsd; the sources checked document no direct internet connection.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 17 entitlements</summary>
 
-**Private user data:** `com.apple.security.personal-information.location`
+**Private user data**
 
-**Other:** `com.apple.accounts.appleaccount.fullaccess`, `com.apple.bluetooth.system`, `com.apple.duet.activityscheduler.allow`, `com.apple.generativeexperiences.availabilityService`, `com.apple.locationd.activity`, `com.apple.locationd.effective_bundle`, `com.apple.locationd.spectator`, `com.apple.locationd.status`, `com.apple.private.CoreAnalytics.ManagementCommands.allow`, `com.apple.private.CoreAnalytics.Preferences.write`, `com.apple.private.applemediaservices`, `com.apple.private.biome.client-identifier`, `com.apple.private.biome.read-only`, `com.apple.private.biome.sync`, `com.apple.private.intelligenceplatform.use-cases`, `com.apple.private.osanalytics.defaults.allow`
+- `com.apple.security.personal-information.location`
+
+**Other**
+
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.bluetooth.system`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.generativeexperiences.availabilityService`
+- `com.apple.locationd.activity`
+- `com.apple.locationd.effective_bundle`
+- `com.apple.locationd.spectator`
+- `com.apple.locationd.status`
+- `com.apple.private.CoreAnalytics.ManagementCommands.allow`
+- `com.apple.private.CoreAnalytics.Preferences.write`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.biome.client-identifier`
+- `com.apple.private.biome.read-only`
+- `com.apple.private.biome.sync`
+- `com.apple.private.intelligenceplatform.use-cases`
+- `com.apple.private.osanalytics.defaults.allow`
 
 </details>
 
@@ -86,18 +108,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about analyticsagent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=analyticsagent%3A%20&process=analyticsagent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22analyticsagent%22).
 
-- Result of removing it
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss analyticsagent
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about analyticsagent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=analyticsagent%3A%20&process=analyticsagent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22analyticsagent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/analyticsagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

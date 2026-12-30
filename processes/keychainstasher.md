@@ -18,31 +18,37 @@ researched: 2026-12-30
 
 Temporarily holds a copy of the key that unlocks your login keychain, for securityd to store and load back later.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Login keychain |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about KeychainStasher](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22KeychainStasher%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=KeychainStasher%3A%20&process=KeychainStasher) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/keychainstasher)
 
-Per Apple's published Security source, which may differ from macOS 27, this per-user agent keeps the master key as an item labeled "loginstash" in the data protection keychain, readable only on this device while unlocked, with syncing off. After returning the key, it tries to delete the stored copy.
+## Normal or not?
 
-**History.** Comments in Apple's published source call this agent a new stash, with securityd also storing the key in the older securityd\_service stash "during transition". The source pages read give no macOS version.
+It is probably normal for it to be absent much of the time: Apple's launchd job file registers it as an on-request service and lets the system stop it under memory pressure.
 
-## Is this the real one?
+## Is KeychainStasher a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine KeychainStasher is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.KeychainStasher"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/KeychainStasher`.
+
+## Can I disable KeychainStasher?
+
+- securityd cannot store or load the login keychain key through this agent. In the published source, the operation fails only if the older securityd\_service stash fails too. ([raw.githubusercontent.com](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/securityd/src/kcdatabase.cpp), documented)
+
+## What does KeychainStasher do?
+
+Per Apple's published Security source, which may differ from macOS 27, this per-user agent keeps the master key as an item labeled "loginstash" in the data protection keychain, readable only on this device while unlocked, with syncing off. After returning the key, it tries to delete the stored copy.
+
+**Starts.** On demand.
+
+**Connected with.** Login keychain.
+
+**History.** Comments in Apple's published source call this agent a new stash, with securityd also storing the key in the older securityd\_service stash "during transition". The source pages read give no macOS version.
 
 ## What it costs
 
@@ -52,26 +58,29 @@ Apple's file is at `/usr/libexec/KeychainStasher`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- securityd cannot store or load the login keychain key through this agent. In the published source, the operation fails only if the older securityd\_service stash fails too. ([documented](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/securityd/src/kcdatabase.cpp))
-
-## Why it gets busy
-
-**Normal or not?** It is probably normal for it to be absent much of the time: Apple's launchd job file registers it as an on-request service and lets the system stop it under memory pressure.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 3, among them protected system storage (1), credentials and keys (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.security.KeychainStasher`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.SFAnalytics`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.private.keychain.sysbound`
+- `com.apple.private.security.storage.SFAnalytics`
 
-**Other:** `application-identifier`
+**Credentials and keys**
+
+- `com.apple.private.keychain.sysbound`
+
+**Other**
+
+- `application-identifier`
 
 </details>
 
@@ -85,21 +94,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [KeychainStasher.m](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/KeychainStasher/KeychainStasher.m) (Apple open source (GitHub)): The agent's code: how it stores, returns and deletes the key, and which failures it logs.
 2. [kcdatabase.cpp](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/securityd/src/kcdatabase.cpp) (Apple open source (GitHub)): When securityd calls the agent, and the exact log messages for stash failures.
 3. [com.apple.security.KeychainStasher.sb](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/KeychainStasher/com.apple.security.KeychainStasher.sb) (Apple open source (GitHub)): The agent's sandbox profile, showing defenders what it may touch.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Why it gets busy, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss KeychainStasher
+Do you know more, or did you see it misbehave? [Open an issue about KeychainStasher](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=KeychainStasher%3A%20&process=KeychainStasher) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22KeychainStasher%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about KeychainStasher](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=KeychainStasher%3A%20&process=KeychainStasher) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22KeychainStasher%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/keychainstasher.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,46 @@ researched: 2026-12-30
 
 Collects and logs diagnostics and usage data in your user session, and periodically starts sending it to Apple if you agreed.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | Kept running by launchd |
-| Connected with | Share Mac Analytics, Analytics & Improvements in Privacy & Security settings, Crash and usage reports sent to Apple |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about diagnostics\_agent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22diagnostics_agent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=diagnostics_agent%3A%20&process=diagnostics_agent) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/diagnostics_agent)
 
-Apple's man page points to SubmitDiagInfo as a related tool. The agent also registers a cache-delete service and links the CacheDelete framework, so it probably helps macOS clear old analytics files when space is low.
+## Why it gets busy
 
-**History.** A 2014 write-up says a UserEventAgent did this before OS X 10.10. The man page, dated October 25, 2016, still refers to System Preferences.
+- Its periodic data collection and start of log submission. ([keith.github.io](https://keith.github.io/xcode-man-pages/diagnostics_agent.8.html), documented)
+- Logging out. A 2014 write-up says it writes its state to the log only periodically, and that logging out forces a write. ([github.com](https://github.com/fix-macosx/fix-macosx/wiki/Diagnostics-&-Usage-Data), reported)
 
-## Is this the real one?
+**Normal or not?** launchd starts it at load and keeps it alive for each logged-in user, even if you do not share analytics.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- To stop sending reports to Apple, turn off Share Mac Analytics in System Settings \> Privacy & Security \> Analytics & Improvements. **Risk:** Apple gets no automatic crash and usage reports from this Mac. ([support.apple.com](https://support.apple.com/guide/mac-help/mh27990), documented)
+
+## Is diagnostics\_agent a virus?
+
+The genuine diagnostics\_agent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.diagnostics_agent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/diagnostics_agent`.
+
+## Can I disable diagnostics\_agent?
+
+- Probably that user's usage data collection and the periodic log submission to Apple. ([keith.github.io](https://keith.github.io/xcode-man-pages/diagnostics_agent.8.html), inferred)
+
+**Supported way to turn it off.** System Settings \> Privacy & Security \> Analytics & Improvements \> Share Mac Analytics. This controls sharing with Apple, not whether the process runs.
+
+## What does diagnostics\_agent do?
+
+Apple's man page points to SubmitDiagInfo as a related tool. The agent also registers a cache-delete service and links the CacheDelete framework, so it probably helps macOS clear old analytics files when space is low.
+
+**Starts.** Kept running by launchd.
+
+**Connected with.** Share Mac Analytics, Analytics & Improvements in Privacy & Security settings, Crash and usage reports sent to Apple.
+
+**History.** A 2014 write-up says a UserEventAgent did this before OS X 10.10. The man page, dated October 25, 2016, still refers to System Preferences.
 
 ## What it costs
 
@@ -55,22 +70,10 @@ Apple's file is at `/System/Library/CoreServices/diagnostics_agent`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably that user's usage data collection and the periodic log submission to Apple. ([inferred](https://keith.github.io/xcode-man-pages/diagnostics_agent.8.html))
-
-**Supported way to turn it off.** System Settings \> Privacy & Security \> Analytics & Improvements \> Share Mac Analytics. This controls sharing with Apple, not whether the process runs.
-
-## Why it gets busy
-
-- Its periodic data collection and start of log submission. ([documented](https://keith.github.io/xcode-man-pages/diagnostics_agent.8.html))
-- Logging out. A 2014 write-up says it writes its state to the log only periodically, and that logging out forces a write. ([reported](https://github.com/fix-macosx/fix-macosx/wiki/Diagnostics-&-Usage-Data))
-
-**Normal or not?** launchd starts it at load and keeps it alive for each logged-in user, even if you do not share analytics.
-
-## What you can do
-
-- To stop sending reports to Apple, turn off Share Mac Analytics in System Settings \> Privacy & Security \> Analytics & Improvements. **Risk:** Apple gets no automatic crash and usage reports from this Mac. ([documented](https://support.apple.com/guide/mac-help/mh27990))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -78,9 +81,18 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.osanalytics.user.cachedelete`.
 - **Network:** The man page says nothing is sent to Apple unless the user opted in. No source found names the servers.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 8 entitlements</summary>
 
-**Other:** `com.apple.private.CoreAnalytics.ManagementCommands.allow`, `com.apple.private.accounts.allaccounts`, `com.apple.private.osanalytics.SubmitLogs.allow`, `com.apple.private.osanalytics.defaults.allow`, `com.apple.private.osanalytics.stability-monitor.allow`, `com.apple.private.rtcreportingd`, `com.apple.proactive.eventtracker`, `com.apple.trial.client`
+**Other**
+
+- `com.apple.private.CoreAnalytics.ManagementCommands.allow`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.osanalytics.SubmitLogs.allow`
+- `com.apple.private.osanalytics.defaults.allow`
+- `com.apple.private.osanalytics.stability-monitor.allow`
+- `com.apple.private.rtcreportingd`
+- `com.apple.proactive.eventtracker`
+- `com.apple.trial.client`
 
 </details>
 
@@ -98,15 +110,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Diagnostics & Usage Data](https://github.com/fix-macosx/fix-macosx/wiki/Diagnostics-&-Usage-Data) (GitHub, fix-macosx wiki, 2014-12-30): Shows which app usage fields the agent logged in OS X 10.10, with sample messages. Old, but detailed.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Its files on disk
+Result of removing it, its files on disk.
 
-## Discuss diagnostics\_agent
+Do you know more, or did you see it misbehave? [Open an issue about diagnostics\_agent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=diagnostics_agent%3A%20&process=diagnostics_agent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22diagnostics_agent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about diagnostics\_agent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=diagnostics_agent%3A%20&process=diagnostics_agent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22diagnostics_agent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/diagnostics_agent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

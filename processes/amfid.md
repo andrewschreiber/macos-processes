@@ -18,31 +18,43 @@ researched: 2026-12-30
 
 Background daemon of Apple Mobile File Integrity (AMFI), which checks app signatures, entitlements and provisioning profiles.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | At startup |
-| Connected with | App launch, Code signing, Entitlements and provisioning profiles, System extensions |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about amfid](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22amfid%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=amfid%3A%20&process=amfid) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/amfid)
 
-AMFI also has a kernel extension; launchd starts amfid when the system loads its jobs, and Apple says it is not meant to be run directly. According to The Eclectic Light Company, amfid calls trustd to evaluate trust in certificates, and its log entries appear early in a program's launch, before the Gatekeeper assessment.
+## Why it gets busy
 
-**History.** AMFI originated in iOS. The Eclectic Light Company says it seems to have moved to macOS in Sierra or before. The amfid man page is dated April 23, 2014.
+- A launched program's signature is checked. One log comparison found this slower in Sequoia 15.4.1 than in Ventura 13.4.1, probably because hashes were recomputed. ([eclecticlight.co](https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/), reported)
 
-## Is this the real one?
+**Normal or not?** Log entries from AMFI and amfid are common, even when a Mac seems idle, according to The Eclectic Light Company in 2018. Their presence alone does not show a problem.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- For developers: if amfid logs error -413 "No matching profile found", check that the embedded provisioning profile covers the bundle ID of the exact app or extension that fails, as one report proposes for a system extension. **Risk:** The bundle must be signed again with a matching profile from the Apple developer account. The report was closed without a confirmed fix. ([github.com](https://github.com/obsproject/obs-studio/issues/13995), reported)
+
+## Is amfid a virus?
+
+The genuine amfid is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.amfid"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/amfid`.
+
+## Can I disable amfid?
+
+- Probably the launch of programs that need this daemon's signature, entitlement or provisioning profile check. (inferred)
+
+## What does amfid do?
+
+AMFI also has a kernel extension; launchd starts amfid when the system loads its jobs, and Apple says it is not meant to be run directly. According to The Eclectic Light Company, amfid calls trustd to evaluate trust in certificates, and its log entries appear early in a program's launch, before the Gatekeeper assessment.
+
+**Starts.** At startup.
+
+**Connected with.** App launch, Code signing, Entitlements and provisioning profiles, System extensions.
+
+**History.** AMFI originated in iOS. The Eclectic Light Company says it seems to have moved to macOS in Sierra or before. The amfid man page is dated April 23, 2014.
 
 ## What it costs
 
@@ -55,19 +67,10 @@ Apple's file is at `/usr/libexec/amfid`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably the launch of programs that need this daemon's signature, entitlement or provisioning profile check. (inferred)
-
-## Why it gets busy
-
-- A launched program's signature is checked. One log comparison found this slower in Sequoia 15.4.1 than in Ventura 13.4.1, probably because hashes were recomputed. ([reported](https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/))
-
-**Normal or not?** Log entries from AMFI and amfid are common, even when a Mac seems idle, according to The Eclectic Light Company in 2018. Their presence alone does not show a problem.
-
-## What you can do
-
-- For developers: if amfid logs error -413 "No matching profile found", check that the embedded provisioning profile covers the bundle ID of the exact app or extension that fails, as one report proposes for a system extension. **Risk:** The bundle must be signed again with a matching profile from the Apple developer account. The report was closed without a confirmed fix. ([reported](https://github.com/obsproject/obs-studio/issues/13995))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -76,19 +79,33 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.MobileFileIntegrity`, `com.apple.amfi.lockdown`, `com.apple.amfi.nsxpc`, `com.apple.amfi.xpc`.
 - **Network:** A 2018 log shows trustd, not amfid itself, fetching a certificate revocation list from crl.apple.com for amfid.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 8 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.amfid`
+- `com.apple.private.tcc.allow`
 
-**Security controls:** `com.apple.private.amfi.developer-mode-control`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.keystore.keybag.load`
+- `com.apple.private.security.storage.amfid`
 
-**Kernel and hardware:** `com.apple.private.iokit.nvram-read-access`, `com.apple.private.iokit.nvram-write-access`, `com.apple.security.exception.iokit-user-client-class`
+**Security controls**
 
-**Other:** `com.apple.developer.hardened-process`
+- `com.apple.private.amfi.developer-mode-control`
+
+**Credentials and keys**
+
+- `com.apple.keystore.keybag.load`
+
+**Kernel and hardware**
+
+- `com.apple.private.iokit.nvram-read-access`
+- `com.apple.private.iokit.nvram-write-access`
+- `com.apple.security.exception.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.developer.hardened-process`
 
 </details>
 
@@ -112,17 +129,14 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [OBS Studio issue 13995: camera extension fails validation](https://github.com/obsproject/obs-studio/issues/13995) (GitHub, 2026-10-05): Shows the log of a system extension rejected on macOS 26.7 and the reporter's unconfirmed diagnosis.
 2. [Last Week on My Mac: Checking code can take longer now](https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/) (The Eclectic Light Company, 2025-05-04): Compares launch checks in Ventura and Sequoia step by step, with log times.
 3. [AMFI: checking file integrity on your Mac](https://eclecticlight.co/2018/12/29/amfi-checking-file-integrity-on-your-mac/) (The Eclectic Light Company, 2018-12-29): Explains both parts of AMFI, with log entries from passed and failed checks.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
+A supported way to turn it off, result of removing it.
 
-## Discuss amfid
+Do you know more, or did you see it misbehave? [Open an issue about amfid](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=amfid%3A%20&process=amfid) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22amfid%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about amfid](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=amfid%3A%20&process=amfid) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22amfid%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/amfid.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

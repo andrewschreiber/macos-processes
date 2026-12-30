@@ -18,31 +18,38 @@ researched: 2026-12-30
 
 Switches between keyboard input sources, such as two languages or layouts, in the background for the logged-in user.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Input menu in the menu bar, Control-Space and Control-Option-Space shortcuts, Fn or Globe key set to Change Input Source, System Settings \> Keyboard \> Text Input |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about TextInputSwitcher](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22TextInputSwitcher%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=TextInputSwitcher%3A%20&process=TextInputSwitcher) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/textinputswitcher)
 
-This Apple app in CoreServices is started by a per-user launchd agent, runs in the app sandbox, links the private TextInputMenuUI framework, and offers three Mach services, named for startup, running and stop. It also holds a private entitlement for dictation feedback, but no source found explains its use.
+## What you can do
 
-**History.** A November 2023 user comment says com.apple.TextInputSwitcher replaces com.apple.TISwitcher, deprecated in macOS 14 Sonoma. Users already reported problems with the switcher in macOS Catalina.
+- If input switching stops working, force quit the text input switcher and the text input menu agent in Activity Monitor, which one macOS Catalina user said restored it. **Risk:** Input switching may fail until the processes restart. This is an old report of a workaround, not a cure for the crashes. ([discussions.apple.com](https://web.archive.org/web/20261118044506/https://discussions.apple.com/thread/250925400), reported, not rechecked)
+- If Control-Space does not reach VS Code, turn off "Select the previous input source" in the Input Sources keyboard shortcuts, then restart the Mac. **Risk:** Control-Space will probably stop switching input sources. One commenter said the fix failed for them. ([dev.to](https://dev.to/tonadev/resolving-intellisense-autosuggest-ctrl-space-issues-in-vs-code-on-macos-ventura-and-sonoma-58a4), reported)
 
-## Is this the real one?
+## Is TextInputSwitcher a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine TextInputSwitcher is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.TextInputSwitcher"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/TextInputSwitcher.app/Contents/MacOS/TextInputSwitcher`.
+
+## Can I disable TextInputSwitcher?
+
+- Probably keyboard switching of input sources and the on-screen list. (inferred)
+
+## What does TextInputSwitcher do?
+
+This Apple app in CoreServices is started by a per-user launchd agent, runs in the app sandbox, links the private TextInputMenuUI framework, and offers three Mach services, named for startup, running and stop. It also holds a private entitlement for dictation feedback, but no source found explains its use.
+
+**Starts.** On demand.
+
+**Connected with.** Input menu in the menu bar, Control-Space and Control-Option-Space shortcuts, Fn or Globe key set to Change Input Source, System Settings \> Keyboard \> Text Input.
+
+**History.** A November 2023 user comment says com.apple.TextInputSwitcher replaces com.apple.TISwitcher, deprecated in macOS 14 Sonoma. Users already reported problems with the switcher in macOS Catalina.
 
 ## What it costs
 
@@ -55,14 +62,10 @@ Apple's file is at `/System/Library/CoreServices/TextInputSwitcher.app/Contents/
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably keyboard switching of input sources and the on-screen list. (inferred)
-
-## What you can do
-
-- If input switching stops working, force quit the text input switcher and the text input menu agent in Activity Monitor, which one macOS Catalina user said restored it. **Risk:** Input switching may fail until the processes restart. This is an old report of a workaround, not a cure for the crashes. ([reported](https://web.archive.org/web/20261118044506/https://discussions.apple.com/thread/250925400), not rechecked)
-- If Control-Space does not reach VS Code, turn off "Select the previous input source" in the Input Sources keyboard shortcuts, then restart the Mac. **Risk:** Control-Space will probably stop switching input sources. One commenter said the fix failed for them. ([reported](https://dev.to/tonadev/resolving-intellisense-autosuggest-ctrl-space-issues-in-vs-code-on-macos-ventura-and-sonoma-58a4))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -70,11 +73,17 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 4, among them private user data (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.inputswitcher.running`, `com.apple.inputswitcher.startup`, `com.apple.inputswitcher.stop`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Other:** `com.apple.private.DictationIM.feedback`, `com.apple.security.app-sandbox`, `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.private.tcc.allow`
+
+**Other**
+
+- `com.apple.private.DictationIM.feedback`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.exception.mach-lookup.global-name`
 
 </details>
 
@@ -88,20 +97,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Fix the language switcher in hybrid dark mode](https://gist.github.com/SilverEzhik/cf562cd9bd18bd38d22863f9f1a859b7) (GitHub Gist, 2019-07-10): Shows a preference that changes the switcher's appearance, and has the 2023 identifier comment.
 2. [Text Input Switcher Crash](https://web.archive.org/web/20261118044506/https://discussions.apple.com/thread/250925400) (Apple Community, archived copy): A Catalina user reports repeated crashes of the switcher and menu agent, with the force quit workaround.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss TextInputSwitcher
+Do you know more, or did you see it misbehave? [Open an issue about TextInputSwitcher](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=TextInputSwitcher%3A%20&process=TextInputSwitcher) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22TextInputSwitcher%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about TextInputSwitcher](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=TextInputSwitcher%3A%20&process=TextInputSwitcher) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22TextInputSwitcher%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/textinputswitcher.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

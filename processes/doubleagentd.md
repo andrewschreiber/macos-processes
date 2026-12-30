@@ -18,29 +18,42 @@ researched: 2026-12-30
 
 Reads and changes AppleDouble files for the kernel, which hold extended attributes on disks without native support, such as MS-DOS (FAT) and ExFAT.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | External drives and memory cards formatted as ExFAT or MS-DOS (FAT), Extended attributes on files |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about doubleagentd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22doubleagentd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=doubleagentd%3A%20&process=doubleagentd) |
+macOS 15, 26, 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/doubleagentd)
 
-It parses the files in userspace, as root and without arguments. Apple says users should not launch it manually.
+## Why it gets busy
 
-## Is this the real one?
+- The kernel accesses AppleDouble files with extended attributes, for example on an ExFAT or MS-DOS volume. ([keith.github.io](https://keith.github.io/xcode-man-pages/doubleagentd.8.html), documented)
+- Probably copying or scanning many files with extended attributes on such a volume, as each can need a request. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** launchd starts it on its own when the kernel needs an AppleDouble file with extended attributes for a base file.
+
+## What you can do
+
+- If Symantec Data Loss Prevention logs duplicate removable storage incidents for this process, add doubleagentD to its application monitoring and whitelist it. Broadcom says DLP 25.1 has a code correction. **Risk:** May reduce what the DLP agent inspects for this process; test that real copies to removable media are still detected. ([knowledge.broadcom.com](https://knowledge.broadcom.com/external/article/395173/duplicate-incidents-being-created-for-re.html), reported, not rechecked)
+
+## Is doubleagentd a virus?
+
+The genuine doubleagentd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.doubleagentd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/DoubleAgent.framework/doubleagentd`.
+
+## Can I disable doubleagentd?
+
+- Probably, extended attributes in AppleDouble files on ExFAT and MS-DOS volumes could not be read or changed normally. (inferred)
+
+## What does doubleagentd do?
+
+It parses the files in userspace, as root and without arguments. Apple says users should not launch it manually.
+
+**Starts.** On demand.
+
+**Connected with.** External drives and memory cards formatted as ExFAT or MS-DOS (FAT), Extended attributes on files.
 
 ## What it costs
 
@@ -50,20 +63,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/DoubleAgent.framework/doub
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably, extended attributes in AppleDouble files on ExFAT and MS-DOS volumes could not be read or changed normally. (inferred)
-
-## Why it gets busy
-
-- The kernel accesses AppleDouble files with extended attributes, for example on an ExFAT or MS-DOS volume. ([documented](https://keith.github.io/xcode-man-pages/doubleagentd.8.html))
-- Probably copying or scanning many files with extended attributes on such a volume, as each can need a request. (inferred)
-
-**Normal or not?** launchd starts it on its own when the kernel needs an AppleDouble file with extended attributes for a base file.
-
-## What you can do
-
-- If Symantec Data Loss Prevention logs duplicate removable storage incidents for this process, add doubleagentD to its application monitoring and whitelist it. Broadcom says DLP 25.1 has a code correction. **Risk:** May reduce what the DLP agent inspects for this process; test that real copies to removable media are still detected. ([reported](https://knowledge.broadcom.com/external/article/395173/duplicate-incidents-being-created-for-re.html), not rechecked)
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -85,17 +88,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Duplicate incidents being created for removeable storage on MacOS](https://knowledge.broadcom.com/external/article/395173/duplicate-incidents-being-created-for-re.html) (Broadcom Knowledge Base): Explains the duplicate removable media events in Symantec DLP, with a workaround and a fixed version.
 2. [DOUBLEAGENTD(8)](https://keith.github.io/xcode-man-pages/doubleagentd.8.html) (keith.github.io, 2024-09-24): Web copy of Apple's man page.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss doubleagentd
+Do you know more, or did you see it misbehave? [Open an issue about doubleagentd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=doubleagentd%3A%20&process=doubleagentd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22doubleagentd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about doubleagentd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=doubleagentd%3A%20&process=doubleagentd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22doubleagentd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/doubleagentd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

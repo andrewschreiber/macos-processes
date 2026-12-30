@@ -18,29 +18,41 @@ researched: 2026-12-30
 
 Probably imports file metadata into the Spotlight index in large batches. Apple does not document it; no detailed independent analysis was found.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Spotlight search |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about mdbulkimport](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mdbulkimport%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mdbulkimport%3A%20&process=mdbulkimport) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/mdbulkimport)
 
-This Apple program in the Metadata framework is run by launchd as a per-user agent and links SpotlightServerKit, CoreSpotlight and SpotlightKnowledge. Third-party developers of Spotlight importers list it with mds, mdworker and corespotlightd, but none of the pages opened explains how they split the work.
+## Why is mdbulkimport using so much CPU?
 
-## Is this the real one?
+- Cause not known; one user in 2021 described constant heavy CPU and disk use from mdworker, mdworker\_shared and mdbulkimport. ([forum.loopypro.com](https://forum.loopypro.com/discussion/42841/random-macos-questions-from-a-windows-user/p11), reported)
+- Probably many files needing indexing at once, such as a large folder just copied to the Mac. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If one folder with many changing files seems to cause the load, add it in System Settings \> Spotlight \> Search Privacy. Apple documents the setting. Its effect on this process is an inference. **Risk:** Spotlight no longer finds items in that folder. Apple warns that excluding some files and folders may stop notices about some app updates. ([support.apple.com](https://support.apple.com/guide/mac-help/mchl1bb43b84/mac), inferred)
+- For importer developers: if Spotlight still uses an old copy of a rebuilt importer, the Foxglove README ends mdbulkimport, mds, mdworker, mdworker\_shared and corespotlightd together. **Risk:** Needs administrator rights and may interrupt indexing in progress; the README gives it as a testing step, not a cure for high load. ([github.com](https://github.com/foxglove/MCAPSpotlightImporter), reported)
+
+## Is mdbulkimport a virus?
+
+The genuine mdbulkimport is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.mdbulkimport"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdbulkimport`.
+
+## Can I disable mdbulkimport?
+
+- Probably some files would be missing from Spotlight results or appear late; no source confirms which. (inferred)
+
+## What does mdbulkimport do?
+
+This Apple program in the Metadata framework is run by launchd as a per-user agent and links SpotlightServerKit, CoreSpotlight and SpotlightKnowledge. Third-party developers of Spotlight importers list it with mds, mdworker and corespotlightd, but none of the pages opened explains how they split the work.
+
+**Starts.** On demand.
+
+**Connected with.** Spotlight search.
 
 ## What it costs
 
@@ -53,28 +65,23 @@ Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably some files would be missing from Spotlight results or appear late; no source confirms which. (inferred)
-
-## Why it gets busy
-
-- Cause not known; one user in 2021 described constant heavy CPU and disk use from mdworker, mdworker\_shared and mdbulkimport. ([reported](https://forum.loopypro.com/discussion/42841/random-macos-questions-from-a-windows-user/p11))
-- Probably many files needing indexing at once, such as a large folder just copied to the Mac. (inferred)
-
-## What you can do
-
-- If one folder with many changing files seems to cause the load, add it in System Settings \> Spotlight \> Search Privacy. Apple documents the setting. Its effect on this process is an inference. **Risk:** Spotlight no longer finds items in that folder. Apple warns that excluding some files and folders may stop notices about some app updates. ([inferred](https://support.apple.com/guide/mac-help/mchl1bb43b84/mac))
-- For importer developers: if Spotlight still uses an old copy of a rebuilt importer, the Foxglove README ends mdbulkimport, mds, mdworker, mdworker\_shared and corespotlightd together. **Risk:** Needs administrator rights and may interrupt indexing in progress; the README gives it as a testing step, not a cure for high load. ([reported](https://github.com/foxglove/MCAPSpotlightImporter))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 3. They show what it may do, not what it does.
 - **Mach services:** `com.apple.metadata.mdbulkimport`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Other:** `com.apple.private.MobileContainerManager.lookup`, `com.apple.private.backgroundtaskmanagement.manage`, `com.apple.security.hardened-process.vfs.resolve-flags`
+**Other**
+
+- `com.apple.private.MobileContainerManager.lookup`
+- `com.apple.private.backgroundtaskmanagement.manage`
+- `com.apple.security.hardened-process.vfs.resolve-flags`
 
 </details>
 
@@ -86,18 +93,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about mdbulkimport](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mdbulkimport%3A%20&process=mdbulkimport) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mdbulkimport%22).
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- What it connects to
-- Its files on disk
-
-## Discuss mdbulkimport
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about mdbulkimport](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mdbulkimport%3A%20&process=mdbulkimport) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mdbulkimport%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/mdbulkimport.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

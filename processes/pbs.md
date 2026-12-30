@@ -18,31 +18,48 @@ researched: 2026-12-30
 
 Finds the Services that apps and service bundles offer and supplies the list for the Services menu.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Services menu in the app menu, Services in the shortcut (right-click) menu, System Settings \> Keyboard \> Keyboard Shortcuts \> Services |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about pbs](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22pbs%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=pbs%3A%20&process=pbs) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/pbs)
 
-This per-user agent caches the Services declarations in each Info.plist, so it does not scan the whole system at every boot. It is not related to the pasteboard, which pboard manages.
+## Why it gets busy
 
-**History.** The man page says pbs first appeared in NextStep and once did jobs from pasteboard management to Unicode glyph generation. Now it only handles Services.
+- A complete rescan after its cache was erased with pbs -flush, which the man page warns may be very expensive. ([keith.github.io](https://keith.github.io/xcode-man-pages/pbs.8.html), documented)
+- Apps that were installed or changed. pbs detects them through file system events and probably rereads their Services information. ([keith.github.io](https://keith.github.io/xcode-man-pages/pbs.8.html), inferred)
 
-## Is this the real one?
+**Normal or not?** pbs normally appears when Services are first needed after login. A long, heavy scan is expected after its cache was erased.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If a new or changed Service is missing, run /System/Library/CoreServices/pbs in Terminal with no options to rescan immediately. **Risk:** Low. Apple says the tool is for debugging only, has no guaranteed interface, and may be removed in a future version. ([developer.apple.com](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/SysServices/Articles/providing.html), documented)
+- If a renamed Service still shows its old name, run /System/Library/CoreServices/pbs -update, which a blog author reports corrected the names. **Risk:** The 2018 report does not explain what the command does. It may use CPU and disk for a while. ([blog.gete.net](https://blog.gete.net/2018/09/20/reinitialiser-la-liste-des-services-de-macos/), reported)
+- If a Service is still missing, run /System/Library/CoreServices/pbs -flush, then open a Services menu to build a new list. **Risk:** Erases the Services cache and resets pbs; the next scan may be very expensive. The man page says installing a new Service alone does not require a flush. ([eclecticlight.co](https://eclecticlight.co/2018/01/22/at-your-service-services-menus/), reported)
+
+## Is pbs a virus?
+
+The genuine pbs is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.pbs"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/pbs`.
+
+## Can I disable pbs?
+
+- The Services menu probably cannot be filled or updated, so other apps' Services may be missing. ([keith.github.io](https://keith.github.io/xcode-man-pages/pbs.8.html), inferred)
+
+**Supported way to turn it off.** System Settings \> Keyboard \> Keyboard Shortcuts \> Services: deselect items to hide them from the Services menu. This is not described as a way to turn pbs off.
+
+## What does pbs do?
+
+This per-user agent caches the Services declarations in each Info.plist, so it does not scan the whole system at every boot. It is not related to the pasteboard, which pboard manages.
+
+**Starts.** On demand.
+
+**Connected with.** Services menu in the app menu, Services in the shortcut (right-click) menu, System Settings \> Keyboard \> Keyboard Shortcuts \> Services.
+
+**History.** The man page says pbs first appeared in NextStep and once did jobs from pasteboard management to Unicode glyph generation. Now it only handles Services.
 
 ## What it costs
 
@@ -55,24 +72,10 @@ Apple's file is at `/System/Library/CoreServices/pbs`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- The Services menu probably cannot be filled or updated, so other apps' Services may be missing. ([inferred](https://keith.github.io/xcode-man-pages/pbs.8.html))
-
-**Supported way to turn it off.** System Settings \> Keyboard \> Keyboard Shortcuts \> Services: deselect items to hide them from the Services menu. This is not described as a way to turn pbs off.
-
-## Why it gets busy
-
-- A complete rescan after its cache was erased with pbs -flush, which the man page warns may be very expensive. ([documented](https://keith.github.io/xcode-man-pages/pbs.8.html))
-- Apps that were installed or changed. pbs detects them through file system events and probably rereads their Services information. ([inferred](https://keith.github.io/xcode-man-pages/pbs.8.html))
-
-**Normal or not?** pbs normally appears when Services are first needed after login. A long, heavy scan is expected after its cache was erased.
-
-## What you can do
-
-- If a new or changed Service is missing, run /System/Library/CoreServices/pbs in Terminal with no options to rescan immediately. **Risk:** Low. Apple says the tool is for debugging only, has no guaranteed interface, and may be removed in a future version. ([documented](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/SysServices/Articles/providing.html))
-- If a renamed Service still shows its old name, run /System/Library/CoreServices/pbs -update, which a blog author reports corrected the names. **Risk:** The 2018 report does not explain what the command does. It may use CPU and disk for a while. ([reported](https://blog.gete.net/2018/09/20/reinitialiser-la-liste-des-services-de-macos/))
-- If a Service is still missing, run /System/Library/CoreServices/pbs -flush, then open a Services menu to build a new list. **Risk:** Erases the Services cache and resets pbs; the next scan may be very expensive. The man page says installing a new Service alone does not require a flush. ([reported](https://eclecticlight.co/2018/01/22/at-your-service-services-menus/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -80,9 +83,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 1, among them private user data (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.pbs.fetch_services`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 1 entitlement</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
+
+- `com.apple.private.tcc.allow`
 
 </details>
 
@@ -101,18 +106,15 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Providing a Service](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/SysServices/Articles/providing.html) (Apple Developer Documentation Archive): Apple's developer guide on where to install a Service and how to test it with pbs.
 2. [Réinitialiser la liste des Services de macOS](https://blog.gete.net/2018/09/20/reinitialiser-la-liste-des-services-de-macos/) (blog.gete.net, 2018-09-20): French post on a renamed Service that kept its old name until a pbs command reset the menu.
 3. [At your service: Services menus](https://eclecticlight.co/2018/01/22/at-your-service-services-menus/) (The Eclectic Light Company, 2018-01-22): How Services are collected and how to check whether a missing one was recognized.
 4. [Applescript to manage keyboard contextual services](https://www.macscripter.net/t/applescript-to-manage-keyboard-contextual-services/70314) (MacScripter, 2017-01-16): How the pbs preferences store each Service's state, written for macOS Sierra.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- What it connects to
+Result of removing it, what it connects to.
 
-## Discuss pbs
+Do you know more, or did you see it misbehave? [Open an issue about pbs](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=pbs%3A%20&process=pbs) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22pbs%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about pbs](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=pbs%3A%20&process=pbs) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22pbs%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/pbs.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

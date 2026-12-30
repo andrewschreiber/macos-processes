@@ -18,28 +18,29 @@ researched: 2026-12-30
 
 Probably handles background sports data for Apple apps, updated through Apple's push service. Apple does not document it.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about sportsd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sportsd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sportsd%3A%20&process=sportsd) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/sportsd)
 
-It runs as a per-user launchd agent, com.apple.sportsd, and links the private SportsKit framework, ApplePushService, AppleMediaServices and BackgroundSystemTasks. One of its Mach services has "session" in its name, which suggests that other software connects to it to follow sports sessions.
+## Why it gets busy
 
-## Is this the real one?
+- Probably incoming push messages; one entitlement name suggests that pushes can reach it during dark wake, when the display is off. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is sportsd a virus?
+
+The genuine sportsd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.sportsd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/sportsd`.
+
+## What does sportsd do?
+
+It runs as a per-user launchd agent, com.apple.sportsd, and links the private SportsKit framework, ApplePushService, AppleMediaServices and BackgroundSystemTasks. One of its Mach services has "session" in its name, which suggests that other software connects to it to follow sports sessions.
+
+**Starts.** On demand.
 
 ## What it costs
 
@@ -49,9 +50,10 @@ Apple's file is at `/usr/libexec/sportsd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## Why it gets busy
+## Where it runs
 
-- Probably incoming push messages; one entitlement name suggests that pushes can reach it during dark wake, when the display is off. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -59,11 +61,24 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.aps.sportsd`, `com.apple.sportsd.session.xpc`, `com.apple.sportsd.xpc`.
 - **Network:** Probably receives Apple Push Notification service messages, based on its push entitlements and Mach service. Its AppleMediaServices link suggests requests to Apple media servers too, but no source confirms specific hosts.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 11 entitlements</summary>
 
-**Network and iCloud:** `aps-connection-initiate`, `aps-environment`, `com.apple.private.aps-connection-initiate`
+**Network and iCloud**
 
-**Other:** `adi-client`, `com.apple.private.applemediaservices`, `com.apple.private.dark-wake-push`, `com.apple.private.security.restricted-application-groups`, `com.apple.security.application-groups`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.watchlist.private.suppression`, `fairplay-client`
+- `aps-connection-initiate`
+- `aps-environment`
+- `com.apple.private.aps-connection-initiate`
+
+**Other**
+
+- `adi-client`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.dark-wake-push`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.security.application-groups`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.watchlist.private.suppression`
+- `fairplay-client`
 
 </details>
 
@@ -75,19 +90,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about sportsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sportsd%3A%20&process=sportsd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sportsd%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss sportsd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about sportsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sportsd%3A%20&process=sportsd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sportsd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/sportsd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

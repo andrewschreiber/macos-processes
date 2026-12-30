@@ -18,29 +18,35 @@ researched: 2026-12-30
 
 Probably lets Siri and Shortcuts work with Apple Notes, for example to create or find notes, without its main window.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Notes, Siri, Shortcuts |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen in a VM, not yet on a Mac (VM: macOS 27) |
-| Discuss | [GitHub issues about com.apple.Notes.IntentsExtension](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.Notes.IntentsExtension%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.Notes.IntentsExtension%3A%20&process=com.apple.Notes.IntentsExtension) |
+macOS 13 to 27 · Seen in a VM, not yet on a Mac · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/com.apple.notes.intentsextension)
 
-This app extension inside Notes.app links Apple's Intents framework, and its entitlements cover Notes storage, iCloud containers and Spotlight internals, so it can probably read and change notes itself. No launchd job is known for it, so the system probably starts it on request.
+## Why it gets busy
 
-## Is this the real one?
+- Probably a Notes action requested by Siri or a shortcut. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is com.apple.Notes.IntentsExtension a virus?
+
+The genuine com.apple.Notes.IntentsExtension is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.Notes.IntentsExtension"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Applications/Notes.app/Contents/PlugIns/com.apple.Notes.IntentsExtension.appex/Contents/MacOS/com.apple.Notes.IntentsExtension`.
+
+## Can I disable com.apple.Notes.IntentsExtension?
+
+- Siri requests and shortcuts that reach Notes through it would probably fail. (inferred)
+
+## What does com.apple.Notes.IntentsExtension do?
+
+This app extension inside Notes.app links Apple's Intents framework, and its entitlements cover Notes storage, iCloud containers and Spotlight internals, so it can probably read and change notes itself. No launchd job is known for it, so the system probably starts it on request.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Notes, Siri, Shortcuts.
 
 ## What it costs
 
@@ -52,13 +58,10 @@ Apple's file is at `/System/Applications/Notes.app/Contents/PlugIns/com.apple.No
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Siri requests and shortcuts that reach Notes through it would probably fail. (inferred)
-
-## Why it gets busy
-
-- Probably a Notes action requested by Siri or a shortcut. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen in a VM, not yet on a Mac (VM: macOS 27)
 
 ## What it can reach
 
@@ -66,15 +69,51 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 32, among them private user data (2), protected system storage (1), Network and iCloud (8). They show what it may do, not what it does.
 - **Network:** Its entitlements allow outgoing connections, iCloud (CloudKit) and push notifications, probably for iCloud notes. No source describes its actual traffic.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 32 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.security.personal-information.addressbook`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.Notes`
+- `com.apple.private.tcc.allow`
+- `com.apple.security.personal-information.addressbook`
 
-**Network and iCloud:** `aps-environment`, `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-container-identifiers`, `com.apple.developer.icloud-services`, `com.apple.private.cloudkit.customAccounts`, `com.apple.private.cloudkit.setEnvironment`, `com.apple.private.cloudkit.systemService`, `com.apple.security.network.client`
+**Protected system storage**
 
-**Other:** `com.apple.application-identifier`, `com.apple.authkit.client.internal`, `com.apple.chronoservices`, `com.apple.developer.maps`, `com.apple.developer.ubiquity-kvstore-identifier`, `com.apple.private.MobileContainerManager.lookup`, `com.apple.private.accounts.allaccounts`, `com.apple.private.corespotlight.internal`, `com.apple.private.exchangesyncd`, `com.apple.private.iaaccounts`, `com.apple.private.pluginkit.persona`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.ubiquity-additional-kvstore-identifiers`, `com.apple.security.app-sandbox`, `com.apple.security.application-groups`, `com.apple.security.files.user-selected.read-only`, `com.apple.security.temporary-exception.files.home-relative-path.read-write`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.sbpl`, `com.apple.security.temporary-exception.shared-preference.read-only`, `platform-application`
+- `com.apple.private.security.storage.Notes`
+
+**Network and iCloud**
+
+- `aps-environment`
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-container-identifiers`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.cloudkit.customAccounts`
+- `com.apple.private.cloudkit.setEnvironment`
+- `com.apple.private.cloudkit.systemService`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.authkit.client.internal`
+- `com.apple.chronoservices`
+- `com.apple.developer.maps`
+- `com.apple.developer.ubiquity-kvstore-identifier`
+- `com.apple.private.MobileContainerManager.lookup`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.corespotlight.internal`
+- `com.apple.private.exchangesyncd`
+- `com.apple.private.iaaccounts`
+- `com.apple.private.pluginkit.persona`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.ubiquity-additional-kvstore-identifiers`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.application-groups`
+- `com.apple.security.files.user-selected.read-only`
+- `com.apple.security.temporary-exception.files.home-relative-path.read-write`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.sbpl`
+- `com.apple.security.temporary-exception.shared-preference.read-only`
+- `platform-application`
 
 </details>
 
@@ -82,18 +121,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about com.apple.Notes.IntentsExtension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.Notes.IntentsExtension%3A%20&process=com.apple.Notes.IntentsExtension) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.Notes.IntentsExtension%22).
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss com.apple.Notes.IntentsExtension
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about com.apple.Notes.IntentsExtension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.Notes.IntentsExtension%3A%20&process=com.apple.Notes.IntentsExtension) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.Notes.IntentsExtension%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/com.apple.notes.intentsextension.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

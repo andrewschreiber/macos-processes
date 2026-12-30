@@ -18,31 +18,51 @@ researched: 2026-12-30
 
 Manages media library artwork, such as album covers, for Music, TV, and iPhone, iPad and iPod syncing.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Music, TV, iPhone, iPad and iPod syncing, Album artwork |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about AMPArtworkAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AMPArtworkAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AMPArtworkAgent%3A%20&process=AMPArtworkAgent) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/ampartworkagent)
 
-This sandboxed per-user agent is managed by launchd and reached through the Mach service com.apple.amp.artworkd. Apple's man page says it has no configuration options and that users should not run it by hand.
+## Why is AMPArtworkAgent using so much CPU?
 
-**History.** Its man page is dated December 6, 2018; the user reports found start with macOS Catalina in 2020.
+- The artwork cache is refilling after a reset or a new library, which took about 8 hours for one user with a Catalina-era Mac. ([johnlarge.co.uk](https://www.johnlarge.co.uk/ampartwork-agent-100-cpu-usage-in-mac-os-catalina-fixed/), reported)
+- It gets stuck on some library items. One Catalina user saw high CPU use and thousands of log messages, including "Failed to find the SourceInfo for UUID", while nothing played. ([125px.com](https://125px.com/articles/computer/macos-catalina-and-music/), reported)
+- Heavy disk writes: one forum user reported 130 GB in a day, with no confirmed cause. ([forums.macrumors.com](https://forums.macrumors.com/threads/ampartworkagent-is-eating-up-cpu.2284378/), reported, not rechecked)
+- A utility developer says this agent and AMPLibraryAgent seek on external drives and can keep them in use. ([strawberrysw.com](https://strawberrysw.com/ampunplugged/), reported)
 
-## Is this the real one?
+**Normal or not?** One user saw hours of work while the artwork cache refilled, then it settled. Thousands of repeated log messages while no music played were a library fault for another.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- In Music \> Settings (Preferences in Catalina) \> Advanced, turn off "Automatically Update Artwork". **Risk:** Music stops fetching artwork automatically. For one user, this alone did not stop the high CPU use. ([johnlarge.co.uk](https://www.johnlarge.co.uk/ampartwork-agent-100-cpu-usage-in-mac-os-catalina-fixed/), reported)
+- Export the Music library as XML, hold Option while opening Music to create a new library, then import the XML file. This stopped the loop for one Catalina user. **Risk:** May lose details such as original import dates. Back up the old library and music files first. ([125px.com](https://125px.com/articles/computer/macos-catalina-and-music/), reported)
+- Quit Music, then empty the Documents folder in the agent's container to rebuild the artwork cache. The source did this together with a new library. **Risk:** Covers can be missing for hours while the agent rebuilds. Back up first: the source also empties the Music folder, which deletes local music. ([johnlarge.co.uk](https://www.johnlarge.co.uk/ampartwork-agent-100-cpu-usage-in-mac-os-catalina-fixed/), reported)
+
+## Is AMPArtworkAgent a virus?
+
+The genuine AMPArtworkAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AMPArtworkAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/AMPLibrary.framework/Versions/A/Support/AMPArtworkAgent`.
+
+## Can I disable AMPArtworkAgent?
+
+- Music and TV artwork would probably be missing or stop updating. (inferred)
+- Artwork would probably not sync to an iPhone, iPad or iPod. (inferred)
+
+**Supported way to turn it off.** Music \> Settings \> Advanced \> "Automatically update artwork for imported songs". This turns off only those artwork downloads, not the agent.
+
+## What does AMPArtworkAgent do?
+
+This sandboxed per-user agent is managed by launchd and reached through the Mach service com.apple.amp.artworkd. Apple's man page says it has no configuration options and that users should not run it by hand.
+
+**Starts.** On demand.
+
+**Connected with.** Music, TV, iPhone, iPad and iPod syncing, Album artwork.
+
+**History.** Its man page is dated December 6, 2018; the user reports found start with macOS Catalina in 2020.
 
 ## What it costs
 
@@ -55,27 +75,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/AMPLibrary.framework/Versi
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Music and TV artwork would probably be missing or stop updating. (inferred)
-- Artwork would probably not sync to an iPhone, iPad or iPod. (inferred)
-
-**Supported way to turn it off.** Music \> Settings \> Advanced \> "Automatically update artwork for imported songs". This turns off only those artwork downloads, not the agent.
-
-## Why it gets busy
-
-- The artwork cache is refilling after a reset or a new library, which took about 8 hours for one user with a Catalina-era Mac. ([reported](https://www.johnlarge.co.uk/ampartwork-agent-100-cpu-usage-in-mac-os-catalina-fixed/))
-- It gets stuck on some library items. One Catalina user saw high CPU use and thousands of log messages, including "Failed to find the SourceInfo for UUID", while nothing played. ([reported](https://125px.com/articles/computer/macos-catalina-and-music/))
-- Heavy disk writes: one forum user reported 130 GB in a day, with no confirmed cause. ([reported](https://forums.macrumors.com/threads/ampartworkagent-is-eating-up-cpu.2284378/), not rechecked)
-- A utility developer says this agent and AMPLibraryAgent seek on external drives and can keep them in use. ([reported](https://strawberrysw.com/ampunplugged/))
-
-**Normal or not?** One user saw hours of work while the artwork cache refilled, then it settled. Thousands of repeated log messages while no music played were a library fault for another.
-
-## What you can do
-
-- In Music \> Settings (Preferences in Catalina) \> Advanced, turn off "Automatically Update Artwork". **Risk:** Music stops fetching artwork automatically. For one user, this alone did not stop the high CPU use. ([reported](https://www.johnlarge.co.uk/ampartwork-agent-100-cpu-usage-in-mac-os-catalina-fixed/))
-- Export the Music library as XML, hold Option while opening Music to create a new library, then import the XML file. This stopped the loop for one Catalina user. **Risk:** May lose details such as original import dates. Back up the old library and music files first. ([reported](https://125px.com/articles/computer/macos-catalina-and-music/))
-- Quit Music, then empty the Documents folder in the agent's container to rebuild the artwork cache. The source did this together with a new library. **Risk:** Covers can be missing for hours while the agent rebuilds. Back up first: the source also empties the Music folder, which deletes local music. ([reported](https://www.johnlarge.co.uk/ampartwork-agent-100-cpu-usage-in-mac-os-catalina-fixed/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -83,15 +86,36 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.amp.artworkd`.
 - **Network:** Its entitlements allow outgoing connections, and it probably downloads artwork from Apple's media services. No source found lists its servers.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 17 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.manager.check-by-audit-token`
+**Private user data**
 
-**Credentials and keys:** `keychain-access-groups`
+- `com.apple.private.tcc.manager.check-by-audit-token`
 
-**Network and iCloud:** `com.apple.private.network.system-token-fetch`, `com.apple.security.network.client`
+**Credentials and keys**
 
-**Other:** `adi-client`, `com.apple.application-identifier`, `com.apple.authkit.client.internal`, `com.apple.private.accounts.allaccounts`, `com.apple.private.applemediaservices`, `com.apple.private.commerce`, `com.apple.private.fpsd.client`, `com.apple.security.app-sandbox`, `com.apple.security.temporary-exception.files.absolute-path.read`, `com.apple.security.temporary-exception.files.home-relative-path.read-write`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.sbpl`, `com.apple.security.temporary-exception.shared-preference.read-write`
+- `keychain-access-groups`
+
+**Network and iCloud**
+
+- `com.apple.private.network.system-token-fetch`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `adi-client`
+- `com.apple.application-identifier`
+- `com.apple.authkit.client.internal`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.commerce`
+- `com.apple.private.fpsd.client`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.temporary-exception.files.absolute-path.read`
+- `com.apple.security.temporary-exception.files.home-relative-path.read-write`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.sbpl`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
 
 </details>
 
@@ -109,16 +133,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [AMPArtwork Agent 100% CPU Usage in Mac OS Catalina](https://www.johnlarge.co.uk/ampartwork-agent-100-cpu-usage-in-mac-os-catalina-fixed/) (johnlarge.co.uk, 2020-07-14): Full reset procedure with backup warnings. One commenter says it also worked after upgrading to Big Sur.
 2. [macOS catalina and music](https://125px.com/articles/computer/macos-catalina-and-music/) (125px.com, 2020-05-26): Diagnosis of high CPU use in Music and AMPArtworkAgent, with log messages, failed attempts, and the library re-import that worked.
 3. [AMPUnplugged](https://strawberrysw.com/ampunplugged/) (strawberrysw.com): Developer's product page on external drives that stay busy or fail to eject. It lists no risks.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
+Result of removing it.
 
-## Discuss AMPArtworkAgent
+Do you know more, or did you see it misbehave? [Open an issue about AMPArtworkAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AMPArtworkAgent%3A%20&process=AMPArtworkAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AMPArtworkAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about AMPArtworkAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AMPArtworkAgent%3A%20&process=AMPArtworkAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AMPArtworkAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/ampartworkagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

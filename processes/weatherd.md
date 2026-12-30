@@ -18,31 +18,41 @@ researched: 2026-12-30
 
 Probably the background service behind Apple's Weather features; appears to handle forecasts, weather alerts and apps' WeatherKit requests.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Weather app, Severe weather and next-hour precipitation notifications, Apps that use WeatherKit |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about weatherd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22weatherd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=weatherd%3A%20&process=weatherd) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/weatherd)
 
-A launchd agent from Apple's private WeatherDaemon framework, it runs as the logged-in user, with services for predicted locations and a database and entitlements for push connections, time-sensitive notifications and locations of interest. Apple has no man page for it, so its exact duties are read from these names.
+## Why it gets busy
 
-**History.** Not new in macOS 27: an April 2023 forum post lists weatherd at the same path.
+- Internet connections: one user listed weatherd among Apple background processes that kept trying to connect. ([discuss.privacyguides.net](https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223), reported)
+- Probably weather alerts, which Weather can send for each saved location; its launchd job has push and notification services. (inferred)
 
-## Is this the real one?
+## Is weatherd a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine weatherd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.weatherd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/WeatherDaemon.framework/weatherd`.
+
+## Can I disable weatherd?
+
+- Probably WeatherKit requests from other apps, because its launchd job provides the com.apple.weatherd.weatherkit service. (inferred)
+- Probably weather notifications: its launchd job receives Weather push messages and is the notification delegate for com.apple.weather. (inferred)
+
+**Supported way to turn it off.** No single switch was found. Alerts, per location: Weather \> Settings \> Notifications. Location access: System Settings \> Privacy & Security \> Location Services \> Weather.
+
+## What does weatherd do?
+
+A launchd agent from Apple's private WeatherDaemon framework, it runs as the logged-in user, with services for predicted locations and a database and entitlements for push connections, time-sensitive notifications and locations of interest. Apple has no man page for it, so its exact duties are read from these names.
+
+**Starts.** On demand.
+
+**Connected with.** Weather app, Severe weather and next-hour precipitation notifications, Apps that use WeatherKit.
+
+**History.** Not new in macOS 27: an April 2023 forum post lists weatherd at the same path.
 
 ## What it costs
 
@@ -55,17 +65,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/WeatherDaemon.framework/we
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably WeatherKit requests from other apps, because its launchd job provides the com.apple.weatherd.weatherkit service. (inferred)
-- Probably weather notifications: its launchd job receives Weather push messages and is the notification delegate for com.apple.weather. (inferred)
-
-**Supported way to turn it off.** No single switch was found. Alerts, per location: Weather \> Settings \> Notifications. Location access: System Settings \> Privacy & Security \> Location Services \> Weather.
-
-## Why it gets busy
-
-- Internet connections: one user listed weatherd among Apple background processes that kept trying to connect. ([reported](https://discuss.privacyguides.net/t/blocked-internet-access-to-macos-daemons-agents/12223))
-- Probably weather alerts, which Weather can send for each saved location; its launchd job has push and notification services. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -73,15 +76,41 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** 7, for example `com.apple.aps.weather`, `com.apple.usernotifications.delegate.com.apple.weather`, `com.apple.weatherd.database`.
 - **Network:** Apple says the Weather app sends it your current or followed location for forecasts, not linked to your identity. Regions with severe weather alerts on are also sent and can be linked to your Apple Account. Apple does not say which process makes these requests, but a user's firewall list shows weatherd trying to connect to the internet.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 22 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.Weather`
+**Protected system storage**
 
-**Credentials and keys:** `keychain-access-groups`
+- `com.apple.private.security.storage.Weather`
 
-**Network and iCloud:** `aps-connection-initiate`, `com.apple.private.aps-connection-initiate`, `com.apple.private.network.socket-delegate`
+**Credentials and keys**
 
-**Other:** `adi-client`, `application-identifier`, `com.apple.CoreRoutine.LocationOfInterest`, `com.apple.developer.ubiquity-kvstore-identifier`, `com.apple.developer.usernotifications.time-sensitive`, `com.apple.locationd.effective_bundle`, `com.apple.private.accounts.allaccounts`, `com.apple.private.applemediaservices`, `com.apple.private.nsurlsession.impersonate`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.security.application-groups`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.ts.geoservices`, `com.apple.security.ts.springboard-services`, `com.apple.security.ts.tmpdir`, `fairplay-client`
+- `keychain-access-groups`
+
+**Network and iCloud**
+
+- `aps-connection-initiate`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.network.socket-delegate`
+
+**Other**
+
+- `adi-client`
+- `application-identifier`
+- `com.apple.CoreRoutine.LocationOfInterest`
+- `com.apple.developer.ubiquity-kvstore-identifier`
+- `com.apple.developer.usernotifications.time-sensitive`
+- `com.apple.locationd.effective_bundle`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.nsurlsession.impersonate`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.ts.geoservices`
+- `com.apple.security.ts.springboard-services`
+- `com.apple.security.ts.tmpdir`
+- `fairplay-client`
 
 </details>
 
@@ -95,17 +124,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [WeatherKit suddenly returning JWT errors - no changes](https://developer.apple.com/forums/thread/789157) (Apple Developer Forums, 2025-06): Developers compare WeatherDaemon sign-in errors on iOS 18.5. One workaround helped its author but failed for another developer.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
+How to tell normal work from a problem, fixes specific to this process, result of removing it, its files on disk.
 
-## Discuss weatherd
+Do you know more, or did you see it misbehave? [Open an issue about weatherd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=weatherd%3A%20&process=weatherd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22weatherd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about weatherd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=weatherd%3A%20&process=weatherd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22weatherd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/weatherd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

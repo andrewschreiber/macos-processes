@@ -18,31 +18,47 @@ researched: 2026-12-30
 
 Main program of the XProtect app (XProtect Remediator), which scans the Mac in the background and removes known malware.
 
-| | |
-|---|---|
-| Kind | daemon and agent |
-| Runs as | the logged-in user, root |
-| Starts | On demand, at login, at startup |
-| Connected with | Built-in malware protection (XProtect), XProtect Remediator background scans, Automatic security updates |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about XProtect](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22XProtect%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=XProtect%3A%20&process=XProtect) |
+macOS 13 to 27 · Macs and VMs · daemon and agent, runs as the logged-in user or root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/xprotect)
 
-Separate scanning modules, most aimed at one malware family, run in paired sets as the user and as root. The XProtect check that runs when an app is first opened or has changed is different.
+## Why is XProtect using so much CPU?
 
-**History.** XProtect Remediator first appeared in macOS 12.3, was also brought to systems back to Catalina, and succeeded the Malware Removal Tool. macOS 27.0 shipped with version 159, an Arm-only build. Since version 163, released on September 18, 2026, users can no longer start a scan by opening the app. Version 171 followed in November 2026.
+- The daily scan set, marked as CPU and disk intensive, dispatched when the Mac is awake, lightly loaded and on mains power. ([eclecticlight.co](https://eclecticlight.co/2026/01/11/last-week-on-my-mac-does-your-laptop-mac-get-scanned-for-malware/), reported)
+- The weekly slow scan, which gives modules time to finish; a timer normally cuts daily sets short. ([eclecticlight.co](https://eclecticlight.co/2026/11/05/why-your-mac-may-not-scan-for-malware/), reported)
+- The slow Adload module, which has over 1,000 detection rules. ([eclecticlight.co](https://eclecticlight.co/2025/08/11/inside-xprotect-remediator-and-how-it-could-save-us-from-disaster/), reported)
+- Several external disks or a long series of Time Machine backups; few standard scans may complete, as seen with version 151. ([eclecticlight.co](https://eclecticlight.co/2025/03/11/xprotect-remediator-has-changed-its-behaviour/), reported)
 
-## Is this the real one?
+**Normal or not?** A burst of CPU and disk work about once a day on mains power fits the reported schedule. PluginCanceled with status\_code 30 means a timer stopped the scan, not that malware was detected.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If scans never run on a laptop, leave it awake, on mains power and lightly loaded. Daily and weekly scans do not run on battery. **Risk:** No data risk; scans use CPU and disk, and the system still decides when they start. ([eclecticlight.co](https://eclecticlight.co/2026/01/11/last-week-on-my-mac-does-your-laptop-mac-get-scanned-for-malware/), reported)
+- If scans keep being canceled, eject unneeded Time Machine or external volumes; one author found this seemed to help with version 151. **Risk:** Backups to an ejected disk stop until you reconnect it. ([eclecticlight.co](https://eclecticlight.co/2025/03/11/xprotect-remediator-has-changed-its-behaviour/), reported)
+
+## Is XProtect a virus?
+
+The genuine XProtect is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.XProtectFramework.XProtect"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect`.
+
+## Can I disable XProtect?
+
+- Scheduled malware scans and removal would probably not run. ([eclecticlight.co](https://eclecticlight.co/2025/02/05/watch-your-background-scheduling-xprotect-remediator-scans/), inferred)
+
+## What does XProtect do?
+
+Separate scanning modules, most aimed at one malware family, run in paired sets as the user and as root. The XProtect check that runs when an app is first opened or has changed is different.
+
+**Starts.** On demand, at login, at startup.
+
+**Connected with.** Built-in malware protection (XProtect), XProtect Remediator background scans, Automatic security updates.
+
+**History.** XProtect Remediator first appeared in macOS 12.3, was also brought to systems back to Catalina, and succeeded the Malware Removal Tool. macOS 27.0 shipped with version 159, an Arm-only build. Since version 163, released on September 18, 2026, users can no longer start a scan by opening the app. Version 171 followed in November 2026.
 
 ## What it costs
 
@@ -56,35 +72,29 @@ Apple's file is at `/Library/Apple/System/Library/CoreServices/XProtect.app/Cont
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Scheduled malware scans and removal would probably not run. ([inferred](https://eclecticlight.co/2025/02/05/watch-your-background-scheduling-xprotect-remediator-scans/))
-
-## Why it gets busy
-
-- The daily scan set, marked as CPU and disk intensive, dispatched when the Mac is awake, lightly loaded and on mains power. ([reported](https://eclecticlight.co/2026/01/11/last-week-on-my-mac-does-your-laptop-mac-get-scanned-for-malware/))
-- The weekly slow scan, which gives modules time to finish; a timer normally cuts daily sets short. ([reported](https://eclecticlight.co/2026/11/05/why-your-mac-may-not-scan-for-malware/))
-- The slow Adload module, which has over 1,000 detection rules. ([reported](https://eclecticlight.co/2025/08/11/inside-xprotect-remediator-and-how-it-could-save-us-from-disaster/))
-- Several external disks or a long series of Time Machine backups; few standard scans may complete, as seen with version 151. ([reported](https://eclecticlight.co/2025/03/11/xprotect-remediator-has-changed-its-behaviour/))
-
-**Normal or not?** A burst of CPU and disk work about once a day on mains power fits the reported schedule. PluginCanceled with status\_code 30 means a timer stopped the scan, not that malware was detected.
-
-## What you can do
-
-- If scans never run on a laptop, leave it awake, on mains power and lightly loaded. Daily and weekly scans do not run on battery. **Risk:** No data risk; scans use CPU and disk, and the system still decides when they start. ([reported](https://eclecticlight.co/2026/01/11/last-week-on-my-mac-does-your-laptop-mac-get-scanned-for-malware/))
-- If scans keep being canceled, eject unneeded Time Machine or external volumes; one author found this seemed to help with version 151. **Risk:** Backups to an ejected disk stop until you reconnect it. ([reported](https://eclecticlight.co/2025/03/11/xprotect-remediator-has-changed-its-behaviour/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 4, among them protected system storage (2), security controls (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.xprotectdb`, `com.apple.rootless.signal-critical-processes`
+**Protected system storage**
 
-**Security controls:** `com.apple.private.xprotect.pluginservice`
+- `com.apple.private.security.storage.xprotectdb`
+- `com.apple.rootless.signal-critical-processes`
 
-**Other:** `com.apple.private.security.signal-exempt`
+**Security controls**
+
+- `com.apple.private.xprotect.pluginservice`
+
+**Other**
+
+- `com.apple.private.security.signal-exempt`
 
 </details>
 
@@ -108,20 +118,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Why your Mac may not scan for malware](https://eclecticlight.co/2026/11/05/why-your-mac-may-not-scan-for-malware/) (The Eclectic Light Company, 2026-11-05): Why scans are missed or cut short, with a log entry naming this process.
 2. [Last Week on My Mac: Does your laptop Mac get scanned for malware?](https://eclecticlight.co/2026/01/11/last-week-on-my-mac-does-your-laptop-mac-get-scanned-for-malware/) (The Eclectic Light Company, 2026-01-11): The three scan schedules, scan timer and mains power rule on Tahoe.
 3. [Watch your background: Scheduling XProtect Remediator scans](https://eclecticlight.co/2025/02/05/watch-your-background-scheduling-xprotect-remediator-scans/) (The Eclectic Light Company, 2025-02-05): How the system schedules and defers user and root scans.
 4. [Checking malware scans is very different in XProCheck version 2.0](https://eclecticlight.co/2026/12/21/checking-malware-scans-is-very-different-in-xprocheck-version-2-0/) (The Eclectic Light Company, 2026-12-21): How to find past scan reports, even those no longer in the active log.
 5. [What has happened with XProtect](https://eclecticlight.co/2026/09/16/what-has-happened-with-xprotect/) (The Eclectic Light Company, 2026-09-16): The different XProtect parts and what changed in macOS 27.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss XProtect
+Do you know more, or did you see it misbehave? [Open an issue about XProtect](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=XProtect%3A%20&process=XProtect) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22XProtect%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about XProtect](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=XProtect%3A%20&process=XProtect) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22XProtect%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/xprotect.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

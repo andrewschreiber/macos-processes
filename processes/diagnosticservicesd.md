@@ -18,28 +18,31 @@ researched: 2026-12-30
 
 An Apple background service that supports reporting analytics and diagnostics.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_diagnosticservicesd |
-| Starts | On demand |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 27) |
-| Discuss | [GitHub issues about diagnosticservicesd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22diagnosticservicesd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=diagnosticservicesd%3A%20&process=diagnosticservicesd) |
+macOS 15, 26, 27 · Macs and VMs · daemon, runs as \_diagnosticservicesd
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/diagnosticservicesd)
 
-Apple's one-line man page does not say which data it handles. launchd runs it as a system daemon under its own account, \_diagnosticservicesd, not root; other processes reach it through the Mach service com.apple.diagnosticservicesd, and it is separate from the similarly named diagnosticd.
+## Is diagnosticservicesd a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine diagnosticservicesd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.diagnosticservicesd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/diagnosticservicesd`.
+
+## Can I disable diagnosticservicesd?
+
+**`launchctl disable`** (`com.apple.diagnosticservicesd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does diagnosticservicesd do?
+
+Apple's one-line man page does not say which data it handles. launchd runs it as a system daemon under its own account, \_diagnosticservicesd, not root; other processes reach it through the Mach service com.apple.diagnosticservicesd, and it is separate from the similarly named diagnosticd.
+
+**Starts.** On demand.
 
 ## What it costs
 
@@ -52,20 +55,26 @@ Apple's file is at `/System/Library/CoreServices/diagnosticservicesd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.diagnosticservicesd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 6. They show what it may do, not what it does.
 - **Mach services:** `com.apple.diagnosticservicesd`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 6 entitlements</summary>
 
-**Other:** `com.apple.private.sandbox.profile:embedded`, `com.apple.proactive.eventtracker`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.ts.tmpdir`, `com.apple.trial.client`, `platform-application`
+**Other**
+
+- `com.apple.private.sandbox.profile:embedded`
+- `com.apple.proactive.eventtracker`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.ts.tmpdir`
+- `com.apple.trial.client`
+- `platform-application`
 
 </details>
 
@@ -77,20 +86,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about diagnosticservicesd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=diagnosticservicesd%3A%20&process=diagnosticservicesd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22diagnosticservicesd%22).
 
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss diagnosticservicesd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about diagnosticservicesd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=diagnosticservicesd%3A%20&process=diagnosticservicesd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22diagnosticservicesd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/diagnosticservicesd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

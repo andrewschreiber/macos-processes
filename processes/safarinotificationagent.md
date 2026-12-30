@@ -18,31 +18,41 @@ researched: 2026-12-30
 
 Delivers websites' Safari Push Notifications, records when you allow or remove them, and verifies the sites' push packages.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Safari website notifications, Safari \> Settings \> Websites \> Notifications, System Settings \> Notifications |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about SafariNotificationAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SafariNotificationAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SafariNotificationAgent%3A%20&process=SafariNotificationAgent) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/safarinotificationagent)
 
-This launch agent runs as the logged-in user; its man page says it has no configuration options and users should not run it manually. Safari Push Notifications can arrive even when Safari is not open.
+## What you can do
 
-**History.** Apple's guide says Safari Push Notifications work in OS X 10.9 and later. The agent is at /usr/libexec in an OS X 10.11.6 crash log and at /System/Cryptexes/App/usr/libexec in macOS 27.3.
+- To stop one website's alerts, open System Settings \> Notifications, click it under Application Notifications, then turn off Allow Notifications. **Risk:** No more alerts from that website. ([support.apple.com](https://support.apple.com/guide/safari/sfri40734), documented)
+- To stop permission requests, deselect "Allow websites to ask for permission to send notifications" in Safari \> Settings \> Websites \> Notifications. **Risk:** New websites cannot ask, including ones you may want. ([support.apple.com](https://support.apple.com/guide/safari/sfri40734), documented)
 
-## Is this the real one?
+## Is SafariNotificationAgent a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine SafariNotificationAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.SafariNotificationAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Cryptexes/App/usr/libexec/SafariNotificationAgent`.
+
+## Can I disable SafariNotificationAgent?
+
+- Safari Push Notifications would probably not be delivered. (inferred)
+- Allowing or removing a website's notifications would probably fail. (inferred)
+
+**Supported way to turn it off.** Safari \> Settings \> Websites \> Notifications: deselect "Allow websites to ask for permission to send notifications" to stop new requests. Turn off already allowed websites in System Settings \> Notifications.
+
+## What does SafariNotificationAgent do?
+
+This launch agent runs as the logged-in user; its man page says it has no configuration options and users should not run it manually. Safari Push Notifications can arrive even when Safari is not open.
+
+**Starts.** On demand.
+
+**Connected with.** Safari website notifications, Safari \> Settings \> Websites \> Notifications, System Settings \> Notifications.
+
+**History.** Apple's guide says Safari Push Notifications work in OS X 10.9 and later. The agent is at /usr/libexec in an OS X 10.11.6 crash log and at /System/Cryptexes/App/usr/libexec in macOS 27.3.
 
 ## What it costs
 
@@ -52,17 +62,10 @@ Apple's file is at `/System/Cryptexes/App/usr/libexec/SafariNotificationAgent`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Safari Push Notifications would probably not be delivered. (inferred)
-- Allowing or removing a website's notifications would probably fail. (inferred)
-
-**Supported way to turn it off.** Safari \> Settings \> Websites \> Notifications: deselect "Allow websites to ask for permission to send notifications" to stop new requests. Turn off already allowed websites in System Settings \> Notifications.
-
-## What you can do
-
-- To stop one website's alerts, open System Settings \> Notifications, click it under Application Notifications, then turn off Allow Notifications. **Risk:** No more alerts from that website. ([documented](https://support.apple.com/guide/safari/sfri40734))
-- To stop permission requests, deselect "Allow websites to ask for permission to send notifications" in Safari \> Settings \> Websites \> Notifications. **Risk:** New websites cannot ask, including ones you may want. ([documented](https://support.apple.com/guide/safari/sfri40734))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
 
 ## What it can reach
 
@@ -70,11 +73,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.SafariNotificationAgent`.
 - **Network:** Notifications arrive through the Apple Push Notification service. The Mac also contacts the website's push server to download the push package, register or remove the device, and report errors. Apple's guide does not say which process makes each connection.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.Safari`
+**Protected system storage**
 
-**Other:** `com.apple.private.notificationcenter-webcenter`, `com.apple.private.safari.can-use-launch-agent`
+- `com.apple.private.security.storage.Safari`
+
+**Other**
+
+- `com.apple.private.notificationcenter-webcenter`
+- `com.apple.private.safari.can-use-launch-agent`
 
 </details>
 
@@ -88,18 +96,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Configuring Safari Push Notifications](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/NotificationProgrammingGuideForWebsites/PushNotifications/PushNotifications.html) (developer.apple.com): Explains push packages, signatures, server requests and error messages for developers.
 2. [Getting crash while integration safari push notification using APNS](https://developer.apple.com/forums/thread/101936) (developer.apple.com, 2018-05): Full OS X 10.11.6 crash log of the agent, in its verification queue. No replies.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Why it gets busy
-- How to tell normal work from a problem
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, result of removing it, its files on disk.
 
-## Discuss SafariNotificationAgent
+Do you know more, or did you see it misbehave? [Open an issue about SafariNotificationAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SafariNotificationAgent%3A%20&process=SafariNotificationAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SafariNotificationAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about SafariNotificationAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SafariNotificationAgent%3A%20&process=SafariNotificationAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SafariNotificationAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/safarinotificationagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

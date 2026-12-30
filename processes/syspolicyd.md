@@ -18,29 +18,46 @@ researched: 2026-12-30
 
 Decides whether software may be installed, loaded or run, performs Gatekeeper checks and manages the system policy database.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Gatekeeper, App notarization checks, XProtect malware checks at app launch, Privacy & Security settings: Allow apps downloaded from, Kernel extension policy |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about syspolicyd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22syspolicyd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=syspolicyd%3A%20&process=syspolicyd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/syspolicyd)
 
-Log studies show this root daemon checking the notarization ticket and recording XProtect results at app launch. Its launchd job also offers separate services for program execution and kernel extensions.
+## Why is syspolicyd using so much CPU?
 
-## Is this the real one?
+- First launch of downloaded software, when Gatekeeper checks the developer, notarization and alterations. ([support.apple.com](https://support.apple.com/guide/security/gatekeeper-and-runtime-protection-sec5599b66df/web), documented)
+- Malware scans at launch. One test took 0.030 seconds on Ventura and 0.126 on Sequoia, while the XProtect rule file grew from 147 KB to 947 KB. A reader says scan time grows with app size. ([eclecticlight.co](https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/), reported)
+- An app that repeatedly starts a helper, which can cause a new check each time. Codex desktop app users reported this in 2026, with high CPU and 8.5 GB of memory in one case. The exact cause is not confirmed. ([github.com](https://github.com/openai/codex/issues/25719), reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** Work when an app opens is expected; one test on macOS 15.4.1 put the XProtect scan at about 0.13 seconds. Load that stays high while one app is open, with thousands of open files pointing to it, matches the reported runaway cases.
+
+## What you can do
+
+- Use lsof to see if syspolicyd holds thousands of open files from one app. If so, quit that app and see if the load drops. **Risk:** Listing files only reads. Quitting can lose unsaved work, and the load can return when the app reopens. ([community.openai.com](https://community.openai.com/t/codex-desktop-26-609-71450-on-macos-triggers-syspolicyd-fd-cpu-runaway/1383849), reported)
+- Watch the system log for the process syspolicyd and the sender AppleSystemPolicy while you open the affected app. **Risk:** Read-only, but the output is large and technical. ([developer.apple.com](https://developer.apple.com/forums/thread/706442), documented)
+- If you develop the app, run syspolicy\_check distribution on the app bundle (macOS 14 or later) to find many signing and notarization faults. **Risk:** Diagnostic only; Apple says it cannot diagnose a few issues. ([developer.apple.com](https://developer.apple.com/forums/thread/706442), documented)
+
+## Is syspolicyd a virus?
+
+The genuine syspolicyd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.syspolicyd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/syspolicyd`.
+
+## Can I disable syspolicyd?
+
+- Other system components lose the policy verdict on what may be installed, loaded or executed. (inferred)
+- App launches can freeze system-wide when it runs out of file descriptors, and spctl then fails with "Too many open files". ([community.openai.com](https://community.openai.com/t/codex-desktop-26-609-71450-on-macos-triggers-syspolicyd-fd-cpu-runaway/1383849), reported)
+
+## What does syspolicyd do?
+
+Log studies show this root daemon checking the notarization ticket and recording XProtect results at app launch. Its launchd job also offers separate services for program execution and kernel extensions.
+
+**Starts.** On demand.
+
+**Connected with.** Gatekeeper, App notarization checks, XProtect malware checks at app launch, Privacy & Security settings: Allow apps downloaded from, Kernel extension policy.
 
 ## What it costs
 
@@ -54,24 +71,10 @@ Apple's file is at `/usr/libexec/syspolicyd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Other system components lose the policy verdict on what may be installed, loaded or executed. (inferred)
-- App launches can freeze system-wide when it runs out of file descriptors, and spctl then fails with "Too many open files". ([reported](https://community.openai.com/t/codex-desktop-26-609-71450-on-macos-triggers-syspolicyd-fd-cpu-runaway/1383849))
-
-## Why it gets busy
-
-- First launch of downloaded software, when Gatekeeper checks the developer, notarization and alterations. ([documented](https://support.apple.com/guide/security/gatekeeper-and-runtime-protection-sec5599b66df/web))
-- Malware scans at launch. One test took 0.030 seconds on Ventura and 0.126 on Sequoia, while the XProtect rule file grew from 147 KB to 947 KB. A reader says scan time grows with app size. ([reported](https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/))
-- An app that repeatedly starts a helper, which can cause a new check each time. Codex desktop app users reported this in 2026, with high CPU and 8.5 GB of memory in one case. The exact cause is not confirmed. ([reported](https://github.com/openai/codex/issues/25719))
-
-**Normal or not?** Work when an app opens is expected; one test on macOS 15.4.1 put the XProtect scan at about 0.13 seconds. Load that stays high while one app is open, with thousands of open files pointing to it, matches the reported runaway cases.
-
-## What you can do
-
-- Use lsof to see if syspolicyd holds thousands of open files from one app. If so, quit that app and see if the load drops. **Risk:** Listing files only reads. Quitting can lose unsaved work, and the load can return when the app reopens. ([reported](https://community.openai.com/t/codex-desktop-26-609-71450-on-macos-triggers-syspolicyd-fd-cpu-runaway/1383849))
-- Watch the system log for the process syspolicyd and the sender AppleSystemPolicy while you open the affected app. **Risk:** Read-only, but the output is large and technical. ([documented](https://developer.apple.com/forums/thread/706442))
-- If you develop the app, run syspolicy\_check distribution on the app bundle (macOS 14 or later) to find many signing and notarization faults. **Risk:** Diagnostic only; Apple says it cannot diagnose a few issues. ([documented](https://developer.apple.com/forums/thread/706442))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -80,21 +83,70 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.security.AppleSystemPolicy.mig`, `com.apple.security.syspolicy`, `com.apple.security.syspolicy.exec`, `com.apple.security.syspolicy.kext`.
 - **Network:** Looks up notarization tickets with Apple through CloudKit, even on Macs not signed in to iCloud. Apple lists api.apple-cloudkit.com on TCP port 443 for this. Gatekeeper's online checks also cover revoked developer certificates.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 42 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.private.tcc.external.report`, `com.apple.private.tcc.manager.access.modify`, `com.apple.private.tcc.manager.access.read`, `com.apple.private.tcc.manager.check-by-audit-token`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.MobileIdentityService`, `com.apple.private.security.storage.SystemPolicyConfiguration`, `com.apple.private.security.storage.appinstalld`, `com.apple.rootless.restricted-nvram-variables`, `com.apple.rootless.storage.SystemPolicyConfiguration`, `com.apple.rootless.volume.Preboot`, `com.apple.rootless.volume.Recovery`, `com.apple.rootless.volume.iSCPreboot`, `com.apple.rootless.volume.iSCRecovery`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.external.report`
+- `com.apple.private.tcc.manager.access.modify`
+- `com.apple.private.tcc.manager.access.read`
+- `com.apple.private.tcc.manager.check-by-audit-token`
 
-**Security controls:** `com.apple.private.endpoint-security.submit.gatekeeper`, `com.apple.private.endpoint-security.submit.xp`, `com.apple.private.quarantine.control`, `com.apple.private.security.bootpolicy`, `com.apple.private.security.register-xprotect-profile`, `com.apple.private.syspolicy.gatekeeper.settings-management`, `com.apple.private.syspolicy.perform-evaluations`, `com.apple.private.xprotect`, `com.apple.private.xprotect.behavior-submit`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.keystore.filevault`, `com.apple.private.LocalAuthentication.CallerName`, `com.apple.private.applecredentialmanager.allow`
+- `com.apple.private.security.storage.MobileIdentityService`
+- `com.apple.private.security.storage.SystemPolicyConfiguration`
+- `com.apple.private.security.storage.appinstalld`
+- `com.apple.rootless.restricted-nvram-variables`
+- `com.apple.rootless.storage.SystemPolicyConfiguration`
+- `com.apple.rootless.volume.Preboot`
+- `com.apple.rootless.volume.Recovery`
+- `com.apple.rootless.volume.iSCPreboot`
+- `com.apple.rootless.volume.iSCRecovery`
 
-**Kernel and hardware:** `com.apple.private.iokit.nvram-panicmedic`, `com.apple.private.iokit.system-nvram-allow`
+**Security controls**
 
-**Network and iCloud:** `com.apple.developer.icloud-services`, `com.apple.private.appleaccount.app-hidden-from-icloud-settings`, `com.apple.private.cloudkit.masquerade`, `com.apple.private.cloudkit.setEnvironment`, `com.apple.private.cloudkit.systemLaunchDaemonAccess`, `com.apple.private.cloudkit.systemService`
+- `com.apple.private.endpoint-security.submit.gatekeeper`
+- `com.apple.private.endpoint-security.submit.xp`
+- `com.apple.private.quarantine.control`
+- `com.apple.private.security.bootpolicy`
+- `com.apple.private.security.register-xprotect-profile`
+- `com.apple.private.syspolicy.gatekeeper.settings-management`
+- `com.apple.private.syspolicy.perform-evaluations`
+- `com.apple.private.xprotect`
+- `com.apple.private.xprotect.behavior-submit`
 
-**Other:** `com.apple.application-identifier`, `com.apple.private.CoreAuthentication.SPI`, `com.apple.private.IASInstallerAuthAgent`, `com.apple.private.bootability`, `com.apple.private.cloudtelemetry`, `com.apple.private.managedclient.configurationprofiles`, `com.apple.private.security.appbundle-authority`, `com.apple.private.security.revoke`
+**Credentials and keys**
+
+- `com.apple.keystore.filevault`
+- `com.apple.private.LocalAuthentication.CallerName`
+- `com.apple.private.applecredentialmanager.allow`
+
+**Kernel and hardware**
+
+- `com.apple.private.iokit.nvram-panicmedic`
+- `com.apple.private.iokit.system-nvram-allow`
+
+**Network and iCloud**
+
+- `com.apple.developer.icloud-services`
+- `com.apple.private.appleaccount.app-hidden-from-icloud-settings`
+- `com.apple.private.cloudkit.masquerade`
+- `com.apple.private.cloudkit.setEnvironment`
+- `com.apple.private.cloudkit.systemLaunchDaemonAccess`
+- `com.apple.private.cloudkit.systemService`
+
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.private.CoreAuthentication.SPI`
+- `com.apple.private.IASInstallerAuthAgent`
+- `com.apple.private.bootability`
+- `com.apple.private.cloudtelemetry`
+- `com.apple.private.managedclient.configurationprofiles`
+- `com.apple.private.security.appbundle-authority`
+- `com.apple.private.security.revoke`
 
 </details>
 
@@ -120,19 +172,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Codex Desktop for macOS repeatedly triggers syspolicyd / trustd CPU and memory runaway](https://github.com/openai/codex/issues/25719) (GitHub, 2026-06-01): Long thread with measurements on several macOS versions, competing explanations, and workarounds that did and did not help.
 2. [Resolving Trusted Execution Problems](https://developer.apple.com/forums/thread/706442) (Apple Developer Forums, 2025-08-06): Steps to diagnose blocked apps, with the full log command.
 3. [Last Week on My Mac: Checking code can take longer now](https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/) (The Eclectic Light Company, 2025-05-04): Ventura and Sequoia timings, and a debate about slow app launches.
 4. [Codex Desktop 26.609.71450 on macOS triggers syspolicyd FD/CPU runaway](https://community.openai.com/t/codex-desktop-26-609-71450-on-macos-triggers-syspolicyd-fd-cpu-runaway/1383849) (OpenAI Developer Community, 2026-06-16): Shows the file descriptor pattern in lsof and lists failed fixes.
 5. [How does Ventura check an app's security?](https://eclecticlight.co/2023/03/09/how-does-ventura-check-an-apps-security/) (The Eclectic Light Company, 2023-03-09): Follows the checks through the log, from Gatekeeper assessment to XProtect result.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
+A supported way to turn it off, result of removing it.
 
-## Discuss syspolicyd
+Do you know more, or did you see it misbehave? [Open an issue about syspolicyd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=syspolicyd%3A%20&process=syspolicyd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22syspolicyd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about syspolicyd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=syspolicyd%3A%20&process=syspolicyd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22syspolicyd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/syspolicyd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

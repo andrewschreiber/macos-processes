@@ -18,30 +18,31 @@ researched: 2026-12-30
 
 A background daemon included with macOS that gathers statistics about the Mac's internal storage device.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 27) |
-| Discuss | [GitHub issues about applessdstatistics](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22applessdstatistics%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=applessdstatistics%3A%20&process=applessdstatistics) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/applessdstatistics)
 
-It runs as root from the launchd job com.apple.applessdstatistics and holds a private CacheDelete entitlement, whose purpose here is not documented. Apple's man page does not say what it collects or where that goes; it links against the CoreAnalytics and APFS frameworks, so it probably reports storage data to Apple's analytics system, but no source found confirms that.
+## Why it gets busy
 
-**History.** Its man page is dated April 6, 2010. A 2017 study of the macOS Sierra 10.12.5 startup log lists applessdstatistics.activity among infrequent scheduled activities.
+- After a 2016 update to macOS Sierra, a user with a 2009 iMac and a conventional hard disk reported constant disk reads. No report for current macOS versions was found. ([discussions.apple.com](https://web.archive.org/web/20261116221413/https://discussions.apple.com/thread/7798092), reported, not rechecked)
 
-## Is this the real one?
+## Is applessdstatistics a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine applessdstatistics is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.applessdstatistics"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/applessdstatistics`.
+
+## What does applessdstatistics do?
+
+It runs as root from the launchd job com.apple.applessdstatistics and holds a private CacheDelete entitlement, whose purpose here is not documented. Apple's man page does not say what it collects or where that goes; it links against the CoreAnalytics and APFS frameworks, so it probably reports storage data to Apple's analytics system, but no source found confirms that.
+
+**Starts.** On demand.
+
+**History.** Its man page is dated April 6, 2010. A 2017 study of the macOS Sierra 10.12.5 startup log lists applessdstatistics.activity among infrequent scheduled activities.
 
 ## What it costs
 
@@ -52,17 +53,21 @@ Apple's file is at `/usr/libexec/applessdstatistics`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## Why it gets busy
+## Where it runs
 
-- After a 2016 update to macOS Sierra, a user with a 2009 iMac and a conventional hard disk reported constant disk reads. No report for current macOS versions was found. ([reported](https://web.archive.org/web/20261116221413/https://discussions.apple.com/thread/7798092), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 2. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 2 entitlements</summary>
 
-**Other:** `allow-softwareupdated`, `com.apple.private.CacheDelete`
+**Other**
+
+- `allow-softwareupdated`
+- `com.apple.private.CacheDelete`
 
 </details>
 
@@ -74,20 +79,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about applessdstatistics](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=applessdstatistics%3A%20&process=applessdstatistics) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22applessdstatistics%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss applessdstatistics
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about applessdstatistics](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=applessdstatistics%3A%20&process=applessdstatistics) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22applessdstatistics%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/applessdstatistics.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

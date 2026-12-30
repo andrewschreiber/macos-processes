@@ -18,31 +18,47 @@ researched: 2026-12-30
 
 Installs managed apps, which an employer or school assigns to a Mac through device management.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Apps assigned by an employer or school, Device management (MDM) enrollment, Declarative app management, Self-service apps from a device management service |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about managedappdistributiond](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22managedappdistributiond%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=managedappdistributiond%3A%20&process=managedappdistributiond) |
+macOS 14, 15, 26, 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/managedappdistributiond)
 
-This root system daemon belongs to Apple's ManagedAppDistribution framework, and its man page says not to invoke it manually. Its entitlements and linked frameworks (package installs, uninstalls, managed app configuration, Apple media services) suggest that it also handles removal and App Store apps, but the man page does not say so.
+## Why it gets busy
 
-**History.** The man page is dated September 11, 2023. Apple lists declarative app management for iOS 17.2 and later, and for macOS 26 and later.
+- Probably when a device management service assigns a required package, which the Mac installs without the user asking. ([developer.apple.com](https://developer.apple.com/documentation/devicemanagement/installing-packages.md), inferred)
+- Probably when a user installs an optional managed app. ([support.apple.com](https://support.apple.com/guide/deployment/dep575bfed86), inferred)
+- Possibly during update checks, which Apple says typically run every 24 hours, without naming this process. ([support.apple.com](https://support.apple.com/guide/deployment/dep575bfed86), inferred)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- For admins: if a declarative package does not install, read the package.list status item in the management service. A failed state includes a reasons key. **Risk:** None, read-only. ([developer.apple.com](https://developer.apple.com/documentation/devicemanagement/installing-packages.md), documented)
+- For admins: if an install command fails for an app, check whether a declarative configuration also manages it. The configuration takes precedence and makes the command fail. **Risk:** Checking is harmless, but removing the app configuration can remove the app. ([support.apple.com](https://support.apple.com/guide/deployment/dep575bfed86), documented)
+- For admins: if a declarative package does not update, change bundle-version in the manifest and ServerToken in the configuration. Packages do not update automatically. **Risk:** Installs the new version on Macs that receive the configuration. ([developer.apple.com](https://developer.apple.com/documentation/devicemanagement/installing-packages.md), documented)
+- For admins: check that the package is signed with a certificate that the Mac can verify, because only signed packages install. **Risk:** None for the check. A newly signed package needs testing and redistribution. ([developer.apple.com](https://developer.apple.com/documentation/devicemanagement/installing-packages.md), documented)
+
+## Is managedappdistributiond a virus?
+
+The genuine managedappdistributiond is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.managedappdistributiond"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/ManagedAppDistribution.framework/Support/managedappdistributiond`.
+
+## Can I disable managedappdistributiond?
+
+- Installation of managed apps would probably fail or wait. (inferred)
+- Removal of managed apps and packages may also be affected. The daemon has entitlements for the system uninstall service. (inferred)
+
+## What does managedappdistributiond do?
+
+This root system daemon belongs to Apple's ManagedAppDistribution framework, and its man page says not to invoke it manually. Its entitlements and linked frameworks (package installs, uninstalls, managed app configuration, Apple media services) suggest that it also handles removal and App Store apps, but the man page does not say so.
+
+**Starts.** On demand.
+
+**Connected with.** Apps assigned by an employer or school, Device management (MDM) enrollment, Declarative app management, Self-service apps from a device management service.
+
+**History.** The man page is dated September 11, 2023. Apple lists declarative app management for iOS 17.2 and later, and for macOS 26 and later.
 
 ## What it costs
 
@@ -55,23 +71,10 @@ Apple's file is at `/System/Library/Frameworks/ManagedAppDistribution.framework/
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Installation of managed apps would probably fail or wait. (inferred)
-- Removal of managed apps and packages may also be affected. The daemon has entitlements for the system uninstall service. (inferred)
-
-## Why it gets busy
-
-- Probably when a device management service assigns a required package, which the Mac installs without the user asking. ([inferred](https://developer.apple.com/documentation/devicemanagement/installing-packages.md))
-- Probably when a user installs an optional managed app. ([inferred](https://support.apple.com/guide/deployment/dep575bfed86))
-- Possibly during update checks, which Apple says typically run every 24 hours, without naming this process. ([inferred](https://support.apple.com/guide/deployment/dep575bfed86))
-
-## What you can do
-
-- For admins: if a declarative package does not install, read the package.list status item in the management service. A failed state includes a reasons key. **Risk:** None, read-only. ([documented](https://developer.apple.com/documentation/devicemanagement/installing-packages.md))
-- For admins: if an install command fails for an app, check whether a declarative configuration also manages it. The configuration takes precedence and makes the command fail. **Risk:** Checking is harmless, but removing the app configuration can remove the app. ([documented](https://support.apple.com/guide/deployment/dep575bfed86))
-- For admins: if a declarative package does not update, change bundle-version in the manifest and ServerToken in the configuration. Packages do not update automatically. **Risk:** Installs the new version on Macs that receive the configuration. ([documented](https://developer.apple.com/documentation/devicemanagement/installing-packages.md))
-- For admins: check that the package is signed with a certificate that the Mac can verify, because only signed packages install. **Risk:** None for the check. A newly signed package needs testing and redistribution. ([documented](https://developer.apple.com/documentation/devicemanagement/installing-packages.md))
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -79,11 +82,45 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.managedappdistributiond.xpc`, `com.apple.managedappdistributiond.xpc.agent`.
 - **Network:** Apple does not document this daemon's connections. For declarative installs, the Mac downloads a manifest and package from the organization's URLs and checks the App Store or manifest for updates, probably with this daemon's help. It also links Apple's AssetCacheServices framework.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 32 entitlements</summary>
 
-**Credentials and keys:** `com.apple.keystore.absinthe`, `com.apple.keystore.sik.access`
+**Credentials and keys**
 
-**Other:** `adi-client`, `application-identifier`, `com.apple.devicemanagementclient.managedappsd.appconfig`, `com.apple.private.AuthorizationServices`, `com.apple.private.InstallCoordination.allowed`, `com.apple.private.MobileContainerManager.lookup`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.applemediaservices`, `com.apple.private.coreservices.canUseDeviceEncryptionService`, `com.apple.private.managedclient.managedapps`, `com.apple.private.managedclient.managedapps.install`, `com.apple.private.mobileinstall.allowedSPI`, `com.apple.private.packagekit.generate-uninstall-manifest`, `com.apple.private.remotemanagement.subscriber`, `com.apple.private.security.protected-system-container`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.store.privileged.task`, `com.apple.private.system_installd.connection`, `com.apple.private.uninstalld.client`, `com.apple.runningboard.process-state`, `com.apple.runningboard.terminateprocess`, `com.apple.security.application-groups`, `com.apple.security.hardened-process`, `com.apple.security.hardened-process.checked-allocations`, `com.apple.security.hardened-process.checked-allocations.enforce-checked-pointer-arithmetic-overflow`, `com.apple.security.hardened-process.dyld-ro`, `com.apple.security.hardened-process.enhanced-security-version-string`, `com.apple.security.hardened-process.hardened-heap`, `com.apple.security.hardened-process.platform-restrictions`, `com.apple.usermanagerd.persona.fetch`
+- `com.apple.keystore.absinthe`
+- `com.apple.keystore.sik.access`
+
+**Other**
+
+- `adi-client`
+- `application-identifier`
+- `com.apple.devicemanagementclient.managedappsd.appconfig`
+- `com.apple.private.AuthorizationServices`
+- `com.apple.private.InstallCoordination.allowed`
+- `com.apple.private.MobileContainerManager.lookup`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.coreservices.canUseDeviceEncryptionService`
+- `com.apple.private.managedclient.managedapps`
+- `com.apple.private.managedclient.managedapps.install`
+- `com.apple.private.mobileinstall.allowedSPI`
+- `com.apple.private.packagekit.generate-uninstall-manifest`
+- `com.apple.private.remotemanagement.subscriber`
+- `com.apple.private.security.protected-system-container`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.store.privileged.task`
+- `com.apple.private.system_installd.connection`
+- `com.apple.private.uninstalld.client`
+- `com.apple.runningboard.process-state`
+- `com.apple.runningboard.terminateprocess`
+- `com.apple.security.application-groups`
+- `com.apple.security.hardened-process`
+- `com.apple.security.hardened-process.checked-allocations`
+- `com.apple.security.hardened-process.checked-allocations.enforce-checked-pointer-arithmetic-overflow`
+- `com.apple.security.hardened-process.dyld-ro`
+- `com.apple.security.hardened-process.enhanced-security-version-string`
+- `com.apple.security.hardened-process.hardened-heap`
+- `com.apple.security.hardened-process.platform-restrictions`
+- `com.apple.usermanagerd.persona.fetch`
 
 </details>
 
@@ -102,18 +139,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Installing packages](https://developer.apple.com/documentation/devicemanagement/installing-packages.md) (Apple Developer): How admins build, sign, update, remove and monitor declarative packages, without naming the daemon.
 2. [Distribute managed apps to Apple devices](https://support.apple.com/guide/deployment/dep575bfed86) (Apple Support): Apple's rules for required and optional apps, updates and removal, without naming the daemon.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Its files on disk
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, its files on disk.
 
-## Discuss managedappdistributiond
+Do you know more, or did you see it misbehave? [Open an issue about managedappdistributiond](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=managedappdistributiond%3A%20&process=managedappdistributiond) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22managedappdistributiond%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about managedappdistributiond](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=managedappdistributiond%3A%20&process=managedappdistributiond) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22managedappdistributiond%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/managedappdistributiond.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

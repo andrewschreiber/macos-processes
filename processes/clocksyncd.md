@@ -18,30 +18,35 @@ researched: 2026-12-30
 
 Manages the Mac's clock and timing sources and connects apps to them, for features such as Precision Time Protocol (PTP) and USB SSAM.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about clocksyncd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22clocksyncd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=clocksyncd%3A%20&process=clocksyncd) |
+macOS 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/clocksyncd)
 
-Launchd starts it as root, and Apple's man page says not to launch it manually. It links Apple's private TimeSync framework and offers three Mach services under com.apple.timesync, including one for PTP management.
+## Normal or not?
 
-**History.** The man page is dated September 5, 2025. No source found says which macOS version first included the process.
+Apple's man page says it launches automatically on demand, so neither its presence nor its absence when unneeded is in itself a fault.
 
-## Is this the real one?
+## Is clocksyncd a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine clocksyncd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.clocksyncd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/clocksyncd`.
+
+## Can I disable clocksyncd?
+
+- Apps and system features that get PTP or other shared clock timing through it would probably lose that synchronization. ([keith.github.io](https://keith.github.io/xcode-man-pages/clocksyncd.1.html), inferred)
+
+## What does clocksyncd do?
+
+Launchd starts it as root, and Apple's man page says not to launch it manually. It links Apple's private TimeSync framework and offers three Mach services under com.apple.timesync, including one for PTP management.
+
+**Starts.** On demand.
+
+**History.** The man page is dated September 5, 2025. No source found says which macOS version first included the process.
 
 ## What it costs
 
@@ -55,13 +60,10 @@ Apple's file is at `/usr/libexec/clocksyncd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apps and system features that get PTP or other shared clock timing through it would probably lose that synchronization. ([inferred](https://keith.github.io/xcode-man-pages/clocksyncd.1.html))
-
-## Why it gets busy
-
-**Normal or not?** Apple's man page says it launches automatically on demand, so neither its presence nor its absence when unneeded is in itself a fault.
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -69,13 +71,25 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.timesync.expositor`, `com.apple.timesync.manager`, `com.apple.timesync.ptp.manager`.
 - **Network:** PTP synchronizes clocks between devices over a network. It holds a private entitlement for reserved network ports, but no source found lists its actual ports or peers.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 9 entitlements</summary>
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+**Kernel and hardware**
 
-**Network and iCloud:** `com.apple.private.network.reserved-port`
+- `com.apple.security.iokit-user-client-class`
 
-**Other:** `com.apple.private.master-sync-generator.user-access`, `com.apple.private.mgshub.user-access`, `com.apple.private.timesync.clocksync`, `com.apple.private.timesync.getsyncinfo`, `com.apple.private.timesync.reversesync`, `com.apple.private.timesync.timeofdayptpinstance`, `com.apple.private.timesync.tsn-capture`
+**Network and iCloud**
+
+- `com.apple.private.network.reserved-port`
+
+**Other**
+
+- `com.apple.private.master-sync-generator.user-access`
+- `com.apple.private.mgshub.user-access`
+- `com.apple.private.timesync.clocksync`
+- `com.apple.private.timesync.getsyncinfo`
+- `com.apple.private.timesync.reversesync`
+- `com.apple.private.timesync.timeofdayptpinstance`
+- `com.apple.private.timesync.tsn-capture`
 
 </details>
 
@@ -89,18 +103,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [clocksyncd(1) man page](https://keith.github.io/xcode-man-pages/clocksyncd.1.html) (keith.github.io, 2025-09-05): Online copy of Apple's man page.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- Fixes specific to this process
-- Its files on disk
+Why it gets busy, fixes specific to this process, a supported way to turn it off, result of removing it, its files on disk.
 
-## Discuss clocksyncd
+Do you know more, or did you see it misbehave? [Open an issue about clocksyncd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=clocksyncd%3A%20&process=clocksyncd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22clocksyncd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about clocksyncd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=clocksyncd%3A%20&process=clocksyncd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22clocksyncd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/clocksyncd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

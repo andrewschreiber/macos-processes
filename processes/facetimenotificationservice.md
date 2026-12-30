@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Helps show FaceTime's incoming call notification, according to one third-party developer project. Apple does not document it.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | *Not known yet.* |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | FaceTime, Incoming call notifications |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about FaceTimeNotificationService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22FaceTimeNotificationService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=FaceTimeNotificationService%3A%20&process=FaceTimeNotificationService) |
+macOS 14, 15, 26, 27 · Seen on a Mac, not yet in a VM · XPC service
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/facetimenotificationservice)
 
-This XPC service in Apple's private FaceTimeNotification framework has no launchd job of its own and no entitlements. The facetime-bridge project says that on macOS 26 it hosts the incoming call card with Phone, FaceTimeNotificationExtension and FaceTimeNotificationViewBridgeService, but how they split the work is not known.
+## Is FaceTimeNotificationService a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine FaceTimeNotificationService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.facetime.NotificationService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/FaceTimeNotification.framework/Versions/A/XPCServices/FaceTimeNotificationService.xpc/Contents/MacOS/FaceTimeNotificationService`.
+
+## Can I disable FaceTimeNotificationService?
+
+**Supported way to turn it off.** System Settings \> Notifications \> FaceTime \> turn off Allow notifications. No source says whether this also stops the process.
+
+## What does FaceTimeNotificationService do?
+
+This XPC service in Apple's private FaceTimeNotification framework has no launchd job of its own and no entitlements. The facetime-bridge project says that on macOS 26 it hosts the incoming call card with Phone, FaceTimeNotificationExtension and FaceTimeNotificationViewBridgeService, but how they split the work is not known.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** FaceTime, Incoming call notifications.
 
 ## What it costs
 
@@ -50,9 +52,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/FaceTimeNotification.frame
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Supported way to turn it off.** System Settings \> Notifications \> FaceTime \> turn off Allow notifications. No source says whether this also stops the process.
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
 
 ## What it can reach
 
@@ -62,20 +65,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about FaceTimeNotificationService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=FaceTimeNotificationService%3A%20&process=FaceTimeNotificationService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22FaceTimeNotificationService%22).
 
-- Result of removing it
-- What stops working without it
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss FaceTimeNotificationService
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about FaceTimeNotificationService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=FaceTimeNotificationService%3A%20&process=FaceTimeNotificationService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22FaceTimeNotificationService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/facetimenotificationservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

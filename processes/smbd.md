@@ -18,31 +18,47 @@ researched: 2026-12-30
 
 Apple's SMB file server, which gives other computers access to folders this Mac shares through File Sharing.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | File Sharing in System Settings \> General \> Sharing, Shared folders opened from Windows PCs and other Macs, Shared folder used as a Time Machine backup destination |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about smbd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22smbd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=smbd%3A%20&process=smbd) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/smbd)
 
-launchd normally starts it as root; connecting from this Mac to another server uses separate client components. Cisco Talos describes it as proprietary Apple code, not Samba, so advice about Samba's smbd on Linux or a NAS often does not apply.
+## Why it gets busy
 
-**History.** The man page says smbd first appeared in Mac OS X 10.7. Cisco Talos says Apple wrote its own server, SmbX, after a Samba license change made Samba unsuitable for OS X.
+- Other computers read, write or list files in shared folders. (inferred)
+- Another Mac may be backing up to a shared Time Machine folder on this Mac. ([support.apple.com](https://support.apple.com/guide/mac-help/set-up-file-sharing-on-mac-mh17131/mac), inferred)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If you do not share files from this Mac, turn off File Sharing in System Settings \> General \> Sharing. **Risk:** Other computers lose access to this Mac's shared folders, and other Macs' backups to them will fail. ([support.apple.com](https://support.apple.com/guide/mac-help/set-up-file-sharing-on-mac-mh17131/mac), documented)
+- In File Sharing, click the Info button, remove shared folders you do not need, and limit users for the rest. **Risk:** People and devices relying on a removed folder or account lose access. ([support.apple.com](https://support.apple.com/guide/mac-help/set-up-file-sharing-on-mac-mh17131/mac), documented)
+- To make smbd re-read its configuration, send it SIGHUP, as its man page describes. **Risk:** Needs administrator rights; the man page does not state the effect on open connections. (documented)
+
+## Is smbd a virus?
+
+The genuine smbd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.smbd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/sbin/smbd`.
+
+## Can I disable smbd?
+
+- Other computers cannot open this Mac's shared folders over SMB. (inferred)
+- Other Macs probably cannot back up to this Mac with Time Machine. ([support.apple.com](https://support.apple.com/guide/mac-help/set-up-file-sharing-on-mac-mh17131/mac), inferred)
+
+**Supported way to turn it off.** System Settings \> General \> Sharing \> File Sharing
+
+## What does smbd do?
+
+launchd normally starts it as root; connecting from this Mac to another server uses separate client components. Cisco Talos describes it as proprietary Apple code, not Samba, so advice about Samba's smbd on Linux or a NAS often does not apply.
+
+**Starts.** On demand.
+
+**Connected with.** File Sharing in System Settings \> General \> Sharing, Shared folders opened from Windows PCs and other Macs, Shared folder used as a Time Machine backup destination.
+
+**History.** The man page says smbd first appeared in Mac OS X 10.7. Cisco Talos says Apple wrote its own server, SmbX, after a Samba license change made Samba unsuitable for OS X.
 
 ## What it costs
 
@@ -52,23 +68,10 @@ Apple's file is at `/usr/sbin/smbd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Other computers cannot open this Mac's shared folders over SMB. (inferred)
-- Other Macs probably cannot back up to this Mac with Time Machine. ([inferred](https://support.apple.com/guide/mac-help/set-up-file-sharing-on-mac-mh17131/mac))
-
-**Supported way to turn it off.** System Settings \> General \> Sharing \> File Sharing
-
-## Why it gets busy
-
-- Other computers read, write or list files in shared folders. (inferred)
-- Another Mac may be backing up to a shared Time Machine folder on this Mac. ([inferred](https://support.apple.com/guide/mac-help/set-up-file-sharing-on-mac-mh17131/mac))
-
-## What you can do
-
-- If you do not share files from this Mac, turn off File Sharing in System Settings \> General \> Sharing. **Risk:** Other computers lose access to this Mac's shared folders, and other Macs' backups to them will fail. ([documented](https://support.apple.com/guide/mac-help/set-up-file-sharing-on-mac-mh17131/mac))
-- In File Sharing, click the Info button, remove shared folders you do not need, and limit users for the rest. **Risk:** People and devices relying on a removed folder or account lose access. ([documented](https://support.apple.com/guide/mac-help/set-up-file-sharing-on-mac-mh17131/mac))
-- To make smbd re-read its configuration, send it SIGHUP, as its man page describes. **Risk:** Needs administrator rights; the man page does not state the effect on open connections. (documented)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -77,9 +80,15 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Listening sockets:** `direct`.
 - **Network:** Accepts incoming SMB connections, normally on TCP port 445. The -ports option can change the port, typically only for debugging.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 5 entitlements</summary>
 
-**Other:** `application-identifier`, `com.apple.private.security.clear-library-validation`, `com.apple.private.vfs.disallow-rw-for-o-evtonly`, `com.apple.private.vfs.file-leases`, `com.apple.private.vfs.filesec-access`
+**Other**
+
+- `application-identifier`
+- `com.apple.private.security.clear-library-validation`
+- `com.apple.private.vfs.disallow-rw-for-o-evtonly`
+- `com.apple.private.vfs.file-leases`
+- `com.apple.private.vfs.filesec-access`
 
 </details>
 
@@ -106,15 +115,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Vulnerability Spotlight: A deep dive into macOS SMB server](https://blog.talosintelligence.com/vuln-spotlight-smb-mac-deep-dive/) (Cisco Talos, 2021-06-02): Explains how Apple's SMB server is built and lists seven flaws found in it.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
+How to tell normal work from a problem, result of removing it.
 
-## Discuss smbd
+Do you know more, or did you see it misbehave? [Open an issue about smbd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=smbd%3A%20&process=smbd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22smbd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about smbd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=smbd%3A%20&process=smbd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22smbd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/smbd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

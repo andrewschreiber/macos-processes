@@ -18,31 +18,42 @@ researched: 2026-12-30
 
 Apple's Home Energy Daemon manages home energy and its interaction with Home, according to its man page.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Home app: Energy, Grid Forecast, Electricity usage and rates from a connected utility account, EnergyKit |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about homeenergyd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22homeenergyd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=homeenergyd%3A%20&process=homeenergyd) |
+macOS 14, 15, 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/homeenergyd)
 
-This launchd agent runs as the logged-in user, and Apple says users should not launch it manually. It probably stores and serves the data behind EnergyKit, Apple's framework for grid forecasts and home electricity insights, and the Home app's Energy section.
+## Why it gets busy
 
-**History.** The man page says it first appeared in macOS 14.0, but the FreeBSD manual page archive also lists the page under macOS 13.6.5.
+- Probably the periodic download of electricity usage and billing data when a utility account is connected. ([apple.com](https://www.apple.com/legal/privacy/data/en/home-electricity/), inferred)
 
-## Is this the real one?
+**Normal or not?** Apple's copy runs from /System/iOSSupport/System/Library/PrivateFrameworks/HomeEnergyDaemon.framework/Support/. A program running from ~/Library/Caches/homeenergyd/com.apple.homeenergyd is not Apple's daemon; Huntress lists a Mac stealer using that path.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is homeenergyd a virus?
+
+The genuine homeenergyd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.homeenergyd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/iOSSupport/System/Library/PrivateFrameworks/HomeEnergyDaemon.framework/Support/homeenergyd`.
+
+## Can I disable homeenergyd?
+
+- Home app energy features, such as Grid Forecast and electricity usage, would probably stop updating. (inferred)
+- Apps that use EnergyKit would probably lose access to its data, because this process registers the EnergyKit store services. (inferred)
+
+**Supported way to turn it off.** Home app \> More \> Home Settings \> Energy: turn off Show Grid Forecast, or click the electricity account, then Disconnect Account to unlink a utility. Apple does not say whether this stops the process.
+
+## What does homeenergyd do?
+
+This launchd agent runs as the logged-in user, and Apple says users should not launch it manually. It probably stores and serves the data behind EnergyKit, Apple's framework for grid forecasts and home electricity insights, and the Home app's Energy section.
+
+**Starts.** On demand.
+
+**Connected with.** Home app: Energy, Grid Forecast, Electricity usage and rates from a connected utility account, EnergyKit.
+
+**History.** The man page says it first appeared in macOS 14.0, but the FreeBSD manual page archive also lists the page under macOS 13.6.5.
 
 ## What it costs
 
@@ -55,18 +66,10 @@ Apple's file is at `/System/iOSSupport/System/Library/PrivateFrameworks/HomeEner
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Home app energy features, such as Grid Forecast and electricity usage, would probably stop updating. (inferred)
-- Apps that use EnergyKit would probably lose access to its data, because this process registers the EnergyKit store services. (inferred)
-
-**Supported way to turn it off.** Home app \> More \> Home Settings \> Energy: turn off Show Grid Forecast, or click the electricity account, then Disconnect Account to unlink a utility. Apple does not say whether this stops the process.
-
-## Why it gets busy
-
-- Probably the periodic download of electricity usage and billing data when a utility account is connected. ([inferred](https://www.apple.com/legal/privacy/data/en/home-electricity/))
-
-**Normal or not?** Apple's copy runs from /System/iOSSupport/System/Library/PrivateFrameworks/HomeEnergyDaemon.framework/Support/. A program running from ~/Library/Caches/homeenergyd/com.apple.homeenergyd is not Apple's daemon; Huntress lists a Mac stealer using that path.
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -75,17 +78,74 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** 6, for example `com.apple.aps.homeenergyd`, `com.apple.energykit.localStore`, `com.apple.energykit.privateStore`.
 - **Network:** Its entitlements cover HomeKit, Apple push notifications, iCloud (CloudKit) and WeatherKit. It probably also does the periodic downloads of utility usage and billing data from Apple's servers, but Apple does not name the process.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 52 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Credentials and keys:** `com.apple.keystore.sik.access`, `com.apple.private.system-keychain`, `keychain-access-groups`
+- `com.apple.private.tcc.allow`
 
-**Kernel and hardware:** `com.apple.system.diagnostics.iokit-properties`
+**Credentials and keys**
 
-**Network and iCloud:** `aps-connection-initiate`, `aps-environment`, `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-container-identifiers`, `com.apple.developer.icloud-extended-share-access`, `com.apple.developer.icloud-services`, `com.apple.private.appleaccount.app-hidden-from-icloud-settings`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cloudkit.explicitCodeOperationURL`, `com.apple.private.cloudkit.masquerade`, `com.apple.private.cloudkit.serviceNameForContainerMap`, `com.apple.private.cloudkit.setEnvironment`, `com.apple.private.cloudkit.systemService`, `com.apple.private.network.system-token-fetch`, `com.apple.security.ts.cloudkit-client`
+- `com.apple.keystore.sik.access`
+- `com.apple.private.system-keychain`
+- `keychain-access-groups`
 
-**Other:** `application-identifier`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.application-identifier`, `com.apple.chrono.invalidate-timelines`, `com.apple.chronoservices`, `com.apple.developer.homekit`, `com.apple.developer.ubiquity-kvstore-identifier`, `com.apple.developer.weatherkit`, `com.apple.duet.activityscheduler.allow`, `com.apple.homekit.private-spi-access`, `com.apple.locationd.effective_bundle`, `com.apple.locationd.spectator`, `com.apple.mobileactivationd.bridge`, `com.apple.mobileactivationd.device-identifiers`, `com.apple.mobileactivationd.spi`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.accounts.allaccounts`, `com.apple.private.home.hindsight.read`, `com.apple.private.home.hindsight.write`, `com.apple.private.homekit`, `com.apple.private.homekit.home-location`, `com.apple.private.homekit.location`, `com.apple.private.homekit.multi-user.setup`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.security.application-groups`, `com.apple.security.attestation.access`, `com.apple.security.exception.mach-register.global-name`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-only`, `com.apple.security.ts.system-info`, `com.apple.security.ts.tmpdir`
+**Kernel and hardware**
+
+- `com.apple.system.diagnostics.iokit-properties`
+
+**Network and iCloud**
+
+- `aps-connection-initiate`
+- `aps-environment`
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-container-identifiers`
+- `com.apple.developer.icloud-extended-share-access`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.appleaccount.app-hidden-from-icloud-settings`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cloudkit.explicitCodeOperationURL`
+- `com.apple.private.cloudkit.masquerade`
+- `com.apple.private.cloudkit.serviceNameForContainerMap`
+- `com.apple.private.cloudkit.setEnvironment`
+- `com.apple.private.cloudkit.systemService`
+- `com.apple.private.network.system-token-fetch`
+- `com.apple.security.ts.cloudkit-client`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.application-identifier`
+- `com.apple.chrono.invalidate-timelines`
+- `com.apple.chronoservices`
+- `com.apple.developer.homekit`
+- `com.apple.developer.ubiquity-kvstore-identifier`
+- `com.apple.developer.weatherkit`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.homekit.private-spi-access`
+- `com.apple.locationd.effective_bundle`
+- `com.apple.locationd.spectator`
+- `com.apple.mobileactivationd.bridge`
+- `com.apple.mobileactivationd.device-identifiers`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.home.hindsight.read`
+- `com.apple.private.home.hindsight.write`
+- `com.apple.private.homekit`
+- `com.apple.private.homekit.home-location`
+- `com.apple.private.homekit.location`
+- `com.apple.private.homekit.multi-user.setup`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.security.application-groups`
+- `com.apple.security.attestation.access`
+- `com.apple.security.exception.mach-register.global-name`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-only`
+- `com.apple.security.ts.system-info`
+- `com.apple.security.ts.tmpdir`
 
 </details>
 
@@ -99,16 +159,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [How to fix 'homeenergyd quit unexpectedly…](https://web.archive.org/web/20261114024529/https://discussions.apple.com/thread/256186741) (Apple Community, 2025, archived copy): One user's repeated crash pop-ups on macOS 15.7 after a downgrade from Tahoe. Seen only in search results.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Fixes specific to this process
-- Its files on disk
+Fixes specific to this process, result of removing it, its files on disk.
 
-## Discuss homeenergyd
+Do you know more, or did you see it misbehave? [Open an issue about homeenergyd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=homeenergyd%3A%20&process=homeenergyd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22homeenergyd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about homeenergyd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=homeenergyd%3A%20&process=homeenergyd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22homeenergyd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/homeenergyd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

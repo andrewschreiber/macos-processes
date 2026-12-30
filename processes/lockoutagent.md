@@ -18,31 +18,37 @@ researched: 2026-12-30
 
 Probably helps enforce Screen Time and managed app restrictions by checking which apps policy allows. Apple does not describe it publicly.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Screen Time |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about lockoutagent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22lockoutagent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=lockoutagent%3A%20&process=lockoutagent) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/lockoutagent)
 
-This launchd agent has entitlements for Screen Time, Screen Time settings, managed settings and device management policy, and in a 2022 manual run it requested policy for a list of app bundle IDs. Another entitlement names a Screen Time agent role in SkyLight, so it probably takes part in blocking app windows, but no source confirms this.
+## Normal or not?
 
-**History.** Present since at least macOS 10.15 Catalina, where a list of launchd services includes com.apple.lockoutagent.
+In the only published log, a 2022 manual run with Screen Time off, it wrote \\"ScreenTime is not enabled\\" and exited about one second after its first message.
 
-## Is this the real one?
+## Is lockoutagent a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine lockoutagent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.lockoutagent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/lockoutagent`.
+
+## Can I disable lockoutagent?
+
+**Supported way to turn it off.** System Settings \> Screen Time \> App & Website Activity (off) turns off Screen Time tracking, downtime and app limits. No source confirms that it stops lockoutagent from starting.
+
+## What does lockoutagent do?
+
+This launchd agent has entitlements for Screen Time, Screen Time settings, managed settings and device management policy, and in a 2022 manual run it requested policy for a list of app bundle IDs. Another entitlement names a Screen Time agent role in SkyLight, so it probably takes part in blocking app windows, but no source confirms this.
+
+**Starts.** On demand.
+
+**Connected with.** Screen Time.
+
+**History.** Present since at least macOS 10.15 Catalina, where a list of launchd services includes com.apple.lockoutagent.
 
 ## What it costs
 
@@ -53,23 +59,30 @@ Apple's file is at `/System/Library/CoreServices/lockoutagent`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Supported way to turn it off.** System Settings \> Screen Time \> App & Website Activity (off) turns off Screen Time tracking, downtime and app limits. No source confirms that it stops lockoutagent from starting.
-
-## Why it gets busy
-
-**Normal or not?** In the only published log, a 2022 manual run with Screen Time off, it wrote \\"ScreenTime is not enabled\\" and exited about one second after its first message.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 8, among them protected system storage (3). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 8 entitlements</summary>
 
-**Protected system storage:** `com.apple.rootless.critical`, `com.apple.rootless.storage.lockoutagent`, `com.apple.rootless.storage.remotemanagementd`
+**Protected system storage**
 
-**Other:** `com.apple.private.dmd.policy`, `com.apple.private.managed-settings.effective-read`, `com.apple.private.screen-time`, `com.apple.private.screen-time-settings`, `com.apple.private.skylight.screentime-agent`
+- `com.apple.rootless.critical`
+- `com.apple.rootless.storage.lockoutagent`
+- `com.apple.rootless.storage.remotemanagementd`
+
+**Other**
+
+- `com.apple.private.dmd.policy`
+- `com.apple.private.managed-settings.effective-read`
+- `com.apple.private.screen-time`
+- `com.apple.private.screen-time-settings`
+- `com.apple.private.skylight.screentime-agent`
 
 </details>
 
@@ -87,18 +100,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Deployment · Issue \#1292 · MacPass/MacPass](https://github.com/MacPass/MacPass/issues/1292) (GitHub, 2024-02-04): Shows log output from a manual run. The issue is off topic for MacPass and closed without an answer.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- What stops working without it
-- Why it gets busy
-- Fixes specific to this process
-- What it connects to
+Why it gets busy, fixes specific to this process, what stops working without it, result of removing it, what it connects to.
 
-## Discuss lockoutagent
+Do you know more, or did you see it misbehave? [Open an issue about lockoutagent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=lockoutagent%3A%20&process=lockoutagent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22lockoutagent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about lockoutagent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=lockoutagent%3A%20&process=lockoutagent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22lockoutagent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/lockoutagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

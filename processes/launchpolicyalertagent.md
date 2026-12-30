@@ -18,31 +18,45 @@ researched: 2026-12-30
 
 Shows the alert that your organization has blocked an app or binary on a managed Mac.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | App and binary allow and deny lists set by an organization, Declarative device management, Supervised Macs |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about LaunchPolicyAlertAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22LaunchPolicyAlertAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=LaunchPolicyAlertAgent%3A%20&process=LaunchPolicyAlertAgent) |
+macOS 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/launchpolicyalertagent)
 
-Apple documents the feature and its alert, but the Apple pages checked do not name this process. Its entitlements also give it access to background task management data, and no source found explains why.
+## Why it gets busy
 
-**History.** Apple lists the app settings configuration behind these alerts as available from macOS 27.0; no source found says when this process first appeared.
+- A user opens an app or binary that the organization's policy denies. ([intuneirl.com](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/), reported)
 
-## Is this the real one?
+**Normal or not?** On a supervised Mac with an app policy, its activity should follow a denied launch. In one test, the log showed a \\"DENIED exec\\" line from managedeventsd, then \\"Showing alert for\\" from this agent.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If an app you need is blocked, ask the administrator to review the policy. An allow list needs a rule with the binary's Team ID or CDHash, and a deny rule wins over an allow rule. **Risk:** A broad rule, such as a whole Team ID, allows more software. ([developer.apple.com](https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md), documented)
+- To find what was blocked, an administrator can search the unified log with log show for the category LaunchPolicy and the word DENIED, which gives the process ID and binary path. **Risk:** Changes nothing, but the output can reveal which software the user runs. ([intuneirl.com](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/), reported)
+- If a new policy blocks too much, the administrator can unassign it in the device management service and sync the Mac. **Risk:** No app control from that policy until a corrected one is assigned. ([intuneirl.com](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/), reported)
+
+## Is LaunchPolicyAlertAgent a virus?
+
+The genuine LaunchPolicyAlertAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.devicemanagementclient.alertagent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/DeviceManagementClient/LaunchPolicyAlertAgent.app/Contents/MacOS/LaunchPolicyAlertAgent`.
+
+## Can I disable LaunchPolicyAlertAgent?
+
+- The alert would probably not appear, but the block would probably still apply, because managedeventsd makes that decision. ([intuneirl.com](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/), inferred)
+
+## What does LaunchPolicyAlertAgent do?
+
+Apple documents the feature and its alert, but the Apple pages checked do not name this process. Its entitlements also give it access to background task management data, and no source found explains why.
+
+**Starts.** On demand.
+
+**Connected with.** App and binary allow and deny lists set by an organization, Declarative device management, Supervised Macs.
+
+**History.** Apple lists the app settings configuration behind these alerts as available from macOS 27.0; no source found says when this process first appeared.
 
 ## What it costs
 
@@ -52,32 +66,26 @@ Apple's file is at `/System/Library/CoreServices/DeviceManagementClient/LaunchPo
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- The alert would probably not appear, but the block would probably still apply, because managedeventsd makes that decision. ([inferred](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/))
-
-## Why it gets busy
-
-- A user opens an app or binary that the organization's policy denies. ([reported](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/))
-
-**Normal or not?** On a supervised Mac with an app policy, its activity should follow a denied launch. In one test, the log showed a \\"DENIED exec\\" line from managedeventsd, then \\"Showing alert for\\" from this agent.
-
-## What you can do
-
-- If an app you need is blocked, ask the administrator to review the policy. An allow list needs a rule with the binary's Team ID or CDHash, and a deny rule wins over an allow rule. **Risk:** A broad rule, such as a whole Team ID, allows more software. ([documented](https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md))
-- To find what was blocked, an administrator can search the unified log with log show for the category LaunchPolicy and the word DENIED, which gives the process ID and binary path. **Risk:** Changes nothing, but the output can reveal which software the user runs. ([reported](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/))
-- If a new policy blocks too much, the administrator can unassign it in the device management service and sync the Mac. **Risk:** No app control from that policy until a corrected one is assigned. ([reported](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/))
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 3, among them protected system storage (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.devicemanagementclient.alertagent`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.backgroundtaskmanagement`
+**Protected system storage**
 
-**Other:** `com.apple.private.backgroundtaskmanagement.manage`, `com.apple.security.files.user-selected.read-only`
+- `com.apple.private.security.storage.backgroundtaskmanagement`
+
+**Other**
+
+- `com.apple.private.backgroundtaskmanagement.manage`
+- `com.apple.security.files.user-selected.read-only`
 
 </details>
 
@@ -97,19 +105,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [WDAC for macOS? App Control on macOS 27 with Intune](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/) (Intune - In Real Life, 2026-10-01): Names this process in real logs and traces a block from decision to alert.
 2. [Allowing and denying apps and binaries](https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md) (Apple Developer, 2026): Shows how to write rules and read signing details with codesign, without naming this process.
 3. [Allow and deny apps and binaries on Apple devices](https://support.apple.com/en-mt/guide/deployment/dep001044b08/1/web/1.0) (Apple Support): Apple's explanation of the decision steps and built-in core policy, without naming this process.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
-- Its files on disk
+A supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss LaunchPolicyAlertAgent
+Do you know more, or did you see it misbehave? [Open an issue about LaunchPolicyAlertAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=LaunchPolicyAlertAgent%3A%20&process=LaunchPolicyAlertAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22LaunchPolicyAlertAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about LaunchPolicyAlertAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=LaunchPolicyAlertAgent%3A%20&process=LaunchPolicyAlertAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22LaunchPolicyAlertAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/launchpolicyalertagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

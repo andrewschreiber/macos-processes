@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably the widget extension of Apple's Calculator app, likely supplying a widget or control shown outside the app.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Calculator |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Seen in a VM, not yet on a Mac (VM: macOS 27) |
-| Discuss | [GitHub issues about CalculatorWidget](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CalculatorWidget%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CalculatorWidget%3A%20&process=CalculatorWidget) |
+macOS 15, 26, 27 · Seen in a VM, not yet on a Mac · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/calculatorwidget)
 
-It is stored inside Calculator.app, has no known launchd job, links WidgetKit, SwiftUI and AppIntents, and lists only the app sandbox entitlement. No Apple page or independent report about it was found, so its exact function is not confirmed.
+## Is CalculatorWidget a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine CalculatorWidget is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.calculator.CalculatorWidget"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Applications/Calculator.app/Contents/PlugIns/CalculatorWidget.appex/Contents/MacOS/CalculatorWidget`.
+
+## Can I disable CalculatorWidget?
+
+- Any Calculator widget or control it supplies would probably not load or update. (inferred)
+
+## What does CalculatorWidget do?
+
+It is stored inside Calculator.app, has no known launchd job, links WidgetKit, SwiftUI and AppIntents, and lists only the app sandbox entitlement. No Apple page or independent report about it was found, so its exact function is not confirmed.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Calculator.
 
 ## What it costs
 
@@ -53,17 +55,20 @@ Apple's file is at `/System/Applications/Calculator.app/Contents/PlugIns/Calcula
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Any Calculator widget or control it supplies would probably not load or update. (inferred)
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Seen in a VM, not yet on a Mac (VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 1. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 1 entitlement</summary>
 
-**Other:** `com.apple.security.app-sandbox`
+**Other**
+
+- `com.apple.security.app-sandbox`
 
 </details>
 
@@ -71,20 +76,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about CalculatorWidget](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CalculatorWidget%3A%20&process=CalculatorWidget) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CalculatorWidget%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss CalculatorWidget
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about CalculatorWidget](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CalculatorWidget%3A%20&process=CalculatorWidget) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CalculatorWidget%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/calculatorwidget.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

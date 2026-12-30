@@ -18,29 +18,27 @@ researched: 2026-12-30
 
 Probably fetches and stores details about businesses, such as those you chat with through Messages for Business. Undocumented by Apple.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Messages for Business (inferred from the framework name) |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about businessservicesd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22businessservicesd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=businessservicesd%3A%20&process=businessservicesd) |
+macOS 14, 15, 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/businessservicesd)
 
-This launchd agent runs as the logged-in user from Apple's private BusinessChatService framework. Its entitlements cover business metadata, CloudKit system services, Apple identity service (IDS) registration and scheduled background activity, which suggests it looks up business information for other system parts, but no source found confirms the exact job.
+## Is businessservicesd a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine businessservicesd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.businessservicesd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/BusinessChatService.framework/businessservicesd`.
+
+## What does businessservicesd do?
+
+This launchd agent runs as the logged-in user from Apple's private BusinessChatService framework. Its entitlements cover business metadata, CloudKit system services, Apple identity service (IDS) registration and scheduled background activity, which suggests it looks up business information for other system parts, but no source found confirms the exact job.
+
+**Starts.** On demand.
+
+**Connected with.** Messages for Business (inferred from the framework name).
 
 ## What it costs
 
@@ -53,6 +51,11 @@ Apple's file is at `/System/Library/PrivateFrameworks/BusinessChatService.framew
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
+
 ## What it can reach
 
 - **Privacy:** Apple lets it use without asking you: `kTCCServiceLiverpool`.
@@ -60,13 +63,36 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.businessservicesd`.
 - **Network:** Probably connects to Apple's iCloud servers, judging by its CloudKit entitlements and linked framework; no source found lists the hosts.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 20 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Network and iCloud:** `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-services`, `com.apple.private.appleaccount.app-hidden-from-icloud-settings`, `com.apple.private.cloudkit.masquerade`, `com.apple.private.cloudkit.setEnvironment`, `com.apple.private.cloudkit.systemService`, `com.apple.private.ids.registration`, `com.apple.private.network.socket-delegate`
+- `com.apple.private.tcc.allow`
 
-**Other:** `application-identifier`, `com.apple.CommCenter.fine-grained`, `com.apple.application-identifier`, `com.apple.businessservicesd.businessmetadata`, `com.apple.developer.hardened-process`, `com.apple.duet.activityscheduler.allow`, `com.apple.private.ciphermld.allow`, `com.apple.private.sandbox.profile:embedded`, `com.apple.private.security.daemon-container`, `com.apple.security.exception.mach-lookup.global-name`, `platform-application`
+**Network and iCloud**
+
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.appleaccount.app-hidden-from-icloud-settings`
+- `com.apple.private.cloudkit.masquerade`
+- `com.apple.private.cloudkit.setEnvironment`
+- `com.apple.private.cloudkit.systemService`
+- `com.apple.private.ids.registration`
+- `com.apple.private.network.socket-delegate`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.application-identifier`
+- `com.apple.businessservicesd.businessmetadata`
+- `com.apple.developer.hardened-process`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.private.ciphermld.allow`
+- `com.apple.private.sandbox.profile:embedded`
+- `com.apple.private.security.daemon-container`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `platform-application`
 
 </details>
 
@@ -78,20 +104,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about businessservicesd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=businessservicesd%3A%20&process=businessservicesd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22businessservicesd%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss businessservicesd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about businessservicesd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=businessservicesd%3A%20&process=businessservicesd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22businessservicesd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/businessservicesd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

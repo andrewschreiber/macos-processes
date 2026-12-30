@@ -18,31 +18,46 @@ researched: 2026-12-30
 
 Copies files for the Finder and handles operations needing elevated rights, such as moving protected files, setting permissions and Trash work.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Finder file copies and moves, Trash, File permissions, iCloud files in the Finder |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about DesktopServicesHelper](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22DesktopServicesHelper%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=DesktopServicesHelper%3A%20&process=DesktopServicesHelper) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/desktopserviceshelper)
 
-It takes requests over the Mach service com.apple.DesktopServicesHelper and also repairs permissions on iCloud files. PT SWARM security researchers report that it checks callers: sandboxed apps get a short list of allowed requests, and others need a private Apple entitlement.
+## Why it gets busy
 
-**History.** In a thread about macOS Tahoe, an Apple engineer said timeouts were added to the Finder copy system to resolve hangs. PT SWARM reports that macOS 26.6 limited the iCloud permission repair request to callers with a new private entitlement.
+- A Finder copy, including to network volumes and mounted disk images. ([developer.apple.com](https://developer.apple.com/forums/thread/811022), reported, not rechecked)
+- A script telling the Finder to duplicate a file, which the helper opens, not the script. ([github.com](https://github.com/vulnix0x4/a-better-antivirus/pull/13), reported)
 
-## Is this the real one?
+**Normal or not?** launchd as its parent is expected, even when a script asked the Finder for the copy. The file event alone does not show who asked. It has been seen running as a normal user as well as root.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If Finder copies fail with an Endpoint Security product installed, test whether its file scan delays them. One developer saw copied files removed on macOS Tahoe when the reply took about 5 seconds. **Risk:** Files excluded from scanning go unchecked, even during a test. ([developer.apple.com](https://developer.apple.com/forums/thread/811022), reported, not rechecked)
+- If ClearanceKit 5 tamper protection blocks a Finder app copy, temporarily add a Bundle Updaters entry for com.apple.DesktopServicesHelper, marked as an Apple platform binary. Copy again, then remove it. **Risk:** While active, the entry loosens protection for app bundles in general. ([github.com](https://github.com/Ikalus1988/MisakaNet/issues/3297), reported)
+- On macOS Tahoe, update to 26.6 or later to fix CVE-2026-43783. **Risk:** Full system update; first check that your security tools support it. ([support.apple.com](https://support.apple.com/en-us/128067), documented)
+
+## Is DesktopServicesHelper a virus?
+
+The genuine DesktopServicesHelper is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.DesktopServicesHelper"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/DesktopServicesPriv.framework/Resources/DesktopServicesHelper`.
+
+## Can I disable DesktopServicesHelper?
+
+- Finder copies would probably fail or stop partway, as would moves, permission changes and Trash actions needing elevated rights. (inferred)
+
+## What does DesktopServicesHelper do?
+
+It takes requests over the Mach service com.apple.DesktopServicesHelper and also repairs permissions on iCloud files. PT SWARM security researchers report that it checks callers: sandboxed apps get a short list of allowed requests, and others need a private Apple entitlement.
+
+**Starts.** On demand.
+
+**Connected with.** Finder file copies and moves, Trash, File permissions, iCloud files in the Finder.
+
+**History.** In a thread about macOS Tahoe, an Apple engineer said timeouts were added to the Finder copy system to resolve hangs. PT SWARM reports that macOS 26.6 limited the iCloud permission repair request to callers with a new private entitlement.
 
 ## What it costs
 
@@ -52,22 +67,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/DesktopServicesPriv.framew
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Finder copies would probably fail or stop partway, as would moves, permission changes and Trash actions needing elevated rights. (inferred)
-
-## Why it gets busy
-
-- A Finder copy, including to network volumes and mounted disk images. ([reported](https://developer.apple.com/forums/thread/811022), not rechecked)
-- A script telling the Finder to duplicate a file, which the helper opens, not the script. ([reported](https://github.com/vulnix0x4/a-better-antivirus/pull/13))
-
-**Normal or not?** launchd as its parent is expected, even when a script asked the Finder for the copy. The file event alone does not show who asked. It has been seen running as a normal user as well as root.
-
-## What you can do
-
-- If Finder copies fail with an Endpoint Security product installed, test whether its file scan delays them. One developer saw copied files removed on macOS Tahoe when the reply took about 5 seconds. **Risk:** Files excluded from scanning go unchecked, even during a test. ([reported](https://developer.apple.com/forums/thread/811022), not rechecked)
-- If ClearanceKit 5 tamper protection blocks a Finder app copy, temporarily add a Bundle Updaters entry for com.apple.DesktopServicesHelper, marked as an Apple platform binary. Copy again, then remove it. **Risk:** While active, the entry loosens protection for app bundles in general. ([reported](https://github.com/Ikalus1988/MisakaNet/issues/3297))
-- On macOS Tahoe, update to 26.6 or later to fix CVE-2026-43783. **Risk:** Full system update; first check that your security tools support it. ([documented](https://support.apple.com/en-us/128067))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -75,13 +78,20 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 4, among them private user data (1), protected system storage (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.DesktopServicesHelper`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.mobilesync`
+- `com.apple.private.tcc.allow`
 
-**Other:** `com.apple.private.diskarbitrationd.disk_set_adoption`, `com.apple.private.system-extension.app-manager`
+**Protected system storage**
+
+- `com.apple.private.security.storage.mobilesync`
+
+**Other**
+
+- `com.apple.private.diskarbitrationd.disk_set_adoption`
+- `com.apple.private.system-extension.app-manager`
 
 </details>
 
@@ -95,20 +105,15 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [kernel: let Finder copy apps into /Applications on a macOS guest](https://github.com/tiann/iDroid/pull/3215) (GitHub, 2026-12-17): For builders of macOS guests: system calls that made Finder app copies fail, found by tracing this helper.
 2. [macOS research spike: detection, attribution, response (do not merge)](https://github.com/vulnix0x4/a-better-antivirus/pull/13) (GitHub, 2026-11-21): Tests on macOS 15 and 26 that trace a Finder copy to the script that asked.
 3. [DesktopServicesHelper appears to delete or unlink the source file before the ESF auth event deadline is reached](https://developer.apple.com/forums/thread/811022) (Apple Developer Forums, 2025-12): An Apple engineer on copy timeouts, SMB and how security tools should treat Finder copies. No confirmed cause.
 4. [\[Intake\] On macOS with ClearanceKit 5 application tamper protection enabled, copying a ve](https://github.com/Ikalus1988/MisakaNet/issues/3297) (GitHub, 2026-10-15): A Finder app copy blocked by a security tool, with the exception used and later checks.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
-- Its files on disk
+A supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss DesktopServicesHelper
+Do you know more, or did you see it misbehave? [Open an issue about DesktopServicesHelper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=DesktopServicesHelper%3A%20&process=DesktopServicesHelper) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22DesktopServicesHelper%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about DesktopServicesHelper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=DesktopServicesHelper%3A%20&process=DesktopServicesHelper) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22DesktopServicesHelper%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/desktopserviceshelper.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,40 @@ researched: 2026-12-30
 
 Gives the macOS kernel access to the Generic Security Services API for authenticated sessions, such as Kerberos sign-in for NFS mounts.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | NFS network mounts that use Kerberos (sec=krb5), Kerberos sign-in |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about gssd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22gssd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=gssd%3A%20&process=gssd) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/gssd)
 
-The kernel sends gssd Mach messages, and gssd sets up or accepts security contexts, including each step of the Kerberos token exchange in Apple's published NFS client code. Apple's man page says users should not run it manually.
+## Why it gets busy
 
-**History.** The man page is dated June 29, 2006, and Apple's published source is copyrighted 2006-2017. A user log from Mac OS X 10.5 already shows the NFS client calling gssd.
+- The kernel needs a security context, for example to mount a Kerberos-protected share, so launchd starts gssd. ([raw.githubusercontent.com](https://raw.githubusercontent.com/apple-oss-distributions/gssd/main/gssd.c), documented)
+- An NFS Kerberos negotiation fails or the server rejects a token. In older published kernel code, the client then calls gssd again with the next encryption type. ([raw.githubusercontent.com](https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-4570.1.46/bsd/nfs/nfs_gss.c), documented)
 
-## Is this the real one?
+**Normal or not?** It is normal for gssd to come and go. In Apple's published source, it exits after a default 30 seconds without requests, and launchd restarts it when needed.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is gssd a virus?
+
+The genuine gssd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.gssd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/sbin/gssd`.
+
+## Can I disable gssd?
+
+- NFS mounts that use Kerberos cannot authenticate; in Apple's older published kernel code, a failed gssd call returns an authentication error. ([raw.githubusercontent.com](https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-4570.1.46/bsd/nfs/nfs_gss.c), documented)
+
+## What does gssd do?
+
+The kernel sends gssd Mach messages, and gssd sets up or accepts security contexts, including each step of the Kerberos token exchange in Apple's published NFS client code. Apple's man page says users should not run it manually.
+
+**Starts.** On demand.
+
+**Connected with.** NFS network mounts that use Kerberos (sec=krb5), Kerberos sign-in.
+
+**History.** The man page is dated June 29, 2006, and Apple's published source is copyrighted 2006-2017. A user log from Mac OS X 10.5 already shows the NFS client calling gssd.
 
 ## What it costs
 
@@ -52,27 +61,25 @@ Apple's file is at `/usr/sbin/gssd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- NFS mounts that use Kerberos cannot authenticate; in Apple's older published kernel code, a failed gssd call returns an authentication error. ([documented](https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-4570.1.46/bsd/nfs/nfs_gss.c))
-
-## Why it gets busy
-
-- The kernel needs a security context, for example to mount a Kerberos-protected share, so launchd starts gssd. ([documented](https://raw.githubusercontent.com/apple-oss-distributions/gssd/main/gssd.c))
-- An NFS Kerberos negotiation fails or the server rejects a token. In older published kernel code, the client then calls gssd again with the next encryption type. ([documented](https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-4570.1.46/bsd/nfs/nfs_gss.c))
-
-**Normal or not?** It is normal for gssd to come and go. In Apple's published source, it exits after a default 30 seconds without requests, and launchd restarts it when needed.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 2, among them credentials and keys (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.gssd`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 2 entitlements</summary>
 
-**Credentials and keys:** `keychain-access-groups`
+**Credentials and keys**
 
-**Other:** `Application-Group`
+- `keychain-access-groups`
+
+**Other**
+
+- `Application-Group`
 
 </details>
 
@@ -86,20 +93,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [OS X Kerberized NFS is incompatible with Active Directory](https://www.cl.cam.ac.uk/~mgk25/osx-kerberos-nfs.html) (cl.cam.ac.uk): Explains the encryption type mismatch that broke Kerberos NFS in OS X 10.10 and 10.11, fixed in macOS 10.12.
 2. [gssd.c, Apple's published source for gssd](https://raw.githubusercontent.com/apple-oss-distributions/gssd/main/gssd.c) (github.com): Shows the kernel calls gssd accepts, its idle exit, and its error logging.
 3. [nfs\_gss.c, Apple's published kernel NFS source](https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-4570.1.46/bsd/nfs/nfs_gss.c) (github.com): Shows how the kernel's NFS client calls gssd, retries, and reports failures.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss gssd
+Do you know more, or did you see it misbehave? [Open an issue about gssd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=gssd%3A%20&process=gssd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22gssd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about gssd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=gssd%3A%20&process=gssd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22gssd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/gssd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

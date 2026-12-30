@@ -18,31 +18,37 @@ researched: 2026-12-30
 
 Probably the host connecting video capture and playback drivers built with Apple's VideoDriverKit to the Mac's camera and video system.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_cmiodalassistants |
-| Starts | On demand |
-| Connected with | Video capture and playback devices that use a VideoDriverKit driver |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about com.apple.cmio.videodriverkithostextension](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.cmio.videodriverkithostextension%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.cmio.videodriverkithostextension%3A%20&process=com.apple.cmio.videodriverkithostextension) |
+macOS 26, 27 · Macs and VMs · daemon, runs as \_cmiodalassistants
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/com.apple.cmio.videodriverkithostextension)
 
-Apple's VideoDriverKit documentation does not name this process; the match is inferred from its name, frameworks and entitlements, which cover DriverKit user client access, camera input and audio input. It runs as a launchd daemon under the \_cmiodalassistants account, not as the logged-in user.
+## Why it gets busy
 
-**History.** Apple lists VideoDriverKit as available from DriverKit 27.0, but no source found says when this process first shipped.
+- Probably when an app streams video from or to a VideoDriverKit device, because Apple says the host controls the driver's input and output. ([developer.apple.com](https://developer.apple.com/documentation/videodriverkit/iouservideodriver.md), inferred)
 
-## Is this the real one?
+## Is com.apple.cmio.videodriverkithostextension a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine com.apple.cmio.videodriverkithostextension is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.cmio.videodriverkithostextension"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/com.apple.cmio.videodriverkithostextension.systemextension/Contents/MacOS/com.apple.cmio.videodriverkithostextension`.
+
+## Can I disable com.apple.cmio.videodriverkithostextension?
+
+- Probably video devices that depend on a VideoDriverKit driver would be unavailable to apps. ([developer.apple.com](https://developer.apple.com/documentation/videodriverkit.md), inferred)
+
+## What does com.apple.cmio.videodriverkithostextension do?
+
+Apple's VideoDriverKit documentation does not name this process; the match is inferred from its name, frameworks and entitlements, which cover DriverKit user client access, camera input and audio input. It runs as a launchd daemon under the \_cmiodalassistants account, not as the logged-in user.
+
+**Starts.** On demand.
+
+**Connected with.** Video capture and playback devices that use a VideoDriverKit driver.
+
+**History.** Apple lists VideoDriverKit as available from DriverKit 27.0, but no source found says when this process first shipped.
 
 ## What it costs
 
@@ -56,26 +62,32 @@ Apple's file is at `/usr/libexec/com.apple.cmio.videodriverkithostextension.syst
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably video devices that depend on a VideoDriverKit driver would be unavailable to apps. ([inferred](https://developer.apple.com/documentation/videodriverkit.md))
-
-## Why it gets busy
-
-- Probably when an app streams video from or to a VideoDriverKit device, because Apple says the host controls the driver's input and output. ([inferred](https://developer.apple.com/documentation/videodriverkit/iouservideodriver.md))
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 6, among them private user data (1), kernel and hardware (2). They show what it may do, not what it does.
 - **Mach services:** `com.apple.cmio.videodriverkithostextension`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 6 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.manager.check-by-audit-token`
+**Private user data**
 
-**Kernel and hardware:** `com.apple.developer.driverkit`, `com.apple.developer.driverkit.userclient-access`
+- `com.apple.private.tcc.manager.check-by-audit-token`
 
-**Other:** `com.apple.private.cmio.extension.configuration`, `com.apple.security.device.audio-input`, `com.apple.security.device.camera`
+**Kernel and hardware**
+
+- `com.apple.developer.driverkit`
+- `com.apple.developer.driverkit.userclient-access`
+
+**Other**
+
+- `com.apple.private.cmio.extension.configuration`
+- `com.apple.security.device.audio-input`
+- `com.apple.security.device.camera`
 
 </details>
 
@@ -89,20 +101,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [IOUserVideoDriver](https://developer.apple.com/documentation/videodriverkit/iouservideodriver.md) (developer.apple.com): How the host starts and stops a video driver's devices, uses its timestamps, and coordinates configuration changes.
 2. [VideoDriverKit](https://developer.apple.com/documentation/videodriverkit.md) (developer.apple.com): Apple's overview of the framework and its main classes.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss com.apple.cmio.videodriverkithostextension
+Do you know more, or did you see it misbehave? [Open an issue about com.apple.cmio.videodriverkithostextension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.cmio.videodriverkithostextension%3A%20&process=com.apple.cmio.videodriverkithostextension) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.cmio.videodriverkithostextension%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about com.apple.cmio.videodriverkithostextension](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.cmio.videodriverkithostextension%3A%20&process=com.apple.cmio.videodriverkithostextension) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.cmio.videodriverkithostextension%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/com.apple.cmio.videodriverkithostextension.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

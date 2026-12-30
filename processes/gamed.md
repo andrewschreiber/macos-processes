@@ -18,31 +18,50 @@ researched: 2026-12-30
 
 Runs Game Center sign-in, profiles, friends, achievements, leaderboards, invitations and multiplayer matchmaking for games that use Apple's GameKit.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Game Center, Apple Games app, Games that use GameKit, Game Center friends and invitations, Achievements and leaderboards |
-| macOS versions | 13, 14, 15, 26, 27. In 13, 14 at `/System/Library/PrivateFrameworks/GameCenterFoundation.framework/Versions/A/gamed` |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about gamed](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22gamed%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=gamed%3A%20&process=gamed) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/gamed)
 
-This launchd agent runs as the logged-in user and offers the service com.apple.gamed, plus Mach services for Apple push and Game Center notifications. Its entitlements cover iCloud, Apple Account and contacts access.
+## Why it gets busy
 
-**History.** Users already asked about it in OS X Mavericks, when it was part of GameKit.framework. On macOS 27.3 it is at /usr/libexec/gamed.
+- Signing in or verifying the account. ([bytetally.app](https://bytetally.app/en/process/gamed/), reported)
+- Opening profiles or friend lists, and reading or submitting scores and achievements. ([bytetally.app](https://bytetally.app/en/process/gamed/), reported)
+- Handling challenges and invitations, matchmaking and joining multiplayer sessions. ([bytetally.app](https://bytetally.app/en/process/gamed/), reported)
+- Repeated outgoing connection attempts, reported by Little Snitch users on OS X Mavericks. This is an old report. ([discussions.apple.com](https://web.archive.org/web/20261116205332/https://discussions.apple.com/thread/5497151), reported, not rechecked)
 
-## Is this the real one?
+**Normal or not?** It launches on demand, even when no game is open. One network monitoring site notes that no normal traffic range has been published.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If you do not use Game Center, open System Settings, click Game Center in the sidebar (you may need to scroll down), then click Sign Out. **Risk:** Signs you out until you sign in again. Apple's page does not say which features stop working. ([support.apple.com](https://support.apple.com/guide/games/mchle962c097/mac), documented)
+- To stay signed in without nearby invitations, turn off Nearby Players in System Settings \> Game Center. **Risk:** Nearby players in the same game cannot invite you over Wi-Fi or Bluetooth. No source shows that this lowers the load. ([support.apple.com](https://support.apple.com/guide/games/mchle962c097/mac), documented)
+
+## Is gamed a virus?
+
+The genuine gamed is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.gamed"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/gamed`.
+
+## Can I disable gamed?
+
+- Blocking its connections in a firewall can break Game Center authentication, sync, notifications, invitations and matchmaking. ([bytetally.app](https://bytetally.app/en/process/gamed/), reported)
+- Games that rely on Game Center probably cannot sign the player in or record achievements and scores. (inferred)
+
+**Supported way to turn it off.** System Settings \> Game Center \> Sign Out
+
+## What does gamed do?
+
+This launchd agent runs as the logged-in user and offers the service com.apple.gamed, plus Mach services for Apple push and Game Center notifications. Its entitlements cover iCloud, Apple Account and contacts access.
+
+**Starts.** On demand.
+
+**Connected with.** Game Center, Apple Games app, Games that use GameKit, Game Center friends and invitations, Achievements and leaderboards.
+
+**History.** Users already asked about it in OS X Mavericks, when it was part of GameKit.framework. On macOS 27.3 it is at /usr/libexec/gamed.
 
 ## What it costs
 
@@ -52,26 +71,10 @@ Apple's file is at `/usr/libexec/gamed`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Blocking its connections in a firewall can break Game Center authentication, sync, notifications, invitations and matchmaking. ([reported](https://bytetally.app/en/process/gamed/))
-- Games that rely on Game Center probably cannot sign the player in or record achievements and scores. (inferred)
-
-**Supported way to turn it off.** System Settings \> Game Center \> Sign Out
-
-## Why it gets busy
-
-- Signing in or verifying the account. ([reported](https://bytetally.app/en/process/gamed/))
-- Opening profiles or friend lists, and reading or submitting scores and achievements. ([reported](https://bytetally.app/en/process/gamed/))
-- Handling challenges and invitations, matchmaking and joining multiplayer sessions. ([reported](https://bytetally.app/en/process/gamed/))
-- Repeated outgoing connection attempts, reported by Little Snitch users on OS X Mavericks. This is an old report. ([reported](https://web.archive.org/web/20261116205332/https://discussions.apple.com/thread/5497151), not rechecked)
-
-**Normal or not?** It launches on demand, even when no game is open. One network monitoring site notes that no normal traffic range has been published.
-
-## What you can do
-
-- If you do not use Game Center, open System Settings, click Game Center in the sidebar (you may need to scroll down), then click Sign Out. **Risk:** Signs you out until you sign in again. Apple's page does not say which features stop working. ([documented](https://support.apple.com/guide/games/mchle962c097/mac))
-- To stay signed in without nearby invitations, turn off Nearby Players in System Settings \> Game Center. **Risk:** Nearby players in the same game cannot invite you over Wi-Fi or Bluetooth. No source shows that this lowers the load. ([documented](https://support.apple.com/guide/games/mchle962c097/mac))
+- **macOS versions:** 13, 14, 15, 26, 27. In 13, 14 at `/System/Library/PrivateFrameworks/GameCenterFoundation.framework/Versions/A/gamed`
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -80,15 +83,82 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.aps.gamed.CK`, `com.apple.gamed`, `com.apple.gamed.aps`, `com.apple.gamed.apsdev`, `com.apple.usernotifications.delegate.com.apple.gamecenter`.
 - **Network:** Reported to connect to Apple's Game Center and GameKit servers, Apple Account authentication and the Apple Push Notification service. Some traffic may appear under apsd or nsurlsessiond. The source says Apple has not published a complete host list.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 63 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.private.tcc.allow-prompting`, `com.apple.private.tcc.allow.overridable`, `com.apple.private.tcc.manager.access.delete`, `com.apple.private.tcc.manager.check-by-audit-token`, `com.apple.security.personal-information.addressbook`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.coreduet_knowledge_store`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.allow-prompting`
+- `com.apple.private.tcc.allow.overridable`
+- `com.apple.private.tcc.manager.access.delete`
+- `com.apple.private.tcc.manager.check-by-audit-token`
+- `com.apple.security.personal-information.addressbook`
 
-**Network and iCloud:** `aps-connection-initiate`, `aps-environment`, `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-database-environment`, `com.apple.developer.icloud-services`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cloudkit.systemService`, `com.apple.private.ids.registration`, `com.apple.private.ids.remoteurlconnection`, `com.apple.private.network.socket-delegate`, `com.apple.security.network.client`, `com.apple.security.network.server`, `com.apple.symptoms.NetworkOfInterest`
+**Protected system storage**
 
-**Other:** `NSBonjourServices`, `adi-client`, `application-identifier`, `com.apple.CommCenter.fine-grained`, `com.apple.TapToRadarKit.service-access`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.application-identifier`, `com.apple.authkit.client.private`, `com.apple.coreduetd.allow`, `com.apple.coreduetd.people`, `com.apple.datadetectors.source-write.user`, `com.apple.developer.hardened-process`, `com.apple.developer.notificationcenter-identifiers`, `com.apple.developer.usernotifications.time-sensitive`, `com.apple.duet.activityscheduler.allow`, `com.apple.gamepolicyd.app.privileged`, `com.apple.private.accounts.allaccounts`, `com.apple.private.applemediaservices`, `com.apple.private.appstorecomponents`, `com.apple.private.appstored`, `com.apple.private.biome.writer`, `com.apple.private.commerce`, `com.apple.private.commercekit.appstore`, `com.apple.private.corerecents`, `com.apple.private.corespotlight.internal`, `com.apple.private.imcore.imagent`, `com.apple.private.imcore.imdpersistence.database-access`, `com.apple.private.imcore.imremoteurlconnection`, `com.apple.private.imcore.imtranscoderservice`, `com.apple.private.intelligenceplatform.use-cases`, `com.apple.private.nsurlsession.impersonate`, `com.apple.private.security.daemon-container`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.suggestions.contacts`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.security.application-groups`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.exception.files.home-subpath.read-write`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.exception.shared-preference.read-write`, `com.apple.security.lockdownmode.read`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.symptom_analytics.query`
+- `com.apple.private.security.storage.coreduet_knowledge_store`
+
+**Network and iCloud**
+
+- `aps-connection-initiate`
+- `aps-environment`
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-database-environment`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cloudkit.systemService`
+- `com.apple.private.ids.registration`
+- `com.apple.private.ids.remoteurlconnection`
+- `com.apple.private.network.socket-delegate`
+- `com.apple.security.network.client`
+- `com.apple.security.network.server`
+- `com.apple.symptoms.NetworkOfInterest`
+
+**Other**
+
+- `NSBonjourServices`
+- `adi-client`
+- `application-identifier`
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.application-identifier`
+- `com.apple.authkit.client.private`
+- `com.apple.coreduetd.allow`
+- `com.apple.coreduetd.people`
+- `com.apple.datadetectors.source-write.user`
+- `com.apple.developer.hardened-process`
+- `com.apple.developer.notificationcenter-identifiers`
+- `com.apple.developer.usernotifications.time-sensitive`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.gamepolicyd.app.privileged`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.appstorecomponents`
+- `com.apple.private.appstored`
+- `com.apple.private.biome.writer`
+- `com.apple.private.commerce`
+- `com.apple.private.commercekit.appstore`
+- `com.apple.private.corerecents`
+- `com.apple.private.corespotlight.internal`
+- `com.apple.private.imcore.imagent`
+- `com.apple.private.imcore.imdpersistence.database-access`
+- `com.apple.private.imcore.imremoteurlconnection`
+- `com.apple.private.imcore.imtranscoderservice`
+- `com.apple.private.intelligenceplatform.use-cases`
+- `com.apple.private.nsurlsession.impersonate`
+- `com.apple.private.security.daemon-container`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.suggestions.contacts`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.exception.files.home-subpath.read-write`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.exception.shared-preference.read-write`
+- `com.apple.security.lockdownmode.read`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.symptom_analytics.query`
 
 </details>
 
@@ -111,16 +181,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Apple patches zero-day flaw in iOS 15, but without crediting outspoken researcher](https://9to5mac.com/2021/10/13/apple-patches-zero-day-flaw-in-ios-15/) (9to5mac.com, 2021-10-13): Background on the 2021 gamed flaw and its disclosure, covering iOS, not macOS.
 2. [gamed on Mac: Network Use and Game Center](https://bytetally.app/en/process/gamed/) (bytetally.app, 2026-08-08): A network monitor maker's list of reasons for the traffic and how to measure it.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Its files on disk
+Result of removing it, its files on disk.
 
-## Discuss gamed
+Do you know more, or did you see it misbehave? [Open an issue about gamed](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=gamed%3A%20&process=gamed) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22gamed%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about gamed](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=gamed%3A%20&process=gamed) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22gamed%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/gamed.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

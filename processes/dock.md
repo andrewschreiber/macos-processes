@@ -18,29 +18,38 @@ researched: 2026-12-30
 
 Provides the bar of app, folder and window icons, hosts Mission Control and takes part in switching between Spaces.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | Restarted under conditions |
-| Connected with | The Dock, Mission Control, Spaces (multiple desktops), System Settings \> Desktop & Dock |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about Dock](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22Dock%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=Dock%3A%20&process=Dock) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/dock)
 
-Apple's man page says users should not run it manually; launchd starts it as the logged-in user and restarts it after it quits. Its job also registers services named for full screen, the desktop picture, downloads, Launchpad and Sidecar, so its work probably goes well beyond the icon bar, and its entitlements include private access to the window system, wallpaper and screen capture.
+## What you can do
 
-## Is this the real one?
+- If Mission Control shows graphical glitches or Spaces are assigned wrongly, run "killall Dock" in Terminal; both restart on their own. **Risk:** The Dock and Mission Control are gone until the restart. Some readers said it did not work. ([osxdaily.com](https://osxdaily.com/2011/11/23/restart-mission-control-in-os-x-lion), reported)
+- If the Dock stops responding whenever you connect or disconnect a display, remove network (SMB) shares from it. **Risk:** You lose those Dock shortcuts. One user's report, not a confirmed cause. ([discussions.apple.com](https://web.archive.org/web/20261118025522/https://discussions.apple.com/thread/256243770), reported, not rechecked)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is Dock a virus?
+
+The genuine Dock is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.dock"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/Dock.app/Contents/MacOS/Dock`.
+
+## Can I disable Dock?
+
+- The Dock is unavailable. (documented)
+- Mission Control is unavailable. ([osxdaily.com](https://osxdaily.com/2011/11/23/restart-mission-control-in-os-x-lion), reported)
+- Switching Spaces probably fails or does not redraw windows correctly. ([jorvik-software.pages.dev](https://jorvik-software.pages.dev/notes/2026/04/11/when-the-stars-align-redux), inferred)
+
+## What does Dock do?
+
+Apple's man page says users should not run it manually; launchd starts it as the logged-in user and restarts it after it quits. Its job also registers services named for full screen, the desktop picture, downloads, Launchpad and Sidecar, so its work probably goes well beyond the icon bar, and its entitlements include private access to the window system, wallpaper and screen capture.
+
+**Starts.** Restarted under conditions.
+
+**Connected with.** The Dock, Mission Control, Spaces (multiple desktops), System Settings \> Desktop & Dock.
 
 ## What it costs
 
@@ -53,16 +62,10 @@ Apple's file is at `/System/Library/CoreServices/Dock.app/Contents/MacOS/Dock`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- The Dock is unavailable. (documented)
-- Mission Control is unavailable. ([reported](https://osxdaily.com/2011/11/23/restart-mission-control-in-os-x-lion))
-- Switching Spaces probably fails or does not redraw windows correctly. ([inferred](https://jorvik-software.pages.dev/notes/2026/04/11/when-the-stars-align-redux))
-
-## What you can do
-
-- If Mission Control shows graphical glitches or Spaces are assigned wrongly, run "killall Dock" in Terminal; both restart on their own. **Risk:** The Dock and Mission Control are gone until the restart. Some readers said it did not work. ([reported](https://osxdaily.com/2011/11/23/restart-mission-control-in-os-x-lion))
-- If the Dock stops responding whenever you connect or disconnect a display, remove network (SMB) shares from it. **Risk:** You lose those Dock shortcuts. One user's report, not a confirmed cause. ([reported](https://web.archive.org/web/20261118025522/https://discussions.apple.com/thread/256243770), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -70,17 +73,59 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 37, among them private user data (1), protected system storage (1), security controls (1), Network and iCloud (1). They show what it may do, not what it does.
 - **Mach services:** 12, for example `com.apple.desktoppicture.cache-delete`, `com.apple.dock.appstore`, `com.apple.dock.downloads`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 37 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.Safari`
+- `com.apple.private.tcc.allow`
 
-**Security controls:** `com.apple.private.syspolicy.gatekeeper-override`
+**Protected system storage**
 
-**Network and iCloud:** `com.apple.private.aps-connection-initiate`
+- `com.apple.private.security.storage.Safari`
 
-**Other:** `com.apple.backboardd.detachTouches`, `com.apple.chrono.controls`, `com.apple.locationd.authorizeapplications`, `com.apple.locationd.effective_bundle`, `com.apple.private.AuthorizationServices`, `com.apple.private.DFRSystemAppModal`, `com.apple.private.MobileContainerManager.lookup`, `com.apple.private.SkyLight.displaycontrol`, `com.apple.private.SkyLight.event-capture.direct-touch`, `com.apple.private.SkyLight.screencapturedirect`, `com.apple.private.SkyLight.systemgestures`, `com.apple.private.SkyLight.user-accessibility-report`, `com.apple.private.backgroundtaskmanagement.manage`, `com.apple.private.controlcenter.controlcentermodule`, `com.apple.private.coreservices.canaccessanysharedfilelist`, `com.apple.private.coreservices.lsuseractivityd.bestappsuggestion`, `com.apple.private.dmd.policy`, `com.apple.private.launchservices.allowedtoforciblyremoveapplicationfromrunninglist`, `com.apple.private.launchservices.disclaimroleasparentapplication`, `com.apple.private.screen-time`, `com.apple.private.screen-time-settings`, `com.apple.private.screencapturekit.noprompt`, `com.apple.private.screencapturekit.suppress-screen-indicator`, `com.apple.private.skylight.unbounded-event-queue`, `com.apple.private.skylight.universal-owner`, `com.apple.private.uninstalld.client`, `com.apple.private.universalcontrol`, `com.apple.private.wallpaper`, `com.apple.private.windowmanager`, `com.apple.private.xpc.launchd.job-manager`, `com.apple.private.xpc.launchd.job-manager-remove-any`, `com.apple.runningboard.assertions.dock`, `com.apple.synapse.allowBacklinkIndicatorRequests`
+**Security controls**
+
+- `com.apple.private.syspolicy.gatekeeper-override`
+
+**Network and iCloud**
+
+- `com.apple.private.aps-connection-initiate`
+
+**Other**
+
+- `com.apple.backboardd.detachTouches`
+- `com.apple.chrono.controls`
+- `com.apple.locationd.authorizeapplications`
+- `com.apple.locationd.effective_bundle`
+- `com.apple.private.AuthorizationServices`
+- `com.apple.private.DFRSystemAppModal`
+- `com.apple.private.MobileContainerManager.lookup`
+- `com.apple.private.SkyLight.displaycontrol`
+- `com.apple.private.SkyLight.event-capture.direct-touch`
+- `com.apple.private.SkyLight.screencapturedirect`
+- `com.apple.private.SkyLight.systemgestures`
+- `com.apple.private.SkyLight.user-accessibility-report`
+- `com.apple.private.backgroundtaskmanagement.manage`
+- `com.apple.private.controlcenter.controlcentermodule`
+- `com.apple.private.coreservices.canaccessanysharedfilelist`
+- `com.apple.private.coreservices.lsuseractivityd.bestappsuggestion`
+- `com.apple.private.dmd.policy`
+- `com.apple.private.launchservices.allowedtoforciblyremoveapplicationfromrunninglist`
+- `com.apple.private.launchservices.disclaimroleasparentapplication`
+- `com.apple.private.screen-time`
+- `com.apple.private.screen-time-settings`
+- `com.apple.private.screencapturekit.noprompt`
+- `com.apple.private.screencapturekit.suppress-screen-indicator`
+- `com.apple.private.skylight.unbounded-event-queue`
+- `com.apple.private.skylight.universal-owner`
+- `com.apple.private.uninstalld.client`
+- `com.apple.private.universalcontrol`
+- `com.apple.private.wallpaper`
+- `com.apple.private.windowmanager`
+- `com.apple.private.xpc.launchd.job-manager`
+- `com.apple.private.xpc.launchd.job-manager-remove-any`
+- `com.apple.runningboard.assertions.dock`
+- `com.apple.synapse.allowBacklinkIndicatorRequests`
 
 </details>
 
@@ -112,19 +157,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [When the Stars Align (Redux)](https://jorvik-software.pages.dev/notes/2026/04/11/when-the-stars-align-redux) (Jorvik Software, 2026-04-11): A developer's tests of how the Dock tracks Spaces on one or several displays. Apple has not confirmed the cause.
 2. [Prevent changes to the Dock during macOS system updates](https://support.apple.com/en-us/100755) (Apple Support, 2023-08-25): Apple's archived admin steps for keeping Dock contents unchanged through macOS updates.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- What it connects to
+Why it gets busy, how to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss Dock
+Do you know more, or did you see it misbehave? [Open an issue about Dock](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=Dock%3A%20&process=Dock) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22Dock%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about Dock](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=Dock%3A%20&process=Dock) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22Dock%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/dock.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

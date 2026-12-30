@@ -18,31 +18,33 @@ researched: 2026-12-30
 
 Probably manages power modes such as Low Power Mode and applies power limits elsewhere in the system. Undocumented by Apple.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Low Power Mode (inferred from its services and frameworks) |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about powerexperienced](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22powerexperienced%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=powerexperienced%3A%20&process=powerexperienced) |
+macOS 15, 26, 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/powerexperienced)
 
-This Apple daemon, run as root by launchd, has Mach services for power modes, power mitigations, a power target controller and resource usage. It links LowPowerMode and PerformanceControlKit, and has entitlements for battery intelligence, smart charging and the system management controller (SMC), which suggests that it coordinates power policy.
+## Is powerexperienced a virus?
 
-**History.** Its logging subsystem, com.apple.powerexperienced, is already listed for macOS 15.4.1; we found no source for its first appearance.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine powerexperienced is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.powerexperienced"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/powerexperienced`.
+
+## Can I disable powerexperienced?
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does powerexperienced do?
+
+This Apple daemon, run as root by launchd, has Mach services for power modes, power mitigations, a power target controller and resource usage. It links LowPowerMode and PerformanceControlKit, and has entitlements for battery intelligence, smart charging and the system management controller (SMC), which suggests that it coordinates power policy.
+
+**Starts.** On demand.
+
+**Connected with.** Low Power Mode (inferred from its services and frameworks).
+
+**History.** Its logging subsystem, com.apple.powerexperienced, is already listed for macOS 15.4.1; we found no source for its first appearance.
 
 ## What it costs
 
@@ -56,20 +58,39 @@ Apple's file is at `/usr/libexec/powerexperienced`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 16, among them kernel and hardware (3). They show what it may do, not what it does.
 - **Mach services:** 6, for example `com.apple.powerexperienced.powermitigationsmanager.service`, `com.apple.powerexperienced.powermodes`, `com.apple.powerexperienced.powermodesservice`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 16 entitlements</summary>
 
-**Kernel and hardware:** `com.apple.aop.hid-driver.user-client`, `com.apple.private.iokit.assertion-softwareupdate`, `com.apple.security.iokit-user-client-class`
+**Kernel and hardware**
 
-**Other:** `com.apple.PerfPowerServices.data-donation`, `com.apple.batteryintelligenced.thermalprediction-read`, `com.apple.coremedia.cameraviewfinder`, `com.apple.locationd.asmanager`, `com.apple.osintelligence.battery`, `com.apple.osintelligence.charging`, `com.apple.powerd.extendedbattery`, `com.apple.powerui.smartcharging`, `com.apple.private.applesmc.user-access`, `com.apple.private.clpc.policy`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.files.absolute-path.read-only`, `com.apple.trial.client`
+- `com.apple.aop.hid-driver.user-client`
+- `com.apple.private.iokit.assertion-softwareupdate`
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.PerfPowerServices.data-donation`
+- `com.apple.batteryintelligenced.thermalprediction-read`
+- `com.apple.coremedia.cameraviewfinder`
+- `com.apple.locationd.asmanager`
+- `com.apple.osintelligence.battery`
+- `com.apple.osintelligence.charging`
+- `com.apple.powerd.extendedbattery`
+- `com.apple.powerui.smartcharging`
+- `com.apple.private.applesmc.user-access`
+- `com.apple.private.clpc.policy`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.files.absolute-path.read-only`
+- `com.apple.trial.client`
 
 </details>
 
@@ -85,19 +106,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, what it connects to, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about powerexperienced](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=powerexperienced%3A%20&process=powerexperienced) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22powerexperienced%22).
 
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-
-## Discuss powerexperienced
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about powerexperienced](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=powerexperienced%3A%20&process=powerexperienced) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22powerexperienced%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/powerexperienced.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

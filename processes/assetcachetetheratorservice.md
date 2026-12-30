@@ -18,31 +18,41 @@ researched: 2026-12-30
 
 Supports sharing the Mac's internet connection with devices connected by USB. It is part of Content Caching.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Content Caching, Internet Connection checkbox in the Content Caching options, Tethered caching for iPhone and iPad over USB |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about AssetCacheTetheratorService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AssetCacheTetheratorService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AssetCacheTetheratorService%3A%20&process=AssetCacheTetheratorService) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/assetcachetetheratorservice)
 
-This launchd daemon runs as root, has no configuration options, and Apple says users should not run it manually. Apple calls the feature tethered caching: iPhone and iPad devices connected by cable also use the Mac's cached content, and AssetCacheTetheratorUtil turns it on or off.
+## What you can do
 
-**History.** The man page is dated May 1, 2017. Tethered caching arrived in macOS 10.12.4 as a command and joined Content Caching in System Preferences in macOS High Sierra.
+- Run AssetCacheTetheratorUtil status in Terminal to see the state of tethering; root is not needed. **Risk:** None expected. ([keith.github.io](https://keith.github.io/xcode-man-pages/AssetCacheTetheratorUtil.8.html), documented)
+- Read its messages in Console or with the log command. Filter for subsystem com.apple.AssetCacheServices and category Tetherator. **Risk:** None expected. ([manp.gs](https://manp.gs/mac/8/AssetCacheTetheratorService), documented)
+- If a USB device gets no connection, turn off its Personal Hotspot, tap Trust when asked, then check that Internet Connection is selected in the Content Caching options. **Risk:** Other devices using that hotspot lose their connection. ([support.apple.com](https://support.apple.com/guide/mac-help/mchl3b6c3720), documented)
 
-## Is this the real one?
+## Is AssetCacheTetheratorService a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine AssetCacheTetheratorService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AssetCacheTetheratorService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/AssetCacheServicesExtensions.framework/XPCServices/AssetCacheTetheratorService.xpc/Contents/MacOS/AssetCacheTetheratorService`.
+
+## Can I disable AssetCacheTetheratorService?
+
+- Probably, iPhone and iPad devices connected by USB lose the Mac's internet connection, leaving those with Wi-Fi and cellular off offline. ([support.apple.com](https://support.apple.com/guide/mac-help/mchl3b6c3720), inferred)
+
+**Supported way to turn it off.** System Settings \> General \> Sharing \> Content Caching \> Info button \> Internet Connection checkbox. Content Caching itself must also be on.
+
+## What does AssetCacheTetheratorService do?
+
+This launchd daemon runs as root, has no configuration options, and Apple says users should not run it manually. Apple calls the feature tethered caching: iPhone and iPad devices connected by cable also use the Mac's cached content, and AssetCacheTetheratorUtil turns it on or off.
+
+**Starts.** On demand.
+
+**Connected with.** Content Caching, Internet Connection checkbox in the Content Caching options, Tethered caching for iPhone and iPad over USB.
+
+**History.** The man page is dated May 1, 2017. Tethered caching arrived in macOS 10.12.4 as a command and joined Content Caching in System Preferences in macOS High Sierra.
 
 ## What it costs
 
@@ -55,17 +65,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/AssetCacheServicesExtensio
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably, iPhone and iPad devices connected by USB lose the Mac's internet connection, leaving those with Wi-Fi and cellular off offline. ([inferred](https://support.apple.com/guide/mac-help/mchl3b6c3720))
-
-**Supported way to turn it off.** System Settings \> General \> Sharing \> Content Caching \> Info button \> Internet Connection checkbox. Content Caching itself must also be on.
-
-## What you can do
-
-- Run AssetCacheTetheratorUtil status in Terminal to see the state of tethering; root is not needed. **Risk:** None expected. ([documented](https://keith.github.io/xcode-man-pages/AssetCacheTetheratorUtil.8.html))
-- Read its messages in Console or with the log command. Filter for subsystem com.apple.AssetCacheServices and category Tetherator. **Risk:** None expected. ([documented](https://manp.gs/mac/8/AssetCacheTetheratorService))
-- If a USB device gets no connection, turn off its Personal Hotspot, tap Trust when asked, then check that Internet Connection is selected in the Content Caching options. **Risk:** Other devices using that hotspot lose their connection. ([documented](https://support.apple.com/guide/mac-help/mchl3b6c3720))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -89,20 +92,15 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Set up content caching on Mac](https://support.apple.com/guide/mac-help/mchl3b6c3720) (support.apple.com): Apple's steps for sharing over USB, including those on the iPhone or iPad.
 2. [MacOS 27 Allow Tethered Caching with Blueprints](https://community.jamf.com/general-discussions-2/macos-27-allow-tethered-caching-with-blueprints-59000) (community.jamf.com, 2026-10-05): An admin finds AllowTetheredCaching still 0 on macOS 27 after enabling the automatic setting. No replies when checked.
 3. [AssetCacheTetheratorUtil(8)](https://keith.github.io/xcode-man-pages/AssetCacheTetheratorUtil.8.html) (keith.github.io): Man page of the companion command: enable, disable, isEnabled, status and JSON output.
 4. [Tethered caching on macOS Sierra (archived Apple article)](https://support.apple.com/kb/HT207523) (support.apple.com): Background on the original Sierra version and its requirements.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Why it gets busy
-- How to tell normal work from a problem
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, result of removing it, its files on disk.
 
-## Discuss AssetCacheTetheratorService
+Do you know more, or did you see it misbehave? [Open an issue about AssetCacheTetheratorService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AssetCacheTetheratorService%3A%20&process=AssetCacheTetheratorService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AssetCacheTetheratorService%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about AssetCacheTetheratorService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AssetCacheTetheratorService%3A%20&process=AssetCacheTetheratorService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AssetCacheTetheratorService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/assetcachetetheratorservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

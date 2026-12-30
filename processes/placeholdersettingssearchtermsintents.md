@@ -18,29 +18,27 @@ researched: 2026-12-30
 
 Probably an Apple extension supplying App Intents for System Settings search terms. Apple does not describe it; no public write-up was found.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | System Settings |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about PlaceholderSettingsSearchTermsIntents](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PlaceholderSettingsSearchTermsIntents%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PlaceholderSettingsSearchTermsIntents%3A%20&process=PlaceholderSettingsSearchTermsIntents) |
+macOS 27 · Macs and VMs · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/placeholdersettingssearchtermsintents)
 
-This sandboxed ExtensionKit extension links AppIntents and PreferencePanesSupport, and was seen running on macOS 27.3 with no known launchd job. Its entitlements refer to Apple Intelligence availability, local authentication, biometrics and App Intents attribution, which show what it may access, not what it does.
+## Is PlaceholderSettingsSearchTermsIntents a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine PlaceholderSettingsSearchTermsIntents is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.PlaceholderSettingsSearchTermsIntents"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/ExtensionKit/Extensions/PlaceholderSettingsSearchTermsIntents.appex/Contents/MacOS/PlaceholderSettingsSearchTermsIntents`.
+
+## What does PlaceholderSettingsSearchTermsIntents do?
+
+This sandboxed ExtensionKit extension links AppIntents and PreferencePanesSupport, and was seen running on macOS 27.3 with no known launchd job. Its entitlements refer to Apple Intelligence availability, local authentication, biometrics and App Intents attribution, which show what it may access, not what it does.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** System Settings.
 
 ## What it costs
 
@@ -53,13 +51,27 @@ Apple's file is at `/System/Library/ExtensionKit/Extensions/PlaceholderSettingsS
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** 8. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 8 entitlements</summary>
 
-**Other:** `com.apple.generativeexperiences.availability.internal`, `com.apple.generativeexperiences.availabilityService`, `com.apple.private.CoreAuthentication.SPI`, `com.apple.private.appintents-attribution-override`, `com.apple.private.appintents.attribution.bundle-identifier`, `com.apple.private.biometrickit.allow-default`, `com.apple.private.bmk.allow`, `com.apple.security.app-sandbox`
+**Other**
+
+- `com.apple.generativeexperiences.availability.internal`
+- `com.apple.generativeexperiences.availabilityService`
+- `com.apple.private.CoreAuthentication.SPI`
+- `com.apple.private.appintents-attribution-override`
+- `com.apple.private.appintents.attribution.bundle-identifier`
+- `com.apple.private.biometrickit.allow-default`
+- `com.apple.private.bmk.allow`
+- `com.apple.security.app-sandbox`
 
 </details>
 
@@ -67,21 +79,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about PlaceholderSettingsSearchTermsIntents](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PlaceholderSettingsSearchTermsIntents%3A%20&process=PlaceholderSettingsSearchTermsIntents) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PlaceholderSettingsSearchTermsIntents%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss PlaceholderSettingsSearchTermsIntents
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about PlaceholderSettingsSearchTermsIntents](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PlaceholderSettingsSearchTermsIntents%3A%20&process=PlaceholderSettingsSearchTermsIntents) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PlaceholderSettingsSearchTermsIntents%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/placeholdersettingssearchtermsintents.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

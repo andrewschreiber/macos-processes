@@ -18,31 +18,44 @@ researched: 2026-12-30
 
 Background daemon that, according to security researchers, installs packages signed by Apple, while installd handles third-party packages.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Installation of Apple-signed packages, Apple system data and security updates delivered as packages |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about system\_installd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22system_installd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=system_installd%3A%20&process=system_installd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/system_installd)
 
-It is a launchd daemon that runs as root and belongs to the private PackageKit framework. Apple's man page says the system uses it during package installation and that it should not be invoked manually. It holds the entitlement com.apple.rootless.install.heritable, which lets it and its child processes write to locations protected by System Integrity Protection (SIP). When a package contains install scripts, those scripts run as its children, so defenders may see shells below it in the process tree.
+## Why it gets busy
 
-**History.** The man page is dated January 31, 2017. Researchers report that Apple's January 2022 fix for CVE-2022-22583 moved Apple-signed packages from a random path in /tmp to a restricted sandbox path. According to Iru, Apple later listed package IDs whose scripts lose SIP privileges.
+- A package is being installed. (documented)
+- An Apple-signed package runs its post-install scripts as child processes. ([microsoft.com](https://www.microsoft.com/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/), reported)
 
-## Is this the real one?
+**Normal or not?** In /var/log/install.log, a completed install has a \\"Begin install\\" line and a later \\"End install\\" line. A 2018 example shows Time Machine backups suspended during the install.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- Open /var/log/install.log in Console and check the system\_installd lines for the package name and "End install". **Risk:** None, only reads a log. ([eclecticlight.co](https://eclecticlight.co/2018/01/17/how-your-mac-can-download-an-old-security-update-by-accident/), reported)
+
+## Is system\_installd a virus?
+
+The genuine system\_installd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.system_installd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/PackageKit.framework/Resources/system_installd`.
+
+## Can I disable system\_installd?
+
+- Installation of Apple-signed packages would probably fail or wait. ([trendmicro.com](https://trendmicro.com/en_us/research/22/k/cve-2019-8561-a-hard-to-banish-packagekit-framework-vulnerabilit.html), inferred)
+
+## What does system\_installd do?
+
+It is a launchd daemon that runs as root and belongs to the private PackageKit framework. Apple's man page says the system uses it during package installation and that it should not be invoked manually. It holds the entitlement com.apple.rootless.install.heritable, which lets it and its child processes write to locations protected by System Integrity Protection (SIP). When a package contains install scripts, those scripts run as its children, so defenders may see shells below it in the process tree.
+
+**Starts.** On demand.
+
+**Connected with.** Installation of Apple-signed packages, Apple system data and security updates delivered as packages.
+
+**History.** The man page is dated January 31, 2017. Researchers report that Apple's January 2022 fix for CVE-2022-22583 moved Apple-signed packages from a random path in /tmp to a restricted sandbox path. According to Iru, Apple later listed package IDs whose scripts lose SIP privileges.
 
 ## What it costs
 
@@ -55,35 +68,40 @@ Apple's file is at `/System/Library/PrivateFrameworks/PackageKit.framework/Resou
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Installation of Apple-signed packages would probably fail or wait. ([inferred](https://trendmicro.com/en_us/research/22/k/cve-2019-8561-a-hard-to-banish-packagekit-framework-vulnerabilit.html))
-
-## Why it gets busy
-
-- A package is being installed. (documented)
-- An Apple-signed package runs its post-install scripts as child processes. ([reported](https://www.microsoft.com/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/))
-
-**Normal or not?** In /var/log/install.log, a completed install has a \\"Begin install\\" line and a later \\"End install\\" line. A 2018 example shows Time Machine backups suspended during the install.
-
-## What you can do
-
-- Open /var/log/install.log in Console and check the system\_installd lines for the package name and "End install". **Risk:** None, only reads a log. ([reported](https://eclecticlight.co/2018/01/17/how-your-mac-can-download-an-old-security-update-by-accident/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 11, among them private user data (1), protected system storage (1), security controls (2). They show what it may do, not what it does.
 - **Mach services:** `com.apple.system_installd`, `com.apple.system_installd.CacheDelete`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 11 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.manager.access.delete`
+**Private user data**
 
-**Protected system storage:** `com.apple.rootless.install.heritable`
+- `com.apple.private.tcc.manager.access.delete`
 
-**Security controls:** `com.apple.private.security.syspolicy.package-installation`, `com.apple.private.security.syspolicy.package-verification`
+**Protected system storage**
 
-**Other:** `com.apple.private.apfs.create-synthetic-symlink-folder`, `com.apple.private.launchservices.cansetapplicationstrusted`, `com.apple.private.package_script_service.allow`, `com.apple.private.responsibility.set-arbitrary`, `com.apple.private.responsibility.set-hosted-properties`, `com.apple.private.security.storage-exempt.heritable`, `com.apple.private.spindump.generatespindump`
+- `com.apple.rootless.install.heritable`
+
+**Security controls**
+
+- `com.apple.private.security.syspolicy.package-installation`
+- `com.apple.private.security.syspolicy.package-verification`
+
+**Other**
+
+- `com.apple.private.apfs.create-synthetic-symlink-folder`
+- `com.apple.private.launchservices.cansetapplicationstrusted`
+- `com.apple.private.package_script_service.allow`
+- `com.apple.private.responsibility.set-arbitrary`
+- `com.apple.private.responsibility.set-hosted-properties`
+- `com.apple.private.security.storage-exempt.heritable`
+- `com.apple.private.spindump.generatespindump`
 
 </details>
 
@@ -102,20 +120,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Finding vulnerabilities in Apple packages](https://www.iru.com/blog/finding-vulnerabilities-in-apple-packages) (Iru, 2025-09-09): Covers flaws in Apple's own packages and Apple's lists limiting their install scripts.
 2. [Microsoft finds new macOS vulnerability, Shrootless, that could bypass System Integrity Protection](https://www.microsoft.com/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/) (Microsoft Security Blog, 2021-10-28): Explains the SIP entitlement, its inheritance by child processes, and what Microsoft detects.
 3. [A Technical Analysis of CVE-2022-22583 and CVE-2022-32800](https://www.trendmicro.com/en/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html) (Trend Micro, 2022-12-21): Shows how the install sandbox is stored and how Apple's patch separated it from installd.
 4. [CVE-2019-8561: A Hard-to-Banish PackageKit Framework Vulnerability](https://trendmicro.com/en_us/research/22/k/cve-2019-8561-a-hard-to-banish-packagekit-framework-vulnerabilit.html) (Trend Micro, 2022-11-11): Describes install signature checks and a PackageKit flaw Apple addressed again in macOS 13.
 5. [How your Mac can download an old ‘security’ update by accident](https://eclecticlight.co/2018/01/17/how-your-mac-can-download-an-old-security-update-by-accident/) (The Eclectic Light Company, 2018-01-17): Walks through real log lines from an unexpected Apple package install.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss system\_installd
+Do you know more, or did you see it misbehave? [Open an issue about system\_installd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=system_installd%3A%20&process=system_installd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22system_installd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about system\_installd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=system_installd%3A%20&process=system_installd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22system_installd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/system_installd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably a Spotlight helper that writes file metadata for the logged-in user. We found no public Apple description.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Spotlight |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about mdwrite](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mdwrite%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mdwrite%3A%20&process=mdwrite) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/mdwrite)
 
-Part of Apple's Metadata framework, it is run by launchd as a user agent, offers the Mach service com.apple.metadata.mdwrite, has a private Spotlight entitlement and links SpotlightServerKit. One tutorial groups it with mds, mds\_stores and mdworker as Spotlight background processes, but does not explain its separate job.
+## Why is mdwrite using so much CPU?
 
-## Is this the real one?
+- One user of an M1 Mac mini with an encrypted external Time Machine backup saw it near 100% CPU, even after disconnecting the drive; cause not established. ([forums.macrumors.com](https://forums.macrumors.com/threads/mdwrite-process-on-m1-takes-100-cpu.2287666), reported, not rechecked)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is mdwrite a virus?
+
+The genuine mdwrite is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.mdwrite"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdwrite`.
+
+## What does mdwrite do?
+
+Part of Apple's Metadata framework, it is run by launchd as a user agent, offers the Mach service com.apple.metadata.mdwrite, has a private Spotlight entitlement and links SpotlightServerKit. One tutorial groups it with mds, mds\_stores and mdworker as Spotlight background processes, but does not explain its separate job.
+
+**Starts.** On demand.
+
+**Connected with.** Spotlight.
 
 ## What it costs
 
@@ -50,9 +52,10 @@ Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## Why it gets busy
+## Where it runs
 
-- One user of an M1 Mac mini with an encrypted external Time Machine backup saw it near 100% CPU, even after disconnecting the drive; cause not established. ([reported](https://forums.macrumors.com/threads/mdwrite-process-on-m1-takes-100-cpu.2287666), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
 
 ## What it can reach
 
@@ -60,13 +63,19 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 3, among them private user data (1), credentials and keys (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.metadata.mdwrite`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Credentials and keys:** `keychain-access-groups`
+- `com.apple.private.tcc.allow`
 
-**Other:** `com.apple.private.spotlight.mdwrite`
+**Credentials and keys**
+
+- `keychain-access-groups`
+
+**Other**
+
+- `com.apple.private.spotlight.mdwrite`
 
 </details>
 
@@ -80,20 +89,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [mdwrite process on m1 takes 100 cpu](https://forums.macrumors.com/threads/mdwrite-process-on-m1-takes-100-cpu.2287666) (MacRumors Forums): A user report of sustained high CPU on an M1 Mac mini.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+How to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss mdwrite
+Do you know more, or did you see it misbehave? [Open an issue about mdwrite](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mdwrite%3A%20&process=mdwrite) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mdwrite%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about mdwrite](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mdwrite%3A%20&process=mdwrite) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mdwrite%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/mdwrite.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

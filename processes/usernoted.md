@@ -18,31 +18,47 @@ researched: 2026-12-30
 
 The Notification Center daemon, which provides notification services to apps and the system for each logged-in user.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | Kept running by launchd |
-| Connected with | Notification Center, App notifications and alerts, System Settings \> Notifications, Focus and Do Not Disturb, Push notifications |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about usernoted](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22usernoted%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=usernoted%3A%20&process=usernoted) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/usernoted)
 
-launchd starts it at login as a user agent, and its job registers services for app and remote (push) notifications, notification preferences and the Dock. Its entitlements also cover Do Not Disturb state and contacts, and Apple's man page says it has no options and that users should not run it manually.
+## Why is usernoted using so much CPU?
 
-**History.** macOS 15 Sequoia moved the notification database from the per-user temporary folder to the privacy-protected group container group.com.apple.usernoted. Security research from 2018 already shows usernoted using the older database.
+- An app has repeating scheduled notifications but denied notification permission. On macOS 26, one user traced constant high CPU to a loop computing their next delivery date. ([talk.macpowerusers.com](https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998), reported)
 
-## Is this the real one?
+**Normal or not?** One user's check: compare total CPU time (ps -o time= -p PID) twice, 10 seconds apart; almost no change means idle. In that report, a runaway usernoted was busy again within seconds of a restart, and a reboot did not help.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- Run: /usr/bin/log show --predicate 'process == "usernoted"' --info --last 5m. Look for one bundle ID that repeats heavily, especially with authorizationStatus: Denied. **Risk:** Read-only. Output is long and can include normal Do Not Disturb entries, so a repeated app is a lead, not proof. ([talk.macpowerusers.com](https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998), reported)
+- Remove the app that repeats in the log. One user deleted Timelines, and usernoted went idle at once, without a reboot or a database wipe. **Risk:** Loses the app and possibly its local data; export or back up first. ([talk.macpowerusers.com](https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998), reported)
+
+## Is usernoted a virus?
+
+The genuine usernoted is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.usernoted"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/sbin/usernoted`.
+
+## Can I disable usernoted?
+
+- Notifications would probably not be delivered or listed in Notification Center. launchd normally restarts the process after it quits. (inferred)
+- Notification Center can freeze when usernoted is overloaded, according to one macOS 15.7 user. ([talk.macpowerusers.com](https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998), reported)
+
+**Supported way to turn it off.** No single switch for the daemon was found. Per app: System Settings \> Notifications \> Application Notifications \> select the app \> turn off Allow notifications.
+
+## What does usernoted do?
+
+launchd starts it at login as a user agent, and its job registers services for app and remote (push) notifications, notification preferences and the Dock. Its entitlements also cover Do Not Disturb state and contacts, and Apple's man page says it has no options and that users should not run it manually.
+
+**Starts.** Kept running by launchd.
+
+**Connected with.** Notification Center, App notifications and alerts, System Settings \> Notifications, Focus and Do Not Disturb, Push notifications.
+
+**History.** macOS 15 Sequoia moved the notification database from the per-user temporary folder to the privacy-protected group container group.com.apple.usernoted. Security research from 2018 already shows usernoted using the older database.
 
 ## What it costs
 
@@ -55,23 +71,10 @@ Apple's file is at `/usr/sbin/usernoted`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Notifications would probably not be delivered or listed in Notification Center. launchd normally restarts the process after it quits. (inferred)
-- Notification Center can freeze when usernoted is overloaded, according to one macOS 15.7 user. ([reported](https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998))
-
-**Supported way to turn it off.** No single switch for the daemon was found. Per app: System Settings \> Notifications \> Application Notifications \> select the app \> turn off Allow notifications.
-
-## Why it gets busy
-
-- An app has repeating scheduled notifications but denied notification permission. On macOS 26, one user traced constant high CPU to a loop computing their next delivery date. ([reported](https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998))
-
-**Normal or not?** One user's check: compare total CPU time (ps -o time= -p PID) twice, 10 seconds apart; almost no change means idle. In that report, a runaway usernoted was busy again within seconds of a restart, and a reboot did not help.
-
-## What you can do
-
-- Run: /usr/bin/log show --predicate 'process == "usernoted"' --info --last 5m. Look for one bundle ID that repeats heavily, especially with authorizationStatus: Denied. **Risk:** Read-only. Output is long and can include normal Do Not Disturb entries, so a repeated app is a lead, not proof. ([reported](https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998))
-- Remove the app that repeats in the log. One user deleted Timelines, and usernoted went idle at once, without a reboot or a database wipe. **Risk:** Loses the app and possibly its local data; export or back up first. ([reported](https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -80,15 +83,51 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** 12, for example `com.apple.corespotlight.daemon.notifications`, `com.apple.usernoted.client`, `com.apple.usernoted.daemon_client`.
 - **Network:** Probably receives remote notifications through Apple Push Notification service: it has the entitlement to start push connections and links ApplePushService. No source found lists the hosts it contacts itself.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 32 entitlements</summary>
 
-**Private user data:** `com.apple.private.contacts`, `com.apple.private.contactsui`, `com.apple.private.tcc.allow`, `com.apple.security.personal-information.addressbook`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.HomeKit`, `com.apple.private.security.storage.Safari`
+- `com.apple.private.contacts`
+- `com.apple.private.contactsui`
+- `com.apple.private.tcc.allow`
+- `com.apple.security.personal-information.addressbook`
 
-**Network and iCloud:** `com.apple.private.aps-connection-initiate`, `com.apple.private.ids.messaging`, `com.apple.private.ids.messaging.urgent-priority`
+**Protected system storage**
 
-**Other:** `com.apple.ProactiveSummarization.feedback`, `com.apple.coreduetd.allow`, `com.apple.coreduetd.context`, `com.apple.das.private.application.masquerade`, `com.apple.duet.activityscheduler.allow`, `com.apple.private.accounts.allaccounts`, `com.apple.private.biome.read-write`, `com.apple.private.corespotlight.allownotifications`, `com.apple.private.corespotlight.bundleid`, `com.apple.private.corespotlight.internal`, `com.apple.private.corespotlight.search.internal`, `com.apple.private.dark-wake-push`, `com.apple.private.donotdisturb.behavior.resolution.client-identifiers`, `com.apple.private.donotdisturb.settings.modify.client-identifiers`, `com.apple.private.donotdisturb.state.request.client-identifiers`, `com.apple.private.donotdisturb.state.updates.client-identifiers`, `com.apple.private.notificationcenter.preferences`, `com.apple.private.notificationcenter.server`, `com.apple.private.push-to-wake`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.suggestions.contacts`, `com.apple.private.system-banner-client`, `com.apple.security.application-groups`
+- `com.apple.private.security.storage.HomeKit`
+- `com.apple.private.security.storage.Safari`
+
+**Network and iCloud**
+
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.ids.messaging`
+- `com.apple.private.ids.messaging.urgent-priority`
+
+**Other**
+
+- `com.apple.ProactiveSummarization.feedback`
+- `com.apple.coreduetd.allow`
+- `com.apple.coreduetd.context`
+- `com.apple.das.private.application.masquerade`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.biome.read-write`
+- `com.apple.private.corespotlight.allownotifications`
+- `com.apple.private.corespotlight.bundleid`
+- `com.apple.private.corespotlight.internal`
+- `com.apple.private.corespotlight.search.internal`
+- `com.apple.private.dark-wake-push`
+- `com.apple.private.donotdisturb.behavior.resolution.client-identifiers`
+- `com.apple.private.donotdisturb.settings.modify.client-identifiers`
+- `com.apple.private.donotdisturb.state.request.client-identifiers`
+- `com.apple.private.donotdisturb.state.updates.client-identifiers`
+- `com.apple.private.notificationcenter.preferences`
+- `com.apple.private.notificationcenter.server`
+- `com.apple.private.push-to-wake`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.suggestions.contacts`
+- `com.apple.private.system-banner-client`
+- `com.apple.security.application-groups`
 
 </details>
 
@@ -117,17 +156,15 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Big problems with the System Process Usernoted](https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998) (MPU Talk, 2025-10-01): A July 2026 reply traces constant high CPU on macOS 26 to one app and shows the diagnosis.
 2. [Notification Center](https://kb-macfor-io.pages.dev/docs/user-activity/notification-center) (macOS forensics knowledge base): Describes the database tables, fields and timestamp format for forensics.
 3. [Security Bite: Apple addresses privacy concerns around Notification Center database in macOS Sequoia](https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/) (9to5Mac, 2024-09-01): Explains why the database moved and what protects it now.
 4. [Objective-See blog post on the macOS notification database](https://objective-see.org/blog/blog_0x2E.html) (Objective-See, 2018-05-08): Early research on usernoted opening the database and what notifications leave on disk.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
+Result of removing it.
 
-## Discuss usernoted
+Do you know more, or did you see it misbehave? [Open an issue about usernoted](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=usernoted%3A%20&process=usernoted) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22usernoted%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about usernoted](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=usernoted%3A%20&process=usernoted) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22usernoted%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/usernoted.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

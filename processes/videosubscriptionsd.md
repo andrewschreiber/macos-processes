@@ -18,31 +18,34 @@ researched: 2026-12-30
 
 Probably tracks video streaming subscriptions and accounts that apps register, for use by the Apple TV app.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Apple TV app, Video streaming apps that register a subscription or user account |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about videosubscriptionsd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22videosubscriptionsd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=videosubscriptionsd%3A%20&process=videosubscriptionsd) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/videosubscriptionsd)
 
-This launchd agent runs as the logged-in user, offers the service com.apple.VideoSubscriberAccount.videosubscriptionsd and links Apple's Video Subscriber Account framework, which Apple says also supports secure communication with a TV provider's authentication service. The man page says only that it is not meant to be invoked directly.
+## Is videosubscriptionsd a virus?
 
-**History.** The man page is dated November 30, 2016. A third-party guide says the process arrived with macOS 10.12.5, users reported high CPU use on macOS Sierra in 2017, and Apple published no cause.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine videosubscriptionsd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.videosubscriptionsd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/videosubscriptionsd`.
+
+## Can I disable videosubscriptionsd?
+
+- The Apple TV app may not learn about subscriptions in other video apps. ([developer.apple.com](https://developer.apple.com/documentation/videosubscriberaccount.md), inferred)
+- Video apps may fail to read or update the user accounts they register. ([developer.apple.com](https://developer.apple.com/documentation/videosubscriberaccount/vsuseraccountmanager.md), inferred)
+
+## What does videosubscriptionsd do?
+
+This launchd agent runs as the logged-in user, offers the service com.apple.VideoSubscriberAccount.videosubscriptionsd and links Apple's Video Subscriber Account framework, which Apple says also supports secure communication with a TV provider's authentication service. The man page says only that it is not meant to be invoked directly.
+
+**Starts.** On demand.
+
+**Connected with.** Apple TV app, Video streaming apps that register a subscription or user account.
+
+**History.** The man page is dated November 30, 2016. A third-party guide says the process arrived with macOS 10.12.5, users reported high CPU use on macOS Sierra in 2017, and Apple published no cause.
 
 ## What it costs
 
@@ -52,10 +55,10 @@ Apple's file is at `/usr/libexec/videosubscriptionsd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- The Apple TV app may not learn about subscriptions in other video apps. ([inferred](https://developer.apple.com/documentation/videosubscriberaccount.md))
-- Video apps may fail to read or update the user accounts they register. ([inferred](https://developer.apple.com/documentation/videosubscriberaccount/vsuseraccountmanager.md))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -64,15 +67,49 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.VideoSubscriberAccount.videosubscriptionsd`.
 - **Network:** Probably uses iCloud (CloudKit) and Apple's push service, as it holds entitlements for both. No source found describes its actual connections.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 30 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.private.tcc.manager.access.read`, `com.apple.private.tcc.manager.check-by-audit-token`
+**Private user data**
 
-**Credentials and keys:** `keychain-access-groups`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.manager.access.read`
+- `com.apple.private.tcc.manager.check-by-audit-token`
 
-**Network and iCloud:** `aps-connection-initiate`, `aps-environment`, `com.apple.developer.aps-environment`, `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-container-identifiers`, `com.apple.developer.icloud-services`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cloudkit.serviceNameForContainerMap`
+**Credentials and keys**
 
-**Other:** `application-identifier`, `com.apple.VideoSubscriberAccount.DeveloperService`, `com.apple.application-identifier`, `com.apple.authkit.client.private`, `com.apple.developer.device-information.user-assigned-device-name`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.applemediaservices`, `com.apple.private.userprofiles.read`, `com.apple.security.exception.files.absolute-path.read-write`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.temporary-exception.*`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.springboard.CFUserNotification`, `com.apple.springboard.remote-alert`, `com.apple.watchlist.private`, `fairplay-client`, `seatbelt-profiles`
+- `keychain-access-groups`
+
+**Network and iCloud**
+
+- `aps-connection-initiate`
+- `aps-environment`
+- `com.apple.developer.aps-environment`
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-container-identifiers`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cloudkit.serviceNameForContainerMap`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.VideoSubscriberAccount.DeveloperService`
+- `com.apple.application-identifier`
+- `com.apple.authkit.client.private`
+- `com.apple.developer.device-information.user-assigned-device-name`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.userprofiles.read`
+- `com.apple.security.exception.files.absolute-path.read-write`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.temporary-exception.*`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.springboard.CFUserNotification`
+- `com.apple.springboard.remote-alert`
+- `com.apple.watchlist.private`
+- `fairplay-client`
+- `seatbelt-profiles`
 
 </details>
 
@@ -90,18 +127,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [App Crash after some days - videosubcriptionsd](https://developer.apple.com/forums/thread/105147) (Apple Developer Forums, 2018-06): Crash report from an iPad on iOS 11.3, not a Mac, showing a crash on the subscription migration queue.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it.
 
-## Discuss videosubscriptionsd
+Do you know more, or did you see it misbehave? [Open an issue about videosubscriptionsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=videosubscriptionsd%3A%20&process=videosubscriptionsd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22videosubscriptionsd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about videosubscriptionsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=videosubscriptionsd%3A%20&process=videosubscriptionsd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22videosubscriptionsd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/videosubscriptionsd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

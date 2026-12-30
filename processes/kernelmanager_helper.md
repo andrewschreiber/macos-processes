@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably does privileged work for macOS kernel extension management, such as handling kernel extension collections and boot data.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Kernel extensions |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about kernelmanager\_helper](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22kernelmanager_helper%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=kernelmanager_helper%3A%20&process=kernelmanager_helper) |
+macOS 14, 15, 26, 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/kernelmanager_helper)
 
-This root launchd daemon offers the Mach service com.apple.KernelManagementHelperServer, links Apple's private KernelManagement framework, and has entitlements for kernel extension and kernel collection storage, the Preboot volume, boot policy and FileVault keys. No public source found describes how it divides work with kernelmanagerd, the documented kernel extension server.
+## Is kernelmanager\_helper a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine kernelmanager\_helper is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.kernelmanager_helper"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/kernelmanager_helper`.
+
+## Can I disable kernelmanager\_helper?
+
+- Probably some kernel extension tasks, such as installing or updating the auxiliary kernel collection; no source confirms exactly what fails. (inferred)
+
+## What does kernelmanager\_helper do?
+
+This root launchd daemon offers the Mach service com.apple.KernelManagementHelperServer, links Apple's private KernelManagement framework, and has entitlements for kernel extension and kernel collection storage, the Preboot volume, boot policy and FileVault keys. No public source found describes how it divides work with kernelmanagerd, the documented kernel extension server.
+
+**Starts.** On demand.
+
+**Connected with.** Kernel extensions.
 
 ## What it costs
 
@@ -52,9 +54,10 @@ Apple's file is at `/usr/libexec/kernelmanager_helper`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably some kernel extension tasks, such as installing or updating the auxiliary kernel collection; no source confirms exactly what fails. (inferred)
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -62,19 +65,48 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 23, among them private user data (1), protected system storage (5), security controls (2), credentials and keys (2), kernel and hardware (4). They show what it may do, not what it does.
 - **Mach services:** `com.apple.KernelManagementHelperServer`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 23 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.SystemExtensionManagement`, `com.apple.rootless.storage.KernelExtensionManagement`, `com.apple.rootless.storage.KernelExtensionStaging`, `com.apple.rootless.volume.Preboot`, `com.apple.rootless.volume.iSCPreboot`
+- `com.apple.private.tcc.allow`
 
-**Security controls:** `com.apple.private.security.bootpolicy`, `com.apple.private.security.syspolicy.kext-management`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.keystore.filevault`, `com.apple.private.applecredentialmanager.allow`
+- `com.apple.private.security.storage.SystemExtensionManagement`
+- `com.apple.rootless.storage.KernelExtensionManagement`
+- `com.apple.rootless.storage.KernelExtensionStaging`
+- `com.apple.rootless.volume.Preboot`
+- `com.apple.rootless.volume.iSCPreboot`
 
-**Kernel and hardware:** `com.apple.private.iokit.nvram-panicmedic`, `com.apple.private.iokit.system-nvram-allow`, `com.apple.private.kernel.get-kext-info`, `com.apple.private.kernelmanagement.helper`
+**Security controls**
 
-**Other:** `com.apple.private.KextAudit.user-access`, `com.apple.private.allow-bless`, `com.apple.private.security.iocatalog-management`, `com.apple.private.security.kext-collection-management`, `com.apple.private.security.kext-management`, `com.apple.private.spawn-driver`, `com.apple.private.storagekitd.statuschange`, `com.apple.private.system-extensions.extension-point`, `com.apple.private.xpc.launchd.job-manager`
+- `com.apple.private.security.bootpolicy`
+- `com.apple.private.security.syspolicy.kext-management`
+
+**Credentials and keys**
+
+- `com.apple.keystore.filevault`
+- `com.apple.private.applecredentialmanager.allow`
+
+**Kernel and hardware**
+
+- `com.apple.private.iokit.nvram-panicmedic`
+- `com.apple.private.iokit.system-nvram-allow`
+- `com.apple.private.kernel.get-kext-info`
+- `com.apple.private.kernelmanagement.helper`
+
+**Other**
+
+- `com.apple.private.KextAudit.user-access`
+- `com.apple.private.allow-bless`
+- `com.apple.private.security.iocatalog-management`
+- `com.apple.private.security.kext-collection-management`
+- `com.apple.private.security.kext-management`
+- `com.apple.private.spawn-driver`
+- `com.apple.private.storagekitd.statuschange`
+- `com.apple.private.system-extensions.extension-point`
+- `com.apple.private.xpc.launchd.job-manager`
 
 </details>
 
@@ -86,20 +118,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about kernelmanager\_helper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=kernelmanager_helper%3A%20&process=kernelmanager_helper) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22kernelmanager_helper%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss kernelmanager\_helper
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about kernelmanager\_helper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=kernelmanager_helper%3A%20&process=kernelmanager_helper) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22kernelmanager_helper%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/kernelmanager_helper.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

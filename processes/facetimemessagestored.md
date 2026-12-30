@@ -18,31 +18,33 @@ researched: 2026-12-30
 
 Stores carrier voicemails, Live Voicemails and FaceTime video messages for the logged-in user, including copies the Mac Phone app shows.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Phone app, Voicemail, Live Voicemail, FaceTime video messages |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about facetimemessagestored](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22facetimemessagestored%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=facetimemessagestored%3A%20&process=facetimemessagestored) |
+macOS 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/facetimemessagestored)
 
-It runs as a per-user launchd agent. Developers who examined live Macs report that it copies voicemails from the iPhone to the Mac on macOS 26 and later.
+## Is facetimemessagestored a virus?
 
-**History.** The man page for its companion tool, ftmstool, says the tool first appeared in iOS 17.0, watchOS 10.0 and macOS 16.0. Developers report the voicemail store on Macs from macOS 26.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine facetimemessagestored is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.facetimemessagestored"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/FaceTimeMessageStore.framework/facetimemessagestored`.
+
+## Can I disable facetimemessagestored?
+
+- Voicemails and FaceTime video messages would probably stop arriving or updating. (inferred)
+
+## What does facetimemessagestored do?
+
+It runs as a per-user launchd agent. Developers who examined live Macs report that it copies voicemails from the iPhone to the Mac on macOS 26 and later.
+
+**Starts.** On demand.
+
+**Connected with.** Phone app, Voicemail, Live Voicemail, FaceTime video messages.
+
+**History.** The man page for its companion tool, ftmstool, says the tool first appeared in iOS 17.0, watchOS 10.0 and macOS 16.0. Developers report the voicemail store on Macs from macOS 26.
 
 ## What it costs
 
@@ -55,9 +57,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/FaceTimeMessageStore.frame
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Voicemails and FaceTime video messages would probably stop arriving or updating. (inferred)
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -66,17 +69,84 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.aps.facetimemessagestored`, `com.apple.facetimemessagestored.service`, `com.apple.facetimemessagestored.videomessaging`, `com.apple.private.alloy.facetime.messaging-idswake`.
 - **Network:** Its launchd services and entitlements point to Apple push notifications, identity services messaging and iCloud (CloudKit), which probably deliver and sync messages. No source found lists its servers.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 62 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.private.tcc.manager.access.modify`, `com.apple.private.tcc.manager.access.read`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.CallHistory`, `com.apple.private.security.storage.FaceTime`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.manager.access.modify`
+- `com.apple.private.tcc.manager.access.read`
 
-**Kernel and hardware:** `com.apple.security.exception.iokit-user-client-class`
+**Protected system storage**
 
-**Network and iCloud:** `aps-connection-initiate`, `aps-environment`, `com.apple.developer.aps-environment`, `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-container-identifiers`, `com.apple.developer.icloud-extended-share-access`, `com.apple.developer.icloud-services`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cloudkit.masquerade`, `com.apple.private.cloudkit.serviceNameForContainerMap`, `com.apple.private.cloudkit.spi`, `com.apple.private.ids.messaging`, `com.apple.private.ids.messaging.high-priority`, `com.apple.private.network.socket-delegate`, `com.apple.security.network.client`
+- `com.apple.private.security.storage.CallHistory`
+- `com.apple.private.security.storage.FaceTime`
 
-**Other:** `application-identifier`, `com.apple.CallHistory.sync.allow`, `com.apple.CallKit.call-directory`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.application-identifier`, `com.apple.coreaudio.allow-amr-decode`, `com.apple.coreaudio.allow-amr-encode`, `com.apple.developer.sensitivecontentanalysis.client`, `com.apple.developer.usersafety.client`, `com.apple.duet.activityscheduler.allow`, `com.apple.mediaanalysisd.client`, `com.apple.nano.nanoregistry.generalaccess`, `com.apple.private.CallHistory.read-write`, `com.apple.private.accounts.allaccounts`, `com.apple.private.appintents.allowed-bundle-identifiers`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.attribution.explicitly-assumed-identities`, `com.apple.private.attribution.implicitly-assumed-identity`, `com.apple.private.biome.writer`, `com.apple.private.corespotlight.bundleid`, `com.apple.private.corespotlight.internal`, `com.apple.private.corespotlight.search.internal`, `com.apple.private.necp.policies`, `com.apple.private.screentime-communication`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.sqlite.sqlite-encryption`, `com.apple.private.suggestions.contacts`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.security.application-groups`, `com.apple.security.exception.files.home-relative-path.read-only`, `com.apple.security.exception.files.home-relative-path.read-write`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.exception.shared-preference.read-write`, `com.apple.security.ts.identity-services-receive-file`, `com.apple.security.ts.mobile-keybag-access`, `com.apple.security.ts.tmpdir`, `com.apple.sensitivecontentanalysis.service`, `com.apple.trustkit.frauddefensed`, `com.apple.usersafety.service`, `platform-application`
+**Kernel and hardware**
+
+- `com.apple.security.exception.iokit-user-client-class`
+
+**Network and iCloud**
+
+- `aps-connection-initiate`
+- `aps-environment`
+- `com.apple.developer.aps-environment`
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-container-identifiers`
+- `com.apple.developer.icloud-extended-share-access`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cloudkit.masquerade`
+- `com.apple.private.cloudkit.serviceNameForContainerMap`
+- `com.apple.private.cloudkit.spi`
+- `com.apple.private.ids.messaging`
+- `com.apple.private.ids.messaging.high-priority`
+- `com.apple.private.network.socket-delegate`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.CallHistory.sync.allow`
+- `com.apple.CallKit.call-directory`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.application-identifier`
+- `com.apple.coreaudio.allow-amr-decode`
+- `com.apple.coreaudio.allow-amr-encode`
+- `com.apple.developer.sensitivecontentanalysis.client`
+- `com.apple.developer.usersafety.client`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.mediaanalysisd.client`
+- `com.apple.nano.nanoregistry.generalaccess`
+- `com.apple.private.CallHistory.read-write`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.appintents.allowed-bundle-identifiers`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.attribution.explicitly-assumed-identities`
+- `com.apple.private.attribution.implicitly-assumed-identity`
+- `com.apple.private.biome.writer`
+- `com.apple.private.corespotlight.bundleid`
+- `com.apple.private.corespotlight.internal`
+- `com.apple.private.corespotlight.search.internal`
+- `com.apple.private.necp.policies`
+- `com.apple.private.screentime-communication`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.sqlite.sqlite-encryption`
+- `com.apple.private.suggestions.contacts`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.files.home-relative-path.read-only`
+- `com.apple.security.exception.files.home-relative-path.read-write`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.exception.shared-preference.read-write`
+- `com.apple.security.ts.identity-services-receive-file`
+- `com.apple.security.ts.mobile-keybag-access`
+- `com.apple.security.ts.tmpdir`
+- `com.apple.sensitivecontentanalysis.service`
+- `com.apple.trustkit.frauddefensed`
+- `com.apple.usersafety.service`
+- `platform-application`
 
 </details>
 
@@ -95,22 +165,16 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Feature request: Visual Voicemail service (list, transcripts, and audio for carrier and FaceTime voicemails)](https://github.com/mattt/iMCP/issues/252) (GitHub, 2026-09-28): Describes the database, message table and media file layout, checked on a live Mac.
 2. [Add Visual Voicemail service](https://github.com/mattt/iMCP/pull/253) (GitHub, 2026-09-28): Tests on macOS 27.2, including the changed carrier voicemail format and missing transcripts.
 3. [FTMSTOOL(8)](https://manp.gs/mac/1/ftmstool) (manp.gs, 2024-12-31): Copy of Apple's man page for the companion command-line tool. It names the message types stored.
 4. [arraypress/swift-call-log](https://github.com/arraypress/swift-call-log) (GitHub): Shows how the voicemail store sits next to call history, and that reading it needs Full Disk Access.
 5. [Add FaceTime Messages](https://github.com/abrignoni/iLEAPP/pull/2652) (GitHub, 2026-11-01): Forensic parser for the iOS database, with tests on how records match media files.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it.
 
-## Discuss facetimemessagestored
+Do you know more, or did you see it misbehave? [Open an issue about facetimemessagestored](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=facetimemessagestored%3A%20&process=facetimemessagestored) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22facetimemessagestored%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about facetimemessagestored](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=facetimemessagestored%3A%20&process=facetimemessagestored) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22facetimemessagestored%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/facetimemessagestored.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

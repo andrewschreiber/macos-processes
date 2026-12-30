@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably the Weather extension that answers Siri, Shortcuts or widget settings requests without opening the full app.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Weather app |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about WeatherIntents](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22WeatherIntents%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=WeatherIntents%3A%20&process=WeatherIntents) |
+macOS 13 to 27 · Macs and VMs · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/weatherintents)
 
-It sits inside Weather.app, runs in the app sandbox with an entitlement for location access, and links Apple's Intents framework. Apple says that framework still supports Shortcuts actions, widget configuration and most existing Siri interactions, but which of these WeatherIntents handles is not documented.
+## Is WeatherIntents a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine WeatherIntents is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.weather.WeatherIntents"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Applications/Weather.app/Contents/PlugIns/WeatherIntents.appex/Contents/MacOS/WeatherIntents`.
+
+## Can I disable WeatherIntents?
+
+- Probably any Siri requests, Shortcuts actions or widget location choices it handles; the exact list is not known. (inferred)
+
+## What does WeatherIntents do?
+
+It sits inside Weather.app, runs in the app sandbox with an entitlement for location access, and links Apple's Intents framework. Apple says that framework still supports Shortcuts actions, widget configuration and most existing Siri interactions, but which of these WeatherIntents handles is not documented.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Weather app.
 
 ## What it costs
 
@@ -53,24 +55,43 @@ Apple's file is at `/System/Applications/Weather.app/Contents/PlugIns/WeatherInt
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably any Siri requests, Shortcuts actions or widget location choices it handles; the exact list is not known. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 14, among them private user data (1), protected system storage (1), Network and iCloud (1). They show what it may do, not what it does.
 - **Network:** Its entitlements allow outgoing connections, probably to fetch weather or place data, but no source found lists the servers.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 14 entitlements</summary>
 
-**Private user data:** `com.apple.security.personal-information.location`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.Weather`
+- `com.apple.security.personal-information.location`
 
-**Network and iCloud:** `com.apple.security.network.client`
+**Protected system storage**
 
-**Other:** `application-identifier`, `com.apple.developer.ubiquity-kvstore-identifier`, `com.apple.locationd.effective_bundle`, `com.apple.private.security.container-required`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.security.system-application`, `com.apple.security.app-sandbox`, `com.apple.security.application-groups`, `com.apple.security.temporary-exception.files.home-relative-path.read-write`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-only`
+- `com.apple.private.security.storage.Weather`
+
+**Network and iCloud**
+
+- `com.apple.security.network.client`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.developer.ubiquity-kvstore-identifier`
+- `com.apple.locationd.effective_bundle`
+- `com.apple.private.security.container-required`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.security.system-application`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.application-groups`
+- `com.apple.security.temporary-exception.files.home-relative-path.read-write`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-only`
 
 </details>
 
@@ -78,19 +99,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about WeatherIntents](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=WeatherIntents%3A%20&process=WeatherIntents) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22WeatherIntents%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss WeatherIntents
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about WeatherIntents](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=WeatherIntents%3A%20&process=WeatherIntents) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22WeatherIntents%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/weatherintents.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

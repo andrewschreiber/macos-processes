@@ -18,28 +18,25 @@ researched: 2026-12-30
 
 Probably collects graphics processor memory usage and passes it to other system software. Apple does not describe it publicly.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about IOAccelMemoryInfoCollector](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22IOAccelMemoryInfoCollector%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=IOAccelMemoryInfoCollector%3A%20&process=IOAccelMemoryInfoCollector) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/ioaccelmemoryinfocollector)
 
-launchd runs it as a root system daemon with the Mach services com.apple.gpumemd.client and com.apple.gpumemd.source, whose names suggest that some processes supply data and others read it, though no source confirms this. It holds the private Apple entitlement com.apple.private.ioaccelmemoryinfo and one covering access to IOKit drivers.
+## Is IOAccelMemoryInfoCollector a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine IOAccelMemoryInfoCollector is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.IOAccelMemoryInfoCollector"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/IOAccelMemoryInfoCollector`.
+
+## What does IOAccelMemoryInfoCollector do?
+
+launchd runs it as a root system daemon with the Mach services com.apple.gpumemd.client and com.apple.gpumemd.source, whose names suggest that some processes supply data and others read it, though no source confirms this. It holds the private Apple entitlement com.apple.private.ioaccelmemoryinfo and one covering access to IOKit drivers.
+
+**Starts.** On demand.
 
 ## What it costs
 
@@ -49,16 +46,25 @@ Apple's file is at `/usr/libexec/IOAccelMemoryInfoCollector`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
+
 ## What it can reach
 
 - **Entitlements:** 2, among them kernel and hardware (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.gpumemd.client`, `com.apple.gpumemd.source`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 2 entitlements</summary>
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+**Kernel and hardware**
 
-**Other:** `com.apple.private.ioaccelmemoryinfo`
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.private.ioaccelmemoryinfo`
 
 </details>
 
@@ -70,21 +76,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about IOAccelMemoryInfoCollector](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=IOAccelMemoryInfoCollector%3A%20&process=IOAccelMemoryInfoCollector) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22IOAccelMemoryInfoCollector%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss IOAccelMemoryInfoCollector
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about IOAccelMemoryInfoCollector](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=IOAccelMemoryInfoCollector%3A%20&process=IOAccelMemoryInfoCollector) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22IOAccelMemoryInfoCollector%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/ioaccelmemoryinfocollector.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

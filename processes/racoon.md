@@ -18,31 +18,45 @@ researched: 2026-12-30
 
 Negotiates and manages encryption keys for IPSec VPN tunnels, using the older IKE (ISAKMP/Oakley) protocol.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Built-in Cisco IPSec VPN, L2TP over IPSec VPN, System Settings \> VPN |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about racoon](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22racoon%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=racoon%3A%20&process=racoon) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/racoon)
 
-It runs as root from the launchd job com.apple.racoon, and its entitlements include access to the system keychain. IKEv2 connections log under NEIKEv2Provider instead, according to strongSwan's documentation.
+## Why it gets busy
 
-**History.** The man page says racoon first appeared in the YIPS Yokogawa IPsec implementation.
+- An IPSec tunnel is being set up. The kernel's Security Policy Database usually triggers racoon to negotiate keys. ([keith.github.io](https://keith.github.io/xcode-man-pages/racoon.8.html), documented)
+- An open tunnel renews its keys. A Mac OS X 10.6 write-up shows a generated lifetime of 3600 seconds, with rekeying after about 48 minutes. ([heimlicher.pages.dev](https://heimlicher.pages.dev/technology/fix-cisco-vpn-disconnections-mac-os-x-10.6.0-10.6.3), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- For a failing L2TP over IPSec VPN, open System Settings \> VPN \> Info button \> Options, turn on Use verbose logging, reconnect, and read the log. **Risk:** Logs hold more VPN session detail. Turn it off afterward: one forum user on Ventura said the connection only worked with it off. ([support.apple.com](https://support.apple.com/guide/mac-help/mh119412/mac), documented)
+- If an L2TP over IPSec VPN fails, create and save a VPN profile in Apple Configurator, then double-click it to install. Users reported success on Ventura and macOS 15.2. **Risk:** Did not work for everyone. Protect the saved profile, which can contain VPN credentials. ([developer.apple.com](https://developer.apple.com/forums/thread/707996?page=2), reported)
+
+## Is racoon a virus?
+
+The genuine racoon is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.racoon"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/sbin/racoon`.
+
+## Can I disable racoon?
+
+- IPSec tunnels that rely on racoon cannot be set up or renew their keys. This likely includes the built-in Cisco IPSec and L2TP over IPSec VPN types. (inferred)
+
+**Supported way to turn it off.** System Settings \> VPN \> Info button next to the VPN \> Remove Configuration. This removes that VPN connection, not racoon.
+
+## What does racoon do?
+
+It runs as root from the launchd job com.apple.racoon, and its entitlements include access to the system keychain. IKEv2 connections log under NEIKEv2Provider instead, according to strongSwan's documentation.
+
+**Starts.** On demand.
+
+**Connected with.** Built-in Cisco IPSec VPN, L2TP over IPSec VPN, System Settings \> VPN.
+
+**History.** The man page says racoon first appeared in the YIPS Yokogawa IPsec implementation.
 
 ## What it costs
 
@@ -52,21 +66,10 @@ Apple's file is at `/usr/sbin/racoon`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- IPSec tunnels that rely on racoon cannot be set up or renew their keys. This likely includes the built-in Cisco IPSec and L2TP over IPSec VPN types. (inferred)
-
-**Supported way to turn it off.** System Settings \> VPN \> Info button next to the VPN \> Remove Configuration. This removes that VPN connection, not racoon.
-
-## Why it gets busy
-
-- An IPSec tunnel is being set up. The kernel's Security Policy Database usually triggers racoon to negotiate keys. ([documented](https://keith.github.io/xcode-man-pages/racoon.8.html))
-- An open tunnel renews its keys. A Mac OS X 10.6 write-up shows a generated lifetime of 3600 seconds, with rekeying after about 48 minutes. ([reported](https://heimlicher.pages.dev/technology/fix-cisco-vpn-disconnections-mac-os-x-10.6.0-10.6.3))
-
-## What you can do
-
-- For a failing L2TP over IPSec VPN, open System Settings \> VPN \> Info button \> Options, turn on Use verbose logging, reconnect, and read the log. **Risk:** Logs hold more VPN session detail. Turn it off afterward: one forum user on Ventura said the connection only worked with it off. ([documented](https://support.apple.com/guide/mac-help/mh119412/mac))
-- If an L2TP over IPSec VPN fails, create and save a VPN profile in Apple Configurator, then double-click it to install. Users reported success on Ventura and macOS 15.2. **Risk:** Did not work for everyone. Protect the saved profile, which can contain VPN credentials. ([reported](https://developer.apple.com/forums/thread/707996?page=2))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -75,11 +78,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Listening sockets:** `Listeners`.
 - **Network:** Negotiates keys with the VPN server or other IPSec peer. An older Apple sandbox profile allows local UDP ports 500 (IKE) and 4500 (NAT traversal).
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Credentials and keys:** `com.apple.private.system-keychain`, `keychain-access-groups`
+**Credentials and keys**
 
-**Other:** `com.apple.private.nehelper.privileged`
+- `com.apple.private.system-keychain`
+- `keychain-access-groups`
+
+**Other**
+
+- `com.apple.private.nehelper.privileged`
 
 </details>
 
@@ -105,15 +113,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Workaround for disconnections of Cisco VPN in Mac OS X 10.6](https://heimlicher.pages.dev/technology/fix-cisco-vpn-disconnections-mac-os-x-10.6.0-10.6.3) (heimlicher.pages.dev, 2011-03-17): Explains old drops at 48 to 60 minutes, shows the generated configuration, and says 10.6.4 fixed the problem.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
+How to tell normal work from a problem, result of removing it.
 
-## Discuss racoon
+Do you know more, or did you see it misbehave? [Open an issue about racoon](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=racoon%3A%20&process=racoon) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22racoon%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about racoon](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=racoon%3A%20&process=racoon) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22racoon%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/racoon.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,49 @@ researched: 2026-12-30
 
 Looks up macOS users, groups and passwords in the local account database or network directories such as Active Directory and LDAP.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Kept running by launchd |
-| Connected with | Login window, Users & Groups in System Settings, Directory Utility, Active Directory and LDAP accounts, dscl, odutil and dsmemberutil commands |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about opendirectoryd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22opendirectoryd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=opendirectoryd%3A%20&process=opendirectoryd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/opendirectoryd)
 
-It is the daemon behind Open Directory, and also handles mounts, managed settings and password changes. launchd runs it as root and keeps it alive on every Mac, even those not joined to a directory.
+## Why is opendirectoryd using so much CPU?
 
-**History.** It replaced DirectoryService. OS X 10.9 added native modules that run as separate processes and talk to it over XPC.
+- Software repeatedly looks up paths under /home, an automount point, so each lookup can wake automountd and then opendirectoryd. A reported trigger is a developer tool that adds a /home folder to PATH. ([github.com](https://github.com/kirodotdev/KiroCrew/issues/54888), reported)
+- The Mac is bound to Active Directory and was updated to OS X 10.9.5, the only version Apple's archived article covers. ([support.apple.com](https://support.apple.com/en-us/101034), documented)
+- A leftover launchd job from a badly removed app keeps restarting. One user linked this to an incomplete Avast removal in 2019. ([pandysong.github.io](https://pandysong.github.io/blog/post/highcpu_opendirectoryrd), reported)
+- An app makes macOS try to read nonexistent paths. A Mozilla engineer said a 2017 case was likely due to how Firefox was built. ([bugzilla.mozilla.org](https://bugzilla.mozilla.org/show_bug.cgi?id=1383805), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- Find the process that sends the requests with odutil show statistics. If detailed statistics are off, run odutil set statistics on, and turn them off afterward. **Risk:** Memory intensive; the man page says statistics should not normally be on. The setting survives a restart. ([leancrew.com](https://leancrew.com/all-this/man/man1/odutil.html), documented)
+- If automountd is busy too, look for tools that add /home paths, such as /home/linuxbrew, to PATH. The reported fix is for the tool to omit them on macOS. **Risk:** A path built into a signed app may need a developer update. ([github.com](https://github.com/kirodotdev/KiroCrew/issues/54888), reported)
+- On a Mac bound to Active Directory, open Directory Utility, then Search Policy, then Authentication. Remove the domain-specific entry and keep All Domains. Apple wrote this for OS X 10.9.5. **Risk:** Archived steps may not match newer macOS. Removing the wrong entry may block network account logins. ([support.apple.com](https://support.apple.com/en-us/101034), documented)
+- For directory login or binding problems, run odutil set log debug, reproduce the problem, then run odutil set log default. **Risk:** Debug logs can be large, and the level survives a restart. ([support.apple.com](https://support.apple.com/en-us/HT202242), documented)
+
+## Is opendirectoryd a virus?
+
+The genuine opendirectoryd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.opendirectoryd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/opendirectoryd`.
+
+## Can I disable opendirectoryd?
+
+- Login and password checks would likely fail, because the login window uses the Open Directory authentication search node. ([developer.apple.com](https://developer.apple.com/library/watchos/documentation/Networking/Conceptual/Open_Directory/openDirectoryConcepts/openDirectoryConcepts.html), inferred)
+- User identity and group membership lookups, which it resolves and caches, would probably fail. ([developer.apple.com](https://developer.apple.com/library/watchos/documentation/Networking/Conceptual/Open_Directory/openDirectoryConcepts/openDirectoryConcepts.html), inferred)
+- A developer reports that ending it makes some macOS versions unresponsive, even for minutes, although launchd restarts it. ([developer.apple.com](https://developer.apple.com/forums/thread/787330), reported)
+
+## What does opendirectoryd do?
+
+It is the daemon behind Open Directory, and also handles mounts, managed settings and password changes. launchd runs it as root and keeps it alive on every Mac, even those not joined to a directory.
+
+**Starts.** Kept running by launchd.
+
+**Connected with.** Login window, Users & Groups in System Settings, Directory Utility, Active Directory and LDAP accounts, dscl, odutil and dsmemberutil commands.
+
+**History.** It replaced DirectoryService. OS X 10.9 added native modules that run as separate processes and talk to it over XPC.
 
 ## What it costs
 
@@ -56,25 +74,10 @@ Apple's file is at `/usr/libexec/opendirectoryd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Login and password checks would likely fail, because the login window uses the Open Directory authentication search node. ([inferred](https://developer.apple.com/library/watchos/documentation/Networking/Conceptual/Open_Directory/openDirectoryConcepts/openDirectoryConcepts.html))
-- User identity and group membership lookups, which it resolves and caches, would probably fail. ([inferred](https://developer.apple.com/library/watchos/documentation/Networking/Conceptual/Open_Directory/openDirectoryConcepts/openDirectoryConcepts.html))
-- A developer reports that ending it makes some macOS versions unresponsive, even for minutes, although launchd restarts it. ([reported](https://developer.apple.com/forums/thread/787330))
-
-## Why it gets busy
-
-- Software repeatedly looks up paths under /home, an automount point, so each lookup can wake automountd and then opendirectoryd. A reported trigger is a developer tool that adds a /home folder to PATH. ([reported](https://github.com/kirodotdev/KiroCrew/issues/54888))
-- The Mac is bound to Active Directory and was updated to OS X 10.9.5, the only version Apple's archived article covers. ([documented](https://support.apple.com/en-us/101034))
-- A leftover launchd job from a badly removed app keeps restarting. One user linked this to an incomplete Avast removal in 2019. ([reported](https://pandysong.github.io/blog/post/highcpu_opendirectoryrd))
-- An app makes macOS try to read nonexistent paths. A Mozilla engineer said a 2017 case was likely due to how Firefox was built. ([reported](https://bugzilla.mozilla.org/show_bug.cgi?id=1383805))
-
-## What you can do
-
-- Find the process that sends the requests with odutil show statistics. If detailed statistics are off, run odutil set statistics on, and turn them off afterward. **Risk:** Memory intensive; the man page says statistics should not normally be on. The setting survives a restart. ([documented](https://leancrew.com/all-this/man/man1/odutil.html))
-- If automountd is busy too, look for tools that add /home paths, such as /home/linuxbrew, to PATH. The reported fix is for the tool to omit them on macOS. **Risk:** A path built into a signed app may need a developer update. ([reported](https://github.com/kirodotdev/KiroCrew/issues/54888))
-- On a Mac bound to Active Directory, open Directory Utility, then Search Policy, then Authentication. Remove the domain-specific entry and keep All Domains. Apple wrote this for OS X 10.9.5. **Risk:** Archived steps may not match newer macOS. Removing the wrong entry may block network account logins. ([documented](https://support.apple.com/en-us/101034))
-- For directory login or binding problems, run odutil set log debug, reproduce the problem, then run odutil set log default. **Risk:** Debug logs can be large, and the level survives a restart. ([documented](https://support.apple.com/en-us/HT202242))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -82,15 +85,36 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** 7, for example `com.apple.opendirectoryd.osWatchdog`, `com.apple.private.opendirectoryd.rpc`, `com.apple.system.DirectoryService.libinfo_v1`.
 - **Network:** If a network directory is set up, it finds and contacts Active Directory or LDAP servers for account lookups and password checks. The local database needs no network.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 17 entitlements</summary>
 
-**Protected system storage:** `com.apple.rootless.storage.ExtensibleSSO`, `com.apple.rootless.volume.iSCPreboot`
+**Protected system storage**
 
-**Security controls:** `com.apple.private.amfi.version-restriction`, `com.apple.private.endpoint-security.submit.authentication.od`, `com.apple.private.endpoint-security.submit.od`, `com.apple.private.security.bootpolicy`
+- `com.apple.rootless.storage.ExtensibleSSO`
+- `com.apple.rootless.volume.iSCPreboot`
 
-**Credentials and keys:** `com.apple.keystore.domain.select`, `com.apple.keystore.filevault`, `com.apple.private.LocalAuthentication.User`, `com.apple.private.LocalAuthentication.User.Domain.Select`, `com.apple.private.applecredentialmanager.allow`
+**Security controls**
 
-**Other:** `com.apple.private.AuthorizationServices`, `com.apple.private.CoreAuthentication.SPI`, `com.apple.private.identitysvc`, `com.apple.private.platformsso.agent`, `com.apple.private.xpc.domain-extension`, `com.apple.usermanagerd.persona.user.create`
+- `com.apple.private.amfi.version-restriction`
+- `com.apple.private.endpoint-security.submit.authentication.od`
+- `com.apple.private.endpoint-security.submit.od`
+- `com.apple.private.security.bootpolicy`
+
+**Credentials and keys**
+
+- `com.apple.keystore.domain.select`
+- `com.apple.keystore.filevault`
+- `com.apple.private.LocalAuthentication.User`
+- `com.apple.private.LocalAuthentication.User.Domain.Select`
+- `com.apple.private.applecredentialmanager.allow`
+
+**Other**
+
+- `com.apple.private.AuthorizationServices`
+- `com.apple.private.CoreAuthentication.SPI`
+- `com.apple.private.identitysvc`
+- `com.apple.private.platformsso.agent`
+- `com.apple.private.xpc.domain-extension`
+- `com.apple.usermanagerd.persona.user.create`
 
 </details>
 
@@ -117,20 +141,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [macOS: Crew adds nonexistent /home/linuxbrew/.linuxbrew/bin to PATH, causing automountd/opendirectoryd storms](https://github.com/kirodotdev/KiroCrew/issues/54888) (GitHub, 2026-12-17): Traces high CPU to /home lookups with odutil and fs\_usage. A commenter reproduced the lookups on macOS 26.2.
 2. [registering a new opendirectory module without restart](https://developer.apple.com/forums/thread/787330) (Apple Developer Forums, 2025-06): Apple engineer answers whether a new module can load without a restart, and advises against signals in production.
 3. [If the opendirectoryd process CPU utilization is high after updating to OS X v10.9.5](https://support.apple.com/en-us/101034) (Apple Support, 2023-08-10): Apple's full, archived steps for the Active Directory search path on OS X 10.9.5.
 4. [Daemon tests hit automountd and opendirectoryd on macOS](https://github.com/banditohq/bandito/issues/67) (GitHub, 2026-10-10): Compares CPU time before and after moving test files out of /home paths.
 5. [\[macOS\]: Opendirectoryd hangs when Nightly is running.](https://bugzilla.mozilla.org/show_bug.cgi?id=1383805) (Mozilla Bugzilla, 2017): A Mozilla engineer links the hangs to reads of nonexistent paths, likely caused by how Firefox was built.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
+How to tell normal work from a problem, a supported way to turn it off, result of removing it.
 
-## Discuss opendirectoryd
+Do you know more, or did you see it misbehave? [Open an issue about opendirectoryd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=opendirectoryd%3A%20&process=opendirectoryd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22opendirectoryd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about opendirectoryd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=opendirectoryd%3A%20&process=opendirectoryd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22opendirectoryd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/opendirectoryd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

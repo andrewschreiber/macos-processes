@@ -18,31 +18,48 @@ researched: 2026-12-30
 
 Shows notifications and runs Notification Center, the panel with missed notifications and widgets that opens from the menu bar clock.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | Kept running by launchd |
-| Connected with | Notification Center, Notification banners and alerts, Desktop widgets, Focus and Do Not Disturb, System Settings \> Notifications |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about NotificationCenter](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22NotificationCenter%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=NotificationCenter%3A%20&process=NotificationCenter) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/notificationcenter)
 
-launchd runs it as an agent for the logged-in user and restarts it if it quits; Apple's man page says users should not run it manually. Its entitlements include widget rendering, Focus and Do Not Disturb state, and input for notification summaries.
+## Why is NotificationCenter using so much CPU?
 
-**History.** macOS 15 moved the notification database from /private/var/folders to a group container protected by privacy prompts.
+- Active desktop widgets: a macOS 26 user reported high CPU use. (reported)
+- The widget extension of the third-party app Stats: a macOS 26.2 user reported steady high CPU use, even with no Stats widgets added. ([github.com](https://github.com/exelban/stats/issues/2901), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- In System Settings \> Desktop & Dock \> Widgets, clear the desktop checkbox next to Show Widgets, then see if CPU use drops. **Risk:** Hides desktop widgets. ([support.apple.com](https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac), documented)
+- Turn off the system widgets updates option in Stats, or quit Stats. Two users reported that one of these lowered CPU use. **Risk:** Stats widgets stop updating; quitting also removes its menu bar readings. ([github.com](https://github.com/exelban/stats/issues/2901), reported)
+- If the panel is frozen, run killall NotificationCenter in Terminal; the process restarts by itself. **Risk:** Banners and widgets may vanish briefly, and the freeze can return. ([macreports.com](https://macreports.com/what-to-do-if-notification-center-keeps-freezing-or-wont-work-on-mac/), reported)
+
+## Is NotificationCenter a virus?
+
+The genuine NotificationCenter is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.notificationcenterui"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter`.
+
+## Can I disable NotificationCenter?
+
+- Notifications are probably not displayed on screen. (inferred)
+- The Notification Center panel probably does not open. (inferred)
+- Widgets on the desktop and in Notification Center probably disappear. (inferred)
+
+**Supported way to turn it off.** No single switch for the whole process was found. Turn off notifications per app in System Settings \> Notifications, and hide desktop widgets in System Settings \> Desktop & Dock \> Widgets.
+
+## What does NotificationCenter do?
+
+launchd runs it as an agent for the logged-in user and restarts it if it quits; Apple's man page says users should not run it manually. Its entitlements include widget rendering, Focus and Do Not Disturb state, and input for notification summaries.
+
+**Starts.** Kept running by launchd.
+
+**Connected with.** Notification Center, Notification banners and alerts, Desktop widgets, Focus and Do Not Disturb, System Settings \> Notifications.
+
+**History.** macOS 15 moved the notification database from /private/var/folders to a group container protected by privacy prompts.
 
 ## What it costs
 
@@ -55,24 +72,10 @@ Apple's file is at `/System/Library/CoreServices/NotificationCenter.app/Contents
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Notifications are probably not displayed on screen. (inferred)
-- The Notification Center panel probably does not open. (inferred)
-- Widgets on the desktop and in Notification Center probably disappear. (inferred)
-
-**Supported way to turn it off.** No single switch for the whole process was found. Turn off notifications per app in System Settings \> Notifications, and hide desktop widgets in System Settings \> Desktop & Dock \> Widgets.
-
-## Why it gets busy
-
-- Active desktop widgets: a macOS 26 user reported high CPU use. (reported)
-- The widget extension of the third-party app Stats: a macOS 26.2 user reported steady high CPU use, even with no Stats widgets added. ([reported](https://github.com/exelban/stats/issues/2901))
-
-## What you can do
-
-- In System Settings \> Desktop & Dock \> Widgets, clear the desktop checkbox next to Show Widgets, then see if CPU use drops. **Risk:** Hides desktop widgets. ([documented](https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac))
-- Turn off the system widgets updates option in Stats, or quit Stats. Two users reported that one of these lowered CPU use. **Risk:** Stats widgets stop updating; quitting also removes its menu bar readings. ([reported](https://github.com/exelban/stats/issues/2901))
-- If the panel is frozen, run killall NotificationCenter in Terminal; the process restarts by itself. **Risk:** Banners and widgets may vanish briefly, and the freeze can return. ([reported](https://macreports.com/what-to-do-if-notification-center-keeps-freezing-or-wont-work-on-mac/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -80,15 +83,86 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 67, among them private user data (4), protected system storage (1), kernel and hardware (3). They show what it may do, not what it does.
 - **Mach services:** 7, for example `com.apple.notificationcenterui.customalerts`, `com.apple.notificationcenterui.main`, `com.apple.notificationcenterui.menu`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 67 entitlements</summary>
 
-**Private user data:** `com.apple.private.contacts`, `com.apple.private.contactsui`, `com.apple.private.tcc.allow`, `com.apple.security.personal-information.addressbook`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.Safari`
+- `com.apple.private.contacts`
+- `com.apple.private.contactsui`
+- `com.apple.private.tcc.allow`
+- `com.apple.security.personal-information.addressbook`
 
-**Kernel and hardware:** `com.apple.private.hid.client.event-dispatch.internal`, `com.apple.private.iokit.batterydataprecise`, `com.apple.private.iokit.darkwake-control`
+**Protected system storage**
 
-**Other:** `com.apple.Contacts.database-allow`, `com.apple.ProactiveSummarization.model-input`, `com.apple.chrono.event-service-publisher`, `com.apple.chrono.widgetRenderer`, `com.apple.chronod.toolservices`, `com.apple.chronoservices`, `com.apple.coreduetd.allow`, `com.apple.coreduetd.context`, `com.apple.developer.extension-host.widget-extension`, `com.apple.feedbackd.remote-evaluation`, `com.apple.intents.extension.discovery`, `com.apple.linkd.registry`, `com.apple.locationd.effective_bundle`, `com.apple.locationd.usage_oracle`, `com.apple.private.MobileContainerManager.otherIdLookup`, `com.apple.private.SkyLight.event.monitor`, `com.apple.private.SkyLight.systemgestures`, `com.apple.private.appintents.extension-host`, `com.apple.private.audio.notification-wake-audio`, `com.apple.private.biome.client-identifier`, `com.apple.private.biome.writer`, `com.apple.private.chrono-extension-host`, `com.apple.private.coreservices.canmaplsdatabase`, `com.apple.private.coreservices.canopenactivity`, `com.apple.private.dmd.policy`, `com.apple.private.donotdisturb.auxiliary-state.modification.client-identifiers`, `com.apple.private.donotdisturb.behavior.resolution.client-identifiers`, `com.apple.private.donotdisturb.mode.assertion.client-identifiers`, `com.apple.private.donotdisturb.mode.assertion.user-requested.client-identifiers`, `com.apple.private.donotdisturb.settings.modify.client-identifiers`, `com.apple.private.donotdisturb.settings.request.client-identifiers`, `com.apple.private.donotdisturb.settings.updates.client-identifiers`, `com.apple.private.donotdisturb.state.request.client-identifiers`, `com.apple.private.donotdisturb.state.updates.client-identifiers`, `com.apple.private.launchservices.allowopenwithanyhandler`, `com.apple.private.notificationcenter`, `com.apple.private.screen-time`, `com.apple.private.screen-time-settings`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.suggestions.contacts`, `com.apple.private.usernotifications.content-extension-host`, `com.apple.private.usernotifications.forwarding`, `com.apple.private.windowmanager`, `com.apple.runningboard.assertions.chronod`, `com.apple.runningboard.launchprocess`, `com.apple.runningboard.process-state`, `com.apple.runningboard.terminateprocess`, `com.apple.security.app-sandbox`, `com.apple.security.application-groups`, `com.apple.security.temporary-exception.files.absolute-path.read-only`, `com.apple.security.temporary-exception.files.absolute-path.read-write`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.mach-register.global-name`, `com.apple.security.temporary-exception.sbpl`, `com.apple.security.temporary-exception.shared-preference.read-only`, `com.apple.security.temporary-exception.shared-preference.read-write`, `com.apple.shortcuts.background-running`, `com.apple.siri.VoiceShortcuts.xpc`, `com.apple.usernotificationsvendor.listener`
+- `com.apple.private.security.storage.Safari`
+
+**Kernel and hardware**
+
+- `com.apple.private.hid.client.event-dispatch.internal`
+- `com.apple.private.iokit.batterydataprecise`
+- `com.apple.private.iokit.darkwake-control`
+
+**Other**
+
+- `com.apple.Contacts.database-allow`
+- `com.apple.ProactiveSummarization.model-input`
+- `com.apple.chrono.event-service-publisher`
+- `com.apple.chrono.widgetRenderer`
+- `com.apple.chronod.toolservices`
+- `com.apple.chronoservices`
+- `com.apple.coreduetd.allow`
+- `com.apple.coreduetd.context`
+- `com.apple.developer.extension-host.widget-extension`
+- `com.apple.feedbackd.remote-evaluation`
+- `com.apple.intents.extension.discovery`
+- `com.apple.linkd.registry`
+- `com.apple.locationd.effective_bundle`
+- `com.apple.locationd.usage_oracle`
+- `com.apple.private.MobileContainerManager.otherIdLookup`
+- `com.apple.private.SkyLight.event.monitor`
+- `com.apple.private.SkyLight.systemgestures`
+- `com.apple.private.appintents.extension-host`
+- `com.apple.private.audio.notification-wake-audio`
+- `com.apple.private.biome.client-identifier`
+- `com.apple.private.biome.writer`
+- `com.apple.private.chrono-extension-host`
+- `com.apple.private.coreservices.canmaplsdatabase`
+- `com.apple.private.coreservices.canopenactivity`
+- `com.apple.private.dmd.policy`
+- `com.apple.private.donotdisturb.auxiliary-state.modification.client-identifiers`
+- `com.apple.private.donotdisturb.behavior.resolution.client-identifiers`
+- `com.apple.private.donotdisturb.mode.assertion.client-identifiers`
+- `com.apple.private.donotdisturb.mode.assertion.user-requested.client-identifiers`
+- `com.apple.private.donotdisturb.settings.modify.client-identifiers`
+- `com.apple.private.donotdisturb.settings.request.client-identifiers`
+- `com.apple.private.donotdisturb.settings.updates.client-identifiers`
+- `com.apple.private.donotdisturb.state.request.client-identifiers`
+- `com.apple.private.donotdisturb.state.updates.client-identifiers`
+- `com.apple.private.launchservices.allowopenwithanyhandler`
+- `com.apple.private.notificationcenter`
+- `com.apple.private.screen-time`
+- `com.apple.private.screen-time-settings`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.suggestions.contacts`
+- `com.apple.private.usernotifications.content-extension-host`
+- `com.apple.private.usernotifications.forwarding`
+- `com.apple.private.windowmanager`
+- `com.apple.runningboard.assertions.chronod`
+- `com.apple.runningboard.launchprocess`
+- `com.apple.runningboard.process-state`
+- `com.apple.runningboard.terminateprocess`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.application-groups`
+- `com.apple.security.temporary-exception.files.absolute-path.read-only`
+- `com.apple.security.temporary-exception.files.absolute-path.read-write`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.mach-register.global-name`
+- `com.apple.security.temporary-exception.sbpl`
+- `com.apple.security.temporary-exception.shared-preference.read-only`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
+- `com.apple.shortcuts.background-running`
+- `com.apple.siri.VoiceShortcuts.xpc`
+- `com.apple.usernotificationsvendor.listener`
 
 </details>
 
@@ -117,20 +191,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [WidgetsExtension causes high CPU in NotificationCenter even with no widgets configured](https://github.com/exelban/stats/issues/2901) (GitHub, 2026-01-09): Process samples showing a layout loop, and a second user's workaround.
 2. [Fix Broken Notification Center and Widgets on macOS Tahoe 26](https://envibagus.com/blog/fix-notification-center-macos) (envibagus.com, 2026-02-26): One user's case of piled-up attachments and a crashing notification daemon. The steps permanently delete notification data and may reset widgets.
 3. [Security Bite: Apple addresses privacy concerns around Notification Center database in macOS Sequoia](https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/) (9to5Mac, 2024-09-01): Explains the database contents and macOS 15 protection.
 4. [Objective-See blog: message contents in the notification database](https://objective-see.org/blog/blog_0x2E.html) (Objective-See, 2018-05-08): Shows how message text stays in the database and which daemon accesses it.
 5. [What to Do if Notification Center Keeps Freezing or Won't Work on Mac](https://macreports.com/what-to-do-if-notification-center-keeps-freezing-or-wont-work-on-mac/) (macReports, 2021-05-27): Names third-party window and menu bar apps users linked to freezes.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- What it connects to
+How to tell normal work from a problem, result of removing it, what it connects to.
 
-## Discuss NotificationCenter
+Do you know more, or did you see it misbehave? [Open an issue about NotificationCenter](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=NotificationCenter%3A%20&process=NotificationCenter) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22NotificationCenter%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about NotificationCenter](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=NotificationCenter%3A%20&process=NotificationCenter) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22NotificationCenter%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/notificationcenter.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

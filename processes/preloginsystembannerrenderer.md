@@ -18,30 +18,33 @@ researched: 2026-12-30
 
 Probably draws system banners in the menu bar area before login. Apple does not document it.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | Kept running by launchd |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Seen in a VM, not yet on a Mac (VM: macOS 27) |
-| Discuss | [GitHub issues about PreloginSystemBannerRenderer](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PreloginSystemBannerRenderer%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PreloginSystemBannerRenderer%3A%20&process=PreloginSystemBannerRenderer) |
+macOS 27 · Seen in a VM, not yet on a Mac · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/preloginsystembannerrenderer)
 
-It is a launchd agent with a Control Center identifier. launchd starts it at load, keeps it alive, and registers the Mach service com.apple.PreloginSystemBannerService for it. Its only listed entitlement is a private one for menu bar system banners. It links the SystemBanner, SystemBannerUI and MenuBarClient frameworks, but no source found says which banners it shows.
+## Is PreloginSystemBannerRenderer a virus?
 
-**History.** A GitHub user's notes on macOS 27 beta 5 (26A5406e) list PreloginSystemBannerService under MenuBarAgent. In macOS 27.3 (26C62), the launchd job of this separate process registers the service.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine PreloginSystemBannerRenderer is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.controlcenter.PreloginSystemBannerRenderer"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/PreloginSystemBannerRenderer.app/Contents/MacOS/PreloginSystemBannerRenderer`.
+
+## Can I disable PreloginSystemBannerRenderer?
+
+- Pre-login system banners would probably not appear; no source found says which ones. (inferred)
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does PreloginSystemBannerRenderer do?
+
+It is a launchd agent with a Control Center identifier. launchd starts it at load, keeps it alive, and registers the Mach service com.apple.PreloginSystemBannerService for it. Its only listed entitlement is a private one for menu bar system banners. It links the SystemBanner, SystemBannerUI and MenuBarClient frameworks, but no source found says which banners it shows.
+
+**Starts.** Kept running by launchd.
+
+**History.** A GitHub user's notes on macOS 27 beta 5 (26A5406e) list PreloginSystemBannerService under MenuBarAgent. In macOS 27.3 (26C62), the launchd job of this separate process registers the service.
 
 ## What it costs
 
@@ -53,20 +56,21 @@ Apple's file is at `/System/Library/CoreServices/PreloginSystemBannerRenderer.ap
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-- Pre-login system banners would probably not appear; no source found says which ones. (inferred)
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Seen in a VM, not yet on a Mac (VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 1. They show what it may do, not what it does.
 - **Mach services:** `com.apple.PreloginSystemBannerService`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 1 entitlement</summary>
 
-**Other:** `com.apple.private.menubar.system-banners`
+**Other**
+
+- `com.apple.private.menubar.system-banners`
 
 </details>
 
@@ -78,19 +82,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about PreloginSystemBannerRenderer](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PreloginSystemBannerRenderer%3A%20&process=PreloginSystemBannerRenderer) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PreloginSystemBannerRenderer%22).
 
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss PreloginSystemBannerRenderer
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about PreloginSystemBannerRenderer](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PreloginSystemBannerRenderer%3A%20&process=PreloginSystemBannerRenderer) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PreloginSystemBannerRenderer%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/preloginsystembannerrenderer.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

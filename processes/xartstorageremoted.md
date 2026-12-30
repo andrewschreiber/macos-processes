@@ -18,30 +18,36 @@ researched: 2026-12-30
 
 Handles save and fetch requests from the Mac's coprocessor; Apple says multiple partitions and multiple users require it.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Restarted under conditions |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about xartstorageremoted](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22xartstorageremoted%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=xartstorageremoted%3A%20&process=xartstorageremoted) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/xartstorageremoted)
 
-The Eclectic Light Company says the requests come from T1 and T2 chips, and describes xART as anti-replay technology built into the Secure Enclave. Apple's man page does not say what data is saved, and a private entitlement's name points to the internal coprocessor network.
+## Normal or not?
 
-**History.** The man page is dated June 6, 2016. The Eclectic Light Company calls this daemon the first appearance of xART on Macs.
+The man page says launchd should run it on request, but in macOS 27.3 its job is set to stay alive, so seeing it run as root from /usr/libexec is expected.
 
-## Is this the real one?
+## Is xartstorageremoted a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine xartstorageremoted is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.xartstorageremoted"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/xartstorageremoted`.
+
+## Can I disable xartstorageremoted?
+
+- Support for multiple partitions and multiple users; Apple's man page says it must not be unloaded. ([unix.com](https://www.unix.com/man_page/mojave/8/xartstorageremoted/), documented)
+- Coprocessor save and fetch requests would probably go unanswered. (inferred)
+
+## What does xartstorageremoted do?
+
+The Eclectic Light Company says the requests come from T1 and T2 chips, and describes xART as anti-replay technology built into the Secure Enclave. Apple's man page does not say what data is saved, and a private entitlement's name points to the internal coprocessor network.
+
+**Starts.** Restarted under conditions.
+
+**History.** The man page is dated June 6, 2016. The Eclectic Light Company calls this daemon the first appearance of xART on Macs.
 
 ## What it costs
 
@@ -51,23 +57,21 @@ Apple's file is at `/usr/libexec/xartstorageremoted`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Support for multiple partitions and multiple users; Apple's man page says it must not be unloaded. ([documented](https://www.unix.com/man_page/mojave/8/xartstorageremoted/))
-- Coprocessor save and fetch requests would probably go unanswered. (inferred)
-
-## Why it gets busy
-
-**Normal or not?** The man page says launchd should run it on request, but in macOS 27.3 its job is set to stay alive, so seeing it run as root from /usr/libexec is expected.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 1, among them Network and iCloud (1). They show what it may do, not what it does.
 - **Network:** In an older Ask Different thread, users reported it listening on TCP port 61500, in one case on all interfaces; we could not confirm that port for current macOS versions.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 1 entitlement</summary>
 
-**Network and iCloud:** `com.apple.private.network.intcoproc.restricted`
+**Network and iCloud**
+
+- `com.apple.private.network.intcoproc.restricted`
 
 </details>
 
@@ -79,18 +83,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, fixes specific to this process, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about xartstorageremoted](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=xartstorageremoted%3A%20&process=xartstorageremoted) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22xartstorageremoted%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss xartstorageremoted
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about xartstorageremoted](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=xartstorageremoted%3A%20&process=xartstorageremoted) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22xartstorageremoted%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/xartstorageremoted.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

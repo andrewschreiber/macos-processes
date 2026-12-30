@@ -18,28 +18,25 @@ researched: 2026-12-30
 
 Probably a helper that AppKit, the Mac app interface framework, uses to run unidentified service work in a separate process.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | *Not known yet.* |
-| Starts | No launchd job of its own: another program or the system starts it |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about SandboxedServiceRunner](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SandboxedServiceRunner%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SandboxedServiceRunner%3A%20&process=SandboxedServiceRunner) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · XPC service
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/sandboxedservicerunner)
 
-This XPC service inside AppKit has no launchd job file, man page, or entitlements, and links only CoreFoundation and Foundation. No Apple page found explains which app or feature starts it.
+## Is SandboxedServiceRunner a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine SandboxedServiceRunner is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.appkit.xpc.sandboxedServiceRunner"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/AppKit.framework/Versions/C/XPCServices/SandboxedServiceRunner.xpc/Contents/MacOS/SandboxedServiceRunner`.
+
+## What does SandboxedServiceRunner do?
+
+This XPC service inside AppKit has no launchd job file, man page, or entitlements, and links only CoreFoundation and Foundation. No Apple page found explains which app or feature starts it.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
 
 ## What it costs
 
@@ -49,6 +46,11 @@ Apple's file is at `/System/Library/Frameworks/AppKit.framework/Versions/C/XPCSe
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** none.
@@ -57,21 +59,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about SandboxedServiceRunner](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SandboxedServiceRunner%3A%20&process=SandboxedServiceRunner) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SandboxedServiceRunner%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss SandboxedServiceRunner
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about SandboxedServiceRunner](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SandboxedServiceRunner%3A%20&process=SandboxedServiceRunner) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SandboxedServiceRunner%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/sandboxedservicerunner.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

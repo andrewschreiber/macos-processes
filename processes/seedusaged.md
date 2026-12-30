@@ -18,31 +18,37 @@ researched: 2026-12-30
 
 Probably a Feedback Assistant helper for Macs in Apple's beta (seed) program; can open it at login and probably manages its Dock icon.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On a schedule, at login |
-| Connected with | Feedback Assistant, macOS beta (seed) program |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about seedusaged](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22seedusaged%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=seedusaged%3A%20&process=seedusaged) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/seedusaged)
 
-It runs as the logged-in user, not as root, and has two launchd agents, of which the one named postinstall starts at load. Its only listed entitlement is for adding an item to the Dock, and Apple has no man page that explains its exact job.
+## What you can do
 
-**History.** An April 2014 blog post about the OS X beta seed program already shows it inside Feedback Assistant, then directly in /System/Library/CoreServices. The postinstall agent appears in a list made on macOS 10.15.
+- If Feedback Assistant opens at first login on Macs made from a deployment image, build the image on a public release, not a beta. An administrator reported this for OS X Yosemite. **Risk:** Requires rebuilding the image; the 2014 report may not match current macOS. ([macops.ca](https://macops.ca/yosemite-deployment-images-and-beta-feedback-assistant/), reported)
 
-## Is this the real one?
+## Is seedusaged a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine seedusaged is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.seedusaged"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/Applications/Feedback Assistant.app/Contents/Library/LaunchServices/seedusaged`.
+
+## Can I disable seedusaged?
+
+- Feedback Assistant would probably no longer open or join the Dock automatically on a beta Mac. (inferred)
+
+## What does seedusaged do?
+
+It runs as the logged-in user, not as root, and has two launchd agents, of which the one named postinstall starts at load. Its only listed entitlement is for adding an item to the Dock, and Apple has no man page that explains its exact job.
+
+**Starts.** On a schedule, at login.
+
+**Connected with.** Feedback Assistant, macOS beta (seed) program.
+
+**History.** An April 2014 blog post about the OS X beta seed program already shows it inside Feedback Assistant, then directly in /System/Library/CoreServices. The postinstall agent appears in a list made on macOS 10.15.
 
 ## What it costs
 
@@ -53,21 +59,20 @@ Apple's file is at `/System/Library/CoreServices/Applications/Feedback Assistant
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Feedback Assistant would probably no longer open or join the Dock automatically on a beta Mac. (inferred)
-
-## What you can do
-
-- If Feedback Assistant opens at first login on Macs made from a deployment image, build the image on a public release, not a beta. An administrator reported this for OS X Yosemite. **Risk:** Requires rebuilding the image; the 2014 report may not match current macOS. ([reported](https://macops.ca/yosemite-deployment-images-and-beta-feedback-assistant/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 1. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 1 entitlement</summary>
 
-**Other:** `com.apple.dock.add-item`
+**Other**
+
+- `com.apple.dock.add-item`
 
 </details>
 
@@ -87,18 +92,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Yosemite deployment images and (Beta) Feedback Assistant](https://macops.ca/yosemite-deployment-images-and-beta-feedback-assistant/) (macops.ca, 2014-10-17): Traces an unexpected launch at login to this agent and names the preference key it sets.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- What it connects to
+Why it gets busy, how to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss seedusaged
+Do you know more, or did you see it misbehave? [Open an issue about seedusaged](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=seedusaged%3A%20&process=seedusaged) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22seedusaged%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about seedusaged](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=seedusaged%3A%20&process=seedusaged) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22seedusaged%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/seedusaged.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

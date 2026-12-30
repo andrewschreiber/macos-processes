@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Provides a suggestions service for the Shortcuts app, in the background for the logged-in user.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Shortcuts app suggestions |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26) |
-| Discuss | [GitHub issues about proactived](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22proactived%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=proactived%3A%20&process=proactived) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/proactived)
 
-This launchd agent offers one Mach service, com.apple.proactive.ProactiveSuggestionClientModel.xpc, and links Apple's EventKit calendar framework; Apple's man page says it has no configuration options and users should not run it manually. Its entitlements cover Biome read and write, protected storage named proactivepredictions and DuetExpertCenter, and requests about Focus (Do Not Disturb) mode configuration.
+## Is proactived a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine proactived is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.proactived"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/proactived`.
+
+## Can I disable proactived?
+
+- Shortcuts suggestions would probably be missing or out of date; no source found describes the full effect. (inferred)
+
+## What does proactived do?
+
+This launchd agent offers one Mach service, com.apple.proactive.ProactiveSuggestionClientModel.xpc, and links Apple's EventKit calendar framework; Apple's man page says it has no configuration options and users should not run it manually. Its entitlements cover Biome read and write, protected storage named proactivepredictions and DuetExpertCenter, and requests about Focus (Do Not Disturb) mode configuration.
+
+**Starts.** On demand.
+
+**Connected with.** Shortcuts app suggestions.
 
 ## What it costs
 
@@ -50,9 +52,10 @@ Apple's file is at `/usr/libexec/proactived`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Shortcuts suggestions would probably be missing or out of date; no source found describes the full effect. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26)
 
 ## What it can reach
 
@@ -60,13 +63,26 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 10, among them private user data (1), protected system storage (3). They show what it may do, not what it does.
 - **Mach services:** `com.apple.proactive.ProactiveSuggestionClientModel.xpc`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 10 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.DuetExpertCenter`, `com.apple.private.security.storage.proactivepredictions`, `com.apple.rootless.storage.proactivepredictions`
+- `com.apple.private.tcc.allow`
 
-**Other:** `com.apple.private.biome.client-identifier`, `com.apple.private.biome.read-only`, `com.apple.private.biome.read-write`, `com.apple.private.donotdisturb.modeconfiguration.request.client-identifiers`, `com.apple.private.intelligenceplatform.use-cases`, `com.apple.proactive.ProactiveSuggestionClientModel.xpc`
+**Protected system storage**
+
+- `com.apple.private.security.storage.DuetExpertCenter`
+- `com.apple.private.security.storage.proactivepredictions`
+- `com.apple.rootless.storage.proactivepredictions`
+
+**Other**
+
+- `com.apple.private.biome.client-identifier`
+- `com.apple.private.biome.read-only`
+- `com.apple.private.biome.read-write`
+- `com.apple.private.donotdisturb.modeconfiguration.request.client-identifiers`
+- `com.apple.private.intelligenceplatform.use-cases`
+- `com.apple.proactive.ProactiveSuggestionClientModel.xpc`
 
 </details>
 
@@ -78,20 +94,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about proactived](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=proactived%3A%20&process=proactived) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22proactived%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss proactived
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about proactived](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=proactived%3A%20&process=proactived) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22proactived%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/proactived.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

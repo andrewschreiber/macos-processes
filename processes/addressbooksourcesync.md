@@ -18,29 +18,46 @@ researched: 2026-12-30
 
 Syncs Contacts with iCloud, CardDAV and Exchange servers in the background, as the logged-in user.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Contacts app, iCloud Contacts, CardDAV contacts accounts, Exchange contacts, Internet Accounts settings |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about AddressBookSourceSync](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AddressBookSourceSync%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AddressBookSourceSync%3A%20&process=AddressBookSourceSync) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/addressbooksourcesync)
 
-launchd runs this AddressBook framework helper as the per-user agent com.apple.AddressBook.SourceSync; Apple's man page says it is not meant to be run directly. Its job registers Mach services for scheduled sync and push notifications, so a timer, a server push or another process probably starts a sync.
+## Why is AddressBookSourceSync using so much CPU?
 
-## Is this the real one?
+- Contacts sync was just turned on again. One user on macOS 14.1 saw about 98% CPU and 1.85 GB of memory. (reported)
+- A sync does not settle. One user on macOS 15 saw more than 99% CPU, and Contacts was empty after killing the process. ([discussions-cn-prz.apple.com](https://web.archive.org/web/20261118142947/https://discussions.apple.com/thread/255773218), reported, not rechecked)
+- It syncs during sleep. One MacBook Pro M4 user linked this to battery drain and logged a "Contacts shared filesystem lock" power assertion. (reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** In 2017, a Nextcloud forum user said Console should show one AddressBookSourceSync entry per sync interval for a CardDAV account.
+
+## What you can do
+
+- In Contacts \> Accounts, turn off Contacts for one account at a time and see if the activity stops. **Risk:** That account's contacts are unavailable on this Mac while it is off. First check that they exist on the server. ([support.apple.com](https://support.apple.com/guide/contacts/adrb7e5aaa2a/mac), inferred)
+- Export a Contacts Archive, check that your contacts appear at icloud.com, then turn iCloud Contacts off and on again to restart the sync. **Risk:** Contacts that exist only on this Mac or have not reached iCloud can be lost. Keep the archive. ([appuals.com](https://appuals.com/fix-mac-running-slow-due-addressbooksourcesync), reported)
+
+## Is AddressBookSourceSync a virus?
+
+The genuine AddressBookSourceSync is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AddressBookSourceSync"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/AddressBook.framework/Versions/A/Helpers/AddressBookSourceSync.app/Contents/MacOS/AddressBookSourceSync`.
+
+## Can I disable AddressBookSourceSync?
+
+- Contacts on this Mac stop syncing with iCloud, CardDAV and Exchange servers in both directions. (inferred)
+
+**Supported way to turn it off.** Contacts \> Accounts, select each account that syncs contacts, then turn off Contacts.
+
+## What does AddressBookSourceSync do?
+
+launchd runs this AddressBook framework helper as the per-user agent com.apple.AddressBook.SourceSync; Apple's man page says it is not meant to be run directly. Its job registers Mach services for scheduled sync and push notifications, so a timer, a server push or another process probably starts a sync.
+
+**Starts.** On demand.
+
+**Connected with.** Contacts app, iCloud Contacts, CardDAV contacts accounts, Exchange contacts, Internet Accounts settings.
 
 ## What it costs
 
@@ -51,24 +68,10 @@ Apple's file is at `/System/Library/Frameworks/AddressBook.framework/Versions/A/
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Contacts on this Mac stop syncing with iCloud, CardDAV and Exchange servers in both directions. (inferred)
-
-**Supported way to turn it off.** Contacts \> Accounts, select each account that syncs contacts, then turn off Contacts.
-
-## Why it gets busy
-
-- Contacts sync was just turned on again. One user on macOS 14.1 saw about 98% CPU and 1.85 GB of memory. (reported)
-- A sync does not settle. One user on macOS 15 saw more than 99% CPU, and Contacts was empty after killing the process. ([reported](https://web.archive.org/web/20261118142947/https://discussions.apple.com/thread/255773218), not rechecked)
-- It syncs during sleep. One MacBook Pro M4 user linked this to battery drain and logged a "Contacts shared filesystem lock" power assertion. (reported)
-
-**Normal or not?** In 2017, a Nextcloud forum user said Console should show one AddressBookSourceSync entry per sync interval for a CardDAV account.
-
-## What you can do
-
-- In Contacts \> Accounts, turn off Contacts for one account at a time and see if the activity stops. **Risk:** That account's contacts are unavailable on this Mac while it is off. First check that they exist on the server. ([inferred](https://support.apple.com/guide/contacts/adrb7e5aaa2a/mac))
-- Export a Contacts Archive, check that your contacts appear at icloud.com, then turn iCloud Contacts off and on again to restart the sync. **Risk:** Contacts that exist only on this Mac or have not reached iCloud can be lost. Keep the archive. ([reported](https://appuals.com/fix-mac-running-slow-due-addressbooksourcesync))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -77,15 +80,31 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.AddressBook.PushNotification`, `com.apple.AddressBook.PushSubscription`, `com.apple.AddressBook.ScheduledSync`, `com.apple.AddressBook.SourceSync`.
 - **Network:** It connects to iCloud, CardDAV and Exchange servers, according to its man page. Its entitlements and Mach service names suggest that it also uses Apple push notifications.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 12 entitlements</summary>
 
-**Private user data:** `com.apple.private.contacts`, `com.apple.private.contacts.disable-remote-database-access`, `com.apple.private.tcc.allow`
+**Private user data**
 
-**Credentials and keys:** `keychain-access-groups`
+- `com.apple.private.contacts`
+- `com.apple.private.contacts.disable-remote-database-access`
+- `com.apple.private.tcc.allow`
 
-**Network and iCloud:** `com.apple.private.aps-connection-initiate`
+**Credentials and keys**
 
-**Other:** `com.apple.accounts.applicationidfrompid`, `com.apple.authkit.client.private`, `com.apple.private.accounts.allaccounts`, `com.apple.private.dark-wake-push`, `com.apple.private.iaaccounts`, `com.apple.private.screen-time`, `com.apple.security.temporary-exception.files.home-relative-path.read-write`
+- `keychain-access-groups`
+
+**Network and iCloud**
+
+- `com.apple.private.aps-connection-initiate`
+
+**Other**
+
+- `com.apple.accounts.applicationidfrompid`
+- `com.apple.authkit.client.private`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.dark-wake-push`
+- `com.apple.private.iaaccounts`
+- `com.apple.private.screen-time`
+- `com.apple.security.temporary-exception.files.home-relative-path.read-write`
 
 </details>
 
@@ -108,14 +127,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [High Sierra: address book does not sync](https://help.nextcloud.com/t/high-sierra-address-book-does-not-sync/23007) (Nextcloud community, 2017-11-09): Shows how to follow CardDAV sync in Console, with this process's log output.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
+Result of removing it.
 
-## Discuss AddressBookSourceSync
+Do you know more, or did you see it misbehave? [Open an issue about AddressBookSourceSync](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AddressBookSourceSync%3A%20&process=AddressBookSourceSync) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AddressBookSourceSync%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about AddressBookSourceSync](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AddressBookSourceSync%3A%20&process=AddressBookSourceSync) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AddressBookSourceSync%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/addressbooksourcesync.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

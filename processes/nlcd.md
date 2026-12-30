@@ -18,31 +18,40 @@ researched: 2026-12-30
 
 Background service for Network Link Conditioner, Apple's developer tool that deliberately slows or degrades a Mac's network for testing.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Network Link Conditioner pane in System Settings, Additional Tools for Xcode, App testing on slow or lossy networks |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about nlcd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22nlcd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=nlcd%3A%20&process=nlcd) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/nlcd)
 
-Started by launchd as root, it links the PacketFilter framework and holds the com.apple.pf.allow entitlement, so it probably applies the limits through the macOS packet filter. Its man page says it has no configuration options and should not be run manually.
+## What you can do
 
-**History.** The man page is dated December 2, 2011. A community list for OS X 10.10 Yosemite shows nlcd under the launchd label com.apple.NetworkLinkConditioner. In macOS 27.3 the label is com.apple.nlcd.
+- If the whole Mac's network stays slow or lossy after testing, turn off Network Link Conditioner in System Settings. **Risk:** Invalidates any test in progress. ([avanderlee.com](https://www.avanderlee.com/debugging/network-link-conditioner-utility/), reported)
+- If it stops working after a major macOS upgrade, install the pane from a newer Additional Tools for Xcode package, as Apple did to fix the macOS Sierra failure. **Risk:** Replaces the installed pane; may not fix every failure. ([developer.apple.com](https://developer.apple.com/forums/thread/66042), documented, not rechecked)
 
-## Is this the real one?
+## Is nlcd a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine nlcd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.nlcd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/nlcd`.
+
+## Can I disable nlcd?
+
+- Network Link Conditioner probably could not apply its simulated conditions. (inferred)
+
+**Supported way to turn it off.** System Settings \> Network Link Conditioner \> off. Present only if installed from Additional Tools for Xcode.
+
+## What does nlcd do?
+
+Started by launchd as root, it links the PacketFilter framework and holds the com.apple.pf.allow entitlement, so it probably applies the limits through the macOS packet filter. Its man page says it has no configuration options and should not be run manually.
+
+**Starts.** On demand.
+
+**Connected with.** Network Link Conditioner pane in System Settings, Additional Tools for Xcode, App testing on slow or lossy networks.
+
+**History.** The man page is dated December 2, 2011. A community list for OS X 10.10 Yosemite shows nlcd under the launchd label com.apple.NetworkLinkConditioner. In macOS 27.3 the label is com.apple.nlcd.
 
 ## What it costs
 
@@ -52,25 +61,21 @@ Apple's file is at `/usr/libexec/nlcd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Network Link Conditioner probably could not apply its simulated conditions. (inferred)
-
-**Supported way to turn it off.** System Settings \> Network Link Conditioner \> off. Present only if installed from Additional Tools for Xcode.
-
-## What you can do
-
-- If the whole Mac's network stays slow or lossy after testing, turn off Network Link Conditioner in System Settings. **Risk:** Invalidates any test in progress. ([reported](https://www.avanderlee.com/debugging/network-link-conditioner-utility/))
-- If it stops working after a major macOS upgrade, install the pane from a newer Additional Tools for Xcode package, as Apple did to fix the macOS Sierra failure. **Risk:** Replaces the installed pane; may not fix every failure. ([documented](https://developer.apple.com/forums/thread/66042), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 1. They show what it may do, not what it does.
 - **Mach services:** `com.apple.NetworkLinkConditioner`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 1 entitlement</summary>
 
-**Other:** `com.apple.pf.allow`
+**Other**
+
+- `com.apple.pf.allow`
 
 </details>
 
@@ -84,20 +89,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Network Link conditioner doesn't work on macOS Sierra](https://developer.apple.com/forums/thread/66042) (Apple Developer Forums): Apple support explains why major macOS upgrades can break the tool.
 2. [Network Link Conditioner: Simulating Slow Networking](https://www.avanderlee.com/debugging/network-link-conditioner-utility/) (SwiftLee, 2025-01-27): Shows where to get the Mac tool and compares a Simulator-only option.
 3. [Network Link Conditioner](https://nshipster.com/network-link-conditioner/) (NSHipster, 2019-07-29): Lists the presets and covers a pane that disappears on macOS 10.14.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Why it gets busy
-- How to tell normal work from a problem
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, result of removing it, what it connects to, its files on disk.
 
-## Discuss nlcd
+Do you know more, or did you see it misbehave? [Open an issue about nlcd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=nlcd%3A%20&process=nlcd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22nlcd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about nlcd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=nlcd%3A%20&process=nlcd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22nlcd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/nlcd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

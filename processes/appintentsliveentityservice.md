@@ -18,28 +18,25 @@ researched: 2026-12-30
 
 Probably a helper for Apple's App Intents system that gets current data items, called entities, from apps for macOS.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | root |
-| Starts | No launchd job of its own: another program or the system starts it |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about AppIntentsLiveEntityService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppIntentsLiveEntityService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppIntentsLiveEntityService%3A%20&process=AppIntentsLiveEntityService) |
+macOS 27 · Macs and VMs · XPC service, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/appintentsliveentityservice)
 
-This XPC service in the private framework AppIntentsLiveEntitySupport has no launchd job or public Apple description that we could find. Its entitlements (App Intents connections and extension hosting, the linkd registry, launching processes through RunningBoard, read access to appprotectiond) suggest that it can start an app or its extension to handle a request and checks whether an app is locked or hidden.
+## Is AppIntentsLiveEntityService a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine AppIntentsLiveEntityService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.appintents.LiveEntityService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/AppIntentsLiveEntitySupport.framework/XPCServices/AppIntentsLiveEntityService.xpc/Contents/MacOS/AppIntentsLiveEntityService`.
+
+## What does AppIntentsLiveEntityService do?
+
+This XPC service in the private framework AppIntentsLiveEntitySupport has no launchd job or public Apple description that we could find. Its entitlements (App Intents connections and extension hosting, the linkd registry, launching processes through RunningBoard, read access to appprotectiond) suggest that it can start an app or its extension to handle a request and checks whether an app is locked or hidden.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
 
 ## What it costs
 
@@ -52,13 +49,31 @@ Apple's file is at `/System/Library/PrivateFrameworks/AppIntentsLiveEntitySuppor
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** 12. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 12 entitlements</summary>
 
-**Other:** `com.apple.appprotectiond.guard.access`, `com.apple.appprotectiond.read.access`, `com.apple.frontboard.launchapplications`, `com.apple.linkd.registry`, `com.apple.linkd.transcript.privileged`, `com.apple.private.appintents.connection`, `com.apple.private.appintents.extension-host`, `com.apple.private.security.daemon-container`, `com.apple.private.security.protected-system-container`, `com.apple.runningboard.launchprocess`, `com.apple.runningboard.process-state`, `com.apple.security.system-container`
+**Other**
+
+- `com.apple.appprotectiond.guard.access`
+- `com.apple.appprotectiond.read.access`
+- `com.apple.frontboard.launchapplications`
+- `com.apple.linkd.registry`
+- `com.apple.linkd.transcript.privileged`
+- `com.apple.private.appintents.connection`
+- `com.apple.private.appintents.extension-host`
+- `com.apple.private.security.daemon-container`
+- `com.apple.private.security.protected-system-container`
+- `com.apple.runningboard.launchprocess`
+- `com.apple.runningboard.process-state`
+- `com.apple.security.system-container`
 
 </details>
 
@@ -66,21 +81,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about AppIntentsLiveEntityService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppIntentsLiveEntityService%3A%20&process=AppIntentsLiveEntityService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppIntentsLiveEntityService%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss AppIntentsLiveEntityService
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about AppIntentsLiveEntityService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AppIntentsLiveEntityService%3A%20&process=AppIntentsLiveEntityService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AppIntentsLiveEntityService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/appintentsliveentityservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

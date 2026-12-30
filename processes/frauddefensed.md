@@ -18,31 +18,41 @@ researched: 2026-12-30
 
 Probably checks incoming messages for spam and fraud, looks up senders, and sends junk reports to Apple. Undocumented by Apple.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Messages, Spam filtering in Messages, Reporting junk messages |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about frauddefensed](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22frauddefensed%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=frauddefensed%3A%20&process=frauddefensed) |
+macOS 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/frauddefensed)
 
-This launchd agent runs as the logged-in user, offers a Mach service, and has binary strings, published in a sandbox report, that name com.apple.messages and settings for iMessage, SMS and RCS. Its code belongs to an Apple project called TrustKit, unrelated to the open source certificate pinning library of that name.
+## Why is frauddefensed using so much CPU?
 
-**History.** A reply in an Apple Community thread says it was new with macOS Tahoe (macOS 26); Apple has not confirmed this.
+- One user saw over 90% CPU for about 20 minutes on a MacBook Pro; no cause was found. ([discussions.apple.com](https://web.archive.org/web/20261120130001/https://discussions.apple.com/thread/256165324), reported, not rechecked)
+- Probably when a background task, named in the binary's strings, updates its local cache of spam signatures from CloudKit. ([hybrid-analysis.com](https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2), inferred)
+- Probably when it runs its spam model or compares a message with its signatures. ([hybrid-analysis.com](https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2), inferred)
 
-## Is this the real one?
+## Is frauddefensed a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine frauddefensed is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.frauddefensed"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/frauddefensed`.
+
+## Can I disable frauddefensed?
+
+- Probably spam detection in Messages and sending junk reports; no source has tested this. (inferred)
+
+**Supported way to turn it off.** Messages \> Filter button at the top of the sidebar \> Manage Filtering \> "Filter spam". Apple documents this switch for Messages, but no source confirms that it stops this process.
+
+## What does frauddefensed do?
+
+This launchd agent runs as the logged-in user, offers a Mach service, and has binary strings, published in a sandbox report, that name com.apple.messages and settings for iMessage, SMS and RCS. Its code belongs to an Apple project called TrustKit, unrelated to the open source certificate pinning library of that name.
+
+**Starts.** On demand.
+
+**Connected with.** Messages, Spam filtering in Messages, Reporting junk messages.
+
+**History.** A reply in an Apple Community thread says it was new with macOS Tahoe (macOS 26); Apple has not confirmed this.
 
 ## What it costs
 
@@ -55,17 +65,10 @@ Apple's file is at `/usr/libexec/frauddefensed`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably spam detection in Messages and sending junk reports; no source has tested this. (inferred)
-
-**Supported way to turn it off.** Messages \> Filter button at the top of the sidebar \> Manage Filtering \> "Filter spam". Apple documents this switch for Messages, but no source confirms that it stops this process.
-
-## Why it gets busy
-
-- One user saw over 90% CPU for about 20 minutes on a MacBook Pro; no cause was found. ([reported](https://web.archive.org/web/20261120130001/https://discussions.apple.com/thread/256165324), not rechecked)
-- Probably when a background task, named in the binary's strings, updates its local cache of spam signatures from CloudKit. ([inferred](https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2))
-- Probably when it runs its spam model or compares a message with its signatures. ([inferred](https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2))
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -74,19 +77,49 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.frauddefensed`.
 - **Network:** It has the network client and iCloud services entitlements. Binary strings point to fetching spam signatures from CloudKit, looking up senders through CipherML, and uploading junk, not junk and unknown reports. The host names are not known.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 24 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.AppDataContainers`
+- `com.apple.private.tcc.allow`
 
-**Credentials and keys:** `keychain-access-groups`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+- `com.apple.private.security.storage.AppDataContainers`
 
-**Network and iCloud:** `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-services`, `com.apple.private.cloudkit.setEnvironment`, `com.apple.security.network.client`
+**Credentials and keys**
 
-**Other:** `com.apple.aned.private.ANEAccess.allow`, `com.apple.aned.private.allow`, `com.apple.application-identifier`, `com.apple.mobileactivationd.device-identifiers`, `com.apple.mobileactivationd.spi`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.assets.bypass-asset-types-check`, `com.apple.private.ciphermld.allow`, `com.apple.private.security.daemon-container`, `com.apple.security.attestation.access`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.exception.files.home-relative-path.read-only`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.temporary-exception.shared-preference.read-write`, `com.apple.trustkit.frauddefensed`
+- `keychain-access-groups`
+
+**Kernel and hardware**
+
+- `com.apple.security.iokit-user-client-class`
+
+**Network and iCloud**
+
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.cloudkit.setEnvironment`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `com.apple.aned.private.ANEAccess.allow`
+- `com.apple.aned.private.allow`
+- `com.apple.application-identifier`
+- `com.apple.mobileactivationd.device-identifiers`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.assets.bypass-asset-types-check`
+- `com.apple.private.ciphermld.allow`
+- `com.apple.private.security.daemon-container`
+- `com.apple.security.attestation.access`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.exception.files.home-relative-path.read-only`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
+- `com.apple.trustkit.frauddefensed`
 
 </details>
 
@@ -104,17 +137,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Viewing online file analysis results for 'frauddefensed'](https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2) (Hybrid Analysis): Lists the strings in an Apple-signed copy built with the macOS 26.2 SDK. No antivirus engine flagged it.
 2. [Frauddefensed process consuming most CPU](https://web.archive.org/web/20261120130001/https://discussions.apple.com/thread/256165324) (Apple Community, archived copy): User report of high CPU use, without a cause; replies call the process legitimate.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- Fixes specific to this process
+How to tell normal work from a problem, fixes specific to this process, result of removing it.
 
-## Discuss frauddefensed
+Do you know more, or did you see it misbehave? [Open an issue about frauddefensed](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=frauddefensed%3A%20&process=frauddefensed) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22frauddefensed%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about frauddefensed](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=frauddefensed%3A%20&process=frauddefensed) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22frauddefensed%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/frauddefensed.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

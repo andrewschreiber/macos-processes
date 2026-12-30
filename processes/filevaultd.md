@@ -18,29 +18,27 @@ researched: 2026-12-30
 
 Probably a per-user FileVault helper that handles recovery keys and the account credentials tied to them. Apple does not document it.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | FileVault, FileVault recovery key |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about filevaultd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22filevaultd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=filevaultd%3A%20&process=filevaultd) |
+macOS 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/filevaultd)
 
-This launchd agent offers the Mach service com.apple.filevault.xpc and links Apple's FileVault framework. Its entitlements cover FileVault recovery keys, Secure Token, Apple Account access and configuration profiles, which suggests user and key work, but no source found confirms its exact tasks.
+## Is filevaultd a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine filevaultd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.filevaultd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/filevaultd`.
+
+## What does filevaultd do?
+
+This launchd agent offers the Mach service com.apple.filevault.xpc and links Apple's FileVault framework. Its entitlements cover FileVault recovery keys, Secure Token, Apple Account access and configuration profiles, which suggests user and key work, but no source found confirms its exact tasks.
+
+**Starts.** On demand.
+
+**Connected with.** FileVault, FileVault recovery key.
 
 ## What it costs
 
@@ -53,16 +51,35 @@ Apple's file is at `/usr/libexec/filevaultd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** 12, among them credentials and keys (3). They show what it may do, not what it does.
 - **Mach services:** `com.apple.filevault.xpc`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 12 entitlements</summary>
 
-**Credentials and keys:** `com.apple.private.LocalAuthentication.ExtractCredential`, `com.apple.private.LocalAuthentication.SaveExtractableCredential`, `keychain-access-groups`
+**Credentials and keys**
 
-**Other:** `com.apple.TapToRadarKit.service-access`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.duet.activityscheduler.allow`, `com.apple.private.AuthenticationServicesAgent.fileVaultRecoveryKeys`, `com.apple.private.managedclient.configurationprofiles`, `com.apple.private.octagon`, `com.apple.private.opendirectoryd.identity`, `com.apple.private.opendirectoryd.securetoken`, `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.private.LocalAuthentication.ExtractCredential`
+- `com.apple.private.LocalAuthentication.SaveExtractableCredential`
+- `keychain-access-groups`
+
+**Other**
+
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.private.AuthenticationServicesAgent.fileVaultRecoveryKeys`
+- `com.apple.private.managedclient.configurationprofiles`
+- `com.apple.private.octagon`
+- `com.apple.private.opendirectoryd.identity`
+- `com.apple.private.opendirectoryd.securetoken`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
 
 </details>
 
@@ -74,21 +91,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about filevaultd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=filevaultd%3A%20&process=filevaultd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22filevaultd%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss filevaultd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about filevaultd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=filevaultd%3A%20&process=filevaultd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22filevaultd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/filevaultd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,29 +18,35 @@ researched: 2026-12-30
 
 Probably a background helper for call history, with entitlements for protected call history storage, call history sync and contacts.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Call history (inferred from its framework and entitlements), Contacts (inferred from its address book entitlement) |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about CallHistoryPluginHelper](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CallHistoryPluginHelper%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CallHistoryPluginHelper%3A%20&process=CallHistoryPluginHelper) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/callhistorypluginhelper)
 
-It belongs to Apple's private CallHistory framework, runs as a launchd agent for the logged-in user, offers the Mach service com.apple.CallHistoryPluginHelper, and is also entitled to some privacy-protected data. No Apple document found explains its exact job or what "plugin" means here.
+## Normal or not?
 
-## Is this the real one?
+A copy at /System/Library/PrivateFrameworks/CallHistory.framework/Support/CallHistoryPluginHelper with signing identifier com.apple.CallHistoryPluginHelper matches the macOS 27.3 component. An Apple Community user reported a "login" keychain prompt naming this helper, which alone does not show malware.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If it keeps asking for the login keychain, open Keychain Access, select login, choose Edit \> Change Settings for Keychain "login", and review "Lock after" and "Lock when sleeping". Apple describes this for keychain prompts in general, not for this helper. **Risk:** Without automatic locking, the login keychain stays unlocked longer while you are logged in. ([support.apple.com](https://support.apple.com/guide/keychain-access/mac-keychain-password-kyca1242/mac), inferred)
+
+## Is CallHistoryPluginHelper a virus?
+
+The genuine CallHistoryPluginHelper is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.CallHistoryPluginHelper"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CallHistory.framework/Support/CallHistoryPluginHelper`.
+
+## What does CallHistoryPluginHelper do?
+
+It belongs to Apple's private CallHistory framework, runs as a launchd agent for the logged-in user, offers the Mach service com.apple.CallHistoryPluginHelper, and is also entitled to some privacy-protected data. No Apple document found explains its exact job or what "plugin" means here.
+
+**Starts.** On demand.
+
+**Connected with.** Call history (inferred from its framework and entitlements), Contacts (inferred from its address book entitlement).
 
 ## What it costs
 
@@ -53,13 +59,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/CallHistory.framework/Supp
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## Why it gets busy
+## Where it runs
 
-**Normal or not?** A copy at /System/Library/PrivateFrameworks/CallHistory.framework/Support/CallHistoryPluginHelper with signing identifier com.apple.CallHistoryPluginHelper matches the macOS 27.3 component. An Apple Community user reported a "login" keychain prompt naming this helper, which alone does not show malware.
-
-## What you can do
-
-- If it keeps asking for the login keychain, open Keychain Access, select login, choose Edit \> Change Settings for Keychain "login", and review "Lock after" and "Lock when sleeping". Apple describes this for keychain prompts in general, not for this helper. **Risk:** Without automatic locking, the login keychain stays unlocked longer while you are logged in. ([inferred](https://support.apple.com/guide/keychain-access/mac-keychain-password-kyca1242/mac))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -67,13 +70,20 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 4, among them private user data (2), protected system storage (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.CallHistoryPluginHelper`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.security.personal-information.addressbook`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.CallHistory`
+- `com.apple.private.tcc.allow`
+- `com.apple.security.personal-information.addressbook`
 
-**Other:** `com.apple.CallHistory.sync.allow`
+**Protected system storage**
+
+- `com.apple.private.security.storage.CallHistory`
+
+**Other**
+
+- `com.apple.CallHistory.sync.allow`
 
 </details>
 
@@ -89,18 +99,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about CallHistoryPluginHelper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CallHistoryPluginHelper%3A%20&process=CallHistoryPluginHelper) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CallHistoryPluginHelper%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- What it connects to
-
-## Discuss CallHistoryPluginHelper
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about CallHistoryPluginHelper](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CallHistoryPluginHelper%3A%20&process=CallHistoryPluginHelper) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CallHistoryPluginHelper%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/callhistorypluginhelper.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

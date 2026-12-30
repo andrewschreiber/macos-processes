@@ -18,29 +18,46 @@ researched: 2026-12-30
 
 Shows the login window, coordinates authentication, sets up the user session, then manages Force Quit, logout, restart, and shutdown.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Login window and lock screen, Force Quit window, Log Out, Restart, and Shut Down, Fast user switching, Reopen windows when logging back in |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about loginwindow](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22loginwindow%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=loginwindow%3A%20&process=loginwindow) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/loginwindow)
 
-launchd starts it as the final part of system initialization. It also handles fast user switching and cancels a logout if a foreground app does not respond within 45 seconds.
+## Why it gets busy
 
-## Is this the real one?
+- A login: it sets up the user environment, starts the desktop apps, and loads login items. ([eclecticlight.co](https://eclecticlight.co/2023/03/18/loginwindow-does-more-than-log-you-in/), reported)
+- A logout, restart, or shutdown: it must quit every foreground and background user process. ([developer.apple.com](https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/Lifecycle.html), documented)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** Howard Oakley of The Eclectic Light Company says it should not use significant CPU or memory more than a few seconds after login. He suggested third-party software as a likely cause of one reader's growing memory use.
+
+## What you can do
+
+- If unwanted apps return at each login, deselect "Reopen windows when logging back in" in the dialog that appears when you log out, restart, or shut down. **Risk:** Open apps and windows do not come back. ([support.apple.com](https://support.apple.com/en-bn/102318), documented)
+- If an unresponsive app stops a logout or restart, quit it in the Force Quit window, then try again. **Risk:** Unsaved changes in that app can be lost. ([developer.apple.com](https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/Lifecycle.html), documented)
+
+## Is loginwindow a virus?
+
+The genuine loginwindow is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.loginwindow"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow`.
+
+## Can I disable loginwindow?
+
+- Force quitting a user's loginwindow logs that user out at once and closes apps without saving, so data can be lost (reported in 2015). ([osxdaily.com](https://osxdaily.com/?p=53606), reported)
+- The login window, Force Quit window, and normal logout, restart, and shutdown probably depend on it. ([developer.apple.com](https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/Lifecycle.html), inferred)
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does loginwindow do?
+
+launchd starts it as the final part of system initialization. It also handles fast user switching and cancels a logout if a foreground app does not respond within 45 seconds.
+
+**Starts.** On demand.
+
+**Connected with.** Login window and lock screen, Force Quit window, Log Out, Restart, and Shut Down, Fast user switching, Reopen windows when logging back in.
 
 ## What it costs
 
@@ -54,24 +71,10 @@ Apple's file is at `/System/Library/CoreServices/loginwindow.app/Contents/MacOS/
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-- Force quitting a user's loginwindow logs that user out at once and closes apps without saving, so data can be lost (reported in 2015). ([reported](https://osxdaily.com/?p=53606))
-- The login window, Force Quit window, and normal logout, restart, and shutdown probably depend on it. ([inferred](https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/Lifecycle.html))
-
-## Why it gets busy
-
-- A login: it sets up the user environment, starts the desktop apps, and loads login items. ([reported](https://eclecticlight.co/2023/03/18/loginwindow-does-more-than-log-you-in/))
-- A logout, restart, or shutdown: it must quit every foreground and background user process. ([documented](https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/Lifecycle.html))
-
-**Normal or not?** Howard Oakley of The Eclectic Light Company says it should not use significant CPU or memory more than a few seconds after login. He suggested third-party software as a likely cause of one reader's growing memory use.
-
-## What you can do
-
-- If unwanted apps return at each login, deselect "Reopen windows when logging back in" in the dialog that appears when you log out, restart, or shut down. **Risk:** Open apps and windows do not come back. ([documented](https://support.apple.com/en-bn/102318))
-- If an unresponsive app stops a logout or restart, quit it in the Force Quit window, then try again. **Risk:** Unsaved changes in that app can be lost. ([documented](https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/Lifecycle.html))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -79,21 +82,131 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 103, among them private user data (1), protected system storage (3), security controls (1), credentials and keys (15), kernel and hardware (5), Network and iCloud (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.loginwindow`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 103 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.Trash`, `com.apple.private.security.storage.universalaccess`, `com.apple.rootless.xpc.effective-root`
+- `com.apple.private.tcc.allow`
 
-**Security controls:** `com.apple.private.endpoint-security.submit.lw`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.keystore.config.set`, `com.apple.keystore.console`, `com.apple.keystore.device`, `com.apple.keystore.device.smart-card`, `com.apple.keystore.domain.console`, `com.apple.keystore.stash.access`, `com.apple.private.LocalAuthentication.ExtractCredential`, `com.apple.private.LocalAuthentication.SaveExtractableCredential`, `com.apple.private.LocalAuthentication.Storage`, `com.apple.private.LocalAuthentication.Storage.MacBuddyPassword`, `com.apple.private.applefdekeystore.deletepassphrase`, `com.apple.private.applefdekeystore.readpassphrase`, `com.apple.private.ctk.configuration-allowed-for-bundles`, `com.apple.private.securityd.keychain-master-key-extraction`, `keychain-access-groups`
+- `com.apple.private.security.storage.Trash`
+- `com.apple.private.security.storage.universalaccess`
+- `com.apple.rootless.xpc.effective-root`
 
-**Kernel and hardware:** `com.apple.private.hid.client.event-monitor`, `com.apple.private.iokit.assertonlidclose`, `com.apple.private.iokit.rootdomain-set-property`, `com.apple.private.iokit.system-nvram-allow`, `com.apple.private.security.nvram.recovery-boot-mode`
+**Security controls**
 
-**Network and iCloud:** `com.apple.icloud.findmydeviced.access`
+- `com.apple.private.endpoint-security.submit.lw`
 
-**Other:** `com.apple.SystemConfiguration.SCDynamicStore-write-access`, `com.apple.TapToRadarKit.service-access`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.ahp`, `com.apple.authorization.extract-password`, `com.apple.bluetooth.system`, `com.apple.mobileactivationd.spi`, `com.apple.private.AuthenticationServicesAgent.fileVaultRecoveryKeys`, `com.apple.private.AuthorizationServices`, `com.apple.private.CoreAuthentication.SPI`, `com.apple.private.MobileContainerManager.lookup`, `com.apple.private.SkyLight.displaycontrol`, `com.apple.private.SkyLight.loginwindow`, `com.apple.private.SkyLight.screencapturedirect`, `com.apple.private.SkyLight.user-accessibility-report`, `com.apple.private.admin.writeconfig`, `com.apple.private.appleevents.allowedtobesystemprocess`, `com.apple.private.appletamanager.allow`, `com.apple.private.aqua.createSession`, `com.apple.private.backgroundtaskmanagement.manage`, `com.apple.private.bmk.allow`, `com.apple.private.boot-time-install`, `com.apple.private.commercekit.appstore`, `com.apple.private.configurationprofiles.bootstraptoken.readonly`, `com.apple.private.controlcenter.controlcentermodule`, `com.apple.private.coreservices.canmanagebackgroundtasks`, `com.apple.private.findmymacd.spi`, `com.apple.private.hibernation.set-preview`, `com.apple.private.launchservices.allowedtosetconnection.csuiagent`, `com.apple.private.launchservices.disclaimroleasparentapplication`, `com.apple.private.launchservices.quithandler`, `com.apple.private.logind.spi`, `com.apple.private.managedclient.configurationprofiles`, `com.apple.private.mbsystemadministration`, `com.apple.private.mobileinboxupdater.xpc`, `com.apple.private.netfs.server.control`, `com.apple.private.notificationcenter-system`, `com.apple.private.octagon`, `com.apple.private.opendirectoryd.BootstrapToken`, `com.apple.private.opendirectoryd.identity`, `com.apple.private.opendirectoryd.securetoken`, `com.apple.private.platformsso.agent`, `com.apple.private.pluginkit.manager`, `com.apple.private.runningboard.roles`, `com.apple.private.screencapturekit.noprompt`, `com.apple.private.screencapturekit.suppress-screen-indicator`, `com.apple.private.security.clear-library-validation`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.securityd.stash`, `com.apple.private.sessionagent.sessionowner`, `com.apple.private.sessionagent.spi`, `com.apple.private.sessionmanager`, `com.apple.private.sharing.unlock-manager`, `com.apple.private.skylight.plugin-power`, `com.apple.private.skylight.unconditional-activation`, `com.apple.private.softwareupdated.OSUpdate`, `com.apple.private.system-banner-client`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.private.wallpaper`, `com.apple.private.xpc.launchd.job-manager`, `com.apple.private.xpc.launchd.job-manager-remove-any`, `com.apple.private.xpc.launchd.per-user-lookup`, `com.apple.private.xpc.launchd.service-hold`, `com.apple.runningboard.launchprocess`, `com.apple.securebackupd.access`, `com.apple.security.application-groups`, `com.apple.security.exception.process-info-listpids`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.sbpl`, `com.apple.selectivesharing.session_system`, `com.apple.selectivesharing.system`, `com.apple.systemstatus.domains`, `com.apple.usermanagerd.persona.login`, `com.apple.wifi.associate`, `com.apple.wifi.events`, `com.apple.wifi.events.private`, `com.apple.wifi.scan`
+**Credentials and keys**
+
+- `com.apple.keystore.config.set`
+- `com.apple.keystore.console`
+- `com.apple.keystore.device`
+- `com.apple.keystore.device.smart-card`
+- `com.apple.keystore.domain.console`
+- `com.apple.keystore.stash.access`
+- `com.apple.private.LocalAuthentication.ExtractCredential`
+- `com.apple.private.LocalAuthentication.SaveExtractableCredential`
+- `com.apple.private.LocalAuthentication.Storage`
+- `com.apple.private.LocalAuthentication.Storage.MacBuddyPassword`
+- `com.apple.private.applefdekeystore.deletepassphrase`
+- `com.apple.private.applefdekeystore.readpassphrase`
+- `com.apple.private.ctk.configuration-allowed-for-bundles`
+- `com.apple.private.securityd.keychain-master-key-extraction`
+- `keychain-access-groups`
+
+**Kernel and hardware**
+
+- `com.apple.private.hid.client.event-monitor`
+- `com.apple.private.iokit.assertonlidclose`
+- `com.apple.private.iokit.rootdomain-set-property`
+- `com.apple.private.iokit.system-nvram-allow`
+- `com.apple.private.security.nvram.recovery-boot-mode`
+
+**Network and iCloud**
+
+- `com.apple.icloud.findmydeviced.access`
+
+**Other**
+
+- `com.apple.SystemConfiguration.SCDynamicStore-write-access`
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.ahp`
+- `com.apple.authorization.extract-password`
+- `com.apple.bluetooth.system`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.private.AuthenticationServicesAgent.fileVaultRecoveryKeys`
+- `com.apple.private.AuthorizationServices`
+- `com.apple.private.CoreAuthentication.SPI`
+- `com.apple.private.MobileContainerManager.lookup`
+- `com.apple.private.SkyLight.displaycontrol`
+- `com.apple.private.SkyLight.loginwindow`
+- `com.apple.private.SkyLight.screencapturedirect`
+- `com.apple.private.SkyLight.user-accessibility-report`
+- `com.apple.private.admin.writeconfig`
+- `com.apple.private.appleevents.allowedtobesystemprocess`
+- `com.apple.private.appletamanager.allow`
+- `com.apple.private.aqua.createSession`
+- `com.apple.private.backgroundtaskmanagement.manage`
+- `com.apple.private.bmk.allow`
+- `com.apple.private.boot-time-install`
+- `com.apple.private.commercekit.appstore`
+- `com.apple.private.configurationprofiles.bootstraptoken.readonly`
+- `com.apple.private.controlcenter.controlcentermodule`
+- `com.apple.private.coreservices.canmanagebackgroundtasks`
+- `com.apple.private.findmymacd.spi`
+- `com.apple.private.hibernation.set-preview`
+- `com.apple.private.launchservices.allowedtosetconnection.csuiagent`
+- `com.apple.private.launchservices.disclaimroleasparentapplication`
+- `com.apple.private.launchservices.quithandler`
+- `com.apple.private.logind.spi`
+- `com.apple.private.managedclient.configurationprofiles`
+- `com.apple.private.mbsystemadministration`
+- `com.apple.private.mobileinboxupdater.xpc`
+- `com.apple.private.netfs.server.control`
+- `com.apple.private.notificationcenter-system`
+- `com.apple.private.octagon`
+- `com.apple.private.opendirectoryd.BootstrapToken`
+- `com.apple.private.opendirectoryd.identity`
+- `com.apple.private.opendirectoryd.securetoken`
+- `com.apple.private.platformsso.agent`
+- `com.apple.private.pluginkit.manager`
+- `com.apple.private.runningboard.roles`
+- `com.apple.private.screencapturekit.noprompt`
+- `com.apple.private.screencapturekit.suppress-screen-indicator`
+- `com.apple.private.security.clear-library-validation`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.securityd.stash`
+- `com.apple.private.sessionagent.sessionowner`
+- `com.apple.private.sessionagent.spi`
+- `com.apple.private.sessionmanager`
+- `com.apple.private.sharing.unlock-manager`
+- `com.apple.private.skylight.plugin-power`
+- `com.apple.private.skylight.unconditional-activation`
+- `com.apple.private.softwareupdated.OSUpdate`
+- `com.apple.private.system-banner-client`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.private.wallpaper`
+- `com.apple.private.xpc.launchd.job-manager`
+- `com.apple.private.xpc.launchd.job-manager-remove-any`
+- `com.apple.private.xpc.launchd.per-user-lookup`
+- `com.apple.private.xpc.launchd.service-hold`
+- `com.apple.runningboard.launchprocess`
+- `com.apple.securebackupd.access`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.process-info-listpids`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.sbpl`
+- `com.apple.selectivesharing.session_system`
+- `com.apple.selectivesharing.system`
+- `com.apple.systemstatus.domains`
+- `com.apple.usermanagerd.persona.login`
+- `com.apple.wifi.associate`
+- `com.apple.wifi.events`
+- `com.apple.wifi.events.private`
+- `com.apple.wifi.scan`
 
 </details>
 
@@ -124,18 +237,15 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [The Life Cycle of a Daemon](https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/Lifecycle.html) (Apple Developer): Apple's older but detailed account of login, session setup, and how logout ends user processes.
 2. [Login Window device management payload settings](https://support.apple.com/guide/deployment/dep2a822b29/web) (Apple Support): For admins: lists the login window options for device management, including access lists and scripts.
 3. [loginwindow does more than log you in](https://eclecticlight.co/2023/03/18/loginwindow-does-more-than-log-you-in/) (The Eclectic Light Company, 2023-03-18): Follows the process from startup to shutdown; the author answers questions about high resource use in the comments.
 4. [Logging in and out in Sierra's log](https://eclecticlight.co/2017/08/12/logging-in-and-out-in-sierras-log) (The Eclectic Light Company, 2017-08-12): Shows the log messages for each stage of logout and login, based on macOS Sierra.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
-- What it connects to
+A supported way to turn it off, what it connects to.
 
-## Discuss loginwindow
+Do you know more, or did you see it misbehave? [Open an issue about loginwindow](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=loginwindow%3A%20&process=loginwindow) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22loginwindow%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about loginwindow](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=loginwindow%3A%20&process=loginwindow) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22loginwindow%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/loginwindow.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

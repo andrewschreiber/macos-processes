@@ -18,29 +18,37 @@ researched: 2026-12-30
 
 Applies software update settings and deadlines that an organization sends through declarative device management, and reports update status back.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | \_rmd |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Device management (MDM), Declarative device management, Software Update, Beta updates |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about SoftwareUpdateSubscriber](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SoftwareUpdateSubscriber%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SoftwareUpdateSubscriber%3A%20&process=SoftwareUpdateSubscriber) |
+macOS 14, 15, 26, 27 · Macs and VMs · XPC service, runs as \_rmd
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/softwareupdatesubscriber)
 
-It is an XPC service in Apple's private RemoteManagement framework, with entitlements for software update preferences, the softwareupdated service and beta seeding. Published macOS Sequoia logs show it fetching update settings and specific-version enforcement configurations, and publishing pending version, install state, failure reason and beta enrollment.
+## What you can do
 
-## Is this the real one?
+- If a managed update does not install, read this process's log in Terminal: log show --last 1h --info --predicate 'process == "SoftwareUpdateSubscriber"' **Risk:** Read-only. Output can contain details about the Mac and its management, so check it before sharing. ([derflounder.wordpress.com](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/), inferred)
+- For admins: check that TargetOSVersion and TargetBuildVersion in the enforcement declaration match an update Apple still offers. Otherwise the configuration stays active but the Mac cannot update. **Risk:** A corrected declaration can start an enforced update, 1 hour after restart if the Mac is not running at the target time. ([developer.apple.com](https://developer.apple.com/documentation/devicemanagement/softwareupdateenforcementspecific.md), documented)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is SoftwareUpdateSubscriber a virus?
+
+The genuine SoftwareUpdateSubscriber is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.remotemanagement.SoftwareUpdateSubscriber"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/SoftwareUpdateSubscriber.xpc/Contents/MacOS/SoftwareUpdateSubscriber`.
+
+## Can I disable SoftwareUpdateSubscriber?
+
+- Managed software update settings and deadlines would probably not be applied. ([derflounder.wordpress.com](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/), inferred)
+- The management service would probably stop getting fresh update status. ([derflounder.wordpress.com](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/), inferred)
+
+## What does SoftwareUpdateSubscriber do?
+
+It is an XPC service in Apple's private RemoteManagement framework, with entitlements for software update preferences, the softwareupdated service and beta seeding. Published macOS Sequoia logs show it fetching update settings and specific-version enforcement configurations, and publishing pending version, install state, failure reason and beta enrollment.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Device management (MDM), Declarative device management, Software Update, Beta updates.
 
 ## What it costs
 
@@ -53,23 +61,26 @@ Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Managed software update settings and deadlines would probably not be applied. ([inferred](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/))
-- The management service would probably stop getting fresh update status. ([inferred](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/))
-
-## What you can do
-
-- If a managed update does not install, read this process's log in Terminal: log show --last 1h --info --predicate 'process == "SoftwareUpdateSubscriber"' **Risk:** Read-only. Output can contain details about the Mac and its management, so check it before sharing. ([inferred](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/))
-- For admins: check that TargetOSVersion and TargetBuildVersion in the enforcement declaration match an update Apple still offers. Otherwise the configuration stays active but the Mac cannot update. **Risk:** A corrected declaration can start an enforced update, 1 hour after restart if the Mac is not running at the target time. ([documented](https://developer.apple.com/documentation/devicemanagement/softwareupdateenforcementspecific.md))
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 7. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 7 entitlements</summary>
 
-**Other:** `com.apple.application-identifier`, `com.apple.private.remotemanagement.subscriber`, `com.apple.private.seeding.client`, `com.apple.private.softwareupdate.preferences`, `com.apple.private.softwareupdated.OSUpdate`, `com.apple.seeding.client-helper`, `com.apple.seeding.daemon.entitlement`
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.private.remotemanagement.subscriber`
+- `com.apple.private.seeding.client`
+- `com.apple.private.softwareupdate.preferences`
+- `com.apple.private.softwareupdated.OSUpdate`
+- `com.apple.seeding.client-helper`
+- `com.apple.seeding.daemon.entitlement`
 
 </details>
 
@@ -84,19 +95,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Reading DDM logging on macOS Sequoia](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/) (Der Flounder, 2025-08-19): Explains reading device management logs, with sample output from this process on a managed Mac.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss SoftwareUpdateSubscriber
+Do you know more, or did you see it misbehave? [Open an issue about SoftwareUpdateSubscriber](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SoftwareUpdateSubscriber%3A%20&process=SoftwareUpdateSubscriber) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SoftwareUpdateSubscriber%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about SoftwareUpdateSubscriber](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SoftwareUpdateSubscriber%3A%20&process=SoftwareUpdateSubscriber) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SoftwareUpdateSubscriber%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/softwareupdatesubscriber.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,52 @@ researched: 2026-12-30
 
 Handles all iCloud Photos activity on the Mac, including keeping the photo library in sync with iCloud.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Photos app, iCloud Photos, System Settings \> Apple Account \> iCloud \> Photos |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about cloudphotod](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22cloudphotod%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=cloudphotod%3A%20&process=cloudphotod) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/cloudphotod)
 
-launchd runs this agent as the logged-in user, not as root, and its entitlements cover CloudKit and Apple push. The man page points to photolibraryd and mstreamd as related processes.
+## Why it gets busy
 
-**History.** The man page in macOS 27.3 is dated December 18, 2018.
+- iCloud Photos was just turned on. Apple says the first upload can take a while, depending on collection size and internet speed. ([support.apple.com](https://support.apple.com/en-il/108782), documented)
+- Many photos were edited or deleted at once. ([osxdaily.com](https://osxdaily.com/2025/06/02/explaining-cloudd-photolibraryd-cloudphotod-processes-in-macos/), reported)
+- The Mac or another device was offline and is catching up. ([osxdaily.com](https://osxdaily.com/2025/06/02/explaining-cloudd-photolibraryd-cloudphotod-processes-in-macos/), reported)
+- macOS was just updated. ([osxdaily.com](https://osxdaily.com/2025/06/02/explaining-cloudd-photolibraryd-cloudphotod-processes-in-macos/), reported)
+- An orphaned iCloud Shared Library zone made sync fail and retry in a loop, as one user showed with logs on macOS 26.4.1. ([gist.github.com](https://gist.github.com/rmarinpa/c52c6582b4e781d238ffdc2649c008e0), reported)
 
-## Is this the real one?
+**Normal or not?** Compare its activity with the sync status in Photos: select Library, click All Photos, and scroll to the bottom. Apple says Low Power Mode, Low Data Mode or full iCloud storage, among other reasons, can pause syncing.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- Pause syncing for one day. In Photos, select Library, click All Photos, scroll down and click Pause. **Risk:** New photos and edits do not sync meanwhile. Pause may not be offered, depending on library status. ([support.apple.com](https://support.apple.com/en-il/108782), documented)
+- If syncing is stalled, act on the status message at the bottom of All Photos in Photos, for example when iCloud storage is full. Leave iCloud Photos on. **Risk:** Apple warns that turning iCloud Photos off restarts syncing. ([support.apple.com](https://support.apple.com/en-gb/101559), documented)
+- To stop syncing on this Mac, turn off Sync this Mac in System Settings \> \[your name\] \> iCloud \> Photos. **Risk:** Edits, uploads and deletions stop syncing with this Mac. Remove from Mac removes the photos without saving a copy on it. ([support.apple.com](https://support.apple.com/en-ae/102179), documented)
+
+## Is cloudphotod a virus?
+
+The genuine cloudphotod is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.cloudphotod"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CloudPhotoLibrary.framework/Versions/A/Support//cloudphotod`.
+
+## Can I disable cloudphotod?
+
+- New photos, edits and deletions on this Mac would not sync with iCloud or other devices. (inferred)
+- Stopping it during a sync can leave photo libraries mismatched between devices. ([osxdaily.com](https://osxdaily.com/2025/06/02/explaining-cloudd-photolibraryd-cloudphotod-processes-in-macos/), reported)
+
+**Supported way to turn it off.** System Settings \> \[your name\] \> iCloud \> Photos \> Sync this Mac
+
+## What does cloudphotod do?
+
+launchd runs this agent as the logged-in user, not as root, and its entitlements cover CloudKit and Apple push. The man page points to photolibraryd and mstreamd as related processes.
+
+**Starts.** On demand.
+
+**Connected with.** Photos app, iCloud Photos, System Settings \> Apple Account \> iCloud \> Photos.
+
+**History.** The man page in macOS 27.3 is dated December 18, 2018.
 
 ## What it costs
 
@@ -53,28 +74,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/CloudPhotoLibrary.framewor
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- New photos, edits and deletions on this Mac would not sync with iCloud or other devices. (inferred)
-- Stopping it during a sync can leave photo libraries mismatched between devices. ([reported](https://osxdaily.com/2025/06/02/explaining-cloudd-photolibraryd-cloudphotod-processes-in-macos/))
-
-**Supported way to turn it off.** System Settings \> \[your name\] \> iCloud \> Photos \> Sync this Mac
-
-## Why it gets busy
-
-- iCloud Photos was just turned on. Apple says the first upload can take a while, depending on collection size and internet speed. ([documented](https://support.apple.com/en-il/108782))
-- Many photos were edited or deleted at once. ([reported](https://osxdaily.com/2025/06/02/explaining-cloudd-photolibraryd-cloudphotod-processes-in-macos/))
-- The Mac or another device was offline and is catching up. ([reported](https://osxdaily.com/2025/06/02/explaining-cloudd-photolibraryd-cloudphotod-processes-in-macos/))
-- macOS was just updated. ([reported](https://osxdaily.com/2025/06/02/explaining-cloudd-photolibraryd-cloudphotod-processes-in-macos/))
-- An orphaned iCloud Shared Library zone made sync fail and retry in a loop, as one user showed with logs on macOS 26.4.1. ([reported](https://gist.github.com/rmarinpa/c52c6582b4e781d238ffdc2649c008e0))
-
-**Normal or not?** Compare its activity with the sync status in Photos: select Library, click All Photos, and scroll to the bottom. Apple says Low Power Mode, Low Data Mode or full iCloud storage, among other reasons, can pause syncing.
-
-## What you can do
-
-- Pause syncing for one day. In Photos, select Library, click All Photos, scroll down and click Pause. **Risk:** New photos and edits do not sync meanwhile. Pause may not be offered, depending on library status. ([documented](https://support.apple.com/en-il/108782))
-- If syncing is stalled, act on the status message at the bottom of All Photos in Photos, for example when iCloud storage is full. Leave iCloud Photos on. **Risk:** Apple warns that turning iCloud Photos off restarts syncing. ([documented](https://support.apple.com/en-gb/101559))
-- To stop syncing on this Mac, turn off Sync this Mac in System Settings \> \[your name\] \> iCloud \> Photos. **Risk:** Edits, uploads and deletions stop syncing with this Mac. Remove from Mac removes the photos without saving a copy on it. ([documented](https://support.apple.com/en-ae/102179))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -83,15 +86,48 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.aps.photos.cloud.datarepair`, `com.apple.cloudphotod`, `com.apple.cloudphotod.daemon`, `com.apple.photos.cloud.pushnotification`, `com.apple.photos.cloud.pushnotification.dev`.
 - **Network:** It connects to iCloud and uses Apple push notifications. Apple publishes no host list for this process, but its general iCloud list includes \*.icloud.com, \*.icloud-content.com and \*.apple-cloudkit.com on port 443.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 29 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Credentials and keys:** `keychain-access-groups`
+- `com.apple.private.tcc.allow`
 
-**Network and iCloud:** `aps-connection-initiate`, `com.apple.developer.aps-environment`, `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-extended-share-access`, `com.apple.developer.icloud-services`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cloudkit.assetBoundaryKey`, `com.apple.private.cloudkit.displaysSystemAcceptPrompt`, `com.apple.private.cloudkit.masquerade`, `com.apple.private.cloudkit.onDeviceStreaming`, `com.apple.private.cloudkit.rereferencing`, `com.apple.private.cloudkit.serviceNameForContainerMap`, `com.apple.private.cloudkit.setEnvironment`, `com.apple.private.cloudkit.spi`, `com.apple.private.cloudkit.systemService`, `com.apple.private.dark-wake-network-reachability`
+**Credentials and keys**
 
-**Other:** `com.apple.accounts.appleaccount.fullaccess`, `com.apple.application-identifier`, `com.apple.authkit.client.private`, `com.apple.coreduetd.allow`, `com.apple.coreduetd.context`, `com.apple.duet.activityscheduler.allow`, `com.apple.mobile.keybagd.UserManager.sync`, `com.apple.private.accounts.allaccounts`, `com.apple.private.dark-wake-push`, `com.apple.private.push-to-wake`, `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `keychain-access-groups`
+
+**Network and iCloud**
+
+- `aps-connection-initiate`
+- `com.apple.developer.aps-environment`
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-extended-share-access`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cloudkit.assetBoundaryKey`
+- `com.apple.private.cloudkit.displaysSystemAcceptPrompt`
+- `com.apple.private.cloudkit.masquerade`
+- `com.apple.private.cloudkit.onDeviceStreaming`
+- `com.apple.private.cloudkit.rereferencing`
+- `com.apple.private.cloudkit.serviceNameForContainerMap`
+- `com.apple.private.cloudkit.setEnvironment`
+- `com.apple.private.cloudkit.spi`
+- `com.apple.private.cloudkit.systemService`
+- `com.apple.private.dark-wake-network-reachability`
+
+**Other**
+
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.application-identifier`
+- `com.apple.authkit.client.private`
+- `com.apple.coreduetd.allow`
+- `com.apple.coreduetd.context`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.mobile.keybagd.UserManager.sync`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.dark-wake-push`
+- `com.apple.private.push-to-wake`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
 
 </details>
 
@@ -111,15 +147,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Fix iCloud Photos stuck on "Syncing X items" caused by orphan Shared Library zone](https://gist.github.com/rmarinpa/c52c6582b4e781d238ffdc2649c008e0) (GitHub Gist, 2026-05-03): Logs and cause of one sync loop. Its fix is unsupported, irreversible, and can lose photos if misused.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Its files on disk
+Result of removing it, its files on disk.
 
-## Discuss cloudphotod
+Do you know more, or did you see it misbehave? [Open an issue about cloudphotod](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=cloudphotod%3A%20&process=cloudphotod) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22cloudphotod%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about cloudphotod](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=cloudphotod%3A%20&process=cloudphotod) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22cloudphotod%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/cloudphotod.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

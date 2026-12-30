@@ -18,31 +18,43 @@ researched: 2026-12-30
 
 Probably the background service for Lights Out Management, which lets an organization remotely start, shut down or restart supported Macs.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | At startup, restarted under conditions |
-| Connected with | Lights Out Management (LOM), Device management (MDM), Remote power on, shut down and restart of Mac mini, Mac Studio and Mac Pro |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about lightsoutmanagementd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22lightsoutmanagementd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=lightsoutmanagementd%3A%20&process=lightsoutmanagementd) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/lightsoutmanagementd)
 
-Apple documents Lights Out Management (LOM) but not this daemon, which runs as root. Its launchd job registers the LOM XPC and watchdog services, and its entitlements cover the restricted LOM network port, Ethernet hardware and the SMC.
+## Normal or not?
 
-**History.** Apple lists the LOM payload and commands as available from macOS 11. No source found dates this daemon's first appearance, but a forum post shows it on macOS 12.6.
+It starts at load and is kept alive, so its presence does not by itself show that LOM is set up. A com.apple.lom payload in an installed profile does.
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If LOM commands do nothing, check that both Macs are supported models on the same local subnet, connected by Ethernet, with working IPv6. **Risk:** Checking is harmless; changing network settings on a remote Mac can cut off your access. ([support.apple.com](https://support.apple.com/guide/deployment/dep580cf25bc/web), documented)
+- Check that both Macs are enrolled in the same management service, have the LOM payload and trust each other's CA certificate. **Risk:** Replacing the profile or certificates interrupts LOM until both sides match. ([support.apple.com](https://support.apple.com/guide/deployment/dep580cf25bc/web), documented)
+- Check that the command's DeviceDNSName matches the device certificate's CommonName, and that the IPv6 addresses come from the LOM setup response. **Risk:** A corrected Reset or PowerOFF command can lose unsaved work on the target Mac. ([developer.apple.com](https://developer.apple.com/documentation/devicemanagement/lom-device-request-command.md), documented)
+
+## Is lightsoutmanagementd a virus?
+
+The genuine lightsoutmanagementd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.lightsoutmanagementd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/lightsoutmanagementd`.
+
+## Can I disable lightsoutmanagementd?
+
+- Probably remote start, shut down and restart through LOM, whether this Mac is Controller or Device. (inferred)
+
+## What does lightsoutmanagementd do?
+
+Apple documents Lights Out Management (LOM) but not this daemon, which runs as root. Its launchd job registers the LOM XPC and watchdog services, and its entitlements cover the restricted LOM network port, Ethernet hardware and the SMC.
+
+**Starts.** At startup, restarted under conditions.
+
+**Connected with.** Lights Out Management (LOM), Device management (MDM), Remote power on, shut down and restart of Mac mini, Mac Studio and Mac Pro.
+
+**History.** Apple lists the LOM payload and commands as available from macOS 11. No source found dates this daemon's first appearance, but a forum post shows it on macOS 12.6.
 
 ## What it costs
 
@@ -52,19 +64,10 @@ Apple's file is at `/usr/libexec/lightsoutmanagementd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably remote start, shut down and restart through LOM, whether this Mac is Controller or Device. (inferred)
-
-## Why it gets busy
-
-**Normal or not?** It starts at load and is kept alive, so its presence does not by itself show that LOM is set up. A com.apple.lom payload in an installed profile does.
-
-## What you can do
-
-- If LOM commands do nothing, check that both Macs are supported models on the same local subnet, connected by Ethernet, with working IPv6. **Risk:** Checking is harmless; changing network settings on a remote Mac can cut off your access. ([documented](https://support.apple.com/guide/deployment/dep580cf25bc/web))
-- Check that both Macs are enrolled in the same management service, have the LOM payload and trust each other's CA certificate. **Risk:** Replacing the profile or certificates interrupts LOM until both sides match. ([documented](https://support.apple.com/guide/deployment/dep580cf25bc/web))
-- Check that the command's DeviceDNSName matches the device certificate's CommonName, and that the IPv6 addresses come from the LOM setup response. **Risk:** A corrected Reset or PowerOFF command can lose unsaved work on the target Mac. ([documented](https://developer.apple.com/documentation/devicemanagement/lom-device-request-command.md))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -72,11 +75,23 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.AppleLOM.Watchdog`, `com.apple.AppleLOM.XPC`.
 - **Network:** Apple says Controller and Device Macs talk over IPv6 with TLS on the local subnet, using LOM payload certificates. Management service commands reach the Controller through Apple Push Notification service. Forum posts show the daemon listening on TCP port 55555 on macOS 12.6 and LOM traffic on that port on macOS 15.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 10 entitlements</summary>
 
-**Network and iCloud:** `com.apple.private.network.restricted.port.lights_out_management`
+**Network and iCloud**
 
-**Other:** `com.apple.driver.AppleEthernetAquantiaAqtion.device.extlom`, `com.apple.i2c-ethernet.control`, `com.apple.lom.xpc.remote`, `com.apple.private.applesmc.user-access`, `com.apple.private.necp.match`, `com.apple.private.necp.policies`, `com.apple.private.security.restricted-application-groups`, `com.apple.security.application-groups`, `platform-application`
+- `com.apple.private.network.restricted.port.lights_out_management`
+
+**Other**
+
+- `com.apple.driver.AppleEthernetAquantiaAqtion.device.extlom`
+- `com.apple.i2c-ethernet.control`
+- `com.apple.lom.xpc.remote`
+- `com.apple.private.applesmc.user-access`
+- `com.apple.private.necp.match`
+- `com.apple.private.necp.policies`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.security.application-groups`
+- `platform-application`
 
 </details>
 
@@ -96,18 +111,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [macOS 12.6 LightsOutManagement; address already in use](https://developer.apple.com/forums/thread/717819) (Apple Developer Forums, 2022-10): Logs from failed LOM commands on macOS 12.6 and 15, with port and watchdog details. No Apple reply or fix.
 2. [LOM Device Request](https://developer.apple.com/documentation/devicemanagement/lom-device-request-command.md) (Apple Developer Documentation): Apple's power command reference, with a sample request and response and the required access right.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- Its files on disk
+Why it gets busy, a supported way to turn it off, result of removing it, its files on disk.
 
-## Discuss lightsoutmanagementd
+Do you know more, or did you see it misbehave? [Open an issue about lightsoutmanagementd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=lightsoutmanagementd%3A%20&process=lightsoutmanagementd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22lightsoutmanagementd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about lightsoutmanagementd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=lightsoutmanagementd%3A%20&process=lightsoutmanagementd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22lightsoutmanagementd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/lightsoutmanagementd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

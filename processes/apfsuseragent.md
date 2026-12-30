@@ -18,31 +18,49 @@ researched: 2026-12-30
 
 Asks for the password when a new APFS container holds an encrypted volume, and warns about unsupported features and failed integrity checks.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Unlock dialog for encrypted APFS volumes, External APFS disks, Volume Hash Mismatch notification, Incompatible Features notification |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about APFSUserAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22APFSUserAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=APFSUserAgent%3A%20&process=APFSUserAgent) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/apfsuseragent)
 
-This launchd agent runs for the logged-in user, listens for IOKit notifications about APFS, and posts Incompatible Features when macOS refuses to mount a volume or container. Its settings can mute notifications or the unlock dialog until a set date, for all devices or for one volume or container by UUID.
+## Why it gets busy
 
-**History.** The macOS Mojave man page, dated April 23, 2017, describes only the container watch and unlock dialog. The September 22, 2021 version adds the notifications and mute settings.
+- A new APFS container appears, for example on a connected disk, and is checked for encrypted volumes. ([keith.github.io](https://keith.github.io/xcode-man-pages/APFSUserAgent.8.html), documented)
 
-## Is this the real one?
+**Normal or not?** An unlock dialog is expected after a new container with an encrypted volume appears. Volume Hash Mismatch is not routine: Apple's man page says the volume's cryptographic integrity is not valid.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- For Volume Hash Mismatch, reinstall macOS on the affected volume, as the man page advises. **Risk:** Takes time; back up first. ([keith.github.io](https://keith.github.io/xcode-man-pages/APFSUserAgent.8.html), documented)
+- If Volume Hash Mismatch returns after a reinstall, have the memory tested. For some users, it stopped when they removed or replaced a faulty RAM module. **Risk:** Not every case was RAM, and many Macs have soldered memory. ([developer.apple.com](https://developer.apple.com/forums/thread/684276), reported, not rechecked)
+- For Incompatible Features, update to a newer macOS, which may allow the device to mount. **Risk:** The man page says only that it may help. An older Mac may not support the newer version. ([keith.github.io](https://keith.github.io/xcode-man-pages/APFSUserAgent.8.html), documented)
+- To stop the prompt for one volume, run: defaults write com.apple.APFSUserAgent "VOLUME-UUID" -dict-add DontUnlockVolume "2099-12-31 23:59:59". Get the UUID from diskutil info. **Risk:** The volume stays locked until something else unlocks it. A Nix user reported that this stopped the prompt but not the underlying login problem. ([github.com](https://github.com/DeterminateSystems/nix-installer/issues/1732), reported)
+
+## Is APFSUserAgent a virus?
+
+The genuine APFSUserAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.APFSUserAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/APFSUserAgent`.
+
+## Can I disable APFSUserAgent?
+
+- The password dialog for encrypted volumes in newly connected APFS containers would probably not appear. (inferred)
+- Notifications about unsupported features and hash mismatches would probably not appear, but the underlying problem would remain. (inferred)
+
+**Supported way to turn it off.** defaults write com.apple.APFSUserAgent DontUnlockVolume "YYYY-MM-DD HH:MM:SS" turns off the unlock dialog for all volumes until that date. MuteAllNotifications does the same for notifications, but not the dialog.
+
+## What does APFSUserAgent do?
+
+This launchd agent runs for the logged-in user, listens for IOKit notifications about APFS, and posts Incompatible Features when macOS refuses to mount a volume or container. Its settings can mute notifications or the unlock dialog until a set date, for all devices or for one volume or container by UUID.
+
+**Starts.** On demand.
+
+**Connected with.** Unlock dialog for encrypted APFS volumes, External APFS disks, Volume Hash Mismatch notification, Incompatible Features notification.
+
+**History.** The macOS Mojave man page, dated April 23, 2017, describes only the container watch and unlock dialog. The September 22, 2021 version adds the notifications and mute settings.
 
 ## What it costs
 
@@ -55,34 +73,23 @@ Apple's file is at `/System/Library/CoreServices/APFSUserAgent`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- The password dialog for encrypted volumes in newly connected APFS containers would probably not appear. (inferred)
-- Notifications about unsupported features and hash mismatches would probably not appear, but the underlying problem would remain. (inferred)
-
-**Supported way to turn it off.** defaults write com.apple.APFSUserAgent DontUnlockVolume "YYYY-MM-DD HH:MM:SS" turns off the unlock dialog for all volumes until that date. MuteAllNotifications does the same for notifications, but not the dialog.
-
-## Why it gets busy
-
-- A new APFS container appears, for example on a connected disk, and is checked for encrypted volumes. ([documented](https://keith.github.io/xcode-man-pages/APFSUserAgent.8.html))
-
-**Normal or not?** An unlock dialog is expected after a new container with an encrypted volume appears. Volume Hash Mismatch is not routine: Apple's man page says the volume's cryptographic integrity is not valid.
-
-## What you can do
-
-- For Volume Hash Mismatch, reinstall macOS on the affected volume, as the man page advises. **Risk:** Takes time; back up first. ([documented](https://keith.github.io/xcode-man-pages/APFSUserAgent.8.html))
-- If Volume Hash Mismatch returns after a reinstall, have the memory tested. For some users, it stopped when they removed or replaced a faulty RAM module. **Risk:** Not every case was RAM, and many Macs have soldered memory. ([reported](https://developer.apple.com/forums/thread/684276), not rechecked)
-- For Incompatible Features, update to a newer macOS, which may allow the device to mount. **Risk:** The man page says only that it may help. An older Mac may not support the newer version. ([documented](https://keith.github.io/xcode-man-pages/APFSUserAgent.8.html))
-- To stop the prompt for one volume, run: defaults write com.apple.APFSUserAgent "VOLUME-UUID" -dict-add DontUnlockVolume "2099-12-31 23:59:59". Get the UUID from diskutil info. **Risk:** The volume stays locked until something else unlocks it. A Nix user reported that this stopped the prompt but not the underlying login problem. ([reported](https://github.com/DeterminateSystems/nix-installer/issues/1732))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 3. They show what it may do, not what it does.
 - **Mach services:** `com.apple.usernotifications.delegate.com.apple.apfsuseragent`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Other:** `com.apple.authorization.extract-password`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.security.exception.mach-lookup.global-name`
+**Other**
+
+- `com.apple.authorization.extract-password`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.security.exception.mach-lookup.global-name`
 
 </details>
 
@@ -100,16 +107,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Volume Hash Mismatch](https://developer.apple.com/forums/thread/684276) (Apple Developer Forums, 2021-07): Long thread on Volume Hash Mismatch, with cases traced to faulty RAM and reinstalls that did not help.
 2. [Potential fix for persistent "Nix Store" password prompt on macOS boot](https://github.com/DeterminateSystems/nix-installer/issues/1732) (GitHub, 2025-12-11): Per-volume DontUnlockVolume command for Nix users, with an AI-assisted explanation. A reply disputes that it is a real fix.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- What it connects to
+Result of removing it, what it connects to.
 
-## Discuss APFSUserAgent
+Do you know more, or did you see it misbehave? [Open an issue about APFSUserAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=APFSUserAgent%3A%20&process=APFSUserAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22APFSUserAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about APFSUserAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=APFSUserAgent%3A%20&process=APFSUserAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22APFSUserAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/apfsuseragent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

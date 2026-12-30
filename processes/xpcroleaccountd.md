@@ -18,29 +18,35 @@ researched: 2026-12-30
 
 Copies certain Apple-signed XPC services (helper programs) into a protected system folder and verifies them to run under a role account.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | macOS software update, Xcode |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about xpcroleaccountd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22xpcroleaccountd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=xpcroleaccountd%3A%20&process=xpcroleaccountd) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/xpcroleaccountd)
 
-A security researcher found that services declaring a role account in their Info.plist launch directly if at a trusted system path or already staged; others must be signed by Apple and carry a specific entitlement, or the daemon returns an error and they do not launch. The daemon itself runs as root.
+## Why it gets busy
 
-## Is this the real one?
+- First launch of a role account XPC service from an untrusted path. ([jhftss.github.io](https://jhftss.github.io/CVE-2023-42942-xpcroleaccountd-Root-Privilege-Escalation), reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is xpcroleaccountd a virus?
+
+The genuine xpcroleaccountd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.xpc.roleaccountd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/xpcroleaccountd`.
+
+## Can I disable xpcroleaccountd?
+
+- Apple XPC services that need staging would probably fail to launch. (inferred)
+
+## What does xpcroleaccountd do?
+
+A security researcher found that services declaring a role account in their Info.plist launch directly if at a trusted system path or already staged; others must be signed by Apple and carry a specific entitlement, or the daemon returns an error and they do not launch. The daemon itself runs as root.
+
+**Starts.** On demand.
+
+**Connected with.** macOS software update, Xcode.
 
 ## What it costs
 
@@ -50,24 +56,29 @@ Apple's file is at `/usr/libexec/xpcroleaccountd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apple XPC services that need staging would probably fail to launch. (inferred)
-
-## Why it gets busy
-
-- First launch of a role account XPC service from an untrusted path. ([reported](https://jhftss.github.io/CVE-2023-42942-xpcroleaccountd-Root-Privilege-Escalation))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 6, among them protected system storage (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.xpc.roleaccountd`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 6 entitlements</summary>
 
-**Protected system storage:** `com.apple.rootless.storage.RoleAccountStaging`
+**Protected system storage**
 
-**Other:** `com.apple.private.xpc.launchd.ios-system-session`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.exception.files.absolute-path.read-write`, `platform-application`, `seatbelt-profiles`
+- `com.apple.rootless.storage.RoleAccountStaging`
+
+**Other**
+
+- `com.apple.private.xpc.launchd.ios-system-session`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.exception.files.absolute-path.read-write`
+- `platform-application`
+- `seatbelt-profiles`
 
 </details>
 
@@ -83,18 +94,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 - [CVE-2023-42942](https://support.apple.com/en-ng/109051), fixed in macOS Sonoma 14.1: A malicious app may be able to gain root privileges. Apple names the component libxpc, not this process.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about xpcroleaccountd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=xpcroleaccountd%3A%20&process=xpcroleaccountd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22xpcroleaccountd%22).
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-
-## Discuss xpcroleaccountd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about xpcroleaccountd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=xpcroleaccountd%3A%20&process=xpcroleaccountd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22xpcroleaccountd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/xpcroleaccountd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

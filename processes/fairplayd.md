@@ -18,29 +18,44 @@ researched: 2026-12-30
 
 Background daemon for FairPlay, Apple's copy protection. It helps control access to protected streams, and its launchd services and entitlements also tie it to App Store and Apple Arcade apps.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_fpsd |
-| Starts | Restarted under conditions |
-| Connected with | Protected video streaming, iPhone and iPad apps on Apple silicon Macs, App Store apps, Apple Arcade |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 27) |
-| Discuss | [GitHub issues about fairplayd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22fairplayd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=fairplayd%3A%20&process=fairplayd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as \_fpsd
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/fairplayd)
 
-It runs as the hidden user \_fpsd, with entitlements for FairPlay kernel drivers, the App Store daemon, App Store receipts and its own protected storage. Apple publishes no man page for it.
+## Normal or not?
 
-## Is this the real one?
+It runs constantly because launchd keeps it alive. A black picture when you record or share protected video is caused by the copy protection, not a fault.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If iPhone or iPad apps do not open and the log shows EXEC\_EXIT\_REASON\_FAIRPLAY\_DECRYPT, one guide renames /private/var/db/fpsd/SC Info as a backup, restarts, then opens the app twice. **Risk:** Changes a system database with sudo; the rebuild needs internet and an App Store login. Verified by the author on one Mac with macOS 15.7.7. Keep the renamed folder to undo it. ([github.com](https://github.com/Nishikinonakai/fix-ios-apps-not-launching-on-apple-silicon-mac), reported)
+
+## Is fairplayd a virus?
+
+The genuine fairplayd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.fairplayd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CoreFP.framework/Versions/A/fairplayd`.
+
+## Can I disable fairplayd?
+
+- Encrypted iPhone and iPad apps from the App Store would probably not open; they reportedly fail when FairPlay is unavailable, for example with SIP off on Apple silicon. ([mjtsai.com](https://mjtsai.com/blog/2020/12/04/ios-apps-on-mac-require-system-integrity-protection), inferred)
+- FairPlay-protected streams would probably fail to play. ([sir-apfelot.de](https://www.sir-apfelot.de/was-ist-fairplayd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-61197/), inferred)
+
+**`launchctl disable`** (`com.apple.fairplayd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does fairplayd do?
+
+It runs as the hidden user \_fpsd, with entitlements for FairPlay kernel drivers, the App Store daemon, App Store receipts and its own protected storage. Apple publishes no man page for it.
+
+**Starts.** Restarted under conditions.
+
+**Connected with.** Protected video streaming, iPhone and iPad apps on Apple silicon Macs, App Store apps, Apple Arcade.
 
 ## What it costs
 
@@ -53,39 +68,43 @@ Apple's file is at `/System/Library/PrivateFrameworks/CoreFP.framework/Versions/
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.fairplayd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- Encrypted iPhone and iPad apps from the App Store would probably not open; they reportedly fail when FairPlay is unavailable, for example with SIP off on Apple silicon. ([inferred](https://mjtsai.com/blog/2020/12/04/ios-apps-on-mac-require-system-integrity-protection))
-- FairPlay-protected streams would probably fail to play. ([inferred](https://www.sir-apfelot.de/was-ist-fairplayd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-61197/))
-
-## Why it gets busy
-
-**Normal or not?** It runs constantly because launchd keeps it alive. A black picture when you record or share protected video is caused by the copy protection, not a fault.
-
-## What you can do
-
-- If iPhone or iPad apps do not open and the log shows EXEC\_EXIT\_REASON\_FAIRPLAY\_DECRYPT, one guide renames /private/var/db/fpsd/SC Info as a backup, restarts, then opens the app twice. **Risk:** Changes a system database with sudo; the rebuild needs internet and an App Store login. Verified by the author on one Mac with macOS 15.7.7. Keep the renamed folder to undo it. ([reported](https://github.com/Nishikinonakai/fix-ios-apps-not-launching-on-apple-silicon-mac))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 11, among them protected system storage (2), security controls (1), credentials and keys (1), kernel and hardware (1). They show what it may do, not what it does.
 - **Mach services:** 6, for example `com.apple.arcade.fpsd`, `com.apple.fairplayd`, `com.apple.fairplayd.xpc`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 11 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.fpsd`, `com.apple.rootless.storage.fpsd`
+**Protected system storage**
 
-**Security controls:** `com.apple.private.security.bootpolicy`
+- `com.apple.private.security.storage.fpsd`
+- `com.apple.rootless.storage.fpsd`
 
-**Credentials and keys:** `com.apple.keystore.fairplay`
+**Security controls**
 
-**Kernel and hardware:** `com.apple.private.FairPlayIOKitUserClient.access`
+- `com.apple.private.security.bootpolicy`
 
-**Other:** `AvpFairPlayUserClient.access`, `adi-client`, `com.apple.arcade.fpsd`, `com.apple.fp.receipt`, `com.apple.mobileactivationd.spi`, `com.apple.private.appstored`
+**Credentials and keys**
+
+- `com.apple.keystore.fairplay`
+
+**Kernel and hardware**
+
+- `com.apple.private.FairPlayIOKitUserClient.access`
+
+**Other**
+
+- `AvpFairPlayUserClient.access`
+- `adi-client`
+- `com.apple.arcade.fpsd`
+- `com.apple.fp.receipt`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.private.appstored`
 
 </details>
 
@@ -103,16 +122,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Fix: iOS apps won't launch / do nothing when clicked on Apple Silicon Macs](https://github.com/Nishikinonakai/fix-ios-apps-not-launching-on-apple-silicon-mac) (GitHub, 2026): Log lines, cause, full commands and rollback for a corrupt FairPlay database; does not name fairplayd.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
-- Why it gets busy
-- What it connects to
+Why it gets busy, a supported way to turn it off, what it connects to.
 
-## Discuss fairplayd
+Do you know more, or did you see it misbehave? [Open an issue about fairplayd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=fairplayd%3A%20&process=fairplayd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22fairplayd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about fairplayd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=fairplayd%3A%20&process=fairplayd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22fairplayd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/fairplayd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

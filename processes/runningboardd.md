@@ -18,31 +18,47 @@ researched: 2026-12-30
 
 Launches, monitors and, for some apps, limits processes, using "assertions", which are requests to keep a process in a given state.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Opening and quitting apps, iPhone and iPad apps on a Mac, Mac Catalyst apps, Widgets |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about runningboardd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22runningboardd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=runningboardd%3A%20&process=runningboardd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/runningboardd)
 
-The root daemon of the RunningBoard subsystem mainly supervises ordinary Mac apps until they exit, but can deny GPU access for Catalyst and iPad apps and sets memory limits for iPad apps, Eclectic Light found. It also sets the Jetsam priority of some background services, which decides what macOS quits first when memory is short.
+## Why is runningboardd using so much CPU?
 
-**History.** It appeared in macOS 10.15 Catalina and iOS 13, replacing the older assertiond service, according to Eclectic Light. Before Catalina, LaunchServices coordinated much of the app launch work.
+- PerfPowerServices asks it about nearly every running service. One observed burst lasted several seconds and wrote over 10,000 log entries. The reason is unknown. ([eclecticlight.co](https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/), reported)
+- An app launches, so it creates assertions, writes a job description and starts monitoring. ([eclecticlight.co](https://eclecticlight.co/2025/07/10/what-does-runningboard-do-1-app-launching/), reported)
+- Widget extensions and other XPC services start, update and are suspended again. ([eclecticlight.co](https://eclecticlight.co/2025/07/21/what-does-runningboard-do-3-xpc-services-chronod-and-widget-timelines/), reported)
 
-## Is this the real one?
+**Normal or not?** Many log entries are normal, even during a successful app launch. Eclectic Light says high CPU use, sometimes seen with PerfPowerServices, should settle by itself. Being named in a crash report does not by itself mean it caused the crash.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- In Activity Monitor, check whether PerfPowerServices is also busy. If so, give both time to settle. **Risk:** None, only observes. ([eclecticlight.co](https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/), reported)
+- If the load continues, check the log entries of the subsystem com.apple.runningboard for one app or service that keeps appearing. It may be the real cause. **Risk:** None, but the output is long and can contain app names. ([eclecticlight.co](https://eclecticlight.co/2025/08/07/what-does-runningboard-do-5-log-insights/), inferred)
+
+## Is runningboardd a virus?
+
+The genuine runningboardd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.runningboardd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/runningboardd`.
+
+## Can I disable runningboardd?
+
+- App launches would probably fail or stall, because LaunchServices hands them to RunningBoard. ([eclecticlight.co](https://eclecticlight.co/2025/07/10/what-does-runningboard-do-1-app-launching/), inferred)
+- Processes would probably no longer be kept in the state their assertions request. (inferred)
+
+## What does runningboardd do?
+
+The root daemon of the RunningBoard subsystem mainly supervises ordinary Mac apps until they exit, but can deny GPU access for Catalyst and iPad apps and sets memory limits for iPad apps, Eclectic Light found. It also sets the Jetsam priority of some background services, which decides what macOS quits first when memory is short.
+
+**Starts.** On demand.
+
+**Connected with.** Opening and quitting apps, iPhone and iPad apps on a Mac, Mac Catalyst apps, Widgets.
+
+**History.** It appeared in macOS 10.15 Catalina and iOS 13, replacing the older assertiond service, according to Eclectic Light. Before Catalina, LaunchServices coordinated much of the app launch work.
 
 ## What it costs
 
@@ -57,36 +73,72 @@ Apple's file is at `/usr/libexec/runningboardd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- App launches would probably fail or stall, because LaunchServices hands them to RunningBoard. ([inferred](https://eclecticlight.co/2025/07/10/what-does-runningboard-do-1-app-launching/))
-- Processes would probably no longer be kept in the state their assertions request. (inferred)
-
-## Why it gets busy
-
-- PerfPowerServices asks it about nearly every running service. One observed burst lasted several seconds and wrote over 10,000 log entries. The reason is unknown. ([reported](https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/))
-- An app launches, so it creates assertions, writes a job description and starts monitoring. ([reported](https://eclecticlight.co/2025/07/10/what-does-runningboard-do-1-app-launching/))
-- Widget extensions and other XPC services start, update and are suspended again. ([reported](https://eclecticlight.co/2025/07/21/what-does-runningboard-do-3-xpc-services-chronod-and-widget-timelines/))
-
-**Normal or not?** Many log entries are normal, even during a successful app launch. Eclectic Light says high CPU use, sometimes seen with PerfPowerServices, should settle by itself. Being named in a crash report does not by itself mean it caused the crash.
-
-## What you can do
-
-- In Activity Monitor, check whether PerfPowerServices is also busy. If so, give both time to settle. **Risk:** None, only observes. ([reported](https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/))
-- If the load continues, check the log entries of the subsystem com.apple.runningboard for one app or service that keeps appearing. It may be the real cause. **Risk:** None, but the output is long and can contain app names. ([inferred](https://eclecticlight.co/2025/08/07/what-does-runningboard-do-5-log-insights/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 46, among them protected system storage (4), kernel and hardware (3). They show what it may do, not what it does.
 - **Mach services:** `com.apple.runningboard`, `com.apple.runningboard.resource_notify`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 46 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.Safari`, `com.apple.private.security.storage.driverkitd`, `com.apple.private.security.storage.os_eligibility.readonly`, `com.apple.rootless.datavault.metadata`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.private.iokit.assertion-suspendresume`, `com.apple.private.kernel.override-cpumon`, `com.apple.private.kernel.setpriority-darwin-role`
+- `com.apple.private.security.storage.Safari`
+- `com.apple.private.security.storage.driverkitd`
+- `com.apple.private.security.storage.os_eligibility.readonly`
+- `com.apple.rootless.datavault.metadata`
 
-**Other:** `com.apple.PerfPowerServices.data-donation`, `com.apple.agx.gpurole`, `com.apple.frontboardservices.display-layout-monitor`, `com.apple.private.MobileContainerManager.otherIdLookup`, `com.apple.private.coalition-policy`, `com.apple.private.coreservices.canmaplsdatabase`, `com.apple.private.jetsam.modify-priority`, `com.apple.private.memorystatus`, `com.apple.private.osanalytics.write-logs.allow`, `com.apple.private.pluginkit.manager`, `com.apple.private.process.suspend-resume.any`, `com.apple.private.runningboard.reconnect`, `com.apple.private.runningboard.wake-for-process-state-update`, `com.apple.private.security.datavault.controller`, `com.apple.private.set-carplay-mode`, `com.apple.private.set-gpu-role`, `com.apple.private.spawn-driver`, `com.apple.private.task_policy`, `com.apple.private.vfs.allow-low-space-writes`, `com.apple.private.vfs.rdadvisev-noage`, `com.apple.private.xpc.allowed-launch-types`, `com.apple.private.xpc.conclave.submit`, `com.apple.private.xpc.domain-extension.proxy`, `com.apple.private.xpc.launchd.allow-posixspawn-telemetry`, `com.apple.private.xpc.launchd.allow-set-bundle-path`, `com.apple.private.xpc.launchd.app-server`, `com.apple.private.xpc.launchd.job-manager`, `com.apple.private.xpc.persona-manager`, `com.apple.runningboard.primitiveattribute`, `com.apple.runningboard.targetidentities`, `com.apple.security.enterprise-volume-access`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.exception.files.absolute-path.read-write`, `com.apple.security.exception.shared-preference.read-write`, `com.apple.spd.anypidmonitoring`, `com.apple.tailspin.dump-output`, `com.apple.usermanagerd.persona.fetch`, `com.apple.usermanagerd.persona.fetchbundle`, `seatbelt-profiles`
+**Kernel and hardware**
+
+- `com.apple.private.iokit.assertion-suspendresume`
+- `com.apple.private.kernel.override-cpumon`
+- `com.apple.private.kernel.setpriority-darwin-role`
+
+**Other**
+
+- `com.apple.PerfPowerServices.data-donation`
+- `com.apple.agx.gpurole`
+- `com.apple.frontboardservices.display-layout-monitor`
+- `com.apple.private.MobileContainerManager.otherIdLookup`
+- `com.apple.private.coalition-policy`
+- `com.apple.private.coreservices.canmaplsdatabase`
+- `com.apple.private.jetsam.modify-priority`
+- `com.apple.private.memorystatus`
+- `com.apple.private.osanalytics.write-logs.allow`
+- `com.apple.private.pluginkit.manager`
+- `com.apple.private.process.suspend-resume.any`
+- `com.apple.private.runningboard.reconnect`
+- `com.apple.private.runningboard.wake-for-process-state-update`
+- `com.apple.private.security.datavault.controller`
+- `com.apple.private.set-carplay-mode`
+- `com.apple.private.set-gpu-role`
+- `com.apple.private.spawn-driver`
+- `com.apple.private.task_policy`
+- `com.apple.private.vfs.allow-low-space-writes`
+- `com.apple.private.vfs.rdadvisev-noage`
+- `com.apple.private.xpc.allowed-launch-types`
+- `com.apple.private.xpc.conclave.submit`
+- `com.apple.private.xpc.domain-extension.proxy`
+- `com.apple.private.xpc.launchd.allow-posixspawn-telemetry`
+- `com.apple.private.xpc.launchd.allow-set-bundle-path`
+- `com.apple.private.xpc.launchd.app-server`
+- `com.apple.private.xpc.launchd.job-manager`
+- `com.apple.private.xpc.persona-manager`
+- `com.apple.runningboard.primitiveattribute`
+- `com.apple.runningboard.targetidentities`
+- `com.apple.security.enterprise-volume-access`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.exception.files.absolute-path.read-write`
+- `com.apple.security.exception.shared-preference.read-write`
+- `com.apple.spd.anypidmonitoring`
+- `com.apple.tailspin.dump-output`
+- `com.apple.usermanagerd.persona.fetch`
+- `com.apple.usermanagerd.persona.fetchbundle`
+- `seatbelt-profiles`
 
 </details>
 
@@ -100,21 +152,16 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [What does RunningBoard do? 2 Managed apps](https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/) (The Eclectic Light Company, 2025-07-15): Log evidence for Catalyst and iPad app limits, and the high CPU reports.
 2. [What does RunningBoard do? 5 Log insights](https://eclecticlight.co/2025/08/07/what-does-runningboard-do-5-log-insights/) (The Eclectic Light Company, 2025-08-07): Log search terms for app launches and extension runs, useful for investigators.
 3. [What does RunningBoard do? 4 Assertions](https://eclecticlight.co/2025/07/31/what-does-runningboard-do-4-assertions/) (The Eclectic Light Company, 2025-07-31): How to read assertion IDs and their effect on memory priority.
 4. [What does RunningBoard do? 1 App launching](https://eclecticlight.co/2025/07/10/what-does-runningboard-do-1-app-launching/) (The Eclectic Light Company, 2025-07-10): Follows an app launch through the log and explains alarming but normal entries.
 5. [Whodunnit? The housekeeper that killed an app](https://eclecticlight.co/2022/06/22/whodunnit-the-housekeeper-that-killed-an-app/) (The Eclectic Light Company, 2022-06-22): Case study of a force-quit app whose crash report named RunningBoard.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
-- Its files on disk
+A supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss runningboardd
+Do you know more, or did you see it misbehave? [Open an issue about runningboardd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=runningboardd%3A%20&process=runningboardd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22runningboardd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about runningboardd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=runningboardd%3A%20&process=runningboardd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22runningboardd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/runningboardd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

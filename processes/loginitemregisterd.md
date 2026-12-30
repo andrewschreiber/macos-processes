@@ -18,31 +18,33 @@ researched: 2026-12-30
 
 Registers login items contained inside an app with LaunchServices, the macOS database of apps.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Login items built into apps, Apps that open a helper at login |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about loginitemregisterd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22loginitemregisterd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=loginitemregisterd%3A%20&process=loginitemregisterd) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/loginitemregisterd)
 
-Apple's man page calls it the Login Item Registration Daemon. launchd runs it as an agent for the logged-in user, and other processes reach it through the Mach service com.apple.xpc.loginitemregisterd. A developer reported that calls to SMLoginItemSetEnabled led to a crash in this process, which ties it to that older login item API. Apple tells developers to use SMAppService instead on macOS 13 and later.
+## Is loginitemregisterd a virus?
 
-**History.** The man page is dated 25 July 2014, as is a copy in the OS X 10.11 SDK.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine loginitemregisterd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.xpc.loginitemregisterd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/loginitemregisterd`.
+
+## Can I disable loginitemregisterd?
+
+- An app's login items may not get registered, so its helper may not open at login. (inferred)
+
+## What does loginitemregisterd do?
+
+Apple's man page calls it the Login Item Registration Daemon. launchd runs it as an agent for the logged-in user, and other processes reach it through the Mach service com.apple.xpc.loginitemregisterd. A developer reported that calls to SMLoginItemSetEnabled led to a crash in this process, which ties it to that older login item API. Apple tells developers to use SMAppService instead on macOS 13 and later.
+
+**Starts.** On demand.
+
+**Connected with.** Login items built into apps, Apps that open a helper at login.
+
+**History.** The man page is dated 25 July 2014, as is a copy in the OS X 10.11 SDK.
 
 ## What it costs
 
@@ -52,9 +54,10 @@ Apple's file is at `/usr/libexec/loginitemregisterd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- An app's login items may not get registered, so its helper may not open at login. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -71,20 +74,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [loginitemregisterd crash](https://developer.apple.com/forums/thread/106334) (Apple Developer Forums): A developer's report of this process crashing on each call to SMLoginItemSetEnabled.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss loginitemregisterd
+Do you know more, or did you see it misbehave? [Open an issue about loginitemregisterd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=loginitemregisterd%3A%20&process=loginitemregisterd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22loginitemregisterd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about loginitemregisterd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=loginitemregisterd%3A%20&process=loginitemregisterd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22loginitemregisterd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/loginitemregisterd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

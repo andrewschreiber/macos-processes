@@ -18,31 +18,33 @@ researched: 2026-12-30
 
 Runs CoreFollowUp, which lets parts of macOS post account and setup reminders, such as "Verify your Apple ID", in System Settings.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | System Settings, Apple Account alerts |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about followupd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22followupd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=followupd%3A%20&process=followupd) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/followupd)
 
-This launchd agent runs as the logged-in user and is reached through the Mach service com.apple.corefollowup.agent; CoreFollowUp also exists on iOS. According to security researcher Guilherme Rambo, it denies callers without the private entitlement com.apple.private.followup.
+## Is followupd a virus?
 
-**History.** Until macOS 12.3 (March 2022), the daemon did not validate connections, so any app could post a fake alert in System Preferences. Guilherme Rambo reported the flaw in December 2020; macOS 11.3 had a partial fix.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine followupd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.followupd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CoreFollowUp.framework/Versions/A/Support/followupd`.
+
+## Can I disable followupd?
+
+- Apple's account and setup reminders would probably not appear or update. (inferred)
+
+## What does followupd do?
+
+This launchd agent runs as the logged-in user and is reached through the Mach service com.apple.corefollowup.agent; CoreFollowUp also exists on iOS. According to security researcher Guilherme Rambo, it denies callers without the private entitlement com.apple.private.followup.
+
+**Starts.** On demand.
+
+**Connected with.** System Settings, Apple Account alerts.
+
+**History.** Until macOS 12.3 (March 2022), the daemon did not validate connections, so any app could post a fake alert in System Preferences. Guilherme Rambo reported the flaw in December 2020; macOS 11.3 had a partial fix.
 
 ## What it costs
 
@@ -54,20 +56,26 @@ Apple's file is at `/System/Library/PrivateFrameworks/CoreFollowUp.framework/Ver
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apple's account and setup reminders would probably not appear or update. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 3, among them protected system storage (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.corefollowup.agent`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.CoreFollowUp`
+**Protected system storage**
 
-**Other:** `com.apple.private.followup`, `com.apple.private.notificationcenter-system`
+- `com.apple.private.security.storage.CoreFollowUp`
+
+**Other**
+
+- `com.apple.private.followup`
+- `com.apple.private.notificationcenter-system`
 
 </details>
 
@@ -81,21 +89,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [How a macOS bug could have allowed for a serious phishing attack against users](https://rambo.codes/posts/2022-03-15-how-a-macos-bug-could-have-allowed-for-a-serious-phishing-attack-against-users) (rambo.codes, 2022-03-15): The researcher's account of the flaw, fixes and reporting timeline.
 2. [CoreFollowUp Phishing](https://mjtsai.com/blog/2022/03/29/corefollowup-phishing) (mjtsai.com, 2022-03-29): Research excerpts, with links to related macOS security posts.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss followupd
+Do you know more, or did you see it misbehave? [Open an issue about followupd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=followupd%3A%20&process=followupd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22followupd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about followupd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=followupd%3A%20&process=followupd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22followupd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/followupd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

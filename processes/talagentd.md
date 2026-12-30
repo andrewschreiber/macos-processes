@@ -18,31 +18,46 @@ researched: 2026-12-30
 
 Saves and restores app windows so apps can reopen where you left off, a macOS feature known as Resume.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On a schedule |
-| Connected with | Windows that reopen when you open an app again, Reopen windows when logging back in, Close windows when quitting an application (Desktop & Dock settings) |
-| macOS versions | 15, 26, 27. Not in 13, 14 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about talagentd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22talagentd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=talagentd%3A%20&process=talagentd) |
+macOS 15, 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/talagentd)
 
-Apple's man page calls this per-user agent a helper for the Transparent App Lifecycle feature. It provides AppKit's window restoration storage and keeps encrypted pictures of windows.
+## Why it gets busy
 
-**History.** The talagent tool first appeared in Mac OS X 10.7. Since macOS 15, a protected container belonging to talagentd holds the saved state.
+- An app with restorable windows constantly changes its content. One Ghostty user on macOS 26.5.2 measured about 2.1 GB of writes in 17 hours, which the Ghostty maintainers had not confirmed. ([github.com](https://github.com/ghostty-org/ghostty/discussions/13354), reported)
+- Periodic key rotation, which re-encrypts all existing window bitmaps. ([keith.github.io](https://keith.github.io/xcode-man-pages/talagent.8.html), documented)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If Ghostty causes the disk writes, set window-save-state to never in its configuration and reload it. The reporter saw writes stop within seconds. **Risk:** Ghostty loses its window layout across restarts. ([github.com](https://github.com/ghostty-org/ghostty/discussions/13354), reported)
+- If one app reopens unwanted windows, hold Shift while opening it. **Risk:** The app forgets its last open windows. ([support.apple.com](https://support.apple.com/en-us/102318), documented)
+
+## Is talagentd a virus?
+
+The genuine talagentd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.talagent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/talagentd`.
+
+## Can I disable talagentd?
+
+- Apps may hang at launch if talagentd is stuck, because AppKit waits for it. One developer traced a two-hour hang to a keychain read inside talagentd. ([github.com](https://github.com/zero-abd/teamree/pull/170), reported)
+- Apps would probably not restore their earlier windows. (inferred)
+
+**Supported way to turn it off.** System Settings \> Desktop & Dock \> Windows \> Close windows when quitting an application. This stops windows from reopening, but is not documented to stop talagentd itself.
+
+## What does talagentd do?
+
+Apple's man page calls this per-user agent a helper for the Transparent App Lifecycle feature. It provides AppKit's window restoration storage and keeps encrypted pictures of windows.
+
+**Starts.** On a schedule.
+
+**Connected with.** Windows that reopen when you open an app again, Reopen windows when logging back in, Close windows when quitting an application (Desktop & Dock settings).
+
+**History.** The talagent tool first appeared in Mac OS X 10.7. Since macOS 15, a protected container belonging to talagentd holds the saved state.
 
 ## What it costs
 
@@ -55,33 +70,28 @@ Apple's file is at `/System/Library/CoreServices/talagentd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Apps may hang at launch if talagentd is stuck, because AppKit waits for it. One developer traced a two-hour hang to a keychain read inside talagentd. ([reported](https://github.com/zero-abd/teamree/pull/170))
-- Apps would probably not restore their earlier windows. (inferred)
-
-**Supported way to turn it off.** System Settings \> Desktop & Dock \> Windows \> Close windows when quitting an application. This stops windows from reopening, but is not documented to stop talagentd itself.
-
-## Why it gets busy
-
-- An app with restorable windows constantly changes its content. One Ghostty user on macOS 26.5.2 measured about 2.1 GB of writes in 17 hours, which the Ghostty maintainers had not confirmed. ([reported](https://github.com/ghostty-org/ghostty/discussions/13354))
-- Periodic key rotation, which re-encrypts all existing window bitmaps. ([documented](https://keith.github.io/xcode-man-pages/talagent.8.html))
-
-## What you can do
-
-- If Ghostty causes the disk writes, set window-save-state to never in its configuration and reload it. The reporter saw writes stop within seconds. **Risk:** Ghostty loses its window layout across restarts. ([reported](https://github.com/ghostty-org/ghostty/discussions/13354))
-- If one app reopens unwanted windows, hold Shift while opening it. **Risk:** The app forgets its last open windows. ([documented](https://support.apple.com/en-us/102318))
+- **macOS versions:** 15, 26, 27. Not in 13, 14
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 5, among them protected system storage (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.appkit.restoration_storage`, `com.apple.window_proxies`, `com.apple.window_proxies.startup`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 5 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.containers`
+**Protected system storage**
 
-**Other:** `com.apple.private.security.daemon-container`, `com.apple.private.skylight.session_persistence`, `com.apple.private.talagent.signature_update`, `com.apple.private.windowmanager.stubs`
+- `com.apple.private.security.storage.containers`
+
+**Other**
+
+- `com.apple.private.security.daemon-container`
+- `com.apple.private.skylight.session_persistence`
+- `com.apple.private.talagent.signature_update`
+- `com.apple.private.windowmanager.stubs`
 
 </details>
 
@@ -102,20 +112,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [macOS: window-save-state = always causes continuous multi-GB window-snapshot disk writes (talagentd) and slow login/unlock](https://github.com/ghostty-org/ghostty/discussions/13354) (github.com, 2026-07-16): Measures heavy disk writes, with the setting that stopped them and a maintainer's reply.
 2. [Launch without waiting on macOS window restoration](https://github.com/zero-abd/teamree/pull/170) (github.com, 2026-09-23): For developers: traces a launch hang to talagentd and shows how the app avoided it.
 3. [Archaeology: saved application state](https://mothersruin.com/software/Archaeology/reverse/appstate.html) (mothersruin.com, 2025-08-02): Explains the file formats, encryption keys and macOS 15 move to a daemon container.
 4. [Name macOS 15+ saved state folders through ApplicationMapping.plist](https://github.com/abrignoni/DLEAPP/pull/296) (github.com, 2026-09-26): For forensics: matching UUID folders to app names.
 5. [MacOS.Applications.SavedState](https://docs.velociraptor.app/exchange/artifacts/pages/macos.applications.savedstate/) (docs.velociraptor.app): For defenders: what saved state can show about app use, and an artifact that collects it.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- What it connects to
+How to tell normal work from a problem, result of removing it, what it connects to.
 
-## Discuss talagentd
+Do you know more, or did you see it misbehave? [Open an issue about talagentd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=talagentd%3A%20&process=talagentd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22talagentd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about talagentd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=talagentd%3A%20&process=talagentd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22talagentd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/talagentd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

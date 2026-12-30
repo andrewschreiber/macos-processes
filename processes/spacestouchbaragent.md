@@ -18,29 +18,33 @@ researched: 2026-12-30
 
 Probably shows your desktop spaces in a MacBook Pro's Touch Bar when it is set to show Spaces.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Touch Bar, Spaces, Mission Control |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about SpacesTouchBarAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SpacesTouchBarAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SpacesTouchBarAgent%3A%20&process=SpacesTouchBarAgent) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/spacestouchbaragent)
 
-This launchd agent runs as the logged-in user and offers the Mach service com.apple.SpacesTouchBarService. Its two private entitlements, for the Dock's spaces and the spaces part of the Touch Bar server, suggest that it passes information about spaces between the two, but no Apple page describing the process was found.
+## Is SpacesTouchBarAgent a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine SpacesTouchBarAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.SpacesTouchBarAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/SpacesTouchBarAgent.app/Contents/MacOS/SpacesTouchBarAgent`.
+
+## Can I disable SpacesTouchBarAgent?
+
+- The Touch Bar's Spaces view would probably not appear or respond. (inferred)
+
+**Supported way to turn it off.** On a Mac with a Touch Bar: System Settings \> Keyboard \> Touch Bar Settings \> Touch Bar shows. Choose an option other than Spaces. Whether this also stops the process is not confirmed.
+
+## What does SpacesTouchBarAgent do?
+
+This launchd agent runs as the logged-in user and offers the Mach service com.apple.SpacesTouchBarService. Its two private entitlements, for the Dock's spaces and the spaces part of the Touch Bar server, suggest that it passes information about spaces between the two, but no Apple page describing the process was found.
+
+**Starts.** On demand.
+
+**Connected with.** Touch Bar, Spaces, Mission Control.
 
 ## What it costs
 
@@ -50,20 +54,22 @@ Apple's file is at `/System/Library/CoreServices/SpacesTouchBarAgent.app/Content
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- The Touch Bar's Spaces view would probably not appear or respond. (inferred)
-
-**Supported way to turn it off.** On a Mac with a Touch Bar: System Settings \> Keyboard \> Touch Bar Settings \> Touch Bar shows. Choose an option other than Spaces. Whether this also stops the process is not confirmed.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 2. They show what it may do, not what it does.
 - **Mach services:** `com.apple.SpacesTouchBarService`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 2 entitlements</summary>
 
-**Other:** `com.apple.private.dock.spaces`, `com.apple.private.touchbarserver.spaces`
+**Other**
+
+- `com.apple.private.dock.spaces`
+- `com.apple.private.touchbarserver.spaces`
 
 </details>
 
@@ -75,19 +81,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about SpacesTouchBarAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SpacesTouchBarAgent%3A%20&process=SpacesTouchBarAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SpacesTouchBarAgent%22).
 
-- Result of removing it
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss SpacesTouchBarAgent
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about SpacesTouchBarAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SpacesTouchBarAgent%3A%20&process=SpacesTouchBarAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SpacesTouchBarAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/spacestouchbaragent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

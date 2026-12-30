@@ -18,31 +18,44 @@ researched: 2026-12-30
 
 iCloud Secure Backup daemon that reportedly helps back up iCloud Keychain and other iCloud keys, encrypted, for recovery after device loss.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | iCloud Keychain, Passwords app, Keychain recovery on a new device, Apple Account sign-in |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about com.apple.sbd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.sbd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.sbd%3A%20&process=com.apple.sbd) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/com.apple.sbd)
 
-The launchd job com.apple.SecureBackupDaemon starts it as an agent for the logged-in user, with entitlements for the escrow service, keychain backup, keybags and Octagon. Apple says it cannot read escrowed keychains but does not name this process; a reader comment on The Eclectic Light Company says it backs up the root keys protecting iCloud containers, not the data, though the article's author thinks it may do more.
+## Why it gets busy
 
-**History.** The Eclectic Light Company described it in macOS Big Sur in March 2021; the first macOS version to include it is not known.
+- A Secure Backup run. The Eclectic Light Company cites Apple for a once-daily schedule, and saw a run shortly after a Mac started up. ([eclecticlight.co](https://eclecticlight.co/2021/03/10/icloud-secure-backup-comes-to-macos/), reported)
+- Very high memory use, reported as a leak in an old MacRumors thread; it is not known whether current macOS versions are affected. ([forums.macrumors.com](https://forums.macrumors.com/threads/com-apple-sbd-memory-leak.1895535/), reported, not rechecked)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If memory use keeps growing, turn off iCloud Keychain in System Settings, which one user in an old MacRumors thread said ended the problem. **Risk:** Stops password and passkey syncing on this Mac and ends access to shared password groups. Passwords stay stored locally; check them in the Passwords app first. ([forums.macrumors.com](https://forums.macrumors.com/threads/com-apple-sbd-memory-leak.1895535/), reported, not rechecked)
+
+## Is com.apple.sbd a virus?
+
+The genuine com.apple.sbd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.sbd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CloudServices.framework/Helpers/com.apple.sbd`.
+
+## Can I disable com.apple.sbd?
+
+- Probably updates to this Mac's iCloud Keychain escrow record, which could affect keychain recovery if you lose all your devices. ([support.apple.com](https://support.apple.com/guide/security/secure-icloud-keychain-recovery-secdeb202947/web), inferred)
+
+**Supported way to turn it off.** System Settings \> \[your name\] \> iCloud \> Passwords \> Sync this Mac (Passwords & Keychain on macOS Sonoma or earlier) turns off iCloud Keychain. No separate switch is known.
+
+## What does com.apple.sbd do?
+
+The launchd job com.apple.SecureBackupDaemon starts it as an agent for the logged-in user, with entitlements for the escrow service, keychain backup, keybags and Octagon. Apple says it cannot read escrowed keychains but does not name this process; a reader comment on The Eclectic Light Company says it backs up the root keys protecting iCloud containers, not the data, though the article's author thinks it may do more.
+
+**Starts.** On demand.
+
+**Connected with.** iCloud Keychain, Passwords app, Keychain recovery on a new device, Apple Account sign-in.
+
+**History.** The Eclectic Light Company described it in macOS Big Sur in March 2021; the first macOS version to include it is not known.
 
 ## What it costs
 
@@ -55,20 +68,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/CloudServices.framework/He
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably updates to this Mac's iCloud Keychain escrow record, which could affect keychain recovery if you lose all your devices. ([inferred](https://support.apple.com/guide/security/secure-icloud-keychain-recovery-secdeb202947/web))
-
-**Supported way to turn it off.** System Settings \> \[your name\] \> iCloud \> Passwords \> Sync this Mac (Passwords & Keychain on macOS Sonoma or earlier) turns off iCloud Keychain. No separate switch is known.
-
-## Why it gets busy
-
-- A Secure Backup run. The Eclectic Light Company cites Apple for a once-daily schedule, and saw a run shortly after a Mac started up. ([reported](https://eclecticlight.co/2021/03/10/icloud-secure-backup-comes-to-macos/))
-- Very high memory use, reported as a leak in an old MacRumors thread; it is not known whether current macOS versions are affected. ([reported](https://forums.macrumors.com/threads/com-apple-sbd-memory-leak.1895535/), not rechecked)
-
-## What you can do
-
-- If memory use keeps growing, turn off iCloud Keychain in System Settings, which one user in an old MacRumors thread said ended the problem. **Risk:** Stops password and passkey syncing on this Mac and ends access to shared password groups. Passwords stay stored locally; check them in the Passwords app first. ([reported](https://forums.macrumors.com/threads/com-apple-sbd-memory-leak.1895535/), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -76,13 +79,39 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.SecureBackupDaemon`, `com.apple.SecureBackupDaemon.concurrent`.
 - **Network:** Probably connects to Apple's iCloud escrow service, based on its com.apple.escrowservice.access entitlement. The Eclectic Light Company noted that Secure Backup on the Mac seems to prefer Wi-Fi. Exact host names are not known.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 23 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.SFAnalytics`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.keystore.access-keychain-keys`, `com.apple.keystore.icsc_srp`, `com.apple.keystore.keybag.create`, `com.apple.keystore.keybag.load`, `com.apple.private.keychain-backup-client`, `keychain-access-groups`, `keychain-cloud-circle`, `restore-keychain`
+- `com.apple.private.security.storage.SFAnalytics`
 
-**Other:** `com.apple.accounts.appleaccount.fullaccess`, `com.apple.accounts.idms.fullaccess`, `com.apple.application-identifier`, `com.apple.authkit.client.internal`, `com.apple.developer.ubiquity-kvstore-identifier`, `com.apple.escrowservice.access`, `com.apple.private.escrow-update`, `com.apple.private.iaaccounts`, `com.apple.private.octagon`, `com.apple.private.octagon.escrow-content`, `com.apple.private.security.daemon-container`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.hardened-process`, `com.apple.security.hardened-process.checked-allocations`
+**Credentials and keys**
+
+- `com.apple.keystore.access-keychain-keys`
+- `com.apple.keystore.icsc_srp`
+- `com.apple.keystore.keybag.create`
+- `com.apple.keystore.keybag.load`
+- `com.apple.private.keychain-backup-client`
+- `keychain-access-groups`
+- `keychain-cloud-circle`
+- `restore-keychain`
+
+**Other**
+
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.accounts.idms.fullaccess`
+- `com.apple.application-identifier`
+- `com.apple.authkit.client.internal`
+- `com.apple.developer.ubiquity-kvstore-identifier`
+- `com.apple.escrowservice.access`
+- `com.apple.private.escrow-update`
+- `com.apple.private.iaaccounts`
+- `com.apple.private.octagon`
+- `com.apple.private.octagon.escrow-content`
+- `com.apple.private.security.daemon-container`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.hardened-process`
+- `com.apple.security.hardened-process.checked-allocations`
 
 </details>
 
@@ -100,17 +129,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [iCloud Secure Backup comes to macOS](https://eclecticlight.co/2021/03/10/icloud-secure-backup-comes-to-macos/) (The Eclectic Light Company, 2021-03-10): Lists its log task names, shows error messages, and debates in the comments what it backs up.
 2. [com.apple.sbd-Memory leak](https://forums.macrumors.com/threads/com-apple-sbd-memory-leak.1895535/) (MacRumors Forums): An old user report of heavy memory use, naming iCloud Keychain as the trigger.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- Its files on disk
+How to tell normal work from a problem, result of removing it, its files on disk.
 
-## Discuss com.apple.sbd
+Do you know more, or did you see it misbehave? [Open an issue about com.apple.sbd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.sbd%3A%20&process=com.apple.sbd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.sbd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about com.apple.sbd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.sbd%3A%20&process=com.apple.sbd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.sbd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/com.apple.sbd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

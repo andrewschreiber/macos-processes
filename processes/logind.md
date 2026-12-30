@@ -18,29 +18,40 @@ researched: 2026-12-30
 
 Tracks login sessions, connects other processes to the login window's agent, and writes the password file for automatic login.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Kept running by launchd |
-| Connected with | Login window, Automatic login (Users & Groups settings), Fast user switching |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about logind](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22logind%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=logind%3A%20&process=logind) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/logind)
 
-OffSec's analysis of macOS 12.3 found calls to create, list, switch and close sessions; clients ask logind (Mach service com.apple.logind) for the session agent, loginwindow, which calls back to logind for the privileged step. It is separate from loginwindow and from systemd-logind on Linux.
+## Normal or not?
 
-## Is this the real one?
+The normal copy is /System/Library/CoreServices/logind, with signing identifier com.apple.logind. Its launchd job runs as root, starts at load and is kept alive, so expect it to run all the time.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is logind a virus?
+
+The genuine logind is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.logind"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/logind`.
+
+## Can I disable logind?
+
+- Setting or changing automatic login would probably fail. ([offsec.com](https://www.offsec.com/blog/in-the-hunt-for-the-macos-autologin-setup-process/), inferred)
+- Creating login sessions and switching users would probably fail. ([offsec.com](https://www.offsec.com/blog/in-the-hunt-for-the-macos-autologin-setup-process/), inferred)
+
+**Supported way to turn it off.** No supported switch for logind is known. To turn off only automatic login: System Settings \> Users & Groups \> Automatically log in as \> Off.
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does logind do?
+
+OffSec's analysis of macOS 12.3 found calls to create, list, switch and close sessions; clients ask logind (Mach service com.apple.logind) for the session agent, loginwindow, which calls back to logind for the privileged step. It is separate from loginwindow and from systemd-logind on Linux.
+
+**Starts.** Kept running by launchd.
+
+**Connected with.** Login window, Automatic login (Users & Groups settings), Fast user switching.
 
 ## What it costs
 
@@ -53,18 +64,10 @@ Apple's file is at `/System/Library/CoreServices/logind`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-- Setting or changing automatic login would probably fail. ([inferred](https://www.offsec.com/blog/in-the-hunt-for-the-macos-autologin-setup-process/))
-- Creating login sessions and switching users would probably fail. ([inferred](https://www.offsec.com/blog/in-the-hunt-for-the-macos-autologin-setup-process/))
-
-**Supported way to turn it off.** No supported switch for logind is known. To turn off only automatic login: System Settings \> Users & Groups \> Automatically log in as \> Off.
-
-## Why it gets busy
-
-**Normal or not?** The normal copy is /System/Library/CoreServices/logind, with signing identifier com.apple.logind. Its launchd job runs as root, starts at load and is kept alive, so expect it to run all the time.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -72,11 +75,18 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 5, among them private user data (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.logind`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 5 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Other:** `com.apple.SystemConfiguration.SCDynamicStore-write-access`, `com.apple.private.sessionagent.spi`, `com.apple.private.sessionmanager`, `com.apple.private.sessionowner.spi`
+- `com.apple.private.tcc.allow`
+
+**Other**
+
+- `com.apple.SystemConfiguration.SCDynamicStore-write-access`
+- `com.apple.private.sessionagent.spi`
+- `com.apple.private.sessionmanager`
+- `com.apple.private.sessionowner.spi`
 
 </details>
 
@@ -98,16 +108,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, fixes specific to this process, what it connects to, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about logind](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=logind%3A%20&process=logind) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22logind%22).
 
-- Why it gets busy
-- Fixes specific to this process
-- What it connects to
-
-## Discuss logind
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about logind](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=logind%3A%20&process=logind) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22logind%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/logind.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

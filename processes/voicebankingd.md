@@ -18,31 +18,42 @@ researched: 2026-12-30
 
 Probably the background service for Personal Voice, Apple's synthetic copy of your voice. It appears to manage stored voices, training requests and iCloud sharing.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Personal Voice (System Settings \> Accessibility \> Speech), Live Speech, Third-party speech apps allowed to use a Personal Voice |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about voicebankingd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22voicebankingd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=voicebankingd%3A%20&process=voicebankingd) |
+macOS 14, 15, 26, 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/voicebankingd)
 
-This per-user launchd agent in Apple's private TextToSpeechVoiceBankingSupport framework has Mach services including a voice banking store and a notification delegate. Its entitlements also cover privacy permissions and the Siri text-to-speech training agent, which suggests that a separate agent may do the training, but no Apple page found describes the process by name.
+## Why it gets busy
 
-**History.** Apple introduced Personal Voice in May 2023 and lists macOS Sonoma 14 as the oldest version in its Mac guide. No source found says when this process first appeared.
+- A new Personal Voice is being prepared, which this process probably coordinates. Apple says tuning runs overnight on the device while it is charging, locked and on Wi-Fi. ([machinelearning.apple.com](https://machinelearning.apple.com/research/personal-voice), inferred)
+- Personal Voices may be syncing because Share across devices is on. ([support.apple.com](https://support.apple.com/guide/mac-help/mchl4b5f02ec/mac), inferred)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If a new Personal Voice does not finish preparing, leave the device charging, locked and on Wi-Fi overnight, the training conditions on Apple's research page. **Risk:** No data risk known; Apple does not present this as a fix for this process. ([machinelearning.apple.com](https://machinelearning.apple.com/research/personal-voice), inferred)
+
+## Is voicebankingd a virus?
+
+The genuine voicebankingd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.voicebankingd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/TextToSpeechVoiceBankingSupport.framework/Support/voicebankingd`.
+
+## Can I disable voicebankingd?
+
+- Creating, managing or sharing a Personal Voice would probably fail. Live Speech and allowed apps might not be able to use one. (inferred)
+
+## What does voicebankingd do?
+
+This per-user launchd agent in Apple's private TextToSpeechVoiceBankingSupport framework has Mach services including a voice banking store and a notification delegate. Its entitlements also cover privacy permissions and the Siri text-to-speech training agent, which suggests that a separate agent may do the training, but no Apple page found describes the process by name.
+
+**Starts.** On demand.
+
+**Connected with.** Personal Voice (System Settings \> Accessibility \> Speech), Live Speech, Third-party speech apps allowed to use a Personal Voice.
+
+**History.** Apple introduced Personal Voice in May 2023 and lists macOS Sonoma 14 as the oldest version in its Mac guide. No source found says when this process first appeared.
 
 ## What it costs
 
@@ -55,18 +66,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/TextToSpeechVoiceBankingSu
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Creating, managing or sharing a Personal Voice would probably fail. Live Speech and allowed apps might not be able to use one. (inferred)
-
-## Why it gets busy
-
-- A new Personal Voice is being prepared, which this process probably coordinates. Apple says tuning runs overnight on the device while it is charging, locked and on Wi-Fi. ([inferred](https://machinelearning.apple.com/research/personal-voice))
-- Personal Voices may be syncing because Share across devices is on. ([inferred](https://support.apple.com/guide/mac-help/mchl4b5f02ec/mac))
-
-## What you can do
-
-- If a new Personal Voice does not finish preparing, leave the device charging, locked and on Wi-Fi overnight, the training conditions on Apple's research page. **Risk:** No data risk known; Apple does not present this as a fix for this process. ([inferred](https://machinelearning.apple.com/research/personal-voice))
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -75,13 +78,50 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.aps.voicebankingd`, `com.apple.usernotifications.delegate.com.apple.voicebanking.usernotifications`, `com.apple.voicebanking.services`, `com.apple.voicebanking.store`.
 - **Network:** Its entitlements allow iCloud (CloudKit and key-value storage) and Apple push notifications. This fits Share across devices, which Apple says stores Personal Voices in iCloud with end-to-end encryption. Exact hosts are not known.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 34 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.private.tcc.manager`, `com.apple.private.tcc.manager.access.delete`, `com.apple.private.tcc.manager.access.modify`, `com.apple.private.tcc.manager.access.read`
+**Private user data**
 
-**Network and iCloud:** `aps-connection-initiate`, `aps-environment`, `com.apple.developer.aps-environment`, `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-container-identifiers`, `com.apple.developer.icloud-services`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cloudkit.serviceNameForContainerMap`, `com.apple.private.cloudkit.spi`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.manager`
+- `com.apple.private.tcc.manager.access.delete`
+- `com.apple.private.tcc.manager.access.modify`
+- `com.apple.private.tcc.manager.access.read`
 
-**Other:** `application-identifier`, `com.apple.SiriTTSTrainingAgent.training`, `com.apple.SystemConfiguration.SCDynamicStore-read-access`, `com.apple.accessibility.AccessibilityPersonalVoiceAllowSynthesisWhileLocked`, `com.apple.accessibility.AccessibilityPersonalVoiceUsageOverride`, `com.apple.accessibility.axassets`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.application-identifier`, `com.apple.assistant.dictation.prerecorded`, `com.apple.developer.ubiquity-kvstore-identifier`, `com.apple.duet.activityscheduler.allow`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.ubiquity-additional-kvstore-identifiers`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.security.app-sandbox`, `com.apple.security.application-groups`, `com.apple.security.temporary-exception.files.home-relative-path.read-write`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-write`, `com.apple.trial.client`
+**Network and iCloud**
+
+- `aps-connection-initiate`
+- `aps-environment`
+- `com.apple.developer.aps-environment`
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-container-identifiers`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cloudkit.serviceNameForContainerMap`
+- `com.apple.private.cloudkit.spi`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.SiriTTSTrainingAgent.training`
+- `com.apple.SystemConfiguration.SCDynamicStore-read-access`
+- `com.apple.accessibility.AccessibilityPersonalVoiceAllowSynthesisWhileLocked`
+- `com.apple.accessibility.AccessibilityPersonalVoiceUsageOverride`
+- `com.apple.accessibility.axassets`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.application-identifier`
+- `com.apple.assistant.dictation.prerecorded`
+- `com.apple.developer.ubiquity-kvstore-identifier`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.ubiquity-additional-kvstore-identifiers`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.application-groups`
+- `com.apple.security.temporary-exception.files.home-relative-path.read-write`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
+- `com.apple.trial.client`
 
 </details>
 
@@ -95,17 +135,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Personal Voice research article](https://machinelearning.apple.com/research/personal-voice) (Apple Machine Learning Research, 2023-12-18): Apple explains the speech models and on-device training, including when it runs, without naming the process.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Its files on disk
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, its files on disk.
 
-## Discuss voicebankingd
+Do you know more, or did you see it misbehave? [Open an issue about voicebankingd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=voicebankingd%3A%20&process=voicebankingd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22voicebankingd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about voicebankingd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=voicebankingd%3A%20&process=voicebankingd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22voicebankingd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/voicebankingd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

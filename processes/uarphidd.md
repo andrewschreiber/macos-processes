@@ -18,30 +18,35 @@ researched: 2026-12-30
 
 Manages Apple's UARP system for HID accessories, a class that includes keyboards, mice and trackpads.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_accessoryupdater |
-| Starts | On demand |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about uarphidd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22uarphidd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=uarphidd%3A%20&process=uarphidd) |
+macOS 26, 27 · Not seen running yet · daemon, runs as \_accessoryupdater
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/uarphidd)
 
-launchd runs it as a daemon under the \_accessoryupdater account, not as root. That account, the UARPKit framework and its UARP transport entitlement suggest that it helps deliver accessory firmware updates, but Apple's man page does not confirm that or say which accessories it handles.
+## Is uarphidd a virus?
 
-**History.** The macOS 27.3 man page is dated August 15, 2024; no source found says which macOS version first included the process.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine uarphidd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.uarphidd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/uarphidd`.
+
+## Can I disable uarphidd?
+
+- Probably firmware updates for some HID accessories. No source found describes the effect. (inferred)
+
+**`launchctl disable`** (`com.apple.uarphidd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does uarphidd do?
+
+launchd runs it as a daemon under the \_accessoryupdater account, not as root. That account, the UARPKit framework and its UARP transport entitlement suggest that it helps deliver accessory firmware updates, but Apple's man page does not confirm that or say which accessories it handles.
+
+**Starts.** On demand.
+
+**History.** The macOS 27.3 man page is dated August 15, 2024; no source found says which macOS version first included the process.
 
 ## What it costs
 
@@ -51,26 +56,36 @@ Apple's file is at `/usr/libexec/uarphidd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.uarphidd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- Probably firmware updates for some HID accessories. No source found describes the effect. (inferred)
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Privacy:** Apple lets it use without asking you: keyboard and mouse events.
 - **Entitlements:** 10, among them private user data (1), kernel and hardware (2). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 10 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Kernel and hardware:** `com.apple.hid.manager.user-access-privileged`, `com.apple.security.iokit-user-client-class`
+- `com.apple.private.tcc.allow`
 
-**Other:** `application-identifier`, `com.apple.application-identifier`, `com.apple.private.xpc.launchd.per-user-lookup`, `com.apple.security.exception.files.absolute-path.read-write`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.uarp`, `com.apple.uarp.endpoint.transport`
+**Kernel and hardware**
+
+- `com.apple.hid.manager.user-access-privileged`
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.application-identifier`
+- `com.apple.private.xpc.launchd.per-user-lookup`
+- `com.apple.security.exception.files.absolute-path.read-write`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.uarp`
+- `com.apple.uarp.endpoint.transport`
 
 </details>
 
@@ -82,19 +97,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about uarphidd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=uarphidd%3A%20&process=uarphidd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22uarphidd%22).
 
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss uarphidd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about uarphidd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=uarphidd%3A%20&process=uarphidd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22uarphidd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/uarphidd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

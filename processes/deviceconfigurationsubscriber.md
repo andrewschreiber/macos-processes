@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably applies certain device management configurations for Apple's declarative device management system. Apple does not document it.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | \_rmd, logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Declarative device management, Device management (MDM) |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about DeviceConfigurationSubscriber](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22DeviceConfigurationSubscriber%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=DeviceConfigurationSubscriber%3A%20&process=DeviceConfigurationSubscriber) |
+macOS 27 · Macs and VMs · XPC service, runs as \_rmd or logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/deviceconfigurationsubscriber)
 
-This XPC service in Apple's private RemoteManagement framework holds a private remote management subscriber entitlement, links the DeviceConfiguration framework and has an entitlement listing allowed provider IDs, so it probably passes settings, not known which, to that framework. Published macOS Sequoia logs show remotemanagementd loading siblings such as SecuritySubscriber and AccountSubscriber as plugins that fetch configurations, apply them and report status, but were not found to name this process.
+## Is DeviceConfigurationSubscriber a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine DeviceConfigurationSubscriber is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.remotemanagement.DeviceConfigurationSubscriber"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/DeviceConfigurationSubscriber.xpc/Contents/MacOS/DeviceConfigurationSubscriber`.
+
+## Can I disable DeviceConfigurationSubscriber?
+
+- Probably, the managed configurations it handles, not known which, would not be applied or reported. (inferred)
+
+## What does DeviceConfigurationSubscriber do?
+
+This XPC service in Apple's private RemoteManagement framework holds a private remote management subscriber entitlement, links the DeviceConfiguration framework and has an entitlement listing allowed provider IDs, so it probably passes settings, not known which, to that framework. Published macOS Sequoia logs show remotemanagementd loading siblings such as SecuritySubscriber and AccountSubscriber as plugins that fetch configurations, apply them and report status, but were not found to name this process.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Declarative device management, Device management (MDM).
 
 ## What it costs
 
@@ -53,17 +55,22 @@ Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably, the managed configurations it handles, not known which, would not be applied or reported. (inferred)
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 3. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Other:** `com.apple.application-identifier`, `com.apple.private.device-configuration.provider.allowed-provider-ids`, `com.apple.private.remotemanagement.subscriber`
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.private.device-configuration.provider.allowed-provider-ids`
+- `com.apple.private.remotemanagement.subscriber`
 
 </details>
 
@@ -71,20 +78,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about DeviceConfigurationSubscriber](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=DeviceConfigurationSubscriber%3A%20&process=DeviceConfigurationSubscriber) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22DeviceConfigurationSubscriber%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss DeviceConfigurationSubscriber
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about DeviceConfigurationSubscriber](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=DeviceConfigurationSubscriber%3A%20&process=DeviceConfigurationSubscriber) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22DeviceConfigurationSubscriber%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/deviceconfigurationsubscriber.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

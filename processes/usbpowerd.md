@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Detects USB devices that use the Apple Extra Power Protocol and manages it for them.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | USB devices connected to the Mac |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about usbpowerd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22usbpowerd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=usbpowerd%3A%20&process=usbpowerd) |
+macOS 26, 27 · Seen on a Mac, not yet in a VM · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/usbpowerd)
 
-Launchd runs it as root, with no Mach services or entitlements, and it links Apple's IOKit and IOUSBHost frameworks for hardware and USB access. Its one-line man page does not say which devices use the protocol or how much power is involved.
+## Is usbpowerd a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine usbpowerd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.usbpowerd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/usbpowerd`.
+
+## Can I disable usbpowerd?
+
+- USB devices that rely on the protocol would probably not get extra power from the Mac; no source describes the exact effect. (inferred)
+
+## What does usbpowerd do?
+
+Launchd runs it as root, with no Mach services or entitlements, and it links Apple's IOKit and IOUSBHost frameworks for hardware and USB access. Its one-line man page does not say which devices use the protocol or how much power is involved.
+
+**Starts.** On demand.
+
+**Connected with.** USB devices connected to the Mac.
 
 ## What it costs
 
@@ -50,9 +52,10 @@ Apple's file is at `/usr/libexec/usbpowerd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- USB devices that rely on the protocol would probably not get extra power from the Mac; no source describes the exact effect. (inferred)
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
 
 ## What it can reach
 
@@ -71,19 +74,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about usbpowerd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=usbpowerd%3A%20&process=usbpowerd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22usbpowerd%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-
-## Discuss usbpowerd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about usbpowerd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=usbpowerd%3A%20&process=usbpowerd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22usbpowerd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/usbpowerd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

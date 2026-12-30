@@ -18,31 +18,39 @@ researched: 2026-12-30
 
 Sends encrypted FileVault recovery key information to Apple if you chose to store the key there and the first attempt failed.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | At startup |
-| Connected with | FileVault, FileVault recovery key, FileVault unlock with an iCloud account |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about FDERecoveryAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22FDERecoveryAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=FDERecoveryAgent%3A%20&process=FDERecoveryAgent) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/fderecoveryagent)
 
-Apple's man page calls it the Full Disk Encryption Key Recovery Transmission Agent; its launchd job runs as root and is set to start at load. The man page still describes CoreStorage, so it may not match current macOS in every detail.
+## Why it gets busy
 
-**History.** Its man page is dated January 17, 2011.
+- Recovery key information could not be sent to Apple when that option was first selected. ([unix.com](https://www.unix.com/man-page/mojave/8/fderecoveryagent/), documented)
 
-## Is this the real one?
+## Is FDERecoveryAgent a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine FDERecoveryAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.FDERecoveryAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/FDERecoveryAgent`.
+
+## Can I disable FDERecoveryAgent?
+
+- If the first attempt to send the information failed, the retry would probably not happen, and Apple might not hold what it needs to help you unlock the disk. (inferred)
+
+**Supported way to turn it off.** System Settings \> Privacy & Security \> FileVault. When turning FileVault on, "Create a recovery key and do not use my iCloud account" leaves the key with you; lose both it and your login password, and your files are lost.
+
+## What does FDERecoveryAgent do?
+
+Apple's man page calls it the Full Disk Encryption Key Recovery Transmission Agent; its launchd job runs as root and is set to start at load. The man page still describes CoreStorage, so it may not match current macOS in every detail.
+
+**Starts.** At startup.
+
+**Connected with.** FileVault, FileVault recovery key, FileVault unlock with an iCloud account.
+
+**History.** Its man page is dated January 17, 2011.
 
 ## What it costs
 
@@ -52,15 +60,10 @@ Apple's file is at `/usr/libexec/FDERecoveryAgent`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- If the first attempt to send the information failed, the retry would probably not happen, and Apple might not hold what it needs to help you unlock the disk. (inferred)
-
-**Supported way to turn it off.** System Settings \> Privacy & Security \> FileVault. When turning FileVault on, "Create a recovery key and do not use my iCloud account" leaves the key with you; lose both it and your login password, and your files are lost.
-
-## Why it gets busy
-
-- Recovery key information could not be sent to Apple when that option was first selected. ([documented](https://www.unix.com/man-page/mojave/8/fderecoveryagent/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -83,16 +86,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, result of removing it, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about FDERecoveryAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=FDERecoveryAgent%3A%20&process=FDERecoveryAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22FDERecoveryAgent%22).
 
-- Result of removing it
-- How to tell normal work from a problem
-- Fixes specific to this process
-
-## Discuss FDERecoveryAgent
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about FDERecoveryAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=FDERecoveryAgent%3A%20&process=FDERecoveryAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22FDERecoveryAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/fderecoveryagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

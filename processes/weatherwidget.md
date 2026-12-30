@@ -18,29 +18,44 @@ researched: 2026-12-30
 
 Supplies the Weather app's widgets, showing conditions and forecasts on the desktop and in Notification Center.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Weather app, Weather widgets on the desktop, Weather widgets in Notification Center |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about WeatherWidget](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22WeatherWidget%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=WeatherWidget%3A%20&process=WeatherWidget) |
+macOS 13 to 27 · Macs and VMs · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/weatherwidget)
 
-It is a sandboxed WidgetKit extension inside Weather.app, not a launchd job, and runs separately from the app. It links WeatherKit, WeatherDaemon and WidgetKit, and its entitlements allow location access.
+## Why is WeatherWidget using so much CPU?
 
-## Is this the real one?
+- It can get stuck using a lot of CPU; OS X Daily saw this on one Mac and did not find the cause. ([osxdaily.com](https://osxdaily.com/2024/03/10/fix-weatherwidget-using-heavy-cpu-slowing-a-mac/), reported)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** Typically uses minimal system resources, says OS X Daily; heavy CPU use that slowed the Mac was the problem case.
+
+## What you can do
+
+- In Activity Monitor, sort by CPU, select WeatherWidget and quit it. In the one report, it reloaded and CPU use returned to normal. **Risk:** Widget may be blank or out of date until it reloads; the problem can return. ([osxdaily.com](https://osxdaily.com/2024/03/10/fix-weatherwidget-using-heavy-cpu-slowing-a-mac/), reported)
+- If it keeps happening, remove the Weather widgets, then add them back if you want them. **Risk:** Loses each widget's size, position and location; not confirmed to cure high CPU use. ([support.apple.com](https://support.apple.com/108996), inferred)
+
+## Is WeatherWidget a virus?
+
+The genuine WeatherWidget is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.weather.widget"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Applications/Weather.app/Contents/PlugIns/WeatherWidget.appex/Contents/MacOS/WeatherWidget`.
+
+## Can I disable WeatherWidget?
+
+- Weather widgets would probably stop updating. (inferred)
+
+**Supported way to turn it off.** Remove the Weather widgets. On the desktop, Control-click the wallpaper, choose Edit Widgets, then click the widget's Remove button. In Notification Center, Control-click the widget and choose Remove Widget.
+
+## What does WeatherWidget do?
+
+It is a sandboxed WidgetKit extension inside Weather.app, not a launchd job, and runs separately from the app. It links WeatherKit, WeatherDaemon and WidgetKit, and its entitlements allow location access.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Weather app, Weather widgets on the desktop, Weather widgets in Notification Center.
 
 ## What it costs
 
@@ -53,39 +68,54 @@ Apple's file is at `/System/Applications/Weather.app/Contents/PlugIns/WeatherWid
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Weather widgets would probably stop updating. (inferred)
-
-**Supported way to turn it off.** Remove the Weather widgets. On the desktop, Control-click the wallpaper, choose Edit Widgets, then click the widget's Remove button. In Notification Center, Control-click the widget and choose Remove Widget.
-
-## Why it gets busy
-
-- It can get stuck using a lot of CPU; OS X Daily saw this on one Mac and did not find the cause. ([reported](https://osxdaily.com/2024/03/10/fix-weatherwidget-using-heavy-cpu-slowing-a-mac/))
-
-**Normal or not?** Typically uses minimal system resources, says OS X Daily; heavy CPU use that slowed the Mac was the problem case.
-
-## What you can do
-
-- In Activity Monitor, sort by CPU, select WeatherWidget and quit it. In the one report, it reloaded and CPU use returned to normal. **Risk:** Widget may be blank or out of date until it reloads; the problem can return. ([reported](https://osxdaily.com/2024/03/10/fix-weatherwidget-using-heavy-cpu-slowing-a-mac/))
-- If it keeps happening, remove the Weather widgets, then add them back if you want them. **Risk:** Loses each widget's size, position and location; not confirmed to cure high CPU use. ([inferred](https://support.apple.com/108996))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 22, among them private user data (1), protected system storage (1), credentials and keys (1), Network and iCloud (2). They show what it may do, not what it does.
 - **Network:** Its entitlements allow outgoing connections, probably to fetch weather data. No source opened for this entry names the servers.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 22 entitlements</summary>
 
-**Private user data:** `com.apple.security.personal-information.location`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.Weather`
+- `com.apple.security.personal-information.location`
 
-**Credentials and keys:** `keychain-access-groups`
+**Protected system storage**
 
-**Network and iCloud:** `com.apple.private.network.socket-delegate`, `com.apple.security.network.client`
+- `com.apple.private.security.storage.Weather`
 
-**Other:** `com.apple.CoreRoutine.LocationOfInterest`, `com.apple.chrono.open-urls-direct`, `com.apple.developer.ubiquity-kvstore-identifier`, `com.apple.locationd.effective_bundle`, `com.apple.locationd.prompt_behavior`, `com.apple.locationd.prompt_from_background`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.accounts.allaccount`, `com.apple.private.applemediaservices`, `com.apple.private.security.restricted-application-groups`, `com.apple.security.app-sandbox`, `com.apple.security.application-groups`, `com.apple.security.temporary-exception.files.home-relative-path.read-write`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-only`, `com.apple.security.temporary-exception.shared-preference.read-write`, `fairplay-client`
+**Credentials and keys**
+
+- `keychain-access-groups`
+
+**Network and iCloud**
+
+- `com.apple.private.network.socket-delegate`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `com.apple.CoreRoutine.LocationOfInterest`
+- `com.apple.chrono.open-urls-direct`
+- `com.apple.developer.ubiquity-kvstore-identifier`
+- `com.apple.locationd.effective_bundle`
+- `com.apple.locationd.prompt_behavior`
+- `com.apple.locationd.prompt_from_background`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.accounts.allaccount`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.application-groups`
+- `com.apple.security.temporary-exception.files.home-relative-path.read-write`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-only`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
+- `fairplay-client`
 
 </details>
 
@@ -96,15 +126,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Fix WeatherWidget Using Heavy CPU & Slowing a Mac](https://osxdaily.com/2024/03/10/fix-weatherwidget-using-heavy-cpu-slowing-a-mac/) (OS X Daily, 2024-03-10): A first-hand report of high CPU use, with the Activity Monitor steps that ended it.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Its files on disk
+Result of removing it, its files on disk.
 
-## Discuss WeatherWidget
+Do you know more, or did you see it misbehave? [Open an issue about WeatherWidget](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=WeatherWidget%3A%20&process=WeatherWidget) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22WeatherWidget%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about WeatherWidget](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=WeatherWidget%3A%20&process=WeatherWidget) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22WeatherWidget%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/weatherwidget.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,29 +18,27 @@ researched: 2026-12-30
 
 Probably a helper for Apple's software update code, an XPC service inside the private SoftwareUpdateCore framework.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | \_softwareupdate |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Software Update |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about SUCoreHelperService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SUCoreHelperService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SUCoreHelperService%3A%20&process=SUCoreHelperService) |
+macOS 27 · Macs and VMs · XPC service, runs as \_softwareupdate
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/sucorehelperservice)
 
-It has no launchd job, so it probably starts on request from a process that uses SoftwareUpdateCore. Its entitlements (asset types, read access to stored OS eligibility data, an Apple Intelligence availability service) suggest that it looks up assets and feature eligibility, but no public source describing its exact task was found.
+## Is SUCoreHelperService a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine SUCoreHelperService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.sucore.SUCoreHelperService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/SoftwareUpdateCore.framework/Versions/A/XPCServices/SUCoreHelperService.xpc/Contents/MacOS/SUCoreHelperService`.
+
+## What does SUCoreHelperService do?
+
+It has no launchd job, so it probably starts on request from a process that uses SoftwareUpdateCore. Its entitlements (asset types, read access to stored OS eligibility data, an Apple Intelligence availability service) suggest that it looks up assets and feature eligibility, but no public source describing its exact task was found.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Software Update.
 
 ## What it costs
 
@@ -53,15 +51,29 @@ Apple's file is at `/System/Library/PrivateFrameworks/SoftwareUpdateCore.framewo
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** 7, among them protected system storage (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 7 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.os_eligibility.readonly`
+**Protected system storage**
 
-**Other:** `com.apple.generativeexperiences.availabilityService`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.assets.bypass-asset-types-check`, `com.apple.private.sandbox.profile:embedded`, `com.apple.security.exception.mach-lookup.global-name`, `platform-application`
+- `com.apple.private.security.storage.os_eligibility.readonly`
+
+**Other**
+
+- `com.apple.generativeexperiences.availabilityService`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.assets.bypass-asset-types-check`
+- `com.apple.private.sandbox.profile:embedded`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `platform-application`
 
 </details>
 
@@ -69,21 +81,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about SUCoreHelperService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SUCoreHelperService%3A%20&process=SUCoreHelperService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SUCoreHelperService%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss SUCoreHelperService
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about SUCoreHelperService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=SUCoreHelperService%3A%20&process=SUCoreHelperService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22SUCoreHelperService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/sucorehelperservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

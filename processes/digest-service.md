@@ -18,29 +18,39 @@ researched: 2026-12-30
 
 Server-side helper for digest protocols in the GSS-API suite that checks NTLM logins to services on this Mac.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | NTLM logins to services on this Mac, Open Directory accounts, Active Directory accounts |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen in a VM, not yet on a Mac (VM: macOS 26, 27) |
-| Discuss | [GitHub issues about digest-service](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22digest-service%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=digest-service%3A%20&process=digest-service) |
+macOS 13 to 27 · Seen in a VM, not yet on a Mac · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/digest-service)
 
-launchd runs it as root and offers it as the Mach service org.h5l.ntlm-service. Apple's published source, which may differ from the build in macOS 27.3, tries a Windows domain controller, Open Directory, the local Kerberos database (which refuses NTLMv1 and accepts NTLMv2 only if enabled), then guest access.
+## Why it gets busy
 
-## Is this the real one?
+- Windows clients that repeatedly log in to a Mac server. Users reported a console flooded with digest-request messages between 2014 and 2016. ([discussions.apple.com](https://web.archive.org/web/20261119065357/https://discussions.apple.com/thread/6016250), reported, not rechecked)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** Apple's published source sets a 60 second idle timeout, so the process can come and go. One "od failed" line does not prove that the login failed, because other checks may follow.
+
+## Is digest-service a virus?
+
+The genuine digest-service is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.digest-service"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/Heimdal.framework/Helpers/digest-service`.
+
+## Can I disable digest-service?
+
+- Services on this Mac that use it would probably reject NTLM logins. Kerberos logins use a different path. (inferred)
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does digest-service do?
+
+launchd runs it as root and offers it as the Mach service org.h5l.ntlm-service. Apple's published source, which may differ from the build in macOS 27.3, tries a Windows domain controller, Open Directory, the local Kerberos database (which refuses NTLMv1 and accepts NTLMv2 only if enabled), then guest access.
+
+**Starts.** On demand.
+
+**Connected with.** NTLM logins to services on this Mac, Open Directory accounts, Active Directory accounts.
 
 ## What it costs
 
@@ -52,17 +62,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/Heimdal.framework/Helpers/
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-- Services on this Mac that use it would probably reject NTLM logins. Kerberos logins use a different path. (inferred)
-
-## Why it gets busy
-
-- Windows clients that repeatedly log in to a Mac server. Users reported a console flooded with digest-request messages between 2014 and 2016. ([reported](https://web.archive.org/web/20261119065357/https://discussions.apple.com/thread/6016250), not rechecked)
-
-**Normal or not?** Apple's published source sets a 60 second idle timeout, so the process can come and go. One "od failed" line does not prove that the login failed, because other checks may follow.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen in a VM, not yet on a Mac (VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -70,9 +73,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `org.h5l.ntlm-service`.
 - **Network:** On a Mac joined to a Windows domain, Apple's published source can pass the login to a domain controller. Local clients use a Mach service.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 1 entitlement</summary>
 
-**Other:** `com.apple.private.opendirectory.ntlm.session-key-access`
+**Other**
+
+- `com.apple.private.opendirectory.ntlm.session-key-access`
 
 </details>
 
@@ -90,17 +95,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [digest-service.c in Apple's Heimdal source](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/kdc/digest-service.c) (GitHub (apple-oss-distributions)): Apple's source code, with the order of login checks and the meaning of each log message.
 2. [digest-service spamming console with digest-request errors](https://web.archive.org/web/20261119065357/https://discussions.apple.com/thread/6016250) (Apple Community, 2014, archived copy): Logs from an OS X 10.9 server with Windows clients. No confirmed fix found.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
-- Fixes specific to this process
-- Its files on disk
+Fixes specific to this process, a supported way to turn it off, its files on disk.
 
-## Discuss digest-service
+Do you know more, or did you see it misbehave? [Open an issue about digest-service](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=digest-service%3A%20&process=digest-service) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22digest-service%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about digest-service](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=digest-service%3A%20&process=digest-service) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22digest-service%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/digest-service.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

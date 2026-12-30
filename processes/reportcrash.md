@@ -18,31 +18,53 @@ researched: 2026-12-30
 
 Analyzes crashes of apps and background processes and saves a report to disk.
 
-| | |
-|---|---|
-| Kind | daemon and agent |
-| Runs as | the logged-in user, root |
-| Starts | On demand |
-| Connected with | The "quit unexpectedly" dialog, Crash Reports in Console, Share Mac Analytics, Xcode and Simulator |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about ReportCrash](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ReportCrash%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ReportCrash%3A%20&process=ReportCrash) |
+macOS 13 to 27 · Macs and VMs · daemon and agent, runs as the logged-in user or root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/reportcrash)
 
-launchd runs one copy as the logged-in user for that user's apps and another as root for daemons and other privileged processes. If one process has too many saved reports, the older ones are removed to save disk space.
+## Why is ReportCrash using so much CPU?
 
-**History.** The man page is dated January 2007. A December 2021 Eclectic Light article says that Problem Reporter now handles the crash windows, while two ReportCrash processes, one for root and one for the user, support crash reporting.
+- An app or background process crashes. ([keith.github.io](https://keith.github.io/xcode-man-pages/ReportCrash.8.html), documented)
+- A process keeps crashing and restarting, so ReportCrash keeps being started. ([developer.apple.com](https://developer.apple.com/forums/thread/806225), reported)
+- The iOS 26.1 Simulator in Xcode 26.1. One user reported 60 to 160% CPU; another suspected repeated crashes of the process that loads the simulator's background image. ([developer.apple.com](https://developer.apple.com/forums/thread/806225), reported)
 
-## Is this the real one?
+**Normal or not?** A short run after a crash is expected. If it keeps coming back, another process is probably crashing repeatedly; the newest reports in the DiagnosticReports folders name it.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- In Console, select Crash Reports and look for a process name that repeats. Update, repair or remove the software that owns it. **Risk:** Removing the software also removes its features. (inferred)
+- If it started with the iOS 26.1 Simulator, quit Simulator. **Risk:** Your simulator session ends. The load can return when you open Simulator again. ([developer.apple.com](https://developer.apple.com/forums/thread/806225), reported)
+- For the iOS 26.1 Simulator, try the current simulator runtime build. A commenter said a resubmitted runtime resolved the MercuryPosterExtension issue. **Risk:** May not lower the load: the report is from one person and does not mention ReportCrash. ([mjtsai.com](https://mjtsai.com/blog/2025/12/12/xcode-26-2/), reported)
+
+## Is ReportCrash a virus?
+
+The genuine ReportCrash is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.CrashReporter"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/ReportCrash`.
+
+## Can I disable ReportCrash?
+
+- New crash reports are not saved, so developers lose help in diagnosing crashes. ([keith.github.io](https://keith.github.io/xcode-man-pages/ReportCrash.8.html), documented)
+- The dialog that says an app quit unexpectedly and offers to reopen it or send a report to Apple may not appear. (inferred)
+- Security teams lose crash reports as evidence. (inferred)
+
+**Supported way to turn it off.** The 2007 man page gives: launchctl unload -w /System/Library/LaunchAgents/com.apple.ReportCrash.plist, and with sudo, the same for /System/Library/LaunchDaemons/com.apple.ReportCrash.Root.plist. Use load to undo. We have not confirmed the commands on current macOS.
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does ReportCrash do?
+
+launchd runs one copy as the logged-in user for that user's apps and another as root for daemons and other privileged processes. If one process has too many saved reports, the older ones are removed to save disk space.
+
+**Starts.** On demand.
+
+**Connected with.** The "quit unexpectedly" dialog, Crash Reports in Console, Share Mac Analytics, Xcode and Simulator.
+
+**History.** The man page is dated January 2007. A December 2021 Eclectic Light article says that Problem Reporter now handles the crash windows, while two ReportCrash processes, one for root and one for the user, support crash reporting.
 
 ## What it costs
 
@@ -55,29 +77,10 @@ Apple's file is at `/System/Library/CoreServices/ReportCrash`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-- New crash reports are not saved, so developers lose help in diagnosing crashes. ([documented](https://keith.github.io/xcode-man-pages/ReportCrash.8.html))
-- The dialog that says an app quit unexpectedly and offers to reopen it or send a report to Apple may not appear. (inferred)
-- Security teams lose crash reports as evidence. (inferred)
-
-**Supported way to turn it off.** The 2007 man page gives: launchctl unload -w /System/Library/LaunchAgents/com.apple.ReportCrash.plist, and with sudo, the same for /System/Library/LaunchDaemons/com.apple.ReportCrash.Root.plist. Use load to undo. We have not confirmed the commands on current macOS.
-
-## Why it gets busy
-
-- An app or background process crashes. ([documented](https://keith.github.io/xcode-man-pages/ReportCrash.8.html))
-- A process keeps crashing and restarting, so ReportCrash keeps being started. ([reported](https://developer.apple.com/forums/thread/806225))
-- The iOS 26.1 Simulator in Xcode 26.1. One user reported 60 to 160% CPU; another suspected repeated crashes of the process that loads the simulator's background image. ([reported](https://developer.apple.com/forums/thread/806225))
-
-**Normal or not?** A short run after a crash is expected. If it keeps coming back, another process is probably crashing repeatedly; the newest reports in the DiagnosticReports folders name it.
-
-## What you can do
-
-- In Console, select Crash Reports and look for a process name that repeats. Update, repair or remove the software that owns it. **Risk:** Removing the software also removes its features. (inferred)
-- If it started with the iOS 26.1 Simulator, quit Simulator. **Risk:** Your simulator session ends. The load can return when you open Simulator again. ([reported](https://developer.apple.com/forums/thread/806225))
-- For the iOS 26.1 Simulator, try the current simulator runtime build. A commenter said a resubmitted runtime resolved the MercuryPosterExtension issue. **Risk:** May not lower the load: the report is from one person and does not mention ReportCrash. ([reported](https://mjtsai.com/blog/2025/12/12/xcode-26-2/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -86,15 +89,65 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.ReportCrash`, `com.apple.ReportCrash.DirectoryService`.
 - **Network:** The man page says a separate process, SubmitDiagInfo, sends crash reports to Apple. We found no source describing network connections by ReportCrash itself.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 46 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Credentials and keys:** `com.apple.keystore.info`, `com.apple.private.applecredentialmanager.allow`
+- `com.apple.private.tcc.allow`
 
-**Kernel and hardware:** `com.apple.private.kernel.override-cpumon`, `com.apple.security.iokit-user-client-class`
+**Credentials and keys**
 
-**Other:** `com.apple.CommCenter.fine-grained`, `com.apple.SubmitDiagInfo.tower-access`, `com.apple.developer.hardened-process`, `com.apple.frontboard.launchapplications`, `com.apple.lsapplicationproxy.deviceidentifierforvendor`, `com.apple.osanalytics.otatasking-service-access`, `com.apple.private.ApplePMGRUserClient.access`, `com.apple.private.ApplePMGRUserClient.get-bpr`, `com.apple.private.AppleSoCMiscUserClient.access`, `com.apple.private.AppleSoCMiscUserClient.get-bpr`, `com.apple.private.CoreAnalytics.Preferences.read`, `com.apple.private.MobileContainerManager.lookup`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.analyticsagent.xpc.allow`, `com.apple.private.analyticsqueryvalue`, `com.apple.private.biome.client-identifier`, `com.apple.private.biome.read-write`, `com.apple.private.coreservices.canUseDeviceEncryptionService`, `com.apple.private.crash-reporter`, `com.apple.private.diagnostic-intelligence`, `com.apple.private.ecosystem.unsupportedapplicationlist`, `com.apple.private.logging.diagnostic`, `com.apple.private.osanalytics.defaults.allow`, `com.apple.private.osanalytics.stability-monitor.allow`, `com.apple.private.roots-installed-read-only`, `com.apple.private.rtcreportingd`, `com.apple.private.stackshot`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.private.xpc.launchd.allowed-complete-urgent-log-submission`, `com.apple.proactive.eventtracker`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.system-groups`, `com.apple.springboard.CFUserNotification`, `com.apple.springboard.allHomeScreenApplicationBundleIdentifiers`, `com.apple.springboard.remote-alert`, `com.apple.system-task-ports.token.corpse`, `com.apple.tailspin.config-apply`, `com.apple.tailspin.dump-output`, `com.apple.trial.client`, `com.apple.trial.status.deployment-environment.allow`
+- `com.apple.keystore.info`
+- `com.apple.private.applecredentialmanager.allow`
+
+**Kernel and hardware**
+
+- `com.apple.private.kernel.override-cpumon`
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.SubmitDiagInfo.tower-access`
+- `com.apple.developer.hardened-process`
+- `com.apple.frontboard.launchapplications`
+- `com.apple.lsapplicationproxy.deviceidentifierforvendor`
+- `com.apple.osanalytics.otatasking-service-access`
+- `com.apple.private.ApplePMGRUserClient.access`
+- `com.apple.private.ApplePMGRUserClient.get-bpr`
+- `com.apple.private.AppleSoCMiscUserClient.access`
+- `com.apple.private.AppleSoCMiscUserClient.get-bpr`
+- `com.apple.private.CoreAnalytics.Preferences.read`
+- `com.apple.private.MobileContainerManager.lookup`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.analyticsagent.xpc.allow`
+- `com.apple.private.analyticsqueryvalue`
+- `com.apple.private.biome.client-identifier`
+- `com.apple.private.biome.read-write`
+- `com.apple.private.coreservices.canUseDeviceEncryptionService`
+- `com.apple.private.crash-reporter`
+- `com.apple.private.diagnostic-intelligence`
+- `com.apple.private.ecosystem.unsupportedapplicationlist`
+- `com.apple.private.logging.diagnostic`
+- `com.apple.private.osanalytics.defaults.allow`
+- `com.apple.private.osanalytics.stability-monitor.allow`
+- `com.apple.private.roots-installed-read-only`
+- `com.apple.private.rtcreportingd`
+- `com.apple.private.stackshot`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.private.xpc.launchd.allowed-complete-urgent-log-submission`
+- `com.apple.proactive.eventtracker`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.system-groups`
+- `com.apple.springboard.CFUserNotification`
+- `com.apple.springboard.allHomeScreenApplicationBundleIdentifiers`
+- `com.apple.springboard.remote-alert`
+- `com.apple.system-task-ports.token.corpse`
+- `com.apple.tailspin.config-apply`
+- `com.apple.tailspin.dump-output`
+- `com.apple.trial.client`
+- `com.apple.trial.status.deployment-environment.allow`
 
 </details>
 
@@ -119,11 +172,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [iOS Simulator in Xcode 26.1 makes ReportCrash process run at 60-160% of CPU](https://developer.apple.com/forums/thread/806225) (Apple Developer Forums, 2025-11): Developers describe the Simulator crash loop and give Feedback numbers.
 2. [How macOS reports crashes](https://eclecticlight.co/2021/12/10/how-macos-reports-crashes/) (The Eclectic Light Company, 2021-12-10): Shows how ReportCrash and Problem Reporter fit together and how to get notifications instead of dialogs.
 
-## Discuss ReportCrash
+## What is missing
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about ReportCrash](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ReportCrash%3A%20&process=ReportCrash) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ReportCrash%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/reportcrash.md)
+Do you know more, or did you see it misbehave? [Open an issue about ReportCrash](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ReportCrash%3A%20&process=ReportCrash) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ReportCrash%22).
+
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably applies network settings, such as VPN, DNS, relay or content filters, sent to managed Macs through declarative device management.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | \_rmd, logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Device management (MDM), Declarative device management |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about NetworkExtensionSubscriber](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22NetworkExtensionSubscriber%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=NetworkExtensionSubscriber%3A%20&process=NetworkExtensionSubscriber) |
+macOS 27 · Macs and VMs · XPC service, runs as \_rmd or logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/networkextensionsubscriber)
 
-This XPC service in Apple's private RemoteManagement framework has entitlements for remote management subscribers and Network Extension configuration; macOS Sequoia logs show sibling subscribers, each named for one settings area, working with remotemanagementd. Apple documents macOS 27 declarative configurations for encrypted DNS, network relays and web content filter plugins, but no source found says which of them it handles.
+## Is NetworkExtensionSubscriber a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine NetworkExtensionSubscriber is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.remotemanagement.NetworkExtensionSubscriber"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/NetworkExtensionSubscriber.xpc/Contents/MacOS/NetworkExtensionSubscriber`.
+
+## Can I disable NetworkExtensionSubscriber?
+
+- Declarative network settings would probably not be applied or updated. (inferred)
+
+## What does NetworkExtensionSubscriber do?
+
+This XPC service in Apple's private RemoteManagement framework has entitlements for remote management subscribers and Network Extension configuration; macOS Sequoia logs show sibling subscribers, each named for one settings area, working with remotemanagementd. Apple documents macOS 27 declarative configurations for encrypted DNS, network relays and web content filter plugins, but no source found says which of them it handles.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Device management (MDM), Declarative device management.
 
 ## What it costs
 
@@ -53,19 +55,25 @@ Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Declarative network settings would probably not be applied or updated. (inferred)
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 3, among them Network and iCloud (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Network and iCloud:** `com.apple.private.networkextension.configuration`
+**Network and iCloud**
 
-**Other:** `com.apple.application-identifier`, `com.apple.private.remotemanagement.subscriber`
+- `com.apple.private.networkextension.configuration`
+
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.private.remotemanagement.subscriber`
 
 </details>
 
@@ -73,20 +81,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about NetworkExtensionSubscriber](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=NetworkExtensionSubscriber%3A%20&process=NetworkExtensionSubscriber) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22NetworkExtensionSubscriber%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss NetworkExtensionSubscriber
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about NetworkExtensionSubscriber](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=NetworkExtensionSubscriber%3A%20&process=NetworkExtensionSubscriber) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22NetworkExtensionSubscriber%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/networkextensionsubscriber.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

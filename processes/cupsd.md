@@ -18,31 +18,51 @@ researched: 2026-12-30
 
 The macOS print scheduler accepts jobs, keeps printer queues, and runs the programs that prepare and send each job.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | Restarted under conditions |
-| Connected with | Printing from any app, System Settings \> Printers & Scanners, Print queues, Printer Sharing |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 26, 27) |
-| Discuss | [GitHub issues about cupsd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22cupsd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=cupsd%3A%20&process=cupsd) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/cupsd)
 
-launchd runs this server part of CUPS as root under the job org.cups.cupsd, using Internet Printing Protocol 2.1. It can start on demand and quit after inactivity, so its presence alone does not mean that something is printing.
+## Why is cupsd using so much CPU?
 
-**History.** A change in macOS 14.4 affected the ability of PaperCut software to restart CUPS. A security fix in macOS 26.2 gave cupsd a fixed configuration: it ignores cups-files.conf and always uses the strict sandbox, according to an Apple engineer.
+- A print job is stuck. Users of older Mac systems saw high CPU use that ended when they deleted it. ([discussions.apple.com](https://web.archive.org/web/20261120110134/https://discussions.apple.com/thread/1407136), reported, not rechecked)
+- A job is waiting for a printer that the Mac cannot find. One user reported that deleting pending jobs calmed cupsd down. ([forums.macrumors.com](https://forums.macrumors.com/threads/help-cupsd-process-taking-up-all-cpu-power.437234/), reported, not rechecked)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- Open each printer's queue in Printers & Scanners and delete stuck or waiting jobs. **Risk:** Deleted jobs must be printed again. ([discussions.apple.com](https://web.archive.org/web/20261120110134/https://discussions.apple.com/thread/1407136), reported, not rechecked)
+- Check /var/log/cups/error\_log for errors. **Risk:** Changes nothing. ([cups.org](https://www.cups.org/doc/man-cups-files.conf.html), documented)
+- As a last resort, Control-click the printer list in System Settings \> Printers & Scanners and choose Reset Printing System. **Risk:** Deletes all printers, completed job information, and printer presets. You must add printers again. ([support.apple.com](https://support.apple.com/en-euro/guide/mac-help/mh14001/mac), documented, not rechecked)
+- If a print management product stopped working after the macOS 26.2 update, ask its vendor for a version that works in the strict CUPS sandbox. **Risk:** Print tracking or control can stay broken until the vendor updates the product. An Apple engineer saw no configuration workaround. ([developer.apple.com](https://developer.apple.com/forums/thread/811948), reported)
+
+## Is cupsd a virus?
+
+The genuine cupsd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/sbin/cupsd`.
+
+## Can I disable cupsd?
+
+- Printing from apps. (inferred)
+- Sharing this Mac's printers. (inferred)
+- Adding, changing or deleting printers probably fails, because the cupsd configuration holds the access rules. ([learn.microsoft.com](https://learn.microsoft.com/en-us/universal-print/macos/universal-print-macos-guide-remove-admin-requirement), inferred)
+
+**`launchctl disable`** (`org.cups.cupsd`). With System Integrity Protection on, it stayed off after two restarts. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does cupsd do?
+
+launchd runs this server part of CUPS as root under the job org.cups.cupsd, using Internet Printing Protocol 2.1. It can start on demand and quit after inactivity, so its presence alone does not mean that something is printing.
+
+**Starts.** Restarted under conditions.
+
+**Connected with.** Printing from any app, System Settings \> Printers & Scanners, Print queues, Printer Sharing.
+
+**History.** A change in macOS 14.4 affected the ability of PaperCut software to restart CUPS. A security fix in macOS 26.2 gave cupsd a fixed configuration: it ignores cups-files.conf and always uses the strict sandbox, according to an Apple engineer.
 
 ## What it costs
 
@@ -52,27 +72,10 @@ Apple's file is at `/usr/sbin/cupsd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`org.cups.cupsd`). With System Integrity Protection on, it stayed off after two restarts. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- Printing from apps. (inferred)
-- Sharing this Mac's printers. (inferred)
-- Adding, changing or deleting printers probably fails, because the cupsd configuration holds the access rules. ([inferred](https://learn.microsoft.com/en-us/universal-print/macos/universal-print-macos-guide-remove-admin-requirement))
-
-## Why it gets busy
-
-- A print job is stuck. Users of older Mac systems saw high CPU use that ended when they deleted it. ([reported](https://web.archive.org/web/20261120110134/https://discussions.apple.com/thread/1407136), not rechecked)
-- A job is waiting for a printer that the Mac cannot find. One user reported that deleting pending jobs calmed cupsd down. ([reported](https://forums.macrumors.com/threads/help-cupsd-process-taking-up-all-cpu-power.437234/), not rechecked)
-
-## What you can do
-
-- Open each printer's queue in Printers & Scanners and delete stuck or waiting jobs. **Risk:** Deleted jobs must be printed again. ([reported](https://web.archive.org/web/20261120110134/https://discussions.apple.com/thread/1407136), not rechecked)
-- Check /var/log/cups/error\_log for errors. **Risk:** Changes nothing. ([documented](https://www.cups.org/doc/man-cups-files.conf.html))
-- As a last resort, Control-click the printer list in System Settings \> Printers & Scanners and choose Reset Printing System. **Risk:** Deletes all printers, completed job information, and printer presets. You must add printers again. ([documented](https://support.apple.com/en-euro/guide/mac-help/mh14001/mac), not rechecked)
-- If a print management product stopped working after the macOS 26.2 update, ask its vendor for a version that works in the strict CUPS sandbox. **Risk:** Print tracking or control can stay broken until the vendor updates the product. An Apple engineer saw no configuration workaround. ([reported](https://developer.apple.com/forums/thread/811948))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 26, 27)
 
 ## What it can reach
 
@@ -105,16 +108,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Tahoe 26.2 breaks printing with PaperCut](https://developer.apple.com/forums/thread/811948) (Apple Developer Forums, 2026-01): An Apple engineer explains why cupsd ignores cups-files.conf since macOS 26.2 and what vendors can do.
 2. [Allow non-administrator users to install printers on macOS](https://learn.microsoft.com/en-us/universal-print/macos/universal-print-macos-guide-remove-admin-requirement) (Microsoft Learn, 2026-06-04): Shows a full macOS cupsd.conf, including the rule for who may add printers.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
-- How to tell normal work from a problem
+How to tell normal work from a problem, a supported way to turn it off.
 
-## Discuss cupsd
+Do you know more, or did you see it misbehave? [Open an issue about cupsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=cupsd%3A%20&process=cupsd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22cupsd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about cupsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=cupsd%3A%20&process=cupsd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22cupsd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/cupsd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

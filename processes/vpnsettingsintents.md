@@ -18,28 +18,25 @@ researched: 2026-12-30
 
 Probably provides VPN settings actions to App Intents features such as Shortcuts. No Apple or third-party description was found.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about VpnSettingsIntents](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VpnSettingsIntents%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VpnSettingsIntents%3A%20&process=VpnSettingsIntents) |
+macOS 27 · Macs and VMs · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/vpnsettingsintents)
 
-This sandboxed extension in the system ExtensionKit folder links Apple's AppIntents framework, and its signing identifier, under NetworkExtensionSettingsUI, suggests that it belongs to the VPN settings interface. Its listed entitlements include none for network access or VPN control, so it probably does not carry VPN traffic.
+## Is VpnSettingsIntents a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine VpnSettingsIntents is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.NetworkExtensionSettingsUI.VpnSettingsIntents"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/ExtensionKit/Extensions/VpnSettingsIntents.appex/Contents/MacOS/VpnSettingsIntents`.
+
+## What does VpnSettingsIntents do?
+
+This sandboxed extension in the system ExtensionKit folder links Apple's AppIntents framework, and its signing identifier, under NetworkExtensionSettingsUI, suggests that it belongs to the VPN settings interface. Its listed entitlements include none for network access or VPN control, so it probably does not carry VPN traffic.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
 
 ## What it costs
 
@@ -52,13 +49,21 @@ Apple's file is at `/System/Library/ExtensionKit/Extensions/VpnSettingsIntents.a
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** 2. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 2 entitlements</summary>
 
-**Other:** `com.apple.private.appintents.attribution.bundle-identifier`, `com.apple.security.app-sandbox`
+**Other**
+
+- `com.apple.private.appintents.attribution.bundle-identifier`
+- `com.apple.security.app-sandbox`
 
 </details>
 
@@ -66,21 +71,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about VpnSettingsIntents](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VpnSettingsIntents%3A%20&process=VpnSettingsIntents) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VpnSettingsIntents%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss VpnSettingsIntents
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about VpnSettingsIntents](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=VpnSettingsIntents%3A%20&process=VpnSettingsIntents) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22VpnSettingsIntents%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/vpnsettingsintents.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,29 +18,35 @@ researched: 2026-12-30
 
 Helper in Apple's private MobileAccessoryUpdater framework that probably installs firmware updates on Thunderbolt accessories.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | *Not known yet.* |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Thunderbolt accessories |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about ThunderboltAccessoryUpdaterService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ThunderboltAccessoryUpdaterService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ThunderboltAccessoryUpdaterService%3A%20&process=ThunderboltAccessoryUpdaterService) |
+macOS 13 to 27 · Seen on a Mac, not yet in a VM · XPC service
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/thunderboltaccessoryupdaterservice)
 
-This XPC service is started by another process when needed, with no launchd job recorded here, and its entitlements cover Thunderbolt, USB-C, certain downloadable system assets and writing to NVRAM, which fits firmware updates. Apple has no man page for it, and we found no Apple page that names it or lists the accessories it handles.
+## Why it gets busy
 
-## Is this the real one?
+- Probably a firmware check or update for a connected accessory. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is ThunderboltAccessoryUpdaterService a virus?
+
+The genuine ThunderboltAccessoryUpdaterService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.MobileAccessoryUpdater.ThunderboltAccessoryUpdaterService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/XPCServices/ThunderboltAccessoryUpdaterService.xpc/Contents/MacOS/ThunderboltAccessoryUpdaterService`.
+
+## Can I disable ThunderboltAccessoryUpdaterService?
+
+- Probably macOS firmware updates for Thunderbolt accessories; which ones depend on it is not known. (inferred)
+
+## What does ThunderboltAccessoryUpdaterService do?
+
+This XPC service is started by another process when needed, with no launchd job recorded here, and its entitlements cover Thunderbolt, USB-C, certain downloadable system assets and writing to NVRAM, which fits firmware updates. Apple has no man page for it, and we found no Apple page that names it or lists the accessories it handles.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Thunderbolt accessories.
 
 ## What it costs
 
@@ -50,23 +56,26 @@ Apple's file is at `/System/Library/PrivateFrameworks/MobileAccessoryUpdater.fra
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably macOS firmware updates for Thunderbolt accessories; which ones depend on it is not known. (inferred)
-
-## Why it gets busy
-
-- Probably a firmware check or update for a connected accessory. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 4, among them kernel and hardware (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Kernel and hardware:** `com.apple.private.iokit.nvram-write-access`
+**Kernel and hardware**
 
-**Other:** `com.apple.ThunderboltEntitlement`, `com.apple.USBCEntitlement`, `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.iokit.nvram-write-access`
+
+**Other**
+
+- `com.apple.ThunderboltEntitlement`
+- `com.apple.USBCEntitlement`
+- `com.apple.private.assets.accessible-asset-types`
 
 </details>
 
@@ -74,19 +83,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 - [CVE-2024-54536](https://support.apple.com/en-us/121839), fixed in macOS Sequoia 15.2: An app may be able to edit NVRAM variables. Apple names the parent component, not this service. Apple names the component MobileAccessoryUpdater, not this process.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about ThunderboltAccessoryUpdaterService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ThunderboltAccessoryUpdaterService%3A%20&process=ThunderboltAccessoryUpdaterService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ThunderboltAccessoryUpdaterService%22).
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss ThunderboltAccessoryUpdaterService
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about ThunderboltAccessoryUpdaterService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ThunderboltAccessoryUpdaterService%3A%20&process=ThunderboltAccessoryUpdaterService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ThunderboltAccessoryUpdaterService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/thunderboltaccessoryupdaterservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

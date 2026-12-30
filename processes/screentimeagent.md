@@ -18,31 +18,46 @@ researched: 2026-12-30
 
 Supports Apple's Screen Time, which tracks app and website use and applies downtime and app limits.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Screen Time in System Settings, App Limits and Downtime, Communication Limits, Requests for more screen time from family members, Share across devices |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about ScreenTimeAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ScreenTimeAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ScreenTimeAgent%3A%20&process=ScreenTimeAgent) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/screentimeagent)
 
-This launchd agent runs as the logged-in user. Its Mach services cover downtime, communication, requests for more time and stored data, and its entitlements include usage tracking, Family Sharing data, managed settings and CloudKit.
+## Why is ScreenTimeAgent using so much CPU?
 
-**History.** The man page is dated December 21, 2018.
+- Users on Apple Community report long periods of high CPU use, one on an idle Mac, with no confirmed cause found. ([discussions.apple.com](https://web.archive.org/web/20261118095856/https://discussions.apple.com/thread/252785022), reported, not rechecked)
+- Probably syncing Screen Time data when Share across devices is on, given its CloudKit and push notification entitlements. (inferred)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If you do not use Screen Time, open System Settings \> Screen Time, click Manage Screen Time, and turn off App & Website Activity. This may reduce the agent's work, but we found no confirmation that it cures high CPU use. **Risk:** Usage tracking, downtime and app limits stop. ([support.apple.com](https://support.apple.com/guide/mac-help/mchl7a0a2743/mac), inferred)
+- To test whether sync is involved, turn off Share across devices in System Settings \> Screen Time. **Risk:** Reports no longer include your other devices. ([support.apple.com](https://support.apple.com/guide/mac-help/mchlca5139d2/mac), inferred)
+
+## Is ScreenTimeAgent a virus?
+
+The genuine ScreenTimeAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.ScreenTimeAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/ScreenTimeCore.framework/Versions/A/ScreenTimeAgent`.
+
+## Can I disable ScreenTimeAgent?
+
+- Probably Screen Time reports, downtime and app limits. (inferred)
+- Probably a child's requests to a parent for more screen time, as the agent hosts the ask-for-time service. (inferred)
+
+**Supported way to turn it off.** System Settings \> Screen Time \> App & Website Activity (for a child, under Manage Screen Time)
+
+## What does ScreenTimeAgent do?
+
+This launchd agent runs as the logged-in user. Its Mach services cover downtime, communication, requests for more time and stored data, and its entitlements include usage tracking, Family Sharing data, managed settings and CloudKit.
+
+**Starts.** On demand.
+
+**Connected with.** Screen Time in System Settings, App Limits and Downtime, Communication Limits, Requests for more screen time from family members, Share across devices.
+
+**History.** The man page is dated December 21, 2018.
 
 ## What it costs
 
@@ -55,22 +70,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/ScreenTimeCore.framework/V
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably Screen Time reports, downtime and app limits. (inferred)
-- Probably a child's requests to a parent for more screen time, as the agent hosts the ask-for-time service. (inferred)
-
-**Supported way to turn it off.** System Settings \> Screen Time \> App & Website Activity (for a child, under Manage Screen Time)
-
-## Why it gets busy
-
-- Users on Apple Community report long periods of high CPU use, one on an idle Mac, with no confirmed cause found. ([reported](https://web.archive.org/web/20261118095856/https://discussions.apple.com/thread/252785022), not rechecked)
-- Probably syncing Screen Time data when Share across devices is on, given its CloudKit and push notification entitlements. (inferred)
-
-## What you can do
-
-- If you do not use Screen Time, open System Settings \> Screen Time, click Manage Screen Time, and turn off App & Website Activity. This may reduce the agent's work, but we found no confirmation that it cures high CPU use. **Risk:** Usage tracking, downtime and app limits stop. ([inferred](https://support.apple.com/guide/mac-help/mchl7a0a2743/mac))
-- To test whether sync is involved, turn off Share across devices in System Settings \> Screen Time. **Risk:** Reports no longer include your other devices. ([inferred](https://support.apple.com/guide/mac-help/mchlca5139d2/mac))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -79,19 +82,98 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** 22, for example `com.apple.ScreenTimeAgent`, `com.apple.ScreenTimeAgent.Contacts`, `com.apple.ScreenTimeAgent.accessrequestor`.
 - **Network:** Probably iCloud (CloudKit), Apple push notifications and Apple's device messaging service (IDS), to sync Screen Time data and family requests, inferred from its entitlements and frameworks.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 73 entitlements</summary>
 
-**Private user data:** `com.apple.private.contacts`, `com.apple.private.tcc.allow`, `com.apple.security.personal-information.addressbook`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.os_eligibility.readonly`, `com.apple.rootless.critical`, `com.apple.rootless.storage.remotemanagementd`
+- `com.apple.private.contacts`
+- `com.apple.private.tcc.allow`
+- `com.apple.security.personal-information.addressbook`
 
-**Credentials and keys:** `com.apple.keystore.sik.access`, `com.apple.private.system-keychain`, `keychain-access-groups`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+- `com.apple.private.security.storage.os_eligibility.readonly`
+- `com.apple.rootless.critical`
+- `com.apple.rootless.storage.remotemanagementd`
 
-**Network and iCloud:** `com.apple.developer.aps-environment`, `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-services`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cloudkit.buddyAccess`, `com.apple.private.cloudkit.serviceNameForContainerMap`, `com.apple.private.cloudkit.systemService`, `com.apple.private.ids.messaging`, `com.apple.private.ids.messaging.urgent-priority`, `com.apple.private.ids.session`, `com.apple.security.network.client`
+**Credentials and keys**
 
-**Other:** `adi-client`, `com.apple.FamilyControls.private-client`, `com.apple.TapToRadarKit.service-access`, `com.apple.application-identifier`, `com.apple.apsd.ios-device-push-token`, `com.apple.asktod`, `com.apple.asktod.receiveUnsupportedIDSEndpoints`, `com.apple.authkit.client.internal`, `com.apple.authkit.client.private`, `com.apple.authkit.deviceList`, `com.apple.chronoservices`, `com.apple.coreduetd.allow`, `com.apple.coreduetd.context`, `com.apple.developer.device-information.user-assigned-device-name`, `com.apple.developer.hardened-process`, `com.apple.dmd-access`, `com.apple.dmd.operation.create-configuration-organization`, `com.apple.dmd.operation.deactivate-configuration-organization`, `com.apple.dmd.operation.enqueue-commands`, `com.apple.dmd.operation.fetch-declaration-capabilities`, `com.apple.dmd.operation.fetch-device-properties`, `com.apple.dmd.operation.set-declarations`, `com.apple.duet.activityscheduler.allow`, `com.apple.mobileactivationd.device-identifiers`, `com.apple.mobileactivationd.spi`, `com.apple.private.MobileContainerManager.otherIdLookup`, `com.apple.private.accounts.allaccounts`, `com.apple.private.applemediaservices`, `com.apple.private.biome.read-only`, `com.apple.private.biome.read-write`, `com.apple.private.dmd.policy`, `com.apple.private.familycircle`, `com.apple.private.followup`, `com.apple.private.iaaccounts`, `com.apple.private.managed-settings.apply`, `com.apple.private.managed-settings.effective-read`, `com.apple.private.people`, `com.apple.private.screen-time-settings`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.usage-tracking`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.security.app-sandbox`, `com.apple.security.application-groups`, `com.apple.security.attestation.access`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-write`, `com.apple.security.temporary-exception.files.absolute-path.read-only`, `com.apple.security.temporary-exception.files.absolute-path.read-write`, `com.apple.security.temporary-exception.files.home-relative-path.read-write`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.sbpl`, `fairplay-client`
+- `com.apple.keystore.sik.access`
+- `com.apple.private.system-keychain`
+- `keychain-access-groups`
+
+**Kernel and hardware**
+
+- `com.apple.security.iokit-user-client-class`
+
+**Network and iCloud**
+
+- `com.apple.developer.aps-environment`
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cloudkit.buddyAccess`
+- `com.apple.private.cloudkit.serviceNameForContainerMap`
+- `com.apple.private.cloudkit.systemService`
+- `com.apple.private.ids.messaging`
+- `com.apple.private.ids.messaging.urgent-priority`
+- `com.apple.private.ids.session`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `adi-client`
+- `com.apple.FamilyControls.private-client`
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.application-identifier`
+- `com.apple.apsd.ios-device-push-token`
+- `com.apple.asktod`
+- `com.apple.asktod.receiveUnsupportedIDSEndpoints`
+- `com.apple.authkit.client.internal`
+- `com.apple.authkit.client.private`
+- `com.apple.authkit.deviceList`
+- `com.apple.chronoservices`
+- `com.apple.coreduetd.allow`
+- `com.apple.coreduetd.context`
+- `com.apple.developer.device-information.user-assigned-device-name`
+- `com.apple.developer.hardened-process`
+- `com.apple.dmd-access`
+- `com.apple.dmd.operation.create-configuration-organization`
+- `com.apple.dmd.operation.deactivate-configuration-organization`
+- `com.apple.dmd.operation.enqueue-commands`
+- `com.apple.dmd.operation.fetch-declaration-capabilities`
+- `com.apple.dmd.operation.fetch-device-properties`
+- `com.apple.dmd.operation.set-declarations`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.mobileactivationd.device-identifiers`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.private.MobileContainerManager.otherIdLookup`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.biome.read-only`
+- `com.apple.private.biome.read-write`
+- `com.apple.private.dmd.policy`
+- `com.apple.private.familycircle`
+- `com.apple.private.followup`
+- `com.apple.private.iaaccounts`
+- `com.apple.private.managed-settings.apply`
+- `com.apple.private.managed-settings.effective-read`
+- `com.apple.private.people`
+- `com.apple.private.screen-time-settings`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.usage-tracking`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.application-groups`
+- `com.apple.security.attestation.access`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-write`
+- `com.apple.security.temporary-exception.files.absolute-path.read-only`
+- `com.apple.security.temporary-exception.files.absolute-path.read-write`
+- `com.apple.security.temporary-exception.files.home-relative-path.read-write`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.sbpl`
+- `fairplay-client`
 
 </details>
 
@@ -113,16 +195,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Some notes on accessing / exporting Apple's Screen Time data](https://gist.github.com/0xdevalias/38cfc92278f85ae89a46f0c156208fd5) (GitHub Gist): Lists the agent's open files and notes where Screen Time data is stored.
 2. [Screen Time plugin](https://docs-macfor-io.pages.dev/plugins/system-screentime/) (macfor documentation): Explains for forensic work what each Screen Time database records.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
+How to tell normal work from a problem, result of removing it.
 
-## Discuss ScreenTimeAgent
+Do you know more, or did you see it misbehave? [Open an issue about ScreenTimeAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ScreenTimeAgent%3A%20&process=ScreenTimeAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ScreenTimeAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about ScreenTimeAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ScreenTimeAgent%3A%20&process=ScreenTimeAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ScreenTimeAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/screentimeagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

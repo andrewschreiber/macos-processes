@@ -18,31 +18,35 @@ researched: 2026-12-30
 
 Probably shows Find My Mac's on-screen messages and alerts, such as the one when you play a sound on a lost Mac.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Find My Mac, Find My |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about FindMyMacMessenger](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22FindMyMacMessenger%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=FindMyMacMessenger%3A%20&process=FindMyMacMessenger) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/findmymacmessenger)
 
-Part of Apple's private FindMyMac framework, it is defined twice in launchd under one label, as an agent for the logged-in user and as a root daemon, and is reachable through the Mach service com.apple.findmymacmessenger. It links AppKit and SkyLight, which fits a program that draws on the screen, but no Apple document found describes its job.
+## Is FindMyMacMessenger a virus?
 
-**History.** A public script repository has its launchd daemon file in a folder for OS X 10.8, and a list of OS X 10.10 launchd jobs shows the same program path.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine FindMyMacMessenger is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.FindMyMacMessenger"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/FindMyMac.framework/Resources/FindMyMacMessenger.app/Contents/MacOS/FindMyMacMessenger`.
+
+## Can I disable FindMyMacMessenger?
+
+- Probably Find My Mac alerts and messages on this Mac's screen; no source found confirms which ones. (inferred)
+
+**Supported way to turn it off.** System Settings \> your name \> iCloud \> See All (or Show More Apps) \> Find My Mac. This turns off all of Find My Mac and Activation Lock, and requires your Apple Account password.
+
+## What does FindMyMacMessenger do?
+
+Part of Apple's private FindMyMac framework, it is defined twice in launchd under one label, as an agent for the logged-in user and as a root daemon, and is reachable through the Mach service com.apple.findmymacmessenger. It links AppKit and SkyLight, which fits a program that draws on the screen, but no Apple document found describes its job.
+
+**Starts.** On demand.
+
+**Connected with.** Find My Mac, Find My.
+
+**History.** A public script repository has its launchd daemon file in a folder for OS X 10.8, and a list of OS X 10.10 launchd jobs shows the same program path.
 
 ## What it costs
 
@@ -52,11 +56,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/FindMyMac.framework/Resour
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably Find My Mac alerts and messages on this Mac's screen; no source found confirms which ones. (inferred)
-
-**Supported way to turn it off.** System Settings \> your name \> iCloud \> See All (or Show More Apps) \> Find My Mac. This turns off all of Find My Mac and Activation Lock, and requires your Apple Account password.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -73,19 +76,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [com.apple.findmymacmessenger.plist (sysBuilder 10.8)](https://github.com/rustymyers/scripts/blob/master/shell/sysBuilder/10.8/LaunchDaemons/com.apple.findmymacmessenger.plist) (GitHub): Older launchd daemon file, with its Mach service and one-second throttle interval.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, result of removing it, what it connects to, its files on disk.
 
-## Discuss FindMyMacMessenger
+Do you know more, or did you see it misbehave? [Open an issue about FindMyMacMessenger](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=FindMyMacMessenger%3A%20&process=FindMyMacMessenger) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22FindMyMacMessenger%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about FindMyMacMessenger](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=FindMyMacMessenger%3A%20&process=FindMyMacMessenger) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22FindMyMacMessenger%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/findmymacmessenger.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

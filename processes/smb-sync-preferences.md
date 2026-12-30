@@ -18,31 +18,40 @@ researched: 2026-12-30
 
 Synchronizes the Mac's SMB server preferences, used by File Sharing, when they are modified.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | At startup |
-| Connected with | File Sharing, SMB server settings |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen in a VM, not yet on a Mac (VM: macOS 26, 27) |
-| Discuss | [GitHub issues about smb-sync-preferences](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22smb-sync-preferences%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=smb-sync-preferences%3A%20&process=smb-sync-preferences) |
+macOS 13 to 27 · Seen in a VM, not yet on a Mac · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/smb-sync-preferences)
 
-launchd runs it as root, and the man page says it is used by launchd only. An older Apple source header says software changes SMB server settings through the SystemConfiguration preferences API, a launchd job then synchronizes them to the SMB configuration, and this tool runs that synchronization explicitly.
+## Why it gets busy
 
-**History.** The man page is dated February 3, 2011. The launchd job is com.apple.smb.server.preferences in older Apple source and com.apple.smb.preferences in macOS 27.3.
+- SMB server preferences are modified. ([unix.com](https://www.unix.com/man-page/mojave/8/smb-sync-preferences/), documented)
+- Its launchd job also starts when loaded, so a run without any settings change can be expected. (documented)
 
-## Is this the real one?
+## Is smb-sync-preferences a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine smb-sync-preferences is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.smb-sync-preferences"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/smb-sync-preferences`.
+
+## Can I disable smb-sync-preferences?
+
+- SMB server settings changes would probably not reach the server's configuration. ([github.com](https://github.com/aosm/smb/blob/master/lib/smb/smb_preferences.h), inferred)
+
+**Supported way to turn it off.** System Settings \> General \> Sharing \> File Sharing turns SMB file sharing off. It is not confirmed that this also stops the synchronization job.
+
+## What does smb-sync-preferences do?
+
+launchd runs it as root, and the man page says it is used by launchd only. An older Apple source header says software changes SMB server settings through the SystemConfiguration preferences API, a launchd job then synchronizes them to the SMB configuration, and this tool runs that synchronization explicitly.
+
+**Starts.** At startup.
+
+**Connected with.** File Sharing, SMB server settings.
+
+**History.** The man page is dated February 3, 2011. The launchd job is com.apple.smb.server.preferences in older Apple source and com.apple.smb.preferences in macOS 27.3.
 
 ## What it costs
 
@@ -53,16 +62,10 @@ Apple's file is at `/usr/libexec/smb-sync-preferences`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- SMB server settings changes would probably not reach the server's configuration. ([inferred](https://github.com/aosm/smb/blob/master/lib/smb/smb_preferences.h))
-
-**Supported way to turn it off.** System Settings \> General \> Sharing \> File Sharing turns SMB file sharing off. It is not confirmed that this also stops the synchronization job.
-
-## Why it gets busy
-
-- SMB server preferences are modified. ([documented](https://www.unix.com/man-page/mojave/8/smb-sync-preferences/))
-- Its launchd job also starts when loaded, so a run without any settings change can be expected. (documented)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen in a VM, not yet on a Mac (VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -82,18 +85,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [com.apple.smb.server.preferences.plist](https://github.com/unofficial-opensource-apple/samba/blob/master/tools/com.apple.smb.server.preferences.plist) (GitHub (mirror of Apple open source)): An early launchd job for the tool, with its watched file and timeout.
 2. [smb\_preferences.h](https://github.com/aosm/smb/blob/master/lib/smb/smb_preferences.h) (GitHub (mirror of Apple open source)): Apple's comments on how SMB server preferences are changed and synchronized, in old code.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
+How to tell normal work from a problem, fixes specific to this process, result of removing it, what it connects to.
 
-## Discuss smb-sync-preferences
+Do you know more, or did you see it misbehave? [Open an issue about smb-sync-preferences](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=smb-sync-preferences%3A%20&process=smb-sync-preferences) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22smb-sync-preferences%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about smb-sync-preferences](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=smb-sync-preferences%3A%20&process=smb-sync-preferences) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22smb-sync-preferences%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/smb-sync-preferences.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

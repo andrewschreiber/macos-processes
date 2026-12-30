@@ -18,31 +18,35 @@ researched: 2026-12-30
 
 Controls the Mac's NFC controller and links macOS to the Secure Element, the chip that Apple Pay relies on.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_applepay |
-| Starts | On demand |
-| Connected with | Apple Pay, Wallet & Apple Pay settings |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about nfcd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22nfcd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=nfcd%3A%20&process=nfcd) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as \_applepay
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/nfcd)
 
-The man page says not to invoke it directly; launchd runs it as the \_applepay user. An Apple security document for Apple Pay on a Mac mini with macOS Sequoia 15.4 lists NFCd, but its presence does not mean that the Mac can read NFC tags.
+## Is nfcd a virus?
 
-**History.** The man page is dated 2016. A 2016 iFixit teardown, reported by NFCW, found an NXP NFC controller with a Secure Element in the Touch Bar MacBook Pro.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine nfcd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.nfcd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/nfcd`.
+
+## Can I disable nfcd?
+
+- Probably Apple Pay on the Mac. ([cdsassets.apple.com](https://cdsassets.apple.com/live/3M91W9GR/psd2_2024os/ANSSI202536ST.pdf), inferred)
+
+**Supported way to turn it off.** System Settings \> Wallet & Apple Pay: click a card, then Remove, to remove it from Apple Pay on a Mac with Touch ID. No source found says that this stops nfcd.
+
+## What does nfcd do?
+
+The man page says not to invoke it directly; launchd runs it as the \_applepay user. An Apple security document for Apple Pay on a Mac mini with macOS Sequoia 15.4 lists NFCd, but its presence does not mean that the Mac can read NFC tags.
+
+**Starts.** On demand.
+
+**Connected with.** Apple Pay, Wallet & Apple Pay settings.
+
+**History.** The man page is dated 2016. A 2016 iFixit teardown, reported by NFCW, found an NXP NFC controller with a Secure Element in the Touch Bar MacBook Pro.
 
 ## What it costs
 
@@ -56,11 +60,10 @@ Apple's file is at `/usr/libexec/nfcd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably Apple Pay on the Mac. ([inferred](https://cdsassets.apple.com/live/3M91W9GR/psd2_2024os/ANSSI202536ST.pdf))
-
-**Supported way to turn it off.** System Settings \> Wallet & Apple Pay: click a card, then Remove, to remove it from Apple Pay on a Mac with Touch ID. No source found says that this stops nfcd.
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -68,13 +71,40 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.nfcd`, `com.apple.nfcd.hwmanager`.
 - **Network:** Forum users have reported nfcd traffic; no source found explains what it connects to or why.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 24 entitlements</summary>
 
-**Credentials and keys:** `com.apple.keystore.access-keychain-keys`, `com.apple.keystore.sik.access`, `com.apple.private.applecredentialmanager.allow`, `keychain-access-groups`
+**Credentials and keys**
 
-**Network and iCloud:** `com.apple.private.network.intcoproc.restricted`
+- `com.apple.keystore.access-keychain-keys`
+- `com.apple.keystore.sik.access`
+- `com.apple.private.applecredentialmanager.allow`
+- `keychain-access-groups`
 
-**Other:** `com.apple.developer.hardened-process`, `com.apple.mobileactivationd.bridge`, `com.apple.mobileactivationd.device-identifiers`, `com.apple.mobileactivationd.spi`, `com.apple.nfcd.event.notification`, `com.apple.nfrestore`, `com.apple.nfstorage`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.applesse.allow`, `com.apple.private.launchservices.allowedtolaunchinothersessions`, `com.apple.private.power.notifications`, `com.apple.private.stockholm.allow`, `com.apple.private.stockholm.remoteservice`, `com.apple.security.attestation.access`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.system-groups`, `com.apple.stockholm.kext.entitlement`, `com.apple.sts.xpcservice.client`, `seatbelt-profiles`
+**Network and iCloud**
+
+- `com.apple.private.network.intcoproc.restricted`
+
+**Other**
+
+- `com.apple.developer.hardened-process`
+- `com.apple.mobileactivationd.bridge`
+- `com.apple.mobileactivationd.device-identifiers`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.nfcd.event.notification`
+- `com.apple.nfrestore`
+- `com.apple.nfstorage`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.applesse.allow`
+- `com.apple.private.launchservices.allowedtolaunchinothersessions`
+- `com.apple.private.power.notifications`
+- `com.apple.private.stockholm.allow`
+- `com.apple.private.stockholm.remoteservice`
+- `com.apple.security.attestation.access`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.system-groups`
+- `com.apple.stockholm.kext.entitlement`
+- `com.apple.sts.xpcservice.client`
+- `seatbelt-profiles`
 
 </details>
 
@@ -88,19 +118,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Strong Customer Authentication for Apple Pay on Mac mini with M4 running macOS Sequoia 15.4](https://cdsassets.apple.com/live/3M91W9GR/psd2_2024os/ANSSI202536ST.pdf) (Apple, 2025-08-11): Apple's security document on how the parts of Apple Pay on a Mac fit together.
 2. [Do macbook pros have built in NFC readers, given they all have applepay?](https://forums.macrumors.com/threads/do-macbook-pros-have-built-in-nfc-readers-given-they-all-have-applepay.2339065/) (MacRumors Forums): Users discuss nfcd traffic and whether a MacBook Pro has NFC hardware.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, result of removing it, its files on disk.
 
-## Discuss nfcd
+Do you know more, or did you see it misbehave? [Open an issue about nfcd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=nfcd%3A%20&process=nfcd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22nfcd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about nfcd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=nfcd%3A%20&process=nfcd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22nfcd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/nfcd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

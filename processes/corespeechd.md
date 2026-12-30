@@ -18,31 +18,49 @@ researched: 2026-12-30
 
 Listens on the microphone for "Siri" or "Hey Siri", checks whether it was really spoken, and handles its voice training.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | Kept running by launchd |
-| Connected with | Siri, "Siri" or "Hey Siri" voice activation, Siri voice training, Dictation (probably, from its entitlements) |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about corespeechd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22corespeechd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=corespeechd%3A%20&process=corespeechd) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/corespeechd)
 
-It runs as a per-user agent that starts at login and that launchd keeps alive. Its launchd services cover voice trigger, voice profiles, end-of-speech detection and Siri's attending state. Logs that a user posted from macOS 27.3.1 show it scoring a possible trigger in a second pass and pausing or resuming listening around Siri requests. Its entitlements also cover dictation, but no Apple page found describes its exact part in that.
+## Why is corespeechd using so much CPU?
 
-**History.** The first macOS version with it is not known yet. User reports go back to at least January 2019.
+- Recording the Siri wake phrases may add work. macOS 27.3.1 logs show training and trigger checks overlapping, but no CPU figures. ([developer.apple.com](https://developer.apple.com/forums/tags/apple-intelligence), reported)
+- Another audio app is open. On macOS 26.4 a user saw CPU use while the Godot editor ran, ending when it quit; a second user did not. ([github.com](https://github.com/godotengine/godot/issues/118375), reported)
+- Repeated CPU peaks on a Mac mini in 2019 stopped after Siri was turned on, its shortcut set to Off, and Siri turned off. The cause was not found. ([ursecta.com](https://www.ursecta.com/2019/01/19/mac-mini-sucks-power/), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If you do not use voice activation, open System Settings \> Siri and under Requests choose the keyboard shortcut instead of a spoken phrase. **Risk:** Siri ignores its spoken phrase. The process may still run, because launchd keeps it alive. ([support.apple.com](https://support.apple.com/en-ae/guide/mac-help/mchl3fd7fc15/mac), inferred)
+- If it uses CPU while Siri is off, turn Siri on, set its keyboard shortcut to Off, then turn Siri off. Three users reported in 2019 that this ended the load. **Risk:** Siri is briefly on and its shortcut setting changes. The reports are old and unexplained, and another user said disabling Siri did not help. ([ursecta.com](https://www.ursecta.com/2019/01/19/mac-mini-sucks-power/), reported)
+- Quit audio apps one at a time and watch whether its CPU use falls. One user saw the load stop this way. **Risk:** Unsaved work can be lost. This may find a trigger but does not fix the cause. ([github.com](https://github.com/godotengine/godot/issues/118375), inferred)
+
+## Is corespeechd a virus?
+
+The genuine corespeechd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.corespeechd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd`.
+
+## Can I disable corespeechd?
+
+- Probably starting Siri by voice. ([developer.apple.com](https://developer.apple.com/forums/tags/apple-intelligence), inferred)
+- Probably Siri voice training. ([developer.apple.com](https://developer.apple.com/forums/tags/apple-intelligence), inferred)
+- Possibly Dictation. The process has the entitlements, but no source found confirms the effect. (inferred)
+
+**Supported way to turn it off.** System Settings \> Siri \> Turn Off Siri. To stop only the spoken phrase, change Requests there.
+
+## What does corespeechd do?
+
+It runs as a per-user agent that starts at login and that launchd keeps alive. Its launchd services cover voice trigger, voice profiles, end-of-speech detection and Siri's attending state. Logs that a user posted from macOS 27.3.1 show it scoring a possible trigger in a second pass and pausing or resuming listening around Siri requests. Its entitlements also cover dictation, but no Apple page found describes its exact part in that.
+
+**Starts.** Kept running by launchd.
+
+**Connected with.** Siri, "Siri" or "Hey Siri" voice activation, Siri voice training, Dictation (probably, from its entitlements).
+
+**History.** The first macOS version with it is not known yet. User reports go back to at least January 2019.
 
 ## What it costs
 
@@ -55,25 +73,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/CoreSpeech.framework/cores
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably starting Siri by voice. ([inferred](https://developer.apple.com/forums/tags/apple-intelligence))
-- Probably Siri voice training. ([inferred](https://developer.apple.com/forums/tags/apple-intelligence))
-- Possibly Dictation. The process has the entitlements, but no source found confirms the effect. (inferred)
-
-**Supported way to turn it off.** System Settings \> Siri \> Turn Off Siri. To stop only the spoken phrase, change Requests there.
-
-## Why it gets busy
-
-- Recording the Siri wake phrases may add work. macOS 27.3.1 logs show training and trigger checks overlapping, but no CPU figures. ([reported](https://developer.apple.com/forums/tags/apple-intelligence))
-- Another audio app is open. On macOS 26.4 a user saw CPU use while the Godot editor ran, ending when it quit; a second user did not. ([reported](https://github.com/godotengine/godot/issues/118375))
-- Repeated CPU peaks on a Mac mini in 2019 stopped after Siri was turned on, its shortcut set to Off, and Siri turned off. The cause was not found. ([reported](https://www.ursecta.com/2019/01/19/mac-mini-sucks-power/))
-
-## What you can do
-
-- If you do not use voice activation, open System Settings \> Siri and under Requests choose the keyboard shortcut instead of a spoken phrase. **Risk:** Siri ignores its spoken phrase. The process may still run, because launchd keeps it alive. ([inferred](https://support.apple.com/en-ae/guide/mac-help/mchl3fd7fc15/mac))
-- If it uses CPU while Siri is off, turn Siri on, set its keyboard shortcut to Off, then turn Siri off. Three users reported in 2019 that this ended the load. **Risk:** Siri is briefly on and its shortcut setting changes. The reports are old and unexplained, and another user said disabling Siri did not help. ([reported](https://www.ursecta.com/2019/01/19/mac-mini-sucks-power/))
-- Quit audio apps one at a time and watch whether its CPU use falls. One user saw the load stop this way. **Risk:** Unsaved work can be lost. This may find a trigger but does not fix the cause. ([inferred](https://github.com/godotengine/godot/issues/118375))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -82,17 +85,169 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** 15, for example `com.apple.corespeech.audioinjection.xpc`, `com.apple.corespeech.corespeechd.activation.xpc`, `com.apple.corespeech.corespeechd.attending.service`.
 - **Network:** Users have reported large outgoing data, in one case with Ask Siri off and no microphone connected. No Apple explanation was found, and destination and purpose are not confirmed.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 147 entitlements</summary>
 
-**Private user data:** `com.apple.private.healthkit`, `com.apple.private.healthkit.medicaliddata`, `com.apple.private.tcc.allow`, `com.apple.private.tcc.manager.access.read`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.SiriVocabulary`, `com.apple.private.security.storage.os_eligibility.readonly`, `com.apple.rootless.storage.CoreSpeech`
+- `com.apple.private.healthkit`
+- `com.apple.private.healthkit.medicaliddata`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.manager.access.read`
 
-**Credentials and keys:** `keychain-access-groups`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.hid.system.user-access-fast-path`, `com.apple.private.hid.client.event-monitor`, `com.apple.private.iokit.darkwake-control`, `com.apple.private.kernel.global-proc-info`, `com.apple.security.exception.iokit-user-client-class`
+- `com.apple.private.security.storage.SiriVocabulary`
+- `com.apple.private.security.storage.os_eligibility.readonly`
+- `com.apple.rootless.storage.CoreSpeech`
 
-**Other:** `application-identifier`, `com.apple.AudioAccessoryServices`, `com.apple.AudioAccessorySystemStateService`, `com.apple.airplay.carplayavvc`, `com.apple.aned.private.ANEAccess.allow`, `com.apple.assistant.analytics`, `com.apple.assistant.client`, `com.apple.assistant.dictation`, `com.apple.assistant.dictation.prerecorded`, `com.apple.assistant.domain.audio.level.client.provider`, `com.apple.assistant.domain.preferences.notifier`, `com.apple.assistant.domain.status.access`, `com.apple.assistant.domain.system.settings.access`, `com.apple.assistant.domain.validation.client`, `com.apple.assistant.multiuser.service`, `com.apple.assistant.settings`, `com.apple.assistant.settings.remora`, `com.apple.audio.isolated.historicalaudio.client.service`, `com.apple.avfoundation.allow-identifying-output-device-details`, `com.apple.avfoundation.allow-system-wide-context`, `com.apple.avfoundation.allows-access-to-device-list`, `com.apple.avfoundation.allows-set-output-device`, `com.apple.bluetooth.doap`, `com.apple.bluetooth.system`, `com.apple.callkit`, `com.apple.coreaudio.CanRecordPastData`, `com.apple.coreaudio.CanRecordWithoutSessionActivation`, `com.apple.coreaudio.CanTapTelephony`, `com.apple.coreaudio.app-tap`, `com.apple.coreaudio.i-am-siri`, `com.apple.coreaudio.private.SystemWideTap`, `com.apple.coreaudio.register-internal-aus`, `com.apple.coreduetd.context`, `com.apple.coreduetd.people`, `com.apple.corespeech.cat.xpc`, `com.apple.duet.activityscheduler.allow`, `com.apple.frontboard.launchapplications`, `com.apple.homepodaccessorysettings.client`, `com.apple.intelligenceflow.context`, `com.apple.intelligenceflow.contextTool`, `com.apple.intelligenceplatform.View`, `com.apple.locationd.activity`, `com.apple.managedconfiguration.profiled.profile-list-read`, `com.apple.nano.nanoregistry.generalaccess`, `com.apple.private.CacheDelete`, `com.apple.private.DistributedEvaluation.RecordAccess-com.apple.fides.asr`, `com.apple.private.DistributedEvaluation.RecordAccess-com.apple.fides.borealis`, `com.apple.private.DistributedEvaluation.RecordAccess-com.apple.fides.phs`, `com.apple.private.DistributedEvaluation.RecordAccess-com.apple.siri.speech-dictation-personalization`, `com.apple.private.ShazamKit`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.assets.bypass-asset-types-check`, `com.apple.private.attentionawareness`, `com.apple.private.attentionawareness.samplewhileabsent`, `com.apple.private.attribution.implicitly-assumed-identity`, `com.apple.private.audio.dark-wake-audio`, `com.apple.private.audio.hal.aop-audio.user-access`, `com.apple.private.audio.interprocess-tap`, `com.apple.private.audio.notification-wake-audio`, `com.apple.private.audio.self-manages-sensor`, `com.apple.private.audio.suppress-mic-indicator`, `com.apple.private.avfoundation.capture.nonstandard-client.allow`, `com.apple.private.avfoundation.capture.nonstandard-client.allowed-media-types`, `com.apple.private.biome.read-only`, `com.apple.private.biome.read-write`, `com.apple.private.bmk.allow`, `com.apple.private.coreaudio.borrowaudiosession.allow`, `com.apple.private.coreaudio.mxsessionPropertyPipe`, `com.apple.private.coreaudio.viewInterruptorName.allow`, `com.apple.private.corespeech.xpc.remote`, `com.apple.private.corespeech_launchagent.xpc`, `com.apple.private.corespeechd.activation`, `com.apple.private.csddaemon`, `com.apple.private.exclaves.conclave-host`, `com.apple.private.familycircle`, `com.apple.private.feedbacklogger`, `com.apple.private.homehubd`, `com.apple.private.homekit.siri-audio-connection`, `com.apple.private.intelligenceplatform.client-identifier`, `com.apple.private.intelligenceplatform.use-cases`, `com.apple.private.intelligenceplatform.views.read-only`, `com.apple.private.isolated.audio.coreaudioclient`, `com.apple.private.isolated.audio.coreaudioclient.historicalaudio`, `com.apple.private.isolated.audio.coreaudioclient.shareddsp`, `com.apple.private.mediaexperience.allowrecordingduringcall`, `com.apple.private.mediaexperience.isusingbuiltinmicforrecording.allow`, `com.apple.private.mediaexperience.microphoneattribution.allow`, `com.apple.private.mediaexperience.preferredminimummicrophoneindicatorlightontime.allow`, `com.apple.private.mediaexperience.usesecuresession`, `com.apple.private.mediasafetynet.exception.announcemessage`, `com.apple.private.mobiletimerd`, `com.apple.private.sandbox.profile:embedded`, `com.apple.private.security.restricted-application-groups`, `com.apple.private.siri.activation`, `com.apple.private.siri.invoke`, `com.apple.private.speech-framework.server`, `com.apple.private.speech-model-training`, `com.apple.private.userprofiles.read-write`, `com.apple.proactive.PersonalizationPortrait.NamedEntity.readOnly`, `com.apple.proactive.eventtracker`, `com.apple.runningboard.assertions.appshack`, `com.apple.security.application-groups`, `com.apple.security.exception.files.absolute-path.read-only`, `com.apple.security.exception.files.home-relative-path.read-only`, `com.apple.security.exception.files.home-relative-path.read-write`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.process-info`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.exception.shared-preference.read-write`, `com.apple.security.exception.sysctl.read-only`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.ts.ane-client`, `com.apple.security.ts.mobile-keybag-access`, `com.apple.security.ts.opengl-or-metal`, `com.apple.security.ts.play-audio`, `com.apple.security.ts.play-media`, `com.apple.security.ts.power-assertions`, `com.apple.security.ts.read-any-bundle`, `com.apple.security.ts.springboard-services`, `com.apple.security.ts.tmpdir`, `com.apple.sensorkit.writer.allow`, `com.apple.siri.activation`, `com.apple.siri.deviceselection.allow`, `com.apple.siri.embeddedspeech`, `com.apple.siri.external_request`, `com.apple.system-task-ports.name.safe`, `com.apple.systemstatus.activityattribution`, `com.apple.systemstatus.publisher.domains`, `com.apple.telephonyutilities.callservicesd`, `com.apple.trial.client`, `com.apple.trial.status.namespace-name.allow`, `com.apple.uservault`, `com.apple.voicetrigger.voicetriggerservice`, `platform-application`
+**Credentials and keys**
+
+- `keychain-access-groups`
+
+**Kernel and hardware**
+
+- `com.apple.hid.system.user-access-fast-path`
+- `com.apple.private.hid.client.event-monitor`
+- `com.apple.private.iokit.darkwake-control`
+- `com.apple.private.kernel.global-proc-info`
+- `com.apple.security.exception.iokit-user-client-class`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.AudioAccessoryServices`
+- `com.apple.AudioAccessorySystemStateService`
+- `com.apple.airplay.carplayavvc`
+- `com.apple.aned.private.ANEAccess.allow`
+- `com.apple.assistant.analytics`
+- `com.apple.assistant.client`
+- `com.apple.assistant.dictation`
+- `com.apple.assistant.dictation.prerecorded`
+- `com.apple.assistant.domain.audio.level.client.provider`
+- `com.apple.assistant.domain.preferences.notifier`
+- `com.apple.assistant.domain.status.access`
+- `com.apple.assistant.domain.system.settings.access`
+- `com.apple.assistant.domain.validation.client`
+- `com.apple.assistant.multiuser.service`
+- `com.apple.assistant.settings`
+- `com.apple.assistant.settings.remora`
+- `com.apple.audio.isolated.historicalaudio.client.service`
+- `com.apple.avfoundation.allow-identifying-output-device-details`
+- `com.apple.avfoundation.allow-system-wide-context`
+- `com.apple.avfoundation.allows-access-to-device-list`
+- `com.apple.avfoundation.allows-set-output-device`
+- `com.apple.bluetooth.doap`
+- `com.apple.bluetooth.system`
+- `com.apple.callkit`
+- `com.apple.coreaudio.CanRecordPastData`
+- `com.apple.coreaudio.CanRecordWithoutSessionActivation`
+- `com.apple.coreaudio.CanTapTelephony`
+- `com.apple.coreaudio.app-tap`
+- `com.apple.coreaudio.i-am-siri`
+- `com.apple.coreaudio.private.SystemWideTap`
+- `com.apple.coreaudio.register-internal-aus`
+- `com.apple.coreduetd.context`
+- `com.apple.coreduetd.people`
+- `com.apple.corespeech.cat.xpc`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.frontboard.launchapplications`
+- `com.apple.homepodaccessorysettings.client`
+- `com.apple.intelligenceflow.context`
+- `com.apple.intelligenceflow.contextTool`
+- `com.apple.intelligenceplatform.View`
+- `com.apple.locationd.activity`
+- `com.apple.managedconfiguration.profiled.profile-list-read`
+- `com.apple.nano.nanoregistry.generalaccess`
+- `com.apple.private.CacheDelete`
+- `com.apple.private.DistributedEvaluation.RecordAccess-com.apple.fides.asr`
+- `com.apple.private.DistributedEvaluation.RecordAccess-com.apple.fides.borealis`
+- `com.apple.private.DistributedEvaluation.RecordAccess-com.apple.fides.phs`
+- `com.apple.private.DistributedEvaluation.RecordAccess-com.apple.siri.speech-dictation-personalization`
+- `com.apple.private.ShazamKit`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.assets.bypass-asset-types-check`
+- `com.apple.private.attentionawareness`
+- `com.apple.private.attentionawareness.samplewhileabsent`
+- `com.apple.private.attribution.implicitly-assumed-identity`
+- `com.apple.private.audio.dark-wake-audio`
+- `com.apple.private.audio.hal.aop-audio.user-access`
+- `com.apple.private.audio.interprocess-tap`
+- `com.apple.private.audio.notification-wake-audio`
+- `com.apple.private.audio.self-manages-sensor`
+- `com.apple.private.audio.suppress-mic-indicator`
+- `com.apple.private.avfoundation.capture.nonstandard-client.allow`
+- `com.apple.private.avfoundation.capture.nonstandard-client.allowed-media-types`
+- `com.apple.private.biome.read-only`
+- `com.apple.private.biome.read-write`
+- `com.apple.private.bmk.allow`
+- `com.apple.private.coreaudio.borrowaudiosession.allow`
+- `com.apple.private.coreaudio.mxsessionPropertyPipe`
+- `com.apple.private.coreaudio.viewInterruptorName.allow`
+- `com.apple.private.corespeech.xpc.remote`
+- `com.apple.private.corespeech_launchagent.xpc`
+- `com.apple.private.corespeechd.activation`
+- `com.apple.private.csddaemon`
+- `com.apple.private.exclaves.conclave-host`
+- `com.apple.private.familycircle`
+- `com.apple.private.feedbacklogger`
+- `com.apple.private.homehubd`
+- `com.apple.private.homekit.siri-audio-connection`
+- `com.apple.private.intelligenceplatform.client-identifier`
+- `com.apple.private.intelligenceplatform.use-cases`
+- `com.apple.private.intelligenceplatform.views.read-only`
+- `com.apple.private.isolated.audio.coreaudioclient`
+- `com.apple.private.isolated.audio.coreaudioclient.historicalaudio`
+- `com.apple.private.isolated.audio.coreaudioclient.shareddsp`
+- `com.apple.private.mediaexperience.allowrecordingduringcall`
+- `com.apple.private.mediaexperience.isusingbuiltinmicforrecording.allow`
+- `com.apple.private.mediaexperience.microphoneattribution.allow`
+- `com.apple.private.mediaexperience.preferredminimummicrophoneindicatorlightontime.allow`
+- `com.apple.private.mediaexperience.usesecuresession`
+- `com.apple.private.mediasafetynet.exception.announcemessage`
+- `com.apple.private.mobiletimerd`
+- `com.apple.private.sandbox.profile:embedded`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.private.siri.activation`
+- `com.apple.private.siri.invoke`
+- `com.apple.private.speech-framework.server`
+- `com.apple.private.speech-model-training`
+- `com.apple.private.userprofiles.read-write`
+- `com.apple.proactive.PersonalizationPortrait.NamedEntity.readOnly`
+- `com.apple.proactive.eventtracker`
+- `com.apple.runningboard.assertions.appshack`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.files.absolute-path.read-only`
+- `com.apple.security.exception.files.home-relative-path.read-only`
+- `com.apple.security.exception.files.home-relative-path.read-write`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.process-info`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.exception.shared-preference.read-write`
+- `com.apple.security.exception.sysctl.read-only`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.ts.ane-client`
+- `com.apple.security.ts.mobile-keybag-access`
+- `com.apple.security.ts.opengl-or-metal`
+- `com.apple.security.ts.play-audio`
+- `com.apple.security.ts.play-media`
+- `com.apple.security.ts.power-assertions`
+- `com.apple.security.ts.read-any-bundle`
+- `com.apple.security.ts.springboard-services`
+- `com.apple.security.ts.tmpdir`
+- `com.apple.sensorkit.writer.allow`
+- `com.apple.siri.activation`
+- `com.apple.siri.deviceselection.allow`
+- `com.apple.siri.embeddedspeech`
+- `com.apple.siri.external_request`
+- `com.apple.system-task-ports.name.safe`
+- `com.apple.systemstatus.activityattribution`
+- `com.apple.systemstatus.publisher.domains`
+- `com.apple.telephonyutilities.callservicesd`
+- `com.apple.trial.client`
+- `com.apple.trial.status.namespace-name.allow`
+- `com.apple.uservault`
+- `com.apple.voicetrigger.voicetriggerservice`
+- `platform-application`
 
 </details>
 
@@ -111,19 +266,15 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [FB26117356: Siri triggers itself during "Siri" wake-word enrollment (satBeingTrained = 0) and renders corrupted compact UI](https://developer.apple.com/forums/thread/867003) (Apple Developer Forums, 2026-12-25): Unified log excerpts that show how the process handles voice training and trigger checks on macOS 27.3.1.
 2. [High CPU usage due to coreaudiod and corespeechd processes on macOS](https://github.com/godotengine/godot/issues/118375) (GitHub, 2026-04-10): A recent case of CPU use following an open app, which a second user could not reproduce.
 3. [Mac mini sucks (power)](https://www.ursecta.com/2019/01/19/mac-mini-sucks-power/) (ursecta.com, 2019-01-19): Power measurements of the CPU peaks, and a Siri on and off workaround that a commenter confirmed.
 4. [corespeechd is sending a massive amount to data to Internet. Why?](https://web.archive.org/web/20261116184158/https://discussions.apple.com/thread/8643914) (Apple Community, archived copy): Long user thread on unexplained network traffic, with mixed results from Siri settings changes.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- Its files on disk
+How to tell normal work from a problem, result of removing it, its files on disk.
 
-## Discuss corespeechd
+Do you know more, or did you see it misbehave? [Open an issue about corespeechd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=corespeechd%3A%20&process=corespeechd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22corespeechd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about corespeechd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=corespeechd%3A%20&process=corespeechd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22corespeechd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/corespeechd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

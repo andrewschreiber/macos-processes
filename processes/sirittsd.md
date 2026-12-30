@@ -18,31 +18,41 @@ researched: 2026-12-30
 
 The text-to-speech daemon that produces Siri's spoken voice and handles Siri voice downloads.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Siri spoken responses, Siri voice selection |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about sirittsd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sirittsd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sirittsd%3A%20&process=sirittsd) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/sirittsd)
 
-This launchd agent runs for the logged-in user and offers the Mach service com.apple.sirittsd, which the better-say developer reports programs can reach through Apple's private SiriTTSService framework. Its entitlements also cover Apple's model catalog and model inference, but no source found explains how it uses them.
+## Why it gets busy
 
-**History.** Rogue Amoeba lists com.apple.sirittsd as one of two sources of Siri audio on macOS 14 and later, and com.apple.speech.speechsynthesisd for macOS 12 and earlier. This does not show when the process first appeared.
+- Siri or another client asks it to speak. ([github.com](https://github.com/Dan2552/better-say), reported)
+- A Siri voice is downloading, about 250 to 300 MB for a named voice per the better-say developer. ([github.com](https://github.com/Dan2552/better-say), reported)
 
-## Is this the real one?
+## Is sirittsd a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine sirittsd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.sirittsd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/SiriTTSService.framework/sirittsd`.
+
+## Can I disable sirittsd?
+
+- Siri's spoken replies would probably be silent. ([github.com](https://github.com/Dan2552/better-say), inferred)
+- On iOS 27.2.1, not macOS, a project that runs iOS on Android phones found Speak Selection silent with this service disabled. The effect on a Mac is not confirmed. ([github.com](https://github.com/tiann/iDroid/pull/4388), reported)
+
+**Supported way to turn it off.** System Settings \> Siri \> Responses \> Prefer Silent Responses reduces spoken replies. Turn Off Siri, in the same pane, turns Siri off. No source found confirms that either one stops this process.
+
+## What does sirittsd do?
+
+This launchd agent runs for the logged-in user and offers the Mach service com.apple.sirittsd, which the better-say developer reports programs can reach through Apple's private SiriTTSService framework. Its entitlements also cover Apple's model catalog and model inference, but no source found explains how it uses them.
+
+**Starts.** On demand.
+
+**Connected with.** Siri spoken responses, Siri voice selection.
+
+**History.** Rogue Amoeba lists com.apple.sirittsd as one of two sources of Siri audio on macOS 14 and later, and com.apple.speech.speechsynthesisd for macOS 12 and earlier. This does not show when the process first appeared.
 
 ## What it costs
 
@@ -55,17 +65,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/SiriTTSService.framework/s
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Siri's spoken replies would probably be silent. ([inferred](https://github.com/Dan2552/better-say))
-- On iOS 27.2.1, not macOS, a project that runs iOS on Android phones found Speak Selection silent with this service disabled. The effect on a Mac is not confirmed. ([reported](https://github.com/tiann/iDroid/pull/4388))
-
-**Supported way to turn it off.** System Settings \> Siri \> Responses \> Prefer Silent Responses reduces spoken replies. Turn Off Siri, in the same pane, turns Siri off. No source found confirms that either one stops this process.
-
-## Why it gets busy
-
-- Siri or another client asks it to speak. ([reported](https://github.com/Dan2552/better-say))
-- A Siri voice is downloading, about 250 to 300 MB for a named voice per the better-say developer. ([reported](https://github.com/Dan2552/better-say))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -73,17 +76,46 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.sirittsd`.
 - **Network:** It has the network client entitlement. The better-say developer reports that Siri voice downloads go through it. No source found names the servers.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 24 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.MobileAssetGenerativeModels`, `com.apple.private.security.storage.os_eligibility.readonly`
+**Protected system storage**
 
-**Credentials and keys:** `keychain-access-groups`
+- `com.apple.private.security.storage.MobileAssetGenerativeModels`
+- `com.apple.private.security.storage.os_eligibility.readonly`
 
-**Kernel and hardware:** `com.apple.private.kernel.work-interval`
+**Credentials and keys**
 
-**Network and iCloud:** `com.apple.developer.networking.multipath_extended`, `com.apple.security.network.client`
+- `keychain-access-groups`
 
-**Other:** `abs-client`, `application-identifier`, `com.apple.application-identifier`, `com.apple.coreaudio.private.HasMicrophoneInjectionAccess`, `com.apple.coreaudio.register-internal-aus`, `com.apple.generativeexperiences.availabilityService`, `com.apple.modelcatalog.full-access`, `com.apple.modelmanager.inference`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.assets.bypass-asset-types-check`, `com.apple.private.audio.dark-wake-audio`, `com.apple.private.audio.notification-wake-audio`, `com.apple.private.biome.read-write`, `com.apple.private.coreaudio.borrowaudiosession.allow`, `com.apple.private.security.restricted-application-groups`, `com.apple.security.application-groups`, `com.apple.tailspin.dump-output`, `fairplay-client`
+**Kernel and hardware**
+
+- `com.apple.private.kernel.work-interval`
+
+**Network and iCloud**
+
+- `com.apple.developer.networking.multipath_extended`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `abs-client`
+- `application-identifier`
+- `com.apple.application-identifier`
+- `com.apple.coreaudio.private.HasMicrophoneInjectionAccess`
+- `com.apple.coreaudio.register-internal-aus`
+- `com.apple.generativeexperiences.availabilityService`
+- `com.apple.modelcatalog.full-access`
+- `com.apple.modelmanager.inference`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.assets.bypass-asset-types-check`
+- `com.apple.private.audio.dark-wake-audio`
+- `com.apple.private.audio.notification-wake-audio`
+- `com.apple.private.biome.read-write`
+- `com.apple.private.coreaudio.borrowaudiosession.allow`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.security.application-groups`
+- `com.apple.tailspin.dump-output`
+- `fairplay-client`
 
 </details>
 
@@ -97,19 +129,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [fwprep: keep SiriTTS available on demand for speech synthesis](https://github.com/tiann/iDroid/pull/4388) (GitHub, 2026-12-22): Tests speech with the service disabled and enabled, in an iOS guest on Android, not a Mac.
 2. [better-say](https://github.com/Dan2552/better-say) (GitHub): Explains how a command-line tool uses the daemon for Siri voices, and that private interface's limits.
 3. [Working with audio from special and hidden sources](https://rogueamoeba.com/support/knowledgebase/?showArticle=Misc-HiddenSources&product=SoundSource) (Rogue Amoeba Support): Shows which processes play Siri and other system speech on each macOS version.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
+How to tell normal work from a problem, fixes specific to this process, result of removing it, its files on disk.
 
-## Discuss sirittsd
+Do you know more, or did you see it misbehave? [Open an issue about sirittsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sirittsd%3A%20&process=sirittsd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sirittsd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about sirittsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sirittsd%3A%20&process=sirittsd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sirittsd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/sirittsd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

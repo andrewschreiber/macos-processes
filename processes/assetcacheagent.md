@@ -18,31 +18,41 @@ researched: 2026-12-30
 
 Shows notifications from macOS content caching, which keeps local copies of Apple downloads for devices on your network.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Content Caching (System Settings \> General \> Sharing), Notifications |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about AssetCacheAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AssetCacheAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AssetCacheAgent%3A%20&process=AssetCacheAgent) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/assetcacheagent)
 
-This launchd agent runs as the logged-in user; its man page says it has no configuration options and should not be run by hand. The caching service has its own man page, AssetCache(8).
+## What you can do
 
-**History.** Apple's configuration schema says alerts are off by default in macOS 10.15 but still available through DisplayAlerts. The man page is dated March 30, 2017.
+- To see what the agent did, run: log show --last 1d --predicate 'subsystem == "com.apple.AssetCache" AND category == "Agent"' **Risk:** None; it only reads the log. (documented)
+- To stop alerts on a managed Mac, check the profile for DisplayAlerts and set it to false. **Risk:** No more alerts about exceptional cache conditions. ([raw.githubusercontent.com](https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.AssetCache.managed.yaml), documented)
+- If this Mac need not serve a cache, turn off Content Caching in System Settings \> General \> Sharing. **Risk:** Other devices lose cached content from this Mac. ([support.apple.com](https://support.apple.com/guide/mac-help/mchl3b6c3720), documented)
 
-## Is this the real one?
+## Is AssetCacheAgent a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine AssetCacheAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AssetCache.agent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/AssetCacheAgent/AssetCacheAgent`.
+
+## Can I disable AssetCacheAgent?
+
+- Content caching notifications would probably not appear. (inferred)
+
+**Supported way to turn it off.** System Settings \> General \> Sharing \> Content Caching turns off the whole service, not only its notifications.
+
+## What does AssetCacheAgent do?
+
+This launchd agent runs as the logged-in user; its man page says it has no configuration options and should not be run by hand. The caching service has its own man page, AssetCache(8).
+
+**Starts.** On demand.
+
+**Connected with.** Content Caching (System Settings \> General \> Sharing), Notifications.
+
+**History.** Apple's configuration schema says alerts are off by default in macOS 10.15 but still available through DisplayAlerts. The man page is dated March 30, 2017.
 
 ## What it costs
 
@@ -52,25 +62,20 @@ Apple's file is at `/usr/libexec/AssetCacheAgent/AssetCacheAgent`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Content caching notifications would probably not appear. (inferred)
-
-**Supported way to turn it off.** System Settings \> General \> Sharing \> Content Caching turns off the whole service, not only its notifications.
-
-## What you can do
-
-- To see what the agent did, run: log show --last 1d --predicate 'subsystem == "com.apple.AssetCache" AND category == "Agent"' **Risk:** None; it only reads the log. (documented)
-- To stop alerts on a managed Mac, check the profile for DisplayAlerts and set it to false. **Risk:** No more alerts about exceptional cache conditions. ([documented](https://raw.githubusercontent.com/apple/device-management/release/mdm/profiles/com.apple.AssetCache.managed.yaml))
-- If this Mac need not serve a cache, turn off Content Caching in System Settings \> General \> Sharing. **Risk:** Other devices lose cached content from this Mac. ([documented](https://support.apple.com/guide/mac-help/mchl3b6c3720))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 1. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 1 entitlement</summary>
 
-**Other:** `com.apple.private.notificationcenter-system`
+**Other**
+
+- `com.apple.private.notificationcenter-system`
 
 </details>
 
@@ -90,18 +95,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Content caching declarative configuration for Apple devices](https://support.apple.com/guide/deployment/depa23d42e67/web) (support.apple.com): Lists macOS 27 declarative settings for content caching, including alerts.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Why it gets busy
-- How to tell normal work from a problem
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, result of removing it, what it connects to, its files on disk.
 
-## Discuss AssetCacheAgent
+Do you know more, or did you see it misbehave? [Open an issue about AssetCacheAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AssetCacheAgent%3A%20&process=AssetCacheAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AssetCacheAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about AssetCacheAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AssetCacheAgent%3A%20&process=AssetCacheAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AssetCacheAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/assetcacheagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

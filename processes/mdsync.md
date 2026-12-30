@@ -18,29 +18,50 @@ researched: 2026-12-30
 
 Probably a Spotlight helper that scans disks and folders to keep the search index current. Apple does not describe it publicly.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Spotlight, Time Machine |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Seen in a VM, not yet on a Mac (VM: macOS 26, 27) |
-| Discuss | [GitHub issues about mdsync](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mdsync%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mdsync%3A%20&process=mdsync) |
+macOS 13 to 27 · Seen in a VM, not yet on a Mac · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/mdsync)
 
-Part of Apple's Metadata framework, it is run as root by launchd under the job com.apple.metadata.mds.scan, a name that points to scanning for mds, the Spotlight daemon. Its entitlements cover file system event watching, volume snapshots and Time Machine backup sessions, and it links the TimeMachine framework, so its work probably includes backup disks.
+## Why it gets busy
 
-## Is this the real one?
+- Spotlight is indexing after first setup or a software update or upgrade. Apple does not name mdsync, but it probably takes part. ([support.apple.com](https://support.apple.com/en-us/102321), inferred)
+- A Time Machine backup is running. One Apple Community user linked this to mdsync activity but did not confirm the cause. ([discussions.apple.com](https://web.archive.org/web/20261116194656/https://discussions.apple.com/thread/251702573), reported, not rechecked)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+**Normal or not?** Apple says Spotlight indexing can take hours or even days, depending on the amount of data, and later updates are much faster. It gives no figure for mdsync.
+
+## What you can do
+
+- Rebuild the index of one disk or folder. In System Settings \> Spotlight \> Search Privacy, add it, wait a few seconds, then remove it. Apple gives this for search problems, not for mdsync. **Risk:** Spotlight indexes that location again. Apple gives no time for this, but says a first index can take hours or days. ([support.apple.com](https://support.apple.com/en-us/102321), documented)
+- Add a disk or folder you do not need to search in System Settings \> Spotlight \> Search Privacy. This probably reduces the work for mdsync. **Risk:** Spotlight no longer finds files there, and you may miss update notices for some apps. Excluding the whole internal disk stops all update notices. ([support.apple.com](https://support.apple.com/guide/mac-help/prevent-spotlight-searches-specific-folders-mchl1bb43b84/mac), inferred)
+
+## Is mdsync a virus?
+
+The genuine mdsync is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.mdsync"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdsync`.
+
+## Can I disable mdsync?
+
+- Spotlight results would probably be incomplete or outdated. (inferred)
+- Time Machine could be affected. Apple says it needs Spotlight indexing of the backup disk to work properly, but does not name mdsync. ([support.apple.com](https://support.apple.com/guide/mac-help/prevent-spotlight-searches-specific-folders-mchl1bb43b84/mac), inferred)
+
+**Supported way to turn it off.** System Settings \> Spotlight \> Search Privacy excludes chosen disks and folders from Spotlight. It is not a switch for mdsync itself. Apple says indexing of a Time Machine backup disk cannot be turned off.
+
+**`launchctl disable`** (`com.apple.metadata.mds.scan`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does mdsync do?
+
+Part of Apple's Metadata framework, it is run as root by launchd under the job com.apple.metadata.mds.scan, a name that points to scanning for mds, the Spotlight daemon. Its entitlements cover file system event watching, volume snapshots and Time Machine backup sessions, and it links the TimeMachine framework, so its work probably includes backup disks.
+
+**Starts.** On demand.
+
+**Connected with.** Spotlight, Time Machine.
 
 ## What it costs
 
@@ -51,28 +72,10 @@ Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.metadata.mds.scan`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- Spotlight results would probably be incomplete or outdated. (inferred)
-- Time Machine could be affected. Apple says it needs Spotlight indexing of the backup disk to work properly, but does not name mdsync. ([inferred](https://support.apple.com/guide/mac-help/prevent-spotlight-searches-specific-folders-mchl1bb43b84/mac))
-
-**Supported way to turn it off.** System Settings \> Spotlight \> Search Privacy excludes chosen disks and folders from Spotlight. It is not a switch for mdsync itself. Apple says indexing of a Time Machine backup disk cannot be turned off.
-
-## Why it gets busy
-
-- Spotlight is indexing after first setup or a software update or upgrade. Apple does not name mdsync, but it probably takes part. ([inferred](https://support.apple.com/en-us/102321))
-- A Time Machine backup is running. One Apple Community user linked this to mdsync activity but did not confirm the cause. ([reported](https://web.archive.org/web/20261116194656/https://discussions.apple.com/thread/251702573), not rechecked)
-
-**Normal or not?** Apple says Spotlight indexing can take hours or even days, depending on the amount of data, and later updates are much faster. It gives no figure for mdsync.
-
-## What you can do
-
-- Rebuild the index of one disk or folder. In System Settings \> Spotlight \> Search Privacy, add it, wait a few seconds, then remove it. Apple gives this for search problems, not for mdsync. **Risk:** Spotlight indexes that location again. Apple gives no time for this, but says a first index can take hours or days. ([documented](https://support.apple.com/en-us/102321))
-- Add a disk or folder you do not need to search in System Settings \> Spotlight \> Search Privacy. This probably reduces the work for mdsync. **Risk:** Spotlight no longer finds files there, and you may miss update notices for some apps. Excluding the whole internal disk stops all update notices. ([inferred](https://support.apple.com/guide/mac-help/prevent-spotlight-searches-specific-folders-mchl1bb43b84/mac))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Seen in a VM, not yet on a Mac (VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -80,11 +83,18 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 5, among them private user data (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.metadata.mds.scan`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 5 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Other:** `com.apple.private.backupd.session`, `com.apple.private.vfs.fsevents-watcher`, `com.apple.private.vfs.snapshot`, `com.apple.security.hardened-process.vfs.resolve-flags`
+- `com.apple.private.tcc.allow`
+
+**Other**
+
+- `com.apple.private.backupd.session`
+- `com.apple.private.vfs.fsevents-watcher`
+- `com.apple.private.vfs.snapshot`
+- `com.apple.security.hardened-process.vfs.resolve-flags`
 
 </details>
 
@@ -100,14 +110,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+What it connects to, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about mdsync](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mdsync%3A%20&process=mdsync) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mdsync%22).
 
-- What it connects to
-
-## Discuss mdsync
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about mdsync](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mdsync%3A%20&process=mdsync) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mdsync%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/mdsync.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

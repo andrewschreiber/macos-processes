@@ -18,29 +18,27 @@ researched: 2026-12-30
 
 Helper daemon that manages keybags, which hold the wrapped keys protecting encrypted files and keychain items.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | FileVault, Data Protection |
-| macOS versions | 14, 15, 26, 27. Not in 13 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about applekeystored](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22applekeystored%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=applekeystored%3A%20&process=applekeystored) |
+macOS 14, 15, 26, 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/applekeystored)
 
-It runs as root from a launchd daemon job. Its entitlements cover the keystore, FileVault, encrypted APFS volume keys, boot policy and the Preboot volume, so it probably helps with keys for FileVault and startup, but Apple's man page says only that it performs keybag management operations.
+## Is applekeystored a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine applekeystored is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.applekeystored"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/applekeystored`.
+
+## What does applekeystored do?
+
+It runs as root from a launchd daemon job. Its entitlements cover the keystore, FileVault, encrypted APFS volume keys, boot policy and the Preboot volume, so it probably helps with keys for FileVault and startup, but Apple's man page says only that it performs keybag management operations.
+
+**Starts.** On demand.
+
+**Connected with.** FileVault, Data Protection.
 
 ## What it costs
 
@@ -53,20 +51,46 @@ Apple's file is at `/usr/libexec/applekeystored`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 14, 15, 26, 27. Not in 13
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
+
 ## What it can reach
 
 - **Entitlements:** 17, among them protected system storage (4), security controls (1), credentials and keys (7). They show what it may do, not what it does.
 - **Mach services:** `com.apple.applekeystored`, `com.apple.applekeystored.notification`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 17 entitlements</summary>
 
-**Protected system storage:** `com.apple.rootless.install`, `com.apple.rootless.storage.OpenDirectory`, `com.apple.rootless.volume.Preboot`, `com.apple.rootless.volume.iSCPreboot`
+**Protected system storage**
 
-**Security controls:** `com.apple.private.security.bootpolicy`
+- `com.apple.rootless.install`
+- `com.apple.rootless.storage.OpenDirectory`
+- `com.apple.rootless.volume.Preboot`
+- `com.apple.rootless.volume.iSCPreboot`
 
-**Credentials and keys:** `com.apple.keystore.config.bind_kek_to_kb`, `com.apple.keystore.config.set.user_uuid`, `com.apple.keystore.device`, `com.apple.keystore.domain.select`, `com.apple.keystore.filevault`, `com.apple.keystore.stash.access`, `com.apple.private.applecredentialmanager.allow`
+**Security controls**
 
-**Other:** `com.apple.apfs.wvek`, `com.apple.duet.activityscheduler.allow`, `com.apple.mobileactivationd.spi`, `com.apple.security.hardened-process`, `com.apple.security.hardened-process.checked-allocations`
+- `com.apple.private.security.bootpolicy`
+
+**Credentials and keys**
+
+- `com.apple.keystore.config.bind_kek_to_kb`
+- `com.apple.keystore.config.set.user_uuid`
+- `com.apple.keystore.device`
+- `com.apple.keystore.domain.select`
+- `com.apple.keystore.filevault`
+- `com.apple.keystore.stash.access`
+- `com.apple.private.applecredentialmanager.allow`
+
+**Other**
+
+- `com.apple.apfs.wvek`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.security.hardened-process`
+- `com.apple.security.hardened-process.checked-allocations`
 
 </details>
 
@@ -78,21 +102,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about applekeystored](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=applekeystored%3A%20&process=applekeystored) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22applekeystored%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss applekeystored
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about applekeystored](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=applekeystored%3A%20&process=applekeystored) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22applekeystored%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/applekeystored.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

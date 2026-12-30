@@ -18,30 +18,35 @@ researched: 2026-12-30
 
 Writes diagnostic logs about memory use when the system signals an event, such as a process exceeding its memory limit.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_reportmemoryexception |
-| Starts | On demand |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about ReportMemoryException](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ReportMemoryException%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ReportMemoryException%3A%20&process=ReportMemoryException) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as \_reportmemoryexception
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/reportmemoryexception)
 
-Only launchd should start this system daemon, which runs as its own user, \_reportmemoryexception, not as root. Its entitlements refer to system corpses (kernel snapshots of a process), graphics accelerator memory and IOSurface data, so its analysis can probably include these.
+## Why it gets busy
 
-**History.** Its man page is dated April 9, 2018. No source found says which macOS version first included it.
+- A system event such as a memory limit violation makes it generate a memory usage log. ([manp.gs](https://manp.gs/mac/8/ReportMemoryException), documented)
 
-## Is this the real one?
+## Is ReportMemoryException a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine ReportMemoryException is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.ReportMemoryException"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/ReportMemoryException`.
+
+## Can I disable ReportMemoryException?
+
+- Its memory usage logs would probably be missing. (inferred)
+
+## What does ReportMemoryException do?
+
+Only launchd should start this system daemon, which runs as its own user, \_reportmemoryexception, not as root. Its entitlements refer to system corpses (kernel snapshots of a process), graphics accelerator memory and IOSurface data, so its analysis can probably include these.
+
+**Starts.** On demand.
+
+**History.** Its man page is dated April 9, 2018. No source found says which macOS version first included it.
 
 ## What it costs
 
@@ -52,22 +57,23 @@ Apple's file is at `/usr/libexec/ReportMemoryException`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Its memory usage logs would probably be missing. (inferred)
-
-## Why it gets busy
-
-- A system event such as a memory limit violation makes it generate a memory usage log. ([documented](https://manp.gs/mac/8/ReportMemoryException))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 3. They show what it may do, not what it does.
 - **Mach services:** `com.apple.ReportMemoryException`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Other:** `com.apple.private.get-system-corpse`, `com.apple.private.ioaccelmemoryinfo`, `com.apple.private.iosurfaceinfo`
+**Other**
+
+- `com.apple.private.get-system-corpse`
+- `com.apple.private.ioaccelmemoryinfo`
+- `com.apple.private.iosurfaceinfo`
 
 </details>
 
@@ -79,19 +85,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about ReportMemoryException](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ReportMemoryException%3A%20&process=ReportMemoryException) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ReportMemoryException%22).
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss ReportMemoryException
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about ReportMemoryException](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ReportMemoryException%3A%20&process=ReportMemoryException) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ReportMemoryException%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/reportmemoryexception.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

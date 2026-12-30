@@ -18,31 +18,42 @@ researched: 2026-12-30
 
 Shows the dialogs for connecting to a network file server: name, password, and which shares to mount.
 
-| | |
-|---|---|
-| Kind | daemon and agent |
-| Runs as | the logged-in user, root |
-| Starts | On demand |
-| Connected with | Finder: Go \> Connect to Server, Network file shares such as SMB, Server passwords saved in the keychain |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about NetAuthAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22NetAuthAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=NetAuthAgent%3A%20&process=NetAuthAgent) |
+macOS 13 to 27 · Not seen running yet · daemon and agent, runs as the logged-in user or root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/netauthagent)
 
-NetAuthSysAgent, in the same app bundle, mounts the shares and calls NetAuthAgent when a dialog is needed. launchd defines two jobs for it: an agent that runs as the logged-in user and a daemon that runs as root.
+## Normal or not?
 
-**History.** macOS Sequoia 15.1 added entitlement checks to NetAuth after a flaw that could let a malicious app leak a user's credentials.
+A request to click Connect before a server reconnects can be normal. Since macOS 10.12, Apple asks this for volumes that need a name and password, even when saved in the keychain.
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If macOS asks you to confirm every reconnection to a server, an admin can run: sudo defaults write /Library/Preferences/com.apple.NetworkAuthorization AllowUnknownServers -bool YES. Apple's article for this is archived and requires macOS 10.12.2 or later. **Risk:** Removes a check that helps keep your login from unintended servers. Apple says to delete the key to restore the more secure default. ([support.apple.com](https://support.apple.com/HT207112), documented)
+- If a mount request does nothing, NetAuthSysAgent may be stuck. A university Mac support team ends it with: killall NetAuthSysAgent. **Risk:** Mount requests in progress will probably fail and need repeating. ([nsm.faumac.rrze.fau.de](https://nsm.faumac.rrze.fau.de/docs/troubleshooting/), reported)
+
+## Is NetAuthAgent a virus?
+
+The genuine NetAuthAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.NetAuthAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/NetAuthAgent.app/Contents/MacOS/NetAuthAgent`.
+
+## Can I disable NetAuthAgent?
+
+- Probably no login or share selection dialog, so server connections that need your input could not finish. (inferred)
+
+## What does NetAuthAgent do?
+
+NetAuthSysAgent, in the same app bundle, mounts the shares and calls NetAuthAgent when a dialog is needed. launchd defines two jobs for it: an agent that runs as the logged-in user and a daemon that runs as root.
+
+**Starts.** On demand.
+
+**Connected with.** Finder: Go \> Connect to Server, Network file shares such as SMB, Server passwords saved in the keychain.
+
+**History.** macOS Sequoia 15.1 added entitlement checks to NetAuth after a flaw that could let a malicious app leak a user's credentials.
 
 ## What it costs
 
@@ -52,18 +63,10 @@ Apple's file is at `/System/Library/CoreServices/NetAuthAgent.app/Contents/MacOS
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably no login or share selection dialog, so server connections that need your input could not finish. (inferred)
-
-## Why it gets busy
-
-**Normal or not?** A request to click Connect before a server reconnects can be normal. Since macOS 10.12, Apple asks this for volumes that need a name and password, even when saved in the keychain.
-
-## What you can do
-
-- If macOS asks you to confirm every reconnection to a server, an admin can run: sudo defaults write /Library/Preferences/com.apple.NetworkAuthorization AllowUnknownServers -bool YES. Apple's article for this is archived and requires macOS 10.12.2 or later. **Risk:** Removes a check that helps keep your login from unintended servers. Apple says to delete the key to restore the more secure default. ([documented](https://support.apple.com/HT207112))
-- If a mount request does nothing, NetAuthSysAgent may be stuck. A university Mac support team ends it with: killall NetAuthSysAgent. **Risk:** Mount requests in progress will probably fail and need repeating. ([reported](https://nsm.faumac.rrze.fau.de/docs/troubleshooting/))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -71,13 +74,19 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.netauth.user.gui`, `com.apple.netauth.sys.gui`.
 - **Network:** For SMB, it handles the authentication side. The smbfs kernel extension carries the actual file sharing traffic, so that traffic appears under kernel\_task, according to an Apple engineer.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Security controls:** `com.apple.private.amfi.version-restriction`
+**Security controls**
 
-**Credentials and keys:** `keychain-access-groups`
+- `com.apple.private.amfi.version-restriction`
 
-**Other:** `com.apple.security.application-groups`
+**Credentials and keys**
+
+- `keychain-access-groups`
+
+**Other**
+
+- `com.apple.security.application-groups`
 
 </details>
 
@@ -96,17 +105,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [SMB traffic not received for App Proxy on macOS](https://developer.apple.com/forums/thread/724560) (Apple Developer Forums, 2023-02): An Apple engineer explains why per-app VPN and proxy rules for this process miss SMB traffic.
 2. [NetAuthSysAgent wants to use the "login" keychain](https://developer.apple.com/forums/thread/61951) (Apple Developer Forums, 2016-09): Several macOS Sierra users describe repeated keychain prompts from NetAuthSysAgent with scripted NAS mounts.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
+Why it gets busy, a supported way to turn it off, result of removing it.
 
-## Discuss NetAuthAgent
+Do you know more, or did you see it misbehave? [Open an issue about NetAuthAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=NetAuthAgent%3A%20&process=NetAuthAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22NetAuthAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about NetAuthAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=NetAuthAgent%3A%20&process=NetAuthAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22NetAuthAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/netauthagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

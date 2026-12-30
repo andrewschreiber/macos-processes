@@ -18,30 +18,31 @@ researched: 2026-12-30
 
 Probably mounts disk images signed by Apple, such as developer disk images and cryptexes, and loads their trust caches.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about MobileStorageMounter](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22MobileStorageMounter%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=MobileStorageMounter%3A%20&process=MobileStorageMounter) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/mobilestoragemounter)
 
-This launchd daemon runs as root, takes requests over the Mach service com.apple.mobile.storage\_mounter.xpc, and has entitlements to attach disk images, load trust caches, install cryptexes and submit launchd jobs. Apple does not describe it in a man page.
+## Is MobileStorageMounter a virus?
 
-**History.** Apple's security notes name MobileStorageMounter for macOS Ventura 13.4, in an entry added on July 16, 2024, and again for macOS Tahoe 26.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine MobileStorageMounter is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.MobileStorageMounter"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/MobileStorageMounter`.
+
+## Can I disable MobileStorageMounter?
+
+- Probably the mounting of developer disk images and other signed images, and the start of background jobs inside them. (inferred)
+
+## What does MobileStorageMounter do?
+
+This launchd daemon runs as root, takes requests over the Mach service com.apple.mobile.storage\_mounter.xpc, and has entitlements to attach disk images, load trust caches, install cryptexes and submit launchd jobs. Apple does not describe it in a man page.
+
+**Starts.** On demand.
+
+**History.** Apple's security notes name MobileStorageMounter for macOS Ventura 13.4, in an entry added on July 16, 2024, and again for macOS Tahoe 26.
 
 ## What it costs
 
@@ -51,26 +52,56 @@ Apple's file is at `/usr/libexec/MobileStorageMounter`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably the mounting of developer disk images and other signed images, and the start of background jobs inside them. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 24, among them protected system storage (2), security controls (1), credentials and keys (1), kernel and hardware (2). They show what it may do, not what it does.
 - **Mach services:** `com.apple.mobile.storage_mounter.xpc`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 24 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.MobileStorageMounter`, `com.apple.rootless.storage.MobileStorageMounter`
+**Protected system storage**
 
-**Security controls:** `com.apple.private.amfi.can-load-trust-cache`
+- `com.apple.private.security.storage.MobileStorageMounter`
+- `com.apple.rootless.storage.MobileStorageMounter`
 
-**Credentials and keys:** `com.apple.keystore.device`
+**Security controls**
 
-**Kernel and hardware:** `com.apple.security.exception.iokit-user-client-class`, `com.apple.security.ts.nvram-read`
+- `com.apple.private.amfi.can-load-trust-cache`
 
-**Other:** `com.apple.diskimages.attach`, `com.apple.private.InstallCoordination.allowed`, `com.apple.private.InstallCoordination.diskImageContentRegistration`, `com.apple.private.img4.nonce.cryptex`, `com.apple.private.img4.nonce.ddi`, `com.apple.private.img4.nonce.pdi`, `com.apple.private.pmap.load-trust-cache`, `com.apple.private.security.AppleImage4.user-client`, `com.apple.private.security.cryptex.install`, `com.apple.private.security.disk-device-access`, `com.apple.private.xpc.launchd.allow-submit-launch-angels`, `com.apple.private.xpc.launchd.job-manager`, `com.apple.private.xpc.launchd.storage-mounter`, `com.apple.security.exception.files.absolute-path.read-write`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.sysctl.read-only`, `com.apple.security.system-groups`, `seatbelt-profiles`
+**Credentials and keys**
+
+- `com.apple.keystore.device`
+
+**Kernel and hardware**
+
+- `com.apple.security.exception.iokit-user-client-class`
+- `com.apple.security.ts.nvram-read`
+
+**Other**
+
+- `com.apple.diskimages.attach`
+- `com.apple.private.InstallCoordination.allowed`
+- `com.apple.private.InstallCoordination.diskImageContentRegistration`
+- `com.apple.private.img4.nonce.cryptex`
+- `com.apple.private.img4.nonce.ddi`
+- `com.apple.private.img4.nonce.pdi`
+- `com.apple.private.pmap.load-trust-cache`
+- `com.apple.private.security.AppleImage4.user-client`
+- `com.apple.private.security.cryptex.install`
+- `com.apple.private.security.disk-device-access`
+- `com.apple.private.xpc.launchd.allow-submit-launch-angels`
+- `com.apple.private.xpc.launchd.job-manager`
+- `com.apple.private.xpc.launchd.storage-mounter`
+- `com.apple.security.exception.files.absolute-path.read-write`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.sysctl.read-only`
+- `com.apple.security.system-groups`
+- `seatbelt-profiles`
 
 </details>
 
@@ -85,20 +116,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [SUMMARY: macOS Ventura Beta 22A5266r](https://github.com/xsscx/srd/issues/38) (GitHub (xsscx/srd), 2022-06-10): Shows its log messages during a cryptex mount on Apple security research iPhones, and a related sandbox denial.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss MobileStorageMounter
+Do you know more, or did you see it misbehave? [Open an issue about MobileStorageMounter](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=MobileStorageMounter%3A%20&process=MobileStorageMounter) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22MobileStorageMounter%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about MobileStorageMounter](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=MobileStorageMounter%3A%20&process=MobileStorageMounter) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22MobileStorageMounter%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/mobilestoragemounter.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

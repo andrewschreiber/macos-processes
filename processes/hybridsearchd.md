@@ -18,28 +18,33 @@ researched: 2026-12-30
 
 Powers on-device search, according to its man page, running in the background as the logged-in user.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about hybridsearchd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22hybridsearchd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=hybridsearchd%3A%20&process=hybridsearchd) |
+macOS 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/hybridsearchd)
 
-Its per-user launchd agent offers two Mach services, for indexing and search, under the com.apple.generativesearch name. It links Apple's HybridSearch and HybridSearchRuntime frameworks, and its entitlements cover model inference, the media analysis service, calendar data and Biome data.
+## Why it gets busy
 
-## Is this the real one?
+- Probably when it builds or updates its search index, as its launchd job registers an indexing service. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is hybridsearchd a virus?
+
+The genuine hybridsearchd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.hybridsearchd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/hybridsearchd`.
+
+## Can I disable hybridsearchd?
+
+- Probably on-device search that depends on it. Apple's man page does not say which apps or features use it. (inferred)
+
+## What does hybridsearchd do?
+
+Its per-user launchd agent offers two Mach services, for indexing and search, under the com.apple.generativesearch name. It links Apple's HybridSearch and HybridSearchRuntime frameworks, and its entitlements cover model inference, the media analysis service, calendar data and Biome data.
+
+**Starts.** On demand.
 
 ## What it costs
 
@@ -52,13 +57,10 @@ Apple's file is at `/usr/libexec/hybridsearchd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably on-device search that depends on it. Apple's man page does not say which apps or features use it. (inferred)
-
-## Why it gets busy
-
-- Probably when it builds or updates its search index, as its launchd job registers an indexing service. (inferred)
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -66,11 +68,30 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 17, among them private user data (2). They show what it may do, not what it does.
 - **Mach services:** `com.apple.generativesearch.server.indexing`, `com.apple.generativesearch.server.search`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 17 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.security.personal-information.calendars`
+**Private user data**
 
-**Other:** `com.apple.TapToRadarKit.service-access`, `com.apple.application-identifier`, `com.apple.mediaanalysisd.client`, `com.apple.modelmanager.inference`, `com.apple.private.biome.read-only`, `com.apple.private.biome.read-write`, `com.apple.private.generativesearch.client.index`, `com.apple.private.generativesearch.client.search`, `com.apple.private.generativesearch.client.summaries`, `com.apple.private.intelligenceplatform.use-cases`, `com.apple.private.security.daemon-container`, `com.apple.security.hardened-process`, `com.apple.security.hardened-process.checked-allocations`, `com.apple.security.ts.daemon-container`, `com.apple.usermanagerd.persona.fetch`
+- `com.apple.private.tcc.allow`
+- `com.apple.security.personal-information.calendars`
+
+**Other**
+
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.application-identifier`
+- `com.apple.mediaanalysisd.client`
+- `com.apple.modelmanager.inference`
+- `com.apple.private.biome.read-only`
+- `com.apple.private.biome.read-write`
+- `com.apple.private.generativesearch.client.index`
+- `com.apple.private.generativesearch.client.search`
+- `com.apple.private.generativesearch.client.summaries`
+- `com.apple.private.intelligenceplatform.use-cases`
+- `com.apple.private.security.daemon-container`
+- `com.apple.security.hardened-process`
+- `com.apple.security.hardened-process.checked-allocations`
+- `com.apple.security.ts.daemon-container`
+- `com.apple.usermanagerd.persona.fetch`
 
 </details>
 
@@ -82,19 +103,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about hybridsearchd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=hybridsearchd%3A%20&process=hybridsearchd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22hybridsearchd%22).
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss hybridsearchd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about hybridsearchd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=hybridsearchd%3A%20&process=hybridsearchd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22hybridsearchd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/hybridsearchd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

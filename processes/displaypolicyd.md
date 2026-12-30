@@ -18,31 +18,33 @@ researched: 2026-12-30
 
 Probably applies system rules for displays and GPUs, such as which GPU dual-GPU Macs use. Apple does not document it.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | At startup, restarted under conditions |
-| Connected with | Automatic graphics switching on MacBook Pro models with two GPUs |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about displaypolicyd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22displaypolicyd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=displaypolicyd%3A%20&process=displaypolicyd) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/displaypolicyd)
 
-This root daemon is started by launchd at load and kept alive. It links Apple's private GPUWrangler framework, and its private entitlements cover GPUWrangler, power assertions on lid close, and dark wake control, which suggests a link to graphics and closed-lid behavior.
+## What you can do
 
-**History.** Its first release is not known. A user listed its open files on macOS Mojave in an August 2020 report about Big Sur.
+- If graphics switching fails on a 2012 MacBook Pro (MacBookPro9,1) running OpenCore Legacy Patcher, use a current build; one affected user said a March 2021 build fixed it. **Risk:** Only for Macs that run macOS through the patcher. It changes how the Mac boots, so back up first. ([github.com](https://github.com/dortania/OpenCore-Legacy-Patcher/issues/116), reported)
 
-## Is this the real one?
+## Is displaypolicyd a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine displaypolicyd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.displaypolicyd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/displaypolicyd`.
+
+## What does displaypolicyd do?
+
+This root daemon is started by launchd at load and kept alive. It links Apple's private GPUWrangler framework, and its private entitlements cover GPUWrangler, power assertions on lid close, and dark wake control, which suggests a link to graphics and closed-lid behavior.
+
+**Starts.** At startup, restarted under conditions.
+
+**Connected with.** Automatic graphics switching on MacBook Pro models with two GPUs.
+
+**History.** Its first release is not known. A user listed its open files on macOS Mojave in an August 2020 report about Big Sur.
 
 ## What it costs
 
@@ -52,19 +54,25 @@ Apple's file is at `/usr/libexec/displaypolicyd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What you can do
+## Where it runs
 
-- If graphics switching fails on a 2012 MacBook Pro (MacBookPro9,1) running OpenCore Legacy Patcher, use a current build; one affected user said a March 2021 build fixed it. **Risk:** Only for Macs that run macOS through the patcher. It changes how the Mac boots, so back up first. ([reported](https://github.com/dortania/OpenCore-Legacy-Patcher/issues/116))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 3, among them kernel and hardware (2). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Kernel and hardware:** `com.apple.private.iokit.assertonlidclose`, `com.apple.private.iokit.darkwake-control`
+**Kernel and hardware**
 
-**Other:** `com.apple.private.gpuwrangler`
+- `com.apple.private.iokit.assertonlidclose`
+- `com.apple.private.iokit.darkwake-control`
+
+**Other**
+
+- `com.apple.private.gpuwrangler`
 
 </details>
 
@@ -84,20 +92,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Blocking \`displaypolicyd\` on MacBookPro9,1 to allow GPU Switching](https://github.com/dortania/OpenCore-Legacy-Patcher/issues/116) (GitHub, 2021-03-24): Patcher developers and testers discuss the graphics switching conflict. One tester confirms a later build works.
 2. [MacBook Pro Retina mid-2012 : Automatic GPU switching does not work](https://github.com/barrykn/big-sur-micropatcher/issues/25) (GitHub, 2020-08-22): Compares behavior with the daemon stopped and started, and lists its open files on Mojave.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- What it connects to
+Why it gets busy, how to tell normal work from a problem, what stops working without it, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss displaypolicyd
+Do you know more, or did you see it misbehave? [Open an issue about displaypolicyd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=displaypolicyd%3A%20&process=displaypolicyd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22displaypolicyd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about displaypolicyd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=displaypolicyd%3A%20&process=displaypolicyd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22displaypolicyd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/displaypolicyd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,30 +18,27 @@ researched: 2026-12-30
 
 Probably the background service behind CSNamedData, a CoreServices store that shares small pieces of data under named keys between processes.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about csnameddatad](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22csnameddatad%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=csnameddatad%3A%20&process=csnameddatad) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/csnameddatad)
 
-Apple's man page for the csnameddata command, which can also list keys and values and show usage statistics, does not name this process. The link is inferred from its signing identifier, com.apple.carboncore.csnameddata, and its place as an XPC service inside CarbonCore.
+## Is csnameddatad a virus?
 
-**History.** The csnameddata command first appeared in macOS 11.1, according to its man page; no source found dates the process itself.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine csnameddatad is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.carboncore.csnameddata"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/XPCServices/csnameddatad.xpc/Contents/MacOS/csnameddatad`.
+
+## What does csnameddatad do?
+
+Apple's man page for the csnameddata command, which can also list keys and values and show usage statistics, does not name this process. The link is inferred from its signing identifier, com.apple.carboncore.csnameddata, and its place as an XPC service inside CarbonCore.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**History.** The csnameddata command first appeared in macOS 11.1, according to its man page; no source found dates the process itself.
 
 ## What it costs
 
@@ -54,6 +51,11 @@ Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
+
 ## What it can reach
 
 - **Entitlements:** none.
@@ -64,21 +66,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [csnameddata(8) man page](https://keith.github.io/xcode-man-pages/csnameddata.8.html) (keith.github.io, 2020-08-01): Copy of Apple's man page for the csnameddata command, which shows, sets and flushes CSNamedData data.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss csnameddatad
+Do you know more, or did you see it misbehave? [Open an issue about csnameddatad](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=csnameddatad%3A%20&process=csnameddatad) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22csnameddatad%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about csnameddatad](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=csnameddatad%3A%20&process=csnameddatad) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22csnameddatad%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/csnameddatad.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

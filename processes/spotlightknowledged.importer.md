@@ -18,31 +18,29 @@ researched: 2026-12-30
 
 Probably brings content into the knowledge index that Spotlight uses for search. Apple does not describe it publicly.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Spotlight search |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Seen on a Mac, not yet in a VM (Mac: macOS 27) |
-| Discuss | [GitHub issues about spotlightknowledged.importer](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22spotlightknowledged.importer%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=spotlightknowledged.importer%3A%20&process=spotlightknowledged.importer) |
+macOS 26, 27 · Seen on a Mac, not yet in a VM · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/spotlightknowledged.importer)
 
-It runs as a launchd agent for the logged-in user and offers a Mach service under its own name. It links Apple's private SpotlightKnowledgeDaemon framework. Its entitlements cover internal Core Spotlight access, the Spotlight storage area, generative search indexes and document understanding. They show what it may use, not what it does at a given moment.
+## Is spotlightknowledged.importer a virus?
 
-**History.** A third-party reference lists its launchd job file, com.apple.spotlightknowledged.importer.plist, on macOS 26.2. No source found says when it first appeared.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine spotlightknowledged.importer is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.spotlightknowledged.importer"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/spotlightknowledged.importer`.
+
+## What does spotlightknowledged.importer do?
+
+It runs as a launchd agent for the logged-in user and offers a Mach service under its own name. It links Apple's private SpotlightKnowledgeDaemon framework. Its entitlements cover internal Core Spotlight access, the Spotlight storage area, generative search indexes and document understanding. They show what it may use, not what it does at a given moment.
+
+**Starts.** On demand.
+
+**Connected with.** Spotlight search.
+
+**History.** A third-party reference lists its launchd job file, com.apple.spotlightknowledged.importer.plist, on macOS 26.2. No source found says when it first appeared.
 
 ## What it costs
 
@@ -52,20 +50,67 @@ Apple's file is at `/usr/libexec/spotlightknowledged.importer`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Seen on a Mac, not yet in a VM (Mac: macOS 27)
+
 ## What it can reach
 
 - **Entitlements:** 38, among them protected system storage (1), credentials and keys (1), kernel and hardware (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.spotlightknowledged.importer`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 38 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.spotlight`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.keystore.allow.background-processing-assertions`
+- `com.apple.private.security.storage.spotlight`
 
-**Kernel and hardware:** `com.apple.private.iokit.powersource-control`
+**Credentials and keys**
 
-**Other:** `com.apple.TextUnderstanding.DocumentUnderstandingHarvesting`, `com.apple.apfs.unlock`, `com.apple.application-identifier`, `com.apple.duet.activityscheduler.allow`, `com.apple.filederivatives.derive`, `com.apple.intelligenceplatform.View`, `com.apple.mobileassetd.v2`, `com.apple.private.CacheDelete`, `com.apple.private.agentmanager.client.itemStatus`, `com.apple.private.cascade.donation-requester`, `com.apple.private.ciphermld.allow`, `com.apple.private.corepersonalization.client.graphEmbedding`, `com.apple.private.corespotlight.allowcarplayapps`, `com.apple.private.corespotlight.allownotifications`, `com.apple.private.corespotlight.internal`, `com.apple.private.corespotlight.search.internal`, `com.apple.private.corespotlight.sender`, `com.apple.private.generativesearch.client.index`, `com.apple.private.generativesearch.client.salientpostings`, `com.apple.private.intelligenceplatform.client-identifier`, `com.apple.private.intelligenceplatform.use-cases`, `com.apple.private.intelligenceplatform.views.read-only`, `com.apple.private.spotlight.openjournal`, `com.apple.private.spotlight.search.internal`, `com.apple.private.suggestions.spotlightknowledged`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.mach-register.global-name`, `com.apple.security.hardened-process`, `com.apple.security.hardened-process.checked-allocations`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-write`, `com.apple.spotlight.entitledattributes`, `com.apple.spotlight.search`, `com.apple.tailspin.dump-output`, `com.apple.trial.client`
+- `com.apple.keystore.allow.background-processing-assertions`
+
+**Kernel and hardware**
+
+- `com.apple.private.iokit.powersource-control`
+
+**Other**
+
+- `com.apple.TextUnderstanding.DocumentUnderstandingHarvesting`
+- `com.apple.apfs.unlock`
+- `com.apple.application-identifier`
+- `com.apple.duet.activityscheduler.allow`
+- `com.apple.filederivatives.derive`
+- `com.apple.intelligenceplatform.View`
+- `com.apple.mobileassetd.v2`
+- `com.apple.private.CacheDelete`
+- `com.apple.private.agentmanager.client.itemStatus`
+- `com.apple.private.cascade.donation-requester`
+- `com.apple.private.ciphermld.allow`
+- `com.apple.private.corepersonalization.client.graphEmbedding`
+- `com.apple.private.corespotlight.allowcarplayapps`
+- `com.apple.private.corespotlight.allownotifications`
+- `com.apple.private.corespotlight.internal`
+- `com.apple.private.corespotlight.search.internal`
+- `com.apple.private.corespotlight.sender`
+- `com.apple.private.generativesearch.client.index`
+- `com.apple.private.generativesearch.client.salientpostings`
+- `com.apple.private.intelligenceplatform.client-identifier`
+- `com.apple.private.intelligenceplatform.use-cases`
+- `com.apple.private.intelligenceplatform.views.read-only`
+- `com.apple.private.spotlight.openjournal`
+- `com.apple.private.spotlight.search.internal`
+- `com.apple.private.suggestions.spotlightknowledged`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.mach-register.global-name`
+- `com.apple.security.hardened-process`
+- `com.apple.security.hardened-process.checked-allocations`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
+- `com.apple.spotlight.entitledattributes`
+- `com.apple.spotlight.search`
+- `com.apple.tailspin.dump-output`
+- `com.apple.trial.client`
 
 </details>
 
@@ -77,21 +122,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about spotlightknowledged.importer](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=spotlightknowledged.importer%3A%20&process=spotlightknowledged.importer) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22spotlightknowledged.importer%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss spotlightknowledged.importer
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about spotlightknowledged.importer](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=spotlightknowledged.importer%3A%20&process=spotlightknowledged.importer) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22spotlightknowledged.importer%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/spotlightknowledged.importer.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

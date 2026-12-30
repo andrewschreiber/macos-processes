@@ -18,29 +18,39 @@ researched: 2026-12-30
 
 Remembers recently used email addresses, phone numbers and locations so Mail, Messages and other apps can offer them again.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Mail: Previous Recipients and address suggestions, Messages, iCloud Contacts, which shares the Previous Recipients list |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about recentsd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22recentsd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=recentsd%3A%20&process=recentsd) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/recentsd)
 
-The addresses do not have to be in your contacts. The process is a sandboxed launchd agent that runs as the logged-in user, and it belongs to the private CoreRecents framework. In Mail, the matching list appears under Window \> Previous Recipients. Its iCloud key-value store entitlements fit with Apple's statement that this list is shared between devices.
+## Why is recentsd using so much CPU?
 
-## Is this the real one?
+- One user of macOS Sierra 10.12.3 saw 96% CPU and 3.63 GB of memory. We found no confirmed cause and no similar reports for recent macOS versions. ([discussions.apple.com](https://web.archive.org/web/20261119092618/https://discussions.apple.com/thread/7851905), reported, not rechecked)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If Mail suggests an old or wrong address, choose Window \> Previous Recipients in Mail, select it and click Remove From List. **Risk:** Mail stops suggesting the address, possibly on your other devices too if Contacts is on in iCloud. ([support.apple.com](https://support.apple.com/en-eg/guide/mail/mlhlp1113), documented)
+
+## Is recentsd a virus?
+
+The genuine recentsd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.corerecents.recentsd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/CoreRecents.framework/Versions/A/Support/recentsd`.
+
+## Can I disable recentsd?
+
+- Mail, Messages and other apps would probably stop remembering recent addresses and phone numbers not in your contacts. (inferred)
+
+## What does recentsd do?
+
+The addresses do not have to be in your contacts. The process is a sandboxed launchd agent that runs as the logged-in user, and it belongs to the private CoreRecents framework. In Mail, the matching list appears under Window \> Previous Recipients. Its iCloud key-value store entitlements fit with Apple's statement that this list is shared between devices.
+
+**Starts.** On demand.
+
+**Connected with.** Mail: Previous Recipients and address suggestions, Messages, iCloud Contacts, which shares the Previous Recipients list.
 
 ## What it costs
 
@@ -53,17 +63,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/CoreRecents.framework/Vers
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Mail, Messages and other apps would probably stop remembering recent addresses and phone numbers not in your contacts. (inferred)
-
-## Why it gets busy
-
-- One user of macOS Sierra 10.12.3 saw 96% CPU and 3.63 GB of memory. We found no confirmed cause and no similar reports for recent macOS versions. ([reported](https://web.archive.org/web/20261119092618/https://discussions.apple.com/thread/7851905), not rechecked)
-
-## What you can do
-
-- If Mail suggests an old or wrong address, choose Window \> Previous Recipients in Mail, select it and click Remove From List. **Risk:** Mail stops suggesting the address, possibly on your other devices too if Contacts is on in iCloud. ([documented](https://support.apple.com/en-eg/guide/mail/mlhlp1113))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -71,13 +74,23 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.corerecents.recentsd`.
 - **Network:** Apple says Previous Recipients is shared between devices on the same Apple Account when Contacts is on in iCloud settings. With Contacts off, a developer who sent mail still saw cloudd and nsurlsessiond, not recentsd, connect to gateway.icloud.com, and concluded that Mail was trying to sync the list.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 7 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow.overridable`, `com.apple.security.personal-information.calendars`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.Recents`
+- `com.apple.private.tcc.allow.overridable`
+- `com.apple.security.personal-information.calendars`
 
-**Other:** `com.apple.developer.ubiquity-kvstore-identifier`, `com.apple.private.accounts.allaccounts`, `com.apple.private.ubiquity-additional-kvstore-identifiers`, `com.apple.security.app-sandbox`
+**Protected system storage**
+
+- `com.apple.private.security.storage.Recents`
+
+**Other**
+
+- `com.apple.developer.ubiquity-kvstore-identifier`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.ubiquity-additional-kvstore-identifiers`
+- `com.apple.security.app-sandbox`
 
 </details>
 
@@ -96,18 +109,14 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Mail User Guide: Previous Recipients](https://support.apple.com/en-eg/guide/mail/mlhlp1113) (support.apple.com): Apple's steps for removing addresses, and when the list is shared between devices.
 2. [Why does Mail app contact iCloud when sending a non-iCloud email?](https://lapcatsoftware.com/articles/2026/8/2.html) (lapcatsoftware.com, 2026-08-03): Traces iCloud connections after sending mail to the Previous Recipients list, with captured requests and logs.
 3. [Previous recipients in mail](https://www.mac-forums.com/threads/previous-recipients-in-mail.380243/) (mac-forums.com, 2026-03-24): Shows how two people sharing one iCloud account get one list, with no confirmed way to stop only that sync.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
+How to tell normal work from a problem, a supported way to turn it off, result of removing it.
 
-## Discuss recentsd
+Do you know more, or did you see it misbehave? [Open an issue about recentsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=recentsd%3A%20&process=recentsd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22recentsd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about recentsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=recentsd%3A%20&process=recentsd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22recentsd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/recentsd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

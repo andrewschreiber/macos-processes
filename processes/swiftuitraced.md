@@ -18,43 +18,9 @@ researched: 2026-12-30
 
 Collects and writes tracepoints from SwiftUI, Apple's user interface framework, during trace recordings that app developers use to study performance.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Instruments (SwiftUI template and SwiftUI instrument), Xcode (Product \> Profile), xctrace command-line recordings |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about swiftuitraced](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22swiftuitraced%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=swiftuitraced%3A%20&process=swiftuitraced) |
+macOS 26, 27 · Not seen running yet · daemon, runs as root
 
-## What it does
-
-It takes no arguments, users should not launch it manually, and launchd runs it as root with the Mach service com.apple.swiftuitracingsupport.xpc. A developer's logs from iPad and iOS recordings tie it to the SwiftUI instrument in Apple's Instruments app.
-
-**History.** The man page is dated March 19, 2025. Apple introduced the next-generation SwiftUI instrument with Instruments 26 at WWDC 2025. No source found says which macOS version first included this daemon.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
-
-```sh
-codesign -v -R='anchor apple and identifier "com.apple.swiftuitracingsupport.xpc"' PID && echo "signed by Apple"
-```
-
-Apple's file is at `/usr/libexec/swiftuitraced`.
-
-## What it costs
-
-| Measurement | Result |
-|---|---|
-| Idle desktop | Not running in our test VM |
-
-From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
-
-## What happens without it
-
-- SwiftUI recordings in Instruments can come out empty, as one developer saw on iPadOS 26.5.2 and the iOS 27 beta when logs showed the daemon never launched. ([reported](https://developer.apple.com/forums/thread/812557))
+[Web page with charts](https://usesour.com/docs/macos/swiftuitraced)
 
 ## Why it gets busy
 
@@ -64,17 +30,59 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What you can do
 
-- If a SwiftUI trace comes out empty, stop the recording in Instruments before quitting the profiled app; an Apple engineer describes a known issue where quitting first loses the data. **Risk:** No known risk, but another developer in the thread still got empty traces. ([reported](https://developer.apple.com/forums/thread/812557))
-- If the SwiftUI instrument fails on iOS earlier than 26, replace it with the legacy View Body and View Properties instruments using Add Instrument. **Risk:** No known risk. The newer instrument requires iOS 26 or later. ([reported](https://developer.apple.com/forums/thread/806128))
+- If a SwiftUI trace comes out empty, stop the recording in Instruments before quitting the profiled app; an Apple engineer describes a known issue where quitting first loses the data. **Risk:** No known risk, but another developer in the thread still got empty traces. ([developer.apple.com](https://developer.apple.com/forums/thread/812557), reported)
+- If the SwiftUI instrument fails on iOS earlier than 26, replace it with the legacy View Body and View Properties instruments using Add Instrument. **Risk:** No known risk. The newer instrument requires iOS 26 or later. ([developer.apple.com](https://developer.apple.com/forums/thread/806128), reported)
+
+## Is swiftuitraced a virus?
+
+The genuine swiftuitraced is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
+
+```sh
+codesign -v -R='anchor apple and identifier "com.apple.swiftuitracingsupport.xpc"' PID && echo "signed by Apple"
+```
+
+Apple's file is at `/usr/libexec/swiftuitraced`.
+
+## Can I disable swiftuitraced?
+
+- SwiftUI recordings in Instruments can come out empty, as one developer saw on iPadOS 26.5.2 and the iOS 27 beta when logs showed the daemon never launched. ([developer.apple.com](https://developer.apple.com/forums/thread/812557), reported)
+
+## What does swiftuitraced do?
+
+It takes no arguments, users should not launch it manually, and launchd runs it as root with the Mach service com.apple.swiftuitracingsupport.xpc. A developer's logs from iPad and iOS recordings tie it to the SwiftUI instrument in Apple's Instruments app.
+
+**Starts.** On demand.
+
+**Connected with.** Instruments (SwiftUI template and SwiftUI instrument), Xcode (Product \> Profile), xctrace command-line recordings.
+
+**History.** The man page is dated March 19, 2025. Apple introduced the next-generation SwiftUI instrument with Instruments 26 at WWDC 2025. No source found says which macOS version first included this daemon.
+
+## What it costs
+
+| Measurement | Result |
+|---|---|
+| Idle desktop | Not running in our test VM |
+
+From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
+
+## Where it runs
+
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 4. They show what it may do, not what it does.
 - **Mach services:** `com.apple.swiftuitracingsupport.xpc`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Other:** `com.apple.private.sandbox.profile:embedded`, `com.apple.runningboard.swiftuitracingsupport`, `com.apple.security.exception.mach-lookup-global-name`, `com.apple.security.ts.tmpdir`
+**Other**
+
+- `com.apple.private.sandbox.profile:embedded`
+- `com.apple.runningboard.swiftuitracingsupport`
+- `com.apple.security.exception.mach-lookup-global-name`
+- `com.apple.security.ts.tmpdir`
 
 </details>
 
@@ -88,17 +96,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [SwiftUI Instruments Template doesn't work](https://developer.apple.com/forums/thread/812557) (Apple Developer Forums, 2026): Log lines and crash message for empty SwiftUI traces when the daemon does not launch, plus an Apple engineer's reply.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- What it connects to
-- Its files on disk
+A supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss swiftuitraced
+Do you know more, or did you see it misbehave? [Open an issue about swiftuitraced](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=swiftuitraced%3A%20&process=swiftuitraced) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22swiftuitraced%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about swiftuitraced](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=swiftuitraced%3A%20&process=swiftuitraced) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22swiftuitraced%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/swiftuitraced.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

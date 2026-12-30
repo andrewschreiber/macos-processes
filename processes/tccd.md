@@ -18,31 +18,45 @@ researched: 2026-12-30
 
 tccd checks whether an app may use protected data or services, such as the camera, microphone, screen or personal files.
 
-| | |
-|---|---|
-| Kind | daemon and agent |
-| Runs as | the logged-in user, root |
-| Starts | On demand |
-| Connected with | Privacy & Security in System Settings, App permission prompts, Full Disk Access, Camera, microphone and screen recording access, Accessibility access |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about tccd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22tccd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=tccd%3A%20&process=tccd) |
+macOS 13 to 27 · Macs and VMs · daemon and agent, runs as the logged-in user or root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/tccd)
 
-tccd implements Transparency, Consent and Control (TCC), with one instance running as root for system-wide permissions and another as the logged-in user for per-user permissions. It checks recorded decisions and device management rules for the app responsible for the request, so a command run in Terminal is usually judged by Terminal's permissions.
+## Why it gets busy
 
-**History.** Microsoft dates TCC to OS X Mountain Lion in 2012. Its current form came with macOS 10.14 Mojave in 2018. macOS 15.4 added Endpoint Security events for permission changes. Huntress reports that macOS 27.0 moved the per-user database to a protected directory, and that 27.3 split up the Device Control and Data Access category and added consent screens for Full Disk Access.
+- One user on macOS 26.2 saw tccd, fileproviderd and Pages all busy until Pages was quit. The cause is not confirmed. ([discussions.apple.com](https://web.archive.org/web/20261116213513/https://discussions.apple.com/thread/256139451), reported, not rechecked)
+- An app or helper repeatedly asks for protected access, and each request needs a check. (inferred)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If tccd is busy while Pages is open, save your work, quit Pages and see whether tccd settles. **Risk:** Unsaved changes can be lost. The load may return when the document is reopened. ([discussions.apple.com](https://web.archive.org/web/20261116213513/https://discussions.apple.com/thread/256139451), reported, not rechecked)
+- Read the log entries of the subsystem com.apple.TCC around the time of the problem to see which app asks and how TCC answers. **Risk:** Changes nothing, but there can be thousands of entries. ([eclecticlight.co](https://eclecticlight.co/2018/10/10/watching-mojaves-privacy-protection-at-work/), reported)
+- If one app has a wrong or stuck permission, reset only that app in Terminal: tccutil reset All followed by its bundle ID. **Risk:** The app must ask for its permissions again. ([developer.apple.com](https://developer.apple.com/tutorials/data/documentation/xcode/resetting-access-to-protected-resources-in-macos.md), documented)
+- If one permission is wrong for many apps, reset that service, for example: tccutil reset Calendar. **Risk:** Every app loses its choice for that service, for all user accounts if run with sudo. ([developer.apple.com](https://developer.apple.com/tutorials/data/documentation/xcode/resetting-access-to-protected-resources-in-macos.md), documented)
+
+## Is tccd a virus?
+
+The genuine tccd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.tccd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/TCC.framework/Support/tccd`.
+
+## Can I disable tccd?
+
+- Requests for the camera, microphone, screen or protected files would probably go unanswered, and permission prompts would probably not appear. (inferred)
+
+## What does tccd do?
+
+tccd implements Transparency, Consent and Control (TCC), with one instance running as root for system-wide permissions and another as the logged-in user for per-user permissions. It checks recorded decisions and device management rules for the app responsible for the request, so a command run in Terminal is usually judged by Terminal's permissions.
+
+**Starts.** On demand.
+
+**Connected with.** Privacy & Security in System Settings, App permission prompts, Full Disk Access, Camera, microphone and screen recording access, Accessibility access.
+
+**History.** Microsoft dates TCC to OS X Mountain Lion in 2012. Its current form came with macOS 10.14 Mojave in 2018. macOS 15.4 added Endpoint Security events for permission changes. Huntress reports that macOS 27.0 moved the per-user database to a protected directory, and that 27.3 split up the Device Control and Data Access category and added consent screens for Full Disk Access.
 
 ## What it costs
 
@@ -57,21 +71,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/TCC.framework/Support/tccd
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Requests for the camera, microphone, screen or protected files would probably go unanswered, and permission prompts would probably not appear. (inferred)
-
-## Why it gets busy
-
-- One user on macOS 26.2 saw tccd, fileproviderd and Pages all busy until Pages was quit. The cause is not confirmed. ([reported](https://web.archive.org/web/20261116213513/https://discussions.apple.com/thread/256139451), not rechecked)
-- An app or helper repeatedly asks for protected access, and each request needs a check. (inferred)
-
-## What you can do
-
-- If tccd is busy while Pages is open, save your work, quit Pages and see whether tccd settles. **Risk:** Unsaved changes can be lost. The load may return when the document is reopened. ([reported](https://web.archive.org/web/20261116213513/https://discussions.apple.com/thread/256139451), not rechecked)
-- Read the log entries of the subsystem com.apple.TCC around the time of the problem to see which app asks and how TCC answers. **Risk:** Changes nothing, but there can be thousands of entries. ([reported](https://eclecticlight.co/2018/10/10/watching-mojaves-privacy-protection-at-work/))
-- If one app has a wrong or stuck permission, reset only that app in Terminal: tccutil reset All followed by its bundle ID. **Risk:** The app must ask for its permissions again. ([documented](https://developer.apple.com/tutorials/data/documentation/xcode/resetting-access-to-protected-resources-in-macos.md))
-- If one permission is wrong for many apps, reset that service, for example: tccutil reset Calendar. **Risk:** Every app loses its choice for that service, for all user accounts if run with sudo. ([documented](https://developer.apple.com/tutorials/data/documentation/xcode/resetting-access-to-protected-resources-in-macos.md))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -79,17 +82,46 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 24, among them private user data (6), protected system storage (4), security controls (2), kernel and hardware (1). They show what it may do, not what it does.
 - **Mach services:** `com.apple.tccd`, `com.apple.usernotifications.delegate.com.apple.tccd`, `com.apple.tccd.system`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 24 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.private.tcc.internal.db_path_registry`, `com.apple.private.tcc.managed-tccs`, `com.apple.private.tcc.manager`, `com.apple.private.tcc.system-tccd-forwarder`, `com.apple.tcc.remote-authorization-service`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.SystemTCC`, `com.apple.private.security.storage.TCC`, `com.apple.rootless.storage.TCC`, `com.apple.rootless.storage.remotemanagementd`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.internal.db_path_registry`
+- `com.apple.private.tcc.managed-tccs`
+- `com.apple.private.tcc.manager`
+- `com.apple.private.tcc.system-tccd-forwarder`
+- `com.apple.tcc.remote-authorization-service`
 
-**Security controls:** `com.apple.private.endpoint-security.submit.tcc`, `com.apple.private.security.syspolicy.bundle-protection.metrics`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.private.kernel.global-proc-info`
+- `com.apple.private.security.storage.SystemTCC`
+- `com.apple.private.security.storage.TCC`
+- `com.apple.rootless.storage.TCC`
+- `com.apple.rootless.storage.remotemanagementd`
 
-**Other:** `com.apple.fileprovider.acl-read`, `com.apple.private.accessibility.visuals`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.coreservices.canmaplsdatabase`, `com.apple.private.managed-settings.effective-read`, `com.apple.private.notificationcenterui.tcc`, `com.apple.private.responsibility.set-arbitrary`, `com.apple.private.security.protected-system-container`, `com.apple.private.system-extensions.tcc`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.runningboard.process-state`
+**Security controls**
+
+- `com.apple.private.endpoint-security.submit.tcc`
+- `com.apple.private.security.syspolicy.bundle-protection.metrics`
+
+**Kernel and hardware**
+
+- `com.apple.private.kernel.global-proc-info`
+
+**Other**
+
+- `com.apple.fileprovider.acl-read`
+- `com.apple.private.accessibility.visuals`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.coreservices.canmaplsdatabase`
+- `com.apple.private.managed-settings.effective-read`
+- `com.apple.private.notificationcenterui.tcc`
+- `com.apple.private.responsibility.set-arbitrary`
+- `com.apple.private.security.protected-system-container`
+- `com.apple.private.system-extensions.tcc`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.runningboard.process-state`
 
 </details>
 
@@ -121,21 +153,16 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [macOS 27.3 Adds More Granular Controls to Apple's TCC Permissions](https://www.huntress.com/blog/macos-tcc-privacy-controls) (Huntress, 2026-12-17): Explains the permission changes in macOS 27.0 and 27.3 and their meaning for managed Macs.
 2. [TCCing is Believing](https://objective-see.org/blog/blog_0x7F.html) (Objective-See, 2025-03-27): Shows how defenders can watch permission changes through Endpoint Security, and where events have gaps.
 3. [New macOS vulnerability, "powerdir," could lead to unauthorized user data access](https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/) (Microsoft Security Blog, 2022-01-10): Covers the two instances, their databases and a flaw Apple fixed in December 2021.
 4. [Watching Mojave's privacy protection at work](https://eclecticlight.co/2018/10/10/watching-mojaves-privacy-protection-at-work/) (The Eclectic Light Company, 2018-10-10): Explains log entries at startup and during access requests, with a filter to find them.
 5. [Should you reset its database or delete it? The woes of TCC](https://eclecticlight.co/2023/02/09/should-you-reset-its-database-or-delete-it-the-woes-of-tcc/) (The Eclectic Light Company, 2023-02-09): Compares tccutil resets with deleting the database, and explains why deletion is a last resort.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- What it connects to
+How to tell normal work from a problem, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss tccd
+Do you know more, or did you see it misbehave? [Open an issue about tccd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=tccd%3A%20&process=tccd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22tccd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about tccd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=tccd%3A%20&process=tccd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22tccd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/tccd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

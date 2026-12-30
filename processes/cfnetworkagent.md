@@ -18,31 +18,44 @@ researched: 2026-12-30
 
 Runs proxy auto-configuration (PAC) scripts for apps using Apple's networking code. Apple's man page calls it the network compatibility daemon.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Automatic proxy configuration (PAC file), Auto proxy discovery, Network settings, Proxies |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about CFNetworkAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CFNetworkAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CFNetworkAgent%3A%20&process=CFNetworkAgent) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/cfnetworkagent)
 
-The man page says it probes networks for compatibility with system networking mechanisms and that users should not run it manually. It runs as root from a launchd daemon job and on macOS 27.3 links JavaScriptCore, Apple's JavaScript engine, while a 2017 WebKit bug report says it processes PAC files for apps that use NSURLSession.
+## Why it gets busy
 
-**History.** The man page is dated October 25, 2016. In July 2017 WebKit changed its network process sandbox to allow access to it.
+- The PAC file's server name cannot be found. A 2021 log from macOS 10.13.6 shows repeated "PAC Fetch failed" messages, with new attempts seconds apart. ([community.roonlabs.com](https://community.roonlabs.com/t/software-crashing/151516/1), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If the log shows "PAC Fetch failed", check in the Proxies settings of the network service in use that the automatic proxy configuration URL is correct and reachable. **Risk:** Checking changes nothing. A wrong URL can break web access where the proxy is needed. ([support.apple.com](https://support.apple.com/guide/mac-help/mchlp2591), inferred)
+- If your network does not use a proxy, turn off Automatic proxy configuration and Auto proxy discovery for that service. **Risk:** Sites and apps may stop connecting on work or school networks that need a proxy. Ask the network administrator first. ([support.apple.com](https://support.apple.com/guide/mac-help/mchlp2591), inferred)
+
+## Is CFNetworkAgent a virus?
+
+The genuine CFNetworkAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.cfnetwork.CFNetworkAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/CFNetwork.framework/Versions/A/Support/CFNetworkAgent`.
+
+## Can I disable CFNetworkAgent?
+
+- Network loads may fail on networks that rely on a PAC file, as in some enterprise and education environments when WebKit's sandbox blocked access to this process. ([bugs.webkit.org](https://bugs.webkit.org/show_bug.cgi?id=174320), reported)
+
+**Supported way to turn it off.** System Settings \> Network \> (network service) \> Details \> Proxies: Auto proxy discovery and Automatic proxy configuration. No switch for the process itself is known.
+
+## What does CFNetworkAgent do?
+
+The man page says it probes networks for compatibility with system networking mechanisms and that users should not run it manually. It runs as root from a launchd daemon job and on macOS 27.3 links JavaScriptCore, Apple's JavaScript engine, while a 2017 WebKit bug report says it processes PAC files for apps that use NSURLSession.
+
+**Starts.** On demand.
+
+**Connected with.** Automatic proxy configuration (PAC file), Auto proxy discovery, Network settings, Proxies.
+
+**History.** The man page is dated October 25, 2016. In July 2017 WebKit changed its network process sandbox to allow access to it.
 
 ## What it costs
 
@@ -52,20 +65,10 @@ Apple's file is at `/System/Library/Frameworks/CFNetwork.framework/Versions/A/Su
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Network loads may fail on networks that rely on a PAC file, as in some enterprise and education environments when WebKit's sandbox blocked access to this process. ([reported](https://bugs.webkit.org/show_bug.cgi?id=174320))
-
-**Supported way to turn it off.** System Settings \> Network \> (network service) \> Details \> Proxies: Auto proxy discovery and Automatic proxy configuration. No switch for the process itself is known.
-
-## Why it gets busy
-
-- The PAC file's server name cannot be found. A 2021 log from macOS 10.13.6 shows repeated "PAC Fetch failed" messages, with new attempts seconds apart. ([reported](https://community.roonlabs.com/t/software-crashing/151516/1))
-
-## What you can do
-
-- If the log shows "PAC Fetch failed", check in the Proxies settings of the network service in use that the automatic proxy configuration URL is correct and reachable. **Risk:** Checking changes nothing. A wrong URL can break web access where the proxy is needed. ([inferred](https://support.apple.com/guide/mac-help/mchlp2591))
-- If your network does not use a proxy, turn off Automatic proxy configuration and Auto proxy discovery for that service. **Risk:** Sites and apps may stop connecting on work or school networks that need a proxy. Ask the network administrator first. ([inferred](https://support.apple.com/guide/mac-help/mchlp2591))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -73,11 +76,19 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.cfnetwork.cfnetworkagent`.
 - **Network:** It downloads the configured PAC file from its host server. A 2021 user log shows these fetches and their failures under this process name.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 6 entitlements</summary>
 
-**Network and iCloud:** `com.apple.private.network.socket-delegate`
+**Network and iCloud**
 
-**Other:** `com.apple.SystemConfiguration.SCDynamicStore-write-access`, `com.apple.application-identifier`, `com.apple.private.dnssd.prohibit-encrypted-dns`, `com.apple.private.necp.match`, `com.apple.security.cs.allow-jit`
+- `com.apple.private.network.socket-delegate`
+
+**Other**
+
+- `com.apple.SystemConfiguration.SCDynamicStore-write-access`
+- `com.apple.application-identifier`
+- `com.apple.private.dnssd.prohibit-encrypted-dns`
+- `com.apple.private.necp.match`
+- `com.apple.security.cs.allow-jit`
 
 </details>
 
@@ -97,16 +108,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [\[WK2\]\[macOS\] Allow access to com.apple.cfnetwork.cfnetworkagent in the Network Process](https://bugs.webkit.org/show_bug.cgi?id=174320) (WebKit Bugzilla, 2017-07-10): States what the process does and includes the WebKit sandbox patch.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- Its files on disk
+How to tell normal work from a problem, result of removing it, its files on disk.
 
-## Discuss CFNetworkAgent
+Do you know more, or did you see it misbehave? [Open an issue about CFNetworkAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CFNetworkAgent%3A%20&process=CFNetworkAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CFNetworkAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about CFNetworkAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=CFNetworkAgent%3A%20&process=CFNetworkAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22CFNetworkAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/cfnetworkagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

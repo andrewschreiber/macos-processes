@@ -18,28 +18,33 @@ researched: 2026-12-30
 
 Probably converts audio between formats for other programs, in a separate, restricted process. Apple does not describe it publicly.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about AudioConverterHardenedService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AudioConverterHardenedService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AudioConverterHardenedService%3A%20&process=AudioConverterHardenedService) |
+macOS 26, 27 · Macs and VMs · XPC service, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/audioconverterhardenedservice)
 
-This XPC service in Apple's AudioToolbox framework has entitlements for hardened processes and script restrictions, which suggests that it is meant to isolate conversion from the calling program. No public source was found that says which programs use it or when it is chosen.
+## Why it gets busy
 
-## Is this the real one?
+- Probably a program encoding, decoding or resampling audio through AudioToolbox. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is AudioConverterHardenedService a virus?
+
+The genuine AudioConverterHardenedService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.audio.AudioConverterService.Hardened"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/AudioToolbox.framework/XPCServices/AudioConverterHardenedService.xpc/Contents/MacOS/AudioConverterHardenedService`.
+
+## Can I disable AudioConverterHardenedService?
+
+- Audio conversion would probably fail or be interrupted in programs that rely on it. (inferred)
+
+## What does AudioConverterHardenedService do?
+
+This XPC service in Apple's AudioToolbox framework has entitlements for hardened processes and script restrictions, which suggests that it is meant to isolate conversion from the calling program. No public source was found that says which programs use it or when it is chosen.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
 
 ## What it costs
 
@@ -52,21 +57,24 @@ Apple's file is at `/System/Library/Frameworks/AudioToolbox.framework/XPCService
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Audio conversion would probably fail or be interrupted in programs that rely on it. (inferred)
-
-## Why it gets busy
-
-- Probably a program encoding, decoding or resampling audio through AudioToolbox. (inferred)
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 5. They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 5 entitlements</summary>
 
-**Other:** `com.apple.coreaudio.LoadConvertersInProcess`, `com.apple.developer.hardened-process`, `com.apple.private.memory.ownership_transfer`, `com.apple.private.security.message-filter`, `com.apple.security.script-restrictions`
+**Other**
+
+- `com.apple.coreaudio.LoadConvertersInProcess`
+- `com.apple.developer.hardened-process`
+- `com.apple.private.memory.ownership_transfer`
+- `com.apple.private.security.message-filter`
+- `com.apple.security.script-restrictions`
 
 </details>
 
@@ -74,19 +82,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about AudioConverterHardenedService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AudioConverterHardenedService%3A%20&process=AudioConverterHardenedService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AudioConverterHardenedService%22).
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss AudioConverterHardenedService
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about AudioConverterHardenedService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AudioConverterHardenedService%3A%20&process=AudioConverterHardenedService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AudioConverterHardenedService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/audioconverterhardenedservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,31 +18,46 @@ researched: 2026-12-30
 
 Probably the background service behind Repair Assistant and parts checks, apparently handling calibration and pairing of replaced hardware parts.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | At startup |
-| Connected with | Repair Assistant, Parts & Service in System Settings \> General \> About |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about corerepaird](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22corerepaird%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=corerepaird%3A%20&process=corerepaird) |
+macOS 26, 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/corerepaird)
 
-This launchd daemon runs as root and starts at load, so it is expected even on a Mac that was never repaired. It links Apple's private CoreRepairCore framework, offers Mach services for diagnostics, intent and preflight control, and has entitlements for battery data, the Secure Enclave, NVRAM, boot policy and APFS snapshots; Apple does not document it by name, so its link to Repair Assistant is inferred from these facts.
+## Why it gets busy
 
-**History.** Repair Assistant for Mac requires macOS Tahoe 26 or later and Apple silicon. No source found says when this daemon first appeared.
+- Probably when Repair Assistant is finishing a repair, which includes getting calibration information from Apple and restarting the Mac. ([support.apple.com](https://support.apple.com/en-us/123128), inferred)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If a replaced part is not calibrated, click Restart & Finish Repair in System Settings \> General \> About \> Parts & Service. If asked for a software update, install it and try again. **Risk:** The Mac restarts, so save your work. If the repair cannot finish, the part may not perform as expected. ([support.apple.com](https://support.apple.com/en-us/123128), documented)
+- If Parts & Service says it is disabled because security settings were modified, install the latest macOS updates and restart. Turn System Integrity Protection back on if it was off. **Risk:** The Mac restarts, so save your work. ([support.apple.com](https://support.apple.com/en-au/123123), documented)
+
+## Is corerepaird a virus?
+
+The genuine corerepaird is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.corerepaird"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/corerepaird`.
+
+## Can I disable corerepaird?
+
+- Probably Repair Assistant could not calibrate a replaced part, and Parts & Service information could be missing or incomplete. (inferred)
+
+**`launchctl disable`** (`com.apple.corerepaird`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does corerepaird do?
+
+This launchd daemon runs as root and starts at load, so it is expected even on a Mac that was never repaired. It links Apple's private CoreRepairCore framework, offers Mach services for diagnostics, intent and preflight control, and has entitlements for battery data, the Secure Enclave, NVRAM, boot policy and APFS snapshots; Apple does not document it by name, so its link to Repair Assistant is inferred from these facts.
+
+**Starts.** At startup.
+
+**Connected with.** Repair Assistant, Parts & Service in System Settings \> General \> About.
+
+**History.** Repair Assistant for Mac requires macOS Tahoe 26 or later and Apple silicon. No source found says when this daemon first appeared.
 
 ## What it costs
 
@@ -55,22 +70,10 @@ Apple's file is at `/usr/libexec/corerepaird`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-**`launchctl disable`** (`com.apple.corerepaird`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
-
-- Probably Repair Assistant could not calibrate a replaced part, and Parts & Service information could be missing or incomplete. (inferred)
-
-## Why it gets busy
-
-- Probably when Repair Assistant is finishing a repair, which includes getting calibration information from Apple and restarting the Mac. ([inferred](https://support.apple.com/en-us/123128))
-
-## What you can do
-
-- If a replaced part is not calibrated, click Restart & Finish Repair in System Settings \> General \> About \> Parts & Service. If asked for a software update, install it and try again. **Risk:** The Mac restarts, so save your work. If the repair cannot finish, the part may not perform as expected. ([documented](https://support.apple.com/en-us/123128))
-- If Parts & Service says it is disabled because security settings were modified, install the latest macOS updates and restart. Turn System Integrity Protection back on if it was off. **Risk:** The Mac restarts, so save your work. ([documented](https://support.apple.com/en-au/123123))
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -79,21 +82,74 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.corerepair`, `com.apple.corerepair.diagnostics-controller`, `com.apple.corerepair.intentControl`, `com.apple.corerepair.preflightControl`.
 - **Network:** Apple says Repair Assistant needs internet to get calibration information from Apple. This daemon probably takes part, but no source names the hosts or confirms its own connections.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 46 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.rootless.volume.iSCHardware`
+- `com.apple.private.tcc.allow`
 
-**Security controls:** `com.apple.private.security.bootpolicy`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.keystore.class.wku`, `com.apple.keystore.fdr-access`, `com.apple.keystore.sik.access`, `keychain-access-groups`
+- `com.apple.rootless.volume.iSCHardware`
 
-**Kernel and hardware:** `com.apple.hid.manager.user-access-protected`, `com.apple.private.iokit.batterydataprecise`, `com.apple.private.iokit.batterydateoffirstuse`, `com.apple.private.iokit.nvram-write-access`, `com.apple.private.iokit.system-nvram-allow`, `com.apple.security.iokit-user-client-class`
+**Security controls**
 
-**Network and iCloud:** `com.apple.developer.networking.wifi-info`, `com.apple.private.CoreRepairCore.network`
+- `com.apple.private.security.bootpolicy`
 
-**Other:** `com.apple.AppleNVMeEAN.allow`, `com.apple.aop.user-client`, `com.apple.frontboard.shutdown`, `com.apple.libFDR.AllowIdentifierOverride`, `com.apple.mobileactivationd.device-identifiers`, `com.apple.mobileactivationd.spi`, `com.apple.nfcd.hwmanager`, `com.apple.nfcd.info`, `com.apple.private.IOAESAccelerator.fdr-key-handle`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.PurpleReverseProxy.allowed`, `com.apple.private.ZhuGeInternalSupport.CopyValue`, `com.apple.private.ZhuGeSupport.CopyValue`, `com.apple.private.apfs.revert-to-snapshot`, `com.apple.private.applesepmanager.allow`, `com.apple.private.applesmc.user-access`, `com.apple.private.bindfs-allow`, `com.apple.private.core-repair`, `com.apple.private.corerepair.control-input-device`, `com.apple.private.corerepair.fdr`, `com.apple.private.corerepair.preflight`, `com.apple.private.corerepair.xpc`, `com.apple.private.img4.nonce.pdi`, `com.apple.private.img4.nonce.trust-cache`, `com.apple.private.security.AppleImage4.user-client`, `com.apple.private.security.disk-device-access`, `com.apple.private.vfs.snapshot`, `com.apple.security.attestation.access`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.storage.spinandd`, `com.apple.wifi.manager-access`
+**Credentials and keys**
+
+- `com.apple.keystore.class.wku`
+- `com.apple.keystore.fdr-access`
+- `com.apple.keystore.sik.access`
+- `keychain-access-groups`
+
+**Kernel and hardware**
+
+- `com.apple.hid.manager.user-access-protected`
+- `com.apple.private.iokit.batterydataprecise`
+- `com.apple.private.iokit.batterydateoffirstuse`
+- `com.apple.private.iokit.nvram-write-access`
+- `com.apple.private.iokit.system-nvram-allow`
+- `com.apple.security.iokit-user-client-class`
+
+**Network and iCloud**
+
+- `com.apple.developer.networking.wifi-info`
+- `com.apple.private.CoreRepairCore.network`
+
+**Other**
+
+- `com.apple.AppleNVMeEAN.allow`
+- `com.apple.aop.user-client`
+- `com.apple.frontboard.shutdown`
+- `com.apple.libFDR.AllowIdentifierOverride`
+- `com.apple.mobileactivationd.device-identifiers`
+- `com.apple.mobileactivationd.spi`
+- `com.apple.nfcd.hwmanager`
+- `com.apple.nfcd.info`
+- `com.apple.private.IOAESAccelerator.fdr-key-handle`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.PurpleReverseProxy.allowed`
+- `com.apple.private.ZhuGeInternalSupport.CopyValue`
+- `com.apple.private.ZhuGeSupport.CopyValue`
+- `com.apple.private.apfs.revert-to-snapshot`
+- `com.apple.private.applesepmanager.allow`
+- `com.apple.private.applesmc.user-access`
+- `com.apple.private.bindfs-allow`
+- `com.apple.private.core-repair`
+- `com.apple.private.corerepair.control-input-device`
+- `com.apple.private.corerepair.fdr`
+- `com.apple.private.corerepair.preflight`
+- `com.apple.private.corerepair.xpc`
+- `com.apple.private.img4.nonce.pdi`
+- `com.apple.private.img4.nonce.trust-cache`
+- `com.apple.private.security.AppleImage4.user-client`
+- `com.apple.private.security.disk-device-access`
+- `com.apple.private.vfs.snapshot`
+- `com.apple.security.attestation.access`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.storage.spinandd`
+- `com.apple.wifi.manager-access`
 
 </details>
 
@@ -107,16 +163,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Use Repair Assistant to finish a Mac repair](https://support.apple.com/en-us/123128) (Apple Support, 2026-11-13): Lists qualifying parts per Mac model and the steps to finish a repair, without naming the daemon.
 
-## Not known yet
+## What is missing
 
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Its files on disk
+How to tell normal work from a problem, a supported way to turn it off, its files on disk.
 
-## Discuss corerepaird
+Do you know more, or did you see it misbehave? [Open an issue about corerepaird](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=corerepaird%3A%20&process=corerepaird) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22corerepaird%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about corerepaird](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=corerepaird%3A%20&process=corerepaird) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22corerepaird%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/corerepaird.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

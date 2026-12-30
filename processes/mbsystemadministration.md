@@ -18,31 +18,39 @@ researched: 2026-12-30
 
 Configures system-level settings for Setup Assistant, the app that guides you through setting up a Mac.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Setup Assistant, Migration Assistant |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about mbsystemadministration](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mbsystemadministration%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mbsystemadministration%3A%20&process=mbsystemadministration) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/mbsystemadministration)
 
-This launchd daemon sits inside the Setup Assistant app bundle, and Apple's man page says it is not meant to be invoked directly. Microsoft researchers reported in 2023 that it refuses callers lacking a required entitlement and runs as the hidden user \_mbsetupuser, while the macOS 27.3 launchd job runs as root.
+## Why it gets busy
 
-**History.** A blog post shows its log messages in OS X 10.11.1, and its man page is dated November 10, 2016.
+- Setting up a Mac with Setup Assistant, when system-level settings are applied, per its man page. ([unix.com](https://www.unix.com/man_page/mojave/8/mbsystemadministration/), inferred)
+- Starting a Migration Assistant transfer, which sends requests to Setup Assistant through this process. ([microsoft.com](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection), reported)
 
-## Is this the real one?
+## Is mbsystemadministration a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine mbsystemadministration is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.mbsystemadministration"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/CoreServices/Setup Assistant.app/Contents/Resources/mbsystemadministration`.
+
+## Can I disable mbsystemadministration?
+
+- Setup Assistant probably could not apply system-level settings. ([unix.com](https://www.unix.com/man_page/mojave/8/mbsystemadministration/), inferred)
+- Migration Assistant probably could not hand its transfer to Setup Assistant. ([microsoft.com](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection), inferred)
+
+## What does mbsystemadministration do?
+
+This launchd daemon sits inside the Setup Assistant app bundle, and Apple's man page says it is not meant to be invoked directly. Microsoft researchers reported in 2023 that it refuses callers lacking a required entitlement and runs as the hidden user \_mbsetupuser, while the macOS 27.3 launchd job runs as root.
+
+**Starts.** On demand.
+
+**Connected with.** Setup Assistant, Migration Assistant.
+
+**History.** A blog post shows its log messages in OS X 10.11.1, and its man page is dated November 10, 2016.
 
 ## What it costs
 
@@ -52,15 +60,10 @@ Apple's file is at `/System/Library/CoreServices/Setup Assistant.app/Contents/Re
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Setup Assistant probably could not apply system-level settings. ([inferred](https://www.unix.com/man_page/mojave/8/mbsystemadministration/))
-- Migration Assistant probably could not hand its transfer to Setup Assistant. ([inferred](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection))
-
-## Why it gets busy
-
-- Setting up a Mac with Setup Assistant, when system-level settings are applied, per its man page. ([inferred](https://www.unix.com/man_page/mojave/8/mbsystemadministration/))
-- Starting a Migration Assistant transfer, which sends requests to Setup Assistant through this process. ([reported](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -68,17 +71,57 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Entitlements:** 35, among them private user data (1), protected system storage (2), credentials and keys (4), Network and iCloud (2). They show what it may do, not what it does.
 - **Mach services:** `com.apple.mbsystemadministration`, `com.apple.mbsystemadministration.override`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 35 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.universalaccess`, `com.apple.rootless.install`
+- `com.apple.private.tcc.allow`
 
-**Credentials and keys:** `com.apple.keystore.filevault`, `com.apple.keystore.stash.access`, `com.apple.private.LocalAuthentication.SaveExtractableCredential`, `keychain-access-groups`
+**Protected system storage**
 
-**Network and iCloud:** `com.apple.icloud.findmydeviced.access`, `com.apple.private.aps-connection-initiate`
+- `com.apple.private.security.storage.universalaccess`
+- `com.apple.rootless.install`
 
-**Other:** `com.apple.ManagedClient.cloudconfigurationd-access`, `com.apple.MobileAsset.SoftwareUpdate`, `com.apple.TapToRadarKit.service-access`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.bluetooth.system`, `com.apple.managedconfiguration.teslad-access`, `com.apple.private.AuthorizationServices`, `com.apple.private.SetupAssistant.FacelessConfiguration`, `com.apple.private.adid`, `com.apple.private.admin.writeconfig`, `com.apple.private.assets.change-daemon-config`, `com.apple.private.configurationprofiles.bootstraptoken.readwrite`, `com.apple.private.iaaccounts`, `com.apple.private.logind.spi`, `com.apple.private.managedclient.configurationprofiles`, `com.apple.private.mbbackgrounduseragent`, `com.apple.private.mbusertrampoline`, `com.apple.private.opendirectoryd.auth-hint`, `com.apple.private.securityd.stash`, `com.apple.private.sessionagent.spi`, `com.apple.private.storagekitd.destructive`, `com.apple.private.xpc.launchd.per-user-create.mbsetupuser`, `com.apple.private.xpc.launchd.per-user-lookup`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.sharing.Client`, `com.apple.sharing.Session`
+**Credentials and keys**
+
+- `com.apple.keystore.filevault`
+- `com.apple.keystore.stash.access`
+- `com.apple.private.LocalAuthentication.SaveExtractableCredential`
+- `keychain-access-groups`
+
+**Network and iCloud**
+
+- `com.apple.icloud.findmydeviced.access`
+- `com.apple.private.aps-connection-initiate`
+
+**Other**
+
+- `com.apple.ManagedClient.cloudconfigurationd-access`
+- `com.apple.MobileAsset.SoftwareUpdate`
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.bluetooth.system`
+- `com.apple.managedconfiguration.teslad-access`
+- `com.apple.private.AuthorizationServices`
+- `com.apple.private.SetupAssistant.FacelessConfiguration`
+- `com.apple.private.adid`
+- `com.apple.private.admin.writeconfig`
+- `com.apple.private.assets.change-daemon-config`
+- `com.apple.private.configurationprofiles.bootstraptoken.readwrite`
+- `com.apple.private.iaaccounts`
+- `com.apple.private.logind.spi`
+- `com.apple.private.managedclient.configurationprofiles`
+- `com.apple.private.mbbackgrounduseragent`
+- `com.apple.private.mbusertrampoline`
+- `com.apple.private.opendirectoryd.auth-hint`
+- `com.apple.private.securityd.stash`
+- `com.apple.private.sessionagent.spi`
+- `com.apple.private.storagekitd.destructive`
+- `com.apple.private.xpc.launchd.per-user-create.mbsetupuser`
+- `com.apple.private.xpc.launchd.per-user-lookup`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.sharing.Client`
+- `com.apple.sharing.Session`
 
 </details>
 
@@ -92,21 +135,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Setup Assistant fails on first boot after a fresh install from the m27 installer Recovery (macpro71)](https://github.com/minhnhan-tran/macOS27-HacktinMac/issues/20) (GitHub, 2026-12-06): Setup hang on an unofficial macOS 27 build. A stuck NTFS mount blocked this process; a language setting needed a separate fix.
 2. [New macOS vulnerability, Migraine, could bypass System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection) (Microsoft Security Blog, 2023-05-30): Explains how this process links Migration Assistant and Setup Assistant, in research on a since-fixed flaw.
 3. [OS X v10.11.1 - Frozen Login and/or Blank Screen After Login](https://glvnst.tumblr.com/post/131705224306/os-x-v10111-frozen-login-andor-blank-screen) (galvanist, 2015): Old login freeze with this process's log lines. The author's unverified workaround disables a system daemon.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss mbsystemadministration
+Do you know more, or did you see it misbehave? [Open an issue about mbsystemadministration](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mbsystemadministration%3A%20&process=mbsystemadministration) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mbsystemadministration%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about mbsystemadministration](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=mbsystemadministration%3A%20&process=mbsystemadministration) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22mbsystemadministration%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/mbsystemadministration.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

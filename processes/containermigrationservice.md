@@ -18,29 +18,35 @@ researched: 2026-12-30
 
 Probably moves an app's existing files into its App Sandbox container. Apple does not publicly describe this process.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Apps that use App Sandbox, App containers in ~/Library/Containers |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about ContainerMigrationService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ContainerMigrationService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ContainerMigrationService%3A%20&process=ContainerMigrationService) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/containermigrationservice)
 
-launchd defines a per-user agent and a root daemon for it, which link Apple's AppContainer and AppSandbox frameworks and can look up containers through MobileContainerManager. Apple documents that macOS can move an app's older files at its first launch with the App Sandbox entitlement, but does not name this process, so the link is an inference.
+## Why it gets busy
 
-## Is this the real one?
+- Probably the first launch of an app that has just adopted App Sandbox and has existing files to move. ([developer.apple.com](https://developer.apple.com/documentation/security/migrating-your-app-s-files-to-its-app-sandbox-container.md), inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is ContainerMigrationService a virus?
+
+The genuine ContainerMigrationService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.ContainerMigrationService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/ContainerMigrationService`.
+
+## Can I disable ContainerMigrationService?
+
+- Probably the move of an app's older documents and support files, so the app might not find its earlier data. (inferred)
+
+## What does ContainerMigrationService do?
+
+launchd defines a per-user agent and a root daemon for it, which link Apple's AppContainer and AppSandbox frameworks and can look up containers through MobileContainerManager. Apple documents that macOS can move an app's older files at its first launch with the App Sandbox entitlement, but does not name this process, so the link is an inference.
+
+**Starts.** On demand.
+
+**Connected with.** Apps that use App Sandbox, App containers in ~/Library/Containers.
 
 ## What it costs
 
@@ -50,22 +56,24 @@ Apple's file is at `/usr/libexec/ContainerMigrationService`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably the move of an app's older documents and support files, so the app might not find its earlier data. (inferred)
-
-## Why it gets busy
-
-- Probably the first launch of an app that has just adopted App Sandbox and has existing files to move. ([inferred](https://developer.apple.com/documentation/security/migrating-your-app-s-files-to-its-app-sandbox-container.md))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Entitlements:** 4. They show what it may do, not what it does.
 - **Mach services:** `com.apple.ContainerMigrationService`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Other:** `com.apple.private.MobileContainerManager.lookup`, `com.apple.private.MobileContainerManager.proxy`, `com.apple.private.responsibility.set-to-other`, `com.apple.private.responsibility.set-to-self`
+**Other**
+
+- `com.apple.private.MobileContainerManager.lookup`
+- `com.apple.private.MobileContainerManager.proxy`
+- `com.apple.private.responsibility.set-to-other`
+- `com.apple.private.responsibility.set-to-self`
 
 </details>
 
@@ -81,18 +89,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, what it connects to, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about ContainerMigrationService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ContainerMigrationService%3A%20&process=ContainerMigrationService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ContainerMigrationService%22).
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-
-## Discuss ContainerMigrationService
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about ContainerMigrationService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ContainerMigrationService%3A%20&process=ContainerMigrationService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ContainerMigrationService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/containermigrationservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

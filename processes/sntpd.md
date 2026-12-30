@@ -18,31 +18,44 @@ researched: 2026-12-30
 
 A very simple time server that lets other devices, such as Macs running timed, get this Mac's time over SNTP.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_sntpd |
-| Starts | Kept running by launchd |
-| Connected with | Serving time to other devices on a network |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about sntpd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sntpd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sntpd%3A%20&process=sntpd) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as \_sntpd
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/sntpd)
 
-The separate timed service handles the Mac's own clock. The man page gives a launchctl command to enable sntpd, which suggests it is off until an administrator turns it on.
+## Normal or not?
 
-**History.** The man page says sntpd first appeared in macOS 11.1. The Eclectic Light Company lists it as an addition in macOS 11.0 Big Sur.
+The Eclectic Light Company reports that macOS does not appear to use sntpd routinely. If it is running, check whether someone set up this Mac as a time server.
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If clients treat this Mac as unsynchronized, check /var/sntpd/state.bin, which sntpd creates as unsynchronized when missing. The man page points to sntp(1) for syncing with a higher server. **Risk:** Reading the file changes nothing; replacing its contents changes what every client is told. ([keith.github.io](https://keith.github.io/xcode-man-pages/sntpd.8.html), inferred)
+- For a primary server that does not sync from another, use the -L option, which writes a header for a stratum 1 uncalibrated local clock. **Risk:** Overwrites the existing state; clients may then follow this Mac's clock even if it is wrong. ([keith.github.io](https://keith.github.io/xcode-man-pages/sntpd.8.html), documented)
+
+## Is sntpd a virus?
+
+The genuine sntpd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.sntpd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/sbin/sntpd`.
+
+## Can I disable sntpd?
+
+- Devices set to use this Mac as their time server no longer get time from it. (inferred)
+
+**Supported way to turn it off.** The man page turns it on with: sudo launchctl enable system/com.apple.sntpd. The matching command to turn it off is: sudo launchctl disable system/com.apple.sntpd. This changes whether the job may load, and does not stop a running copy.
+
+## What does sntpd do?
+
+The separate timed service handles the Mac's own clock. The man page gives a launchctl command to enable sntpd, which suggests it is off until an administrator turns it on.
+
+**Starts.** Kept running by launchd.
+
+**Connected with.** Serving time to other devices on a network.
+
+**History.** The man page says sntpd first appeared in macOS 11.1. The Eclectic Light Company lists it as an addition in macOS 11.0 Big Sur.
 
 ## What it costs
 
@@ -52,20 +65,10 @@ Apple's file is at `/usr/sbin/sntpd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Devices set to use this Mac as their time server no longer get time from it. (inferred)
-
-**Supported way to turn it off.** The man page turns it on with: sudo launchctl enable system/com.apple.sntpd. The matching command to turn it off is: sudo launchctl disable system/com.apple.sntpd. This changes whether the job may load, and does not stop a running copy.
-
-## Why it gets busy
-
-**Normal or not?** The Eclectic Light Company reports that macOS does not appear to use sntpd routinely. If it is running, check whether someone set up this Mac as a time server.
-
-## What you can do
-
-- If clients treat this Mac as unsynchronized, check /var/sntpd/state.bin, which sntpd creates as unsynchronized when missing. The man page points to sntp(1) for syncing with a higher server. **Risk:** Reading the file changes nothing; replacing its contents changes what every client is told. ([inferred](https://keith.github.io/xcode-man-pages/sntpd.8.html))
-- For a primary server that does not sync from another, use the -L option, which writes a header for a stratum 1 uncalibrated local clock. **Risk:** Overwrites the existing state; clients may then follow this Mac's clock even if it is wrong. ([documented](https://keith.github.io/xcode-man-pages/sntpd.8.html))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -87,15 +90,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [SNTPD(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/sntpd.8.html) (keith.github.io): Web copy of Apple's man page, with both options and file locations.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Why it gets busy
+Why it gets busy, result of removing it.
 
-## Discuss sntpd
+Do you know more, or did you see it misbehave? [Open an issue about sntpd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sntpd%3A%20&process=sntpd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sntpd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about sntpd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=sntpd%3A%20&process=sntpd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22sntpd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/sntpd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

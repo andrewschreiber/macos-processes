@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably a per-user Siri helper that picks out important terms in text, so generative search and Siri can match requests to the user's content.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Siri |
-| macOS versions | 27. Not in 13, 14, 15, 26 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about siriusergroundingd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22siriusergroundingd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=siriusergroundingd%3A%20&process=siriusergroundingd) |
+macOS 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/siriusergroundingd)
 
-This launchd agent offers two Mach services under com.apple.generativesearch.server, salienttokenize and salientpostings, links the private SiriSignalsEngine framework, and has entitlements for a private Intelligence Platform permission and its own data container. No Apple documentation or outside description was found, so its exact job is not confirmed.
+## Why it gets busy
 
-## Is this the real one?
+- Probably scheduled background work, as it has the com.apple.duetactivityscheduler.allow entitlement and links the BackgroundSystemTasks framework; what it does and how often is not known. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is siriusergroundingd a virus?
+
+The genuine siriusergroundingd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.siriusergroundingd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/siriusergroundingd`.
+
+## What does siriusergroundingd do?
+
+This launchd agent offers two Mach services under com.apple.generativesearch.server, salienttokenize and salientpostings, links the private SiriSignalsEngine framework, and has entitlements for a private Intelligence Platform permission and its own data container. No Apple documentation or outside description was found, so its exact job is not confirmed.
+
+**Starts.** On demand.
+
+**Connected with.** Siri.
 
 ## What it costs
 
@@ -51,18 +53,23 @@ Apple's file is at `/usr/libexec/siriusergroundingd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## Why it gets busy
+## Where it runs
 
-- Probably scheduled background work, as it has the com.apple.duetactivityscheduler.allow entitlement and links the BackgroundSystemTasks framework; what it does and how often is not known. (inferred)
+- **macOS versions:** 27. Not in 13, 14, 15, 26
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
 - **Entitlements:** 3. They show what it may do, not what it does.
 - **Mach services:** `com.apple.generativesearch.server.salientpostings`, `com.apple.generativesearch.server.salienttokenize`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 3 entitlements</summary>
 
-**Other:** `com.apple.duetactivityscheduler.allow`, `com.apple.private.intelligenceplatform.use-cases`, `com.apple.private.security.daemon-container`
+**Other**
+
+- `com.apple.duetactivityscheduler.allow`
+- `com.apple.private.intelligenceplatform.use-cases`
+- `com.apple.private.security.daemon-container`
 
 </details>
 
@@ -74,20 +81,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about siriusergroundingd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=siriusergroundingd%3A%20&process=siriusergroundingd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22siriusergroundingd%22).
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
-
-## Discuss siriusergroundingd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about siriusergroundingd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=siriusergroundingd%3A%20&process=siriusergroundingd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22siriusergroundingd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/siriusergroundingd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

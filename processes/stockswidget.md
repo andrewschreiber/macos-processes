@@ -18,31 +18,43 @@ researched: 2026-12-30
 
 Probably the widget extension of Apple's Stocks app, supplying its Symbol and Watchlist widgets on the desktop and in Notification Center.
 
-| | |
-|---|---|
-| Kind | app extension |
-| Runs as | logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Stocks app, Stocks widgets on the desktop, Stocks widgets in Notification Center |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about StocksWidget](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22StocksWidget%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=StocksWidget%3A%20&process=StocksWidget) |
+macOS 13 to 27 · Macs and VMs · app extension, runs as logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/stockswidget)
 
-It links Apple's WidgetKit and Apple News frameworks, which fits the related news stories that the widgets can show where available. It has no launchd job of its own.
+## Why it gets busy
 
-**History.** Not new in macOS 27: a Privacy Guides forum post from April 2023 already lists it at the same place inside the Stocks app.
+- Probably when a widget refreshes its prices, charts or news. (inferred)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If you do not use the Stocks widgets, Control-click each one and choose Remove Widget. This probably removes the main reason for the process to run. **Risk:** You lose prices and news at a glance. You can add the widget again from Edit Widgets, but may need to choose its symbol or watchlist again. ([support.apple.com](https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac), inferred)
+
+## Is StocksWidget a virus?
+
+The genuine StocksWidget is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.stocks.widget"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Applications/Stocks.app/Contents/PlugIns/StocksWidget.appex/Contents/MacOS/StocksWidget`.
+
+## Can I disable StocksWidget?
+
+- Stocks widgets would probably stop updating. (inferred)
+
+**Supported way to turn it off.** Control-click the Stocks widget on the desktop or in Notification Center, then choose Remove Widget. The Stocks app stays installed.
+
+## What does StocksWidget do?
+
+It links Apple's WidgetKit and Apple News frameworks, which fits the related news stories that the widgets can show where available. It has no launchd job of its own.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Stocks app, Stocks widgets on the desktop, Stocks widgets in Notification Center.
+
+**History.** Not new in macOS 27: a Privacy Guides forum post from April 2023 already lists it at the same place inside the Stocks app.
 
 ## What it costs
 
@@ -55,30 +67,54 @@ Apple's file is at `/System/Applications/Stocks.app/Contents/PlugIns/StocksWidge
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Stocks widgets would probably stop updating. (inferred)
-
-**Supported way to turn it off.** Control-click the Stocks widget on the desktop or in Notification Center, then choose Remove Widget. The Stocks app stays installed.
-
-## Why it gets busy
-
-- Probably when a widget refreshes its prices, charts or news. (inferred)
-
-## What you can do
-
-- If you do not use the Stocks widgets, Control-click each one and choose Remove Widget. This probably removes the main reason for the process to run. **Risk:** You lose prices and news at a glance. You can add the widget again from Edit Widgets, but may need to choose its symbol or watchlist again. ([inferred](https://support.apple.com/guide/mac-help/add-and-customize-widgets-mchl52be5da5/mac))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 31, among them Network and iCloud (7). They show what it may do, not what it does.
 - **Network:** A community Little Snitch rule set lists HTTPS connections to apple-finance.query.yahoo.com and c.apple.news, probably for market data and news. It states no macOS version, so current hosts may differ.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 31 entitlements</summary>
 
-**Network and iCloud:** `aps-environment`, `com.apple.developer.icloud-container-identifiers`, `com.apple.developer.icloud-services`, `com.apple.private.cloudkit.serviceNameForContainerMap`, `com.apple.private.cloudkit.setEnvironment`, `com.apple.private.network.socket-delegate`, `com.apple.security.network.client`
+**Network and iCloud**
 
-**Other:** `application-identifier`, `com.apple.CommCenter.fine-grained`, `com.apple.application-identifier`, `com.apple.companionappd.connect.allow`, `com.apple.developer.ubiquity-kvstore-identifier`, `com.apple.locationd.effective_bundle`, `com.apple.news.ScoringService.allow`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.accounts.allaccounts`, `com.apple.private.appintents-attribution-override`, `com.apple.private.appintents-bundle-absolute-paths`, `com.apple.private.applemediaservices`, `com.apple.private.canGetAppLinkInfo`, `com.apple.private.canModifyAppLinkPermissions`, `com.apple.private.security.container-required`, `com.apple.private.security.restricted-application-groups`, `com.apple.security.app-sandbox`, `com.apple.security.application-groups`, `com.apple.security.temporary-exception.files.absolute-path.read-only`, `com.apple.security.temporary-exception.files.home-relative-path.read-only`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.sbpl`, `com.apple.security.temporary-exception.shared-preference.read-only`, `fairplay-client`
+- `aps-environment`
+- `com.apple.developer.icloud-container-identifiers`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.cloudkit.serviceNameForContainerMap`
+- `com.apple.private.cloudkit.setEnvironment`
+- `com.apple.private.network.socket-delegate`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.CommCenter.fine-grained`
+- `com.apple.application-identifier`
+- `com.apple.companionappd.connect.allow`
+- `com.apple.developer.ubiquity-kvstore-identifier`
+- `com.apple.locationd.effective_bundle`
+- `com.apple.news.ScoringService.allow`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.appintents-attribution-override`
+- `com.apple.private.appintents-bundle-absolute-paths`
+- `com.apple.private.applemediaservices`
+- `com.apple.private.canGetAppLinkInfo`
+- `com.apple.private.canModifyAppLinkPermissions`
+- `com.apple.private.security.container-required`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.application-groups`
+- `com.apple.security.temporary-exception.files.absolute-path.read-only`
+- `com.apple.security.temporary-exception.files.home-relative-path.read-only`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.sbpl`
+- `com.apple.security.temporary-exception.shared-preference.read-only`
+- `fairplay-client`
 
 </details>
 
@@ -88,16 +124,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Use Stocks widgets on Mac](https://support.apple.com/en-la/guide/stocks/st83ed914f64/6.0/mac/14.0) (Apple Support): Apple's guide to the two widget types and their customization. It does not name the process.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
-- Its files on disk
+How to tell normal work from a problem, result of removing it, its files on disk.
 
-## Discuss StocksWidget
+Do you know more, or did you see it misbehave? [Open an issue about StocksWidget](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=StocksWidget%3A%20&process=StocksWidget) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22StocksWidget%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about StocksWidget](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=StocksWidget%3A%20&process=StocksWidget) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22StocksWidget%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/stockswidget.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

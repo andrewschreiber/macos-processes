@@ -18,31 +18,29 @@ researched: 2026-12-30
 
 Provides what Apple calls app sleep services, probably supporting App Nap, which slows down apps you are not using.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | App Nap (probable) |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about appsleepd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22appsleepd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=appsleepd%3A%20&process=appsleepd) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/appsleepd)
 
-launchd runs it as an agent for the logged-in user, offering the Mach service com.apple.appsleep. Apple's manual page says it has no configuration options and should not be run manually, and Apple's App Nap guide does not name it, so that link is an inference.
+## Is appsleepd a virus?
 
-**History.** Its manual page is dated February 1, 2013.
-
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine appsleepd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.appsleepd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/sbin/appsleepd`.
+
+## What does appsleepd do?
+
+launchd runs it as an agent for the logged-in user, offering the Mach service com.apple.appsleep. Apple's manual page says it has no configuration options and should not be run manually, and Apple's App Nap guide does not name it, so that link is an inference.
+
+**Starts.** On demand.
+
+**Connected with.** App Nap (probable).
+
+**History.** Its manual page is dated February 1, 2013.
 
 ## What it costs
 
@@ -52,14 +50,22 @@ Apple's file is at `/usr/sbin/appsleepd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
+## Where it runs
+
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
+
 ## What it can reach
 
 - **Entitlements:** 2. They show what it may do, not what it does.
 - **Mach services:** `com.apple.appsleep`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 2 entitlements</summary>
 
-**Other:** `com.apple.security.hardened-process`, `com.apple.security.hardened-process.checked-allocations`
+**Other**
+
+- `com.apple.security.hardened-process`
+- `com.apple.security.hardened-process.checked-allocations`
 
 </details>
 
@@ -73,21 +79,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [mojave man page for appsleepd](https://www.unix.com/man_page/mojave/8/appsleepd/) (unix.com, 2013-02-01): Apple's short manual page, as shipped with macOS Mojave.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- What stops working without it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- What it connects to
-- Its files on disk
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, what stops working without it, a supported way to turn it off, result of removing it, what it connects to, its files on disk.
 
-## Discuss appsleepd
+Do you know more, or did you see it misbehave? [Open an issue about appsleepd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=appsleepd%3A%20&process=appsleepd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22appsleepd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about appsleepd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=appsleepd%3A%20&process=appsleepd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22appsleepd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/appsleepd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

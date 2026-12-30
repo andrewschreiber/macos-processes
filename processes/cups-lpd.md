@@ -18,31 +18,47 @@ researched: 2026-12-30
 
 Receives print jobs from older computers over the LPD protocol, passes them to CUPS, and reports printer status back.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | \_lp |
-| Starts | On demand |
-| Connected with | Printing from legacy LPD or LPR clients, Shared printers on a Mac, CUPS |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about cups-lpd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22cups-lpd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=cups-lpd%3A%20&process=cups-lpd) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as \_lp
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/cups-lpd)
 
-launchd can start it when a client connects, and it runs as the \_lp user. Apple's man page marks it as deprecated.
+## Why it gets busy
 
-**History.** A user guide shows xinetd starting it on Mac OS X 10.2. PaperCut says Macs have not supported serving printers over LPD since OS X 10.7, but the program and its launchd job are still in macOS 27.3.
+- Many LPD clients or print jobs at once, because each process queries the printing system before every job. ([man7.org](https://man7.org/linux/man-pages/man8/cups-lpd.8.html), documented)
+- Reverse DNS lookups, which it normally tries for each client unless started with -n. (documented)
 
-## Is this the real one?
+**Normal or not?** One process runs per LPD connection. The man page says standard CUPS does not enable it. If it runs on a Mac that serves no LPD clients, find out who enabled it and which computer connects.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- For large setups, move clients from LPD to the native IPP support in CUPS. **Risk:** LPD-only clients may lose access to the shared printer. ([man7.org](https://man7.org/linux/man-pages/man8/cups-lpd.8.html), documented)
+- If LPD jobs print as garbage, check whether the service starts with -o document-format=application/octet-stream, which makes CUPS detect the file type and filter the job. **Risk:** Applies to all print queues. The report that it helped is from Mac OS X 10.2, where the service was set up differently. ([harvey.nu](https://harvey.nu/lpr_on_mac_osx.html), reported)
+- To see if the job is loaded, run: sudo launchctl print system/org.cups.cups-lpd **Risk:** None expected; it only reads the job's state. (inferred)
+
+## Is cups-lpd a virus?
+
+The genuine cups-lpd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.cups-lpd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/cups/daemon/cups-lpd`.
+
+## Can I disable cups-lpd?
+
+- Legacy clients cannot print to this Mac or read printer status over LPD. ([man7.org](https://man7.org/linux/man-pages/man8/cups-lpd.8.html), documented)
+- Printing from this Mac to its own printers should not depend on it. (inferred)
+
+## What does cups-lpd do?
+
+launchd can start it when a client connects, and it runs as the \_lp user. Apple's man page marks it as deprecated.
+
+**Starts.** On demand.
+
+**Connected with.** Printing from legacy LPD or LPR clients, Shared printers on a Mac, CUPS.
+
+**History.** A user guide shows xinetd starting it on Mac OS X 10.2. PaperCut says Macs have not supported serving printers over LPD since OS X 10.7, but the program and its launchd job are still in macOS 27.3.
 
 ## What it costs
 
@@ -52,23 +68,10 @@ Apple's file is at `/usr/libexec/cups/daemon/cups-lpd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Legacy clients cannot print to this Mac or read printer status over LPD. ([documented](https://man7.org/linux/man-pages/man8/cups-lpd.8.html))
-- Printing from this Mac to its own printers should not depend on it. (inferred)
-
-## Why it gets busy
-
-- Many LPD clients or print jobs at once, because each process queries the printing system before every job. ([documented](https://man7.org/linux/man-pages/man8/cups-lpd.8.html))
-- Reverse DNS lookups, which it normally tries for each client unless started with -n. (documented)
-
-**Normal or not?** One process runs per LPD connection. The man page says standard CUPS does not enable it. If it runs on a Mac that serves no LPD clients, find out who enabled it and which computer connects.
-
-## What you can do
-
-- For large setups, move clients from LPD to the native IPP support in CUPS. **Risk:** LPD-only clients may lose access to the shared printer. ([documented](https://man7.org/linux/man-pages/man8/cups-lpd.8.html))
-- If LPD jobs print as garbage, check whether the service starts with -o document-format=application/octet-stream, which makes CUPS detect the file type and filter the job. **Risk:** Applies to all print queues. The report that it helped is from Mac OS X 10.2, where the service was set up differently. ([reported](https://harvey.nu/lpr_on_mac_osx.html))
-- To see if the job is loaded, run: sudo launchctl print system/org.cups.cups-lpd **Risk:** None expected; it only reads the job's state. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -92,15 +95,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [lpr on mac os x: printing from mac os 9](https://harvey.nu/lpr_on_mac_osx.html) (harvey.nu): Shows an old LPD setup on Mac OS X 10.2 and 10.4 and a fix for garbled print jobs.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
+A supported way to turn it off, result of removing it.
 
-## Discuss cups-lpd
+Do you know more, or did you see it misbehave? [Open an issue about cups-lpd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=cups-lpd%3A%20&process=cups-lpd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22cups-lpd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about cups-lpd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=cups-lpd%3A%20&process=cups-lpd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22cups-lpd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/cups-lpd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

@@ -18,29 +18,31 @@ researched: 2026-12-30
 
 Probably the background service behind Recovery Assistant, the macOS recovery tool that looks for startup problems and tries to repair them. Apple does not document the process itself.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Recovery Assistant (probable link) |
-| macOS versions | 26, 27. Not in 13, 14, 15 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about devicerecoveryd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22devicerecoveryd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=devicerecoveryd%3A%20&process=devicerecoveryd) |
+macOS 26, 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/devicerecoveryd)
 
-This root launchd daemon offers three Mach services (DeviceRecoveryService, DeviceRecoveryEnvironmentService and DeviceRecoveryOverrideService) and has entitlements for system NVRAM and the Update volume. The link to Recovery Assistant, which Apple says can send diagnostic data to Apple, is an inference, because no source found names this process.
+## Is devicerecoveryd a virus?
 
-## Is this the real one?
-
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine devicerecoveryd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.devicerecoveryd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/DeviceRecovery.framework/Support/devicerecoveryd`.
+
+## Can I disable devicerecoveryd?
+
+- Probably Recovery Assistant's automatic diagnosis and repair of startup problems (not confirmed). (inferred)
+
+## What does devicerecoveryd do?
+
+This root launchd daemon offers three Mach services (DeviceRecoveryService, DeviceRecoveryEnvironmentService and DeviceRecoveryOverrideService) and has entitlements for system NVRAM and the Update volume. The link to Recovery Assistant, which Apple says can send diagnostic data to Apple, is an inference, because no source found names this process.
+
+**Starts.** On demand.
+
+**Connected with.** Recovery Assistant (probable link).
 
 ## What it costs
 
@@ -50,9 +52,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/DeviceRecovery.framework/S
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably Recovery Assistant's automatic diagnosis and repair of startup problems (not confirmed). (inferred)
+- **macOS versions:** 26, 27. Not in 13, 14, 15
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -60,13 +63,28 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.DeviceRecoveryEnvironmentService`, `com.apple.DeviceRecoveryOverrideService`, `com.apple.DeviceRecoveryService`.
 - **Network:** Its connections are not documented, but its entitlements suggest it can request MobileAsset downloads and submit diagnostic logs. Apple says Recovery Assistant needs internet access.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 12 entitlements</summary>
 
-**Protected system storage:** `com.apple.rootless.volume.Update`
+**Protected system storage**
 
-**Kernel and hardware:** `com.apple.private.iokit.system-nvram-allow`
+- `com.apple.rootless.volume.Update`
 
-**Other:** `com.apple.private.CoreAnalytics.ManagementCommands.allow`, `com.apple.private.CoreAnalytics.RolloverEvents.allow`, `com.apple.private.DeviceRecovery.BrainController`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.assets.change-daemon-config`, `com.apple.private.domain-extension`, `com.apple.private.osanalytics.MountPathOverride.allow`, `com.apple.private.osanalytics.SubmitLogs.allow`, `com.apple.private.osanalytics.dre-opt-in.allow`, `com.apple.security.system-groups`
+**Kernel and hardware**
+
+- `com.apple.private.iokit.system-nvram-allow`
+
+**Other**
+
+- `com.apple.private.CoreAnalytics.ManagementCommands.allow`
+- `com.apple.private.CoreAnalytics.RolloverEvents.allow`
+- `com.apple.private.DeviceRecovery.BrainController`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.assets.change-daemon-config`
+- `com.apple.private.domain-extension`
+- `com.apple.private.osanalytics.MountPathOverride.allow`
+- `com.apple.private.osanalytics.SubmitLogs.allow`
+- `com.apple.private.osanalytics.dre-opt-in.allow`
+- `com.apple.security.system-groups`
 
 </details>
 
@@ -78,19 +96,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+Why it gets busy, how to tell normal work from a problem, fixes specific to this process, a supported way to turn it off, result of removing it, its files on disk, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about devicerecoveryd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=devicerecoveryd%3A%20&process=devicerecoveryd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22devicerecoveryd%22).
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- How to tell normal work from a problem
-- Fixes specific to this process
-- Its files on disk
-
-## Discuss devicerecoveryd
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about devicerecoveryd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=devicerecoveryd%3A%20&process=devicerecoveryd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22devicerecoveryd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/devicerecoveryd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

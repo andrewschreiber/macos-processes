@@ -18,31 +18,47 @@ researched: 2026-12-30
 
 Fetches and caches Apple Maps data, such as map tiles, for Maps and other apps that show Apple maps.
 
-| | |
-|---|---|
-| Kind | XPC service |
-| Runs as | \_locationd, logged-in user |
-| Starts | No launchd job of its own: another program or the system starts it |
-| Connected with | Maps, Apps that show Apple maps through MapKit, Place search, directions and traffic in Maps, Satellite, Flyover and Look Around views |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about com.apple.geod](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.geod%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.geod%3A%20&process=com.apple.geod) |
+macOS 13 to 27 · Macs and VMs · XPC service, runs as \_locationd or logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/com.apple.geod)
 
-This sandboxed XPC service in Apple's private GeoServices framework ties it to networking, caching and authentication, according to published research on Apple's 3D maps. It is separate from locationd, which does the main work of finding the Mac's location, and Apple has no man page for it.
+## Why it gets busy
 
-**History.** Users discussed it in 2014 in threads about blank maps on OS X Mavericks. Research notes say com.apple.GEO.plist held the last resource manifest URL before macOS Catalina.
+- Opening, moving or zooming a map, which can request new tiles. ([bytetally.app](https://bytetally.app/en/process/geod/), reported)
+- Satellite, 3D, Flyover and Look Around views, which download far more than searches or directions. ([bytetally.app](https://bytetally.app/en/process/geod/), reported)
+- One macOS 10.15 user saw several GB of traffic in a couple of hours with Location Services off. We found no confirmed cause. ([discussions.apple.com](https://web.archive.org/web/20261116200448/https://discussions.apple.com/thread/253100720), reported, not rechecked)
 
-## Is this the real one?
+**Normal or not?** Apple publishes no traffic baseline. One guide suggests checking whether spikes match map movement, imagery views or route requests. Older threads describe it as \\"not responding\\" in Activity Monitor, in some cases with no visible effect.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- If Maps stays blank, quit com.apple.geod in Activity Monitor, then reopen Maps. A user reported that this worked on OS X El Capitan. **Risk:** Apps showing a map may lose map data until the service restarts. The report is old and may not apply to current macOS. ([discussions.apple.com](https://web.archive.org/web/20261116233012/https://discussions.apple.com/thread/7900701), reported, not rechecked)
+- If maps are still blank, quit Maps, move the MapTiles cache folder out of the com.apple.geod container, then open Maps. Users reported that clearing this cache worked on OS X Mavericks. **Risk:** Tiles must download again. The reports date from 2014, and the folder may have moved in current macOS. Keep the moved copy until Maps works. ([discussions.apple.com](https://web.archive.org/web/20261116205010/https://discussions.apple.com/thread/5490350), reported, not rechecked)
+
+## Is com.apple.geod a virus?
+
+The genuine com.apple.geod is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.geod"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod`.
+
+## Can I disable com.apple.geod?
+
+- Maps and other apps that use Apple maps may not load them. ([bytetally.app](https://bytetally.app/en/process/geod/), reported)
+- Place search, routes, arrival times and traffic can also be affected. ([bytetally.app](https://bytetally.app/en/process/geod/), reported)
+
+## What does com.apple.geod do?
+
+This sandboxed XPC service in Apple's private GeoServices framework ties it to networking, caching and authentication, according to published research on Apple's 3D maps. It is separate from locationd, which does the main work of finding the Mac's location, and Apple has no man page for it.
+
+**Starts.** No launchd job of its own: another program or the system starts it.
+
+**Connected with.** Maps, Apps that show Apple maps through MapKit, Place search, directions and traffic in Maps, Satellite, Flyover and Look Around views.
+
+**History.** Users discussed it in 2014 in threads about blank maps on OS X Mavericks. Research notes say com.apple.GEO.plist held the last resource manifest URL before macOS Catalina.
 
 ## What it costs
 
@@ -55,38 +71,46 @@ Apple's file is at `/System/Library/PrivateFrameworks/GeoServices.framework/Vers
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Maps and other apps that use Apple maps may not load them. ([reported](https://bytetally.app/en/process/geod/))
-- Place search, routes, arrival times and traffic can also be affected. ([reported](https://bytetally.app/en/process/geod/))
-
-## Why it gets busy
-
-- Opening, moving or zooming a map, which can request new tiles. ([reported](https://bytetally.app/en/process/geod/))
-- Satellite, 3D, Flyover and Look Around views, which download far more than searches or directions. ([reported](https://bytetally.app/en/process/geod/))
-- One macOS 10.15 user saw several GB of traffic in a couple of hours with Location Services off. We found no confirmed cause. ([reported](https://web.archive.org/web/20261116200448/https://discussions.apple.com/thread/253100720), not rechecked)
-
-**Normal or not?** Apple publishes no traffic baseline. One guide suggests checking whether spikes match map movement, imagery views or route requests. Older threads describe it as \\"not responding\\" in Activity Monitor, in some cases with no visible effect.
-
-## What you can do
-
-- If Maps stays blank, quit com.apple.geod in Activity Monitor, then reopen Maps. A user reported that this worked on OS X El Capitan. **Risk:** Apps showing a map may lose map data until the service restarts. The report is old and may not apply to current macOS. ([reported](https://web.archive.org/web/20261116233012/https://discussions.apple.com/thread/7900701), not rechecked)
-- If maps are still blank, quit Maps, move the MapTiles cache folder out of the com.apple.geod container, then open Maps. Users reported that clearing this cache worked on OS X Mavericks. **Risk:** Tiles must download again. The reports date from 2014, and the folder may have moved in current macOS. Keep the moved copy until Maps works. ([reported](https://web.archive.org/web/20261116205010/https://discussions.apple.com/thread/5490350), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 17, among them private user data (1), protected system storage (1), Network and iCloud (3). They show what it may do, not what it does.
 - **Network:** It connects to Apple's map servers, and possibly content delivery networks, for tiles, imagery, search and routes. A developer forum thread shows tile requests to a gspe19 host under ls.apple.com. We found no complete host list from Apple.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 17 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.manager.check-by-audit-token`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.locationd`
+- `com.apple.private.tcc.manager.check-by-audit-token`
 
-**Network and iCloud:** `com.apple.private.network.delegation-whitelist`, `com.apple.private.network.socket-delegate`, `com.apple.security.network.client`
+**Protected system storage**
 
-**Other:** `com.apple.Maps.mapspushd.geod`, `com.apple.application-identifier`, `com.apple.locationd.effective_bundle`, `com.apple.private.accounts.allaccounts`, `com.apple.private.assets.accessible-asset-types`, `com.apple.security.app-sandbox`, `com.apple.security.temporary-exception.files.absolute-path.read-only`, `com.apple.security.temporary-exception.files.absolute-path.read-write`, `com.apple.security.temporary-exception.files.home-relative-path.read-write`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `com.apple.security.temporary-exception.shared-preference.read-write`, `com.apple.timed`
+- `com.apple.private.security.storage.locationd`
+
+**Network and iCloud**
+
+- `com.apple.private.network.delegation-whitelist`
+- `com.apple.private.network.socket-delegate`
+- `com.apple.security.network.client`
+
+**Other**
+
+- `com.apple.Maps.mapspushd.geod`
+- `com.apple.application-identifier`
+- `com.apple.locationd.effective_bundle`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.security.app-sandbox`
+- `com.apple.security.temporary-exception.files.absolute-path.read-only`
+- `com.apple.security.temporary-exception.files.absolute-path.read-write`
+- `com.apple.security.temporary-exception.files.home-relative-path.read-write`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `com.apple.security.temporary-exception.shared-preference.read-write`
+- `com.apple.timed`
 
 </details>
 
@@ -103,18 +127,15 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [com.apple.geod: Apple Maps Network Activity](https://bytetally.app/en/process/geod/) (ByteTally, 2026-08-08): Explains which map actions cause traffic, by the maker of a network monitoring app.
 2. [Reversing Apple's 3D satellite mode](https://github.com/retroplasma/flyover-reverse-engineering) (GitHub): Technical notes on GeoServices, its macOS files and map data addressing.
 3. [com.apple.geod has second highest bandwidth usage in Activity Monitor, but Location Services are OFF](https://web.archive.org/web/20261116200448/https://discussions.apple.com/thread/253100720) (Apple Community, archived copy): User report of several GB of traffic on macOS 10.15 with Location Services off.
 4. [com.apple.geod process is not responding](https://web.archive.org/web/20261116233216/https://discussions.apple.com/thread/6603411) (Apple Community, archived copy): Long thread of users who saw it marked as not responding.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
+A supported way to turn it off, result of removing it.
 
-## Discuss com.apple.geod
+Do you know more, or did you see it misbehave? [Open an issue about com.apple.geod](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.geod%3A%20&process=com.apple.geod) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.geod%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about com.apple.geod](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=com.apple.geod%3A%20&process=com.apple.geod) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22com.apple.geod%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/com.apple.geod.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

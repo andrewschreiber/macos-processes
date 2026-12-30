@@ -1,0 +1,4462 @@
+{
+ "abassistantservice": {
+  "hash": "c5bfcf86655bf6e1",
+  "date": "2026-12-30"
+ },
+ "accessibilitysettingssearchextension": {
+  "hash": "4d55e07ffa51ef80",
+  "date": "2026-12-30"
+ },
+ "accessibilitysettingswidgetextension": {
+  "hash": "b9ce326446f30a31",
+  "date": "2026-12-30"
+ },
+ "accessibilityuiserver": {
+  "hash": "a8dc7c4094b42d38",
+  "date": "2026-12-30"
+ },
+ "accessibilityvisualsagent": {
+  "hash": "653f51567a09cf7e",
+  "date": "2026-12-30"
+ },
+ "accessoryaccessd": {
+  "hash": "ffbc4be5d7eed74f",
+  "date": "2026-12-30"
+ },
+ "accessoryd": {
+  "hash": "f7a4d1b4b4a223d9",
+  "date": "2026-12-30"
+ },
+ "accessorysensormgrd": {
+  "hash": "e0f2991433a297ac",
+  "date": "2026-12-30"
+ },
+ "accessoryupdaterd": {
+  "hash": "81d1a25ce1db1858",
+  "date": "2026-12-30"
+ },
+ "acchwcomponentauthservice": {
+  "hash": "30ef0e63c5c54107",
+  "date": "2026-12-30"
+ },
+ "accountsd": {
+  "hash": "d904ab5ee4ff9a02",
+  "date": "2026-12-30"
+ },
+ "accountsubscriber": {
+  "hash": "7046c40c2b7ddb56",
+  "date": "2026-12-30"
+ },
+ "accountsuisettingsappintents": {
+  "hash": "2b15ba6960d4f5b5",
+  "date": "2026-12-30"
+ },
+ "addressbookmanager": {
+  "hash": "49ad6b99026ce67a",
+  "date": "2026-12-30"
+ },
+ "addressbooksourcesync": {
+  "hash": "c5034c02249c3e2d",
+  "date": "2026-12-30"
+ },
+ "adid": {
+  "hash": "be2003d853eb40c7",
+  "date": "2026-12-30"
+ },
+ "adprivacyd": {
+  "hash": "b5a6e6172544c50c",
+  "date": "2026-12-30"
+ },
+ "aeserver": {
+  "hash": "43a43504322554f2",
+  "date": "2026-12-30"
+ },
+ "agentmanagerd": {
+  "hash": "06b113e4953b4771",
+  "date": "2026-12-30"
+ },
+ "agentstored": {
+  "hash": "efde24586ff0796f",
+  "date": "2026-12-30"
+ },
+ "airdrophandoffintentsextension": {
+  "hash": "0450ef790f50db75",
+  "date": "2026-12-30"
+ },
+ "airdropui": {
+  "hash": "c1d13baa58e8c853",
+  "date": "2026-12-30"
+ },
+ "airplay-receiver": {
+  "hash": "623d75b970add91c",
+  "date": "2026-12-30"
+ },
+ "airplayreceiverwidgetextension": {
+  "hash": "07662ce018d2d369",
+  "date": "2026-12-30"
+ },
+ "airplayuiagent": {
+  "hash": "1744d395cc8de540",
+  "date": "2026-12-30"
+ },
+ "airplayxpchelper": {
+  "hash": "8668f6452ede4d2c",
+  "date": "2026-12-30"
+ },
+ "airportd": {
+  "hash": "1ea65b0a51f6d42a",
+  "date": "2026-12-30"
+ },
+ "akd": {
+  "hash": "54e216211f181d52",
+  "date": "2026-12-30"
+ },
+ "alwaysonexclavesd": {
+  "hash": "8ce637bca24db7b5",
+  "date": "2026-12-30"
+ },
+ "amfid": {
+  "hash": "08aeec8f1dfe8fd6",
+  "date": "2026-12-30"
+ },
+ "ampartworkagent": {
+  "hash": "c91e667431b4463c",
+  "date": "2026-12-30"
+ },
+ "ampdevicediscoveryagent": {
+  "hash": "d2509f06699179f6",
+  "date": "2026-12-30"
+ },
+ "ampdevicesagent": {
+  "hash": "82ee25df920c9f27",
+  "date": "2026-12-30"
+ },
+ "amplibraryagent": {
+  "hash": "ecda7e390a758d25",
+  "date": "2026-12-30"
+ },
+ "ampsystemplayeragent": {
+  "hash": "76bd30a9b1ce0cb9",
+  "date": "2026-12-30"
+ },
+ "amsaccountsd": {
+  "hash": "d2248669a755a86e",
+  "date": "2026-12-30"
+ },
+ "amsengagementd": {
+  "hash": "ce9e72b8b8921258",
+  "date": "2026-12-30"
+ },
+ "amsondevicestoraged": {
+  "hash": "a839ac3db49e2854",
+  "date": "2026-12-30"
+ },
+ "analyticsagent": {
+  "hash": "4dafde128602cc8d",
+  "date": "2026-12-30"
+ },
+ "analyticsd": {
+  "hash": "cfd5e3a93edc2ed9",
+  "date": "2026-12-30"
+ },
+ "anecompilerservice": {
+  "hash": "5884c7dbf40090fb",
+  "date": "2026-12-30"
+ },
+ "aned": {
+  "hash": "1a890b3648db3bf1",
+  "date": "2026-12-30"
+ },
+ "anestoragemaintainer": {
+  "hash": "257eb91579685975",
+  "date": "2026-12-30"
+ },
+ "aneuserd": {
+  "hash": "660f35f6b28b78e9",
+  "date": "2026-12-30"
+ },
+ "aosheartbeat": {
+  "hash": "4da238882082c642",
+  "date": "2026-12-30"
+ },
+ "aospushrelay": {
+  "hash": "c11df3d8da92b510",
+  "date": "2026-12-30"
+ },
+ "apfsd": {
+  "hash": "1f5ab01ae9122333",
+  "date": "2026-12-30"
+ },
+ "apfsuseragent": {
+  "hash": "5c3a991b01d4b4a5",
+  "date": "2026-12-30"
+ },
+ "appinstalld": {
+  "hash": "a5fd9d4a49833257",
+  "date": "2026-12-30"
+ },
+ "appintentsliveentityservice": {
+  "hash": "5289d7049f32e63c",
+  "date": "2026-12-30"
+ },
+ "appleaccountd": {
+  "hash": "70f1650bf4957a2c",
+  "date": "2026-12-30"
+ },
+ "appleaccountintents_macos": {
+  "hash": "c4098e7b0bd25044",
+  "date": "2026-12-30"
+ },
+ "appleaccounttransparencyd": {
+  "hash": "b18c8f9a8b6a1eb3",
+  "date": "2026-12-30"
+ },
+ "applecentaurialpha": {
+  "hash": "facfd6b3644baff9",
+  "date": "2026-12-30"
+ },
+ "applecentauribeta": {
+  "hash": "801e2f917ba1875e",
+  "date": "2026-12-30"
+ },
+ "applecentauricontrol": {
+  "hash": "227af0494d9b91fc",
+  "date": "2026-12-30"
+ },
+ "applecredentialmanagerdaemon": {
+  "hash": "2ce127262699860b",
+  "date": "2026-12-30"
+ },
+ "appledepthd": {
+  "hash": "b991d6e94b48e9d1",
+  "date": "2026-12-30"
+ },
+ "appledevicequeryservice": {
+  "hash": "5b7737ca6d4b3730",
+  "date": "2026-12-30"
+ },
+ "appleeventsd": {
+  "hash": "86e35b60e153dd75",
+  "date": "2026-12-30"
+ },
+ "appleh13camerad": {
+  "hash": "d87a6cd40c639035",
+  "date": "2026-12-30"
+ },
+ "appleh16camerad": {
+  "hash": "08956736e7020ba9",
+  "date": "2026-12-30"
+ },
+ "appleidsetupd": {
+  "hash": "ae7f76afc1e9a6c9",
+  "date": "2026-12-30"
+ },
+ "appleintelligencereportingprocessingservice": {
+  "hash": "e4b7da4ed84c903c",
+  "date": "2026-12-30"
+ },
+ "applekeystored": {
+  "hash": "179eeedbf9c194d4",
+  "date": "2026-12-30"
+ },
+ "appleqemuguestagent": {
+  "hash": "d1b889c88f4b73ab",
+  "date": "2026-12-30"
+ },
+ "applespell": {
+  "hash": "f17e1868070f3350",
+  "date": "2026-12-30"
+ },
+ "applessdstatistics": {
+  "hash": "338b9682a2b5d569",
+  "date": "2026-12-30"
+ },
+ "applevirtualplatformhidbridge": {
+  "hash": "542ffffaa699c44f",
+  "date": "2026-12-30"
+ },
+ "applevirtualplatformsystemservice": {
+  "hash": "0d18e7b89bed4fd0",
+  "date": "2026-12-30"
+ },
+ "applevncserver": {
+  "hash": "556e2ed5ada3c274",
+  "date": "2026-12-30"
+ },
+ "appplaceholdersyncd": {
+  "hash": "bdd52853d437c11f",
+  "date": "2026-12-30"
+ },
+ "apppredictionintentshelperservice": {
+  "hash": "69d9dc2ff219f02c",
+  "date": "2026-12-30"
+ },
+ "appsleepd": {
+  "hash": "30b27b6523d15436",
+  "date": "2026-12-30"
+ },
+ "appssoagent": {
+  "hash": "7471689c6e9f709a",
+  "date": "2026-12-30"
+ },
+ "appssodaemon": {
+  "hash": "f035652adf479717",
+  "date": "2026-12-30"
+ },
+ "appstoreagent": {
+  "hash": "ca4c7ad458acc387",
+  "date": "2026-12-30"
+ },
+ "appstorecomponentsd": {
+  "hash": "53bc8216122d2f98",
+  "date": "2026-12-30"
+ },
+ "appstored": {
+  "hash": "4ea1003032049571",
+  "date": "2026-12-30"
+ },
+ "apsd": {
+  "hash": "950cf5317ff6b3ae",
+  "date": "2026-12-30"
+ },
+ "aquaappearancehelper": {
+  "hash": "b3d419bcfc184de0",
+  "date": "2026-12-30"
+ },
+ "ardagent": {
+  "hash": "28b1338ae6f7e580",
+  "date": "2026-12-30"
+ },
+ "arkitd": {
+  "hash": "4eb3545e314b1148",
+  "date": "2026-12-30"
+ },
+ "asconfigurationsubscriber": {
+  "hash": "628cf38dd0322243",
+  "date": "2026-12-30"
+ },
+ "askpermissiond": {
+  "hash": "a9bc42326bdde381",
+  "date": "2026-12-30"
+ },
+ "askpermissionui": {
+  "hash": "6b4d91becae7f649",
+  "date": "2026-12-30"
+ },
+ "asktod": {
+  "hash": "7b4c50371b089a58",
+  "date": "2026-12-30"
+ },
+ "aslmanager": {
+  "hash": "698866a01ebce4a1",
+  "date": "2026-12-30"
+ },
+ "aspcarrylog": {
+  "hash": "1179e9d52fc873b6",
+  "date": "2026-12-30"
+ },
+ "asr": {
+  "hash": "7d6c413dc3559abb",
+  "date": "2026-12-30"
+ },
+ "assessmentagent": {
+  "hash": "a64b1b2589d1eacc",
+  "date": "2026-12-30"
+ },
+ "assetcache": {
+  "hash": "84738c74d862fc5a",
+  "date": "2026-12-30"
+ },
+ "assetcacheagent": {
+  "hash": "016111102fd5e938",
+  "date": "2026-12-30"
+ },
+ "assetcachelocatorservice": {
+  "hash": "103333aa91000de5",
+  "date": "2026-12-30"
+ },
+ "assetcachemanagerservice": {
+  "hash": "683f1437bd0c2a6a",
+  "date": "2026-12-30"
+ },
+ "assetcachesubscriber": {
+  "hash": "6897032e618682d0",
+  "date": "2026-12-30"
+ },
+ "assetcachetetheratorservice": {
+  "hash": "dc7868e3df924121",
+  "date": "2026-12-30"
+ },
+ "assetsubscriptiond": {
+  "hash": "59c1f87337f965a1",
+  "date": "2026-12-30"
+ },
+ "assistant_cdmd": {
+  "hash": "d8da057562977742",
+  "date": "2026-12-30"
+ },
+ "assistant_service": {
+  "hash": "1ca641457dd99b99",
+  "date": "2026-12-30"
+ },
+ "assistantd": {
+  "hash": "1a271e1d5754aa13",
+  "date": "2026-12-30"
+ },
+ "assistive-control": {
+  "hash": "7e66d4732bdc8269",
+  "date": "2026-12-30"
+ },
+ "atrun": {
+  "hash": "0e875d4d03850989",
+  "date": "2026-12-30"
+ },
+ "attentionawarenessd": {
+  "hash": "4519cd689932fb14",
+  "date": "2026-12-30"
+ },
+ "aucrashhandlerservice": {
+  "hash": "fae8326873ca2eca",
+  "date": "2026-12-30"
+ },
+ "audioaccessoryd": {
+  "hash": "04b3c353fcc594e4",
+  "date": "2026-12-30"
+ },
+ "audioanalyticsd": {
+  "hash": "4ff43d3c0ec89049",
+  "date": "2026-12-30"
+ },
+ "audiocomponentregistrar": {
+  "hash": "69bf0b12eba7dc8a",
+  "date": "2026-12-30"
+ },
+ "audioconverterhardenedservice": {
+  "hash": "d961cbaa3e3d1dec",
+  "date": "2026-12-30"
+ },
+ "audioconverterservice": {
+  "hash": "c0b9ecb0ac4be5ca",
+  "date": "2026-12-30"
+ },
+ "audiomxd": {
+  "hash": "ed0a9b574d0322e1",
+  "date": "2026-12-30"
+ },
+ "audiovisualthumbnailextension": {
+  "hash": "99fdeb51783f4a75",
+  "date": "2026-12-30"
+ },
+ "auditd": {
+  "hash": "722eba110e1180df",
+  "date": "2026-12-30"
+ },
+ "authbrokeragent": {
+  "hash": "7ba8ce3636f15347",
+  "date": "2026-12-30"
+ },
+ "authd": {
+  "hash": "648c47c44e49a02d",
+  "date": "2026-12-30"
+ },
+ "authenticationservicesagent": {
+  "hash": "cbf16410641a612a",
+  "date": "2026-12-30"
+ },
+ "authkituimacservice": {
+  "hash": "7d7d966738db3dc2",
+  "date": "2026-12-30"
+ },
+ "authorizationhost": {
+  "hash": "6db0869fc184e55b",
+  "date": "2026-12-30"
+ },
+ "authorizationpromptservice": {
+  "hash": "e114d3da0803f64d",
+  "date": "2026-12-30"
+ },
+ "authtrampoline": {
+  "hash": "3880662afd314198",
+  "date": "2026-12-30"
+ },
+ "autofillpanelservice": {
+  "hash": "c238d12445511bea",
+  "date": "2026-12-30"
+ },
+ "autofsd": {
+  "hash": "50f3311d0d7d7801",
+  "date": "2026-12-30"
+ },
+ "automationmode-writer": {
+  "hash": "847dd6a8bb10ea26",
+  "date": "2026-12-30"
+ },
+ "automationmodeui": {
+  "hash": "f6a4932911ce60df",
+  "date": "2026-12-30"
+ },
+ "automountd": {
+  "hash": "e6f6951f91087e60",
+  "date": "2026-12-30"
+ },
+ "avatarsd": {
+  "hash": "07bce5fb8c792345",
+  "date": "2026-12-30"
+ },
+ "avbdeviced": {
+  "hash": "5e5394b972bf45d7",
+  "date": "2026-12-30"
+ },
+ "avconferenced": {
+  "hash": "8ef8876bb21b463b",
+  "date": "2026-12-30"
+ },
+ "axassetsd": {
+  "hash": "02de69d16eec8428",
+  "date": "2026-12-30"
+ },
+ "axvisualsupportagent": {
+  "hash": "6c03ddf2517dd165",
+  "date": "2026-12-30"
+ },
+ "backgroundassets.user": {
+  "hash": "7ab5b960c2ea8074",
+  "date": "2026-12-30"
+ },
+ "backgroundtaskmanagementagent": {
+  "hash": "06fece5bd24f30d6",
+  "date": "2026-12-30"
+ },
+ "backgroundtaskmanagementd": {
+  "hash": "7fd43204f5d3160b",
+  "date": "2026-12-30"
+ },
+ "backupd": {
+  "hash": "1b06dca5a17a6672",
+  "date": "2026-12-30"
+ },
+ "backupd-helper": {
+  "hash": "ad4f4f7194916be5",
+  "date": "2026-12-30"
+ },
+ "batteriesavocadowidgetextension": {
+  "hash": "3724b5c8444ed508",
+  "date": "2026-12-30"
+ },
+ "batterysettingsintentsextension": {
+  "hash": "9015a74c1bca02aa",
+  "date": "2026-12-30"
+ },
+ "betaenrollmentagent": {
+  "hash": "d539d9aec4aba431",
+  "date": "2026-12-30"
+ },
+ "betaenrollmentd": {
+  "hash": "f2ab18dc20388bad",
+  "date": "2026-12-30"
+ },
+ "biomeagent": {
+  "hash": "85ec125723f93a8e",
+  "date": "2026-12-30"
+ },
+ "biomed": {
+  "hash": "708da3484b6317d2",
+  "date": "2026-12-30"
+ },
+ "biomesyncd": {
+  "hash": "06f833d6fac466ca",
+  "date": "2026-12-30"
+ },
+ "biometrickitd": {
+  "hash": "57ef350c787dcd6d",
+  "date": "2026-12-30"
+ },
+ "biometricsandpasswordsettingsappintentsextension": {
+  "hash": "375d1c53cd8cd9b4",
+  "date": "2026-12-30"
+ },
+ "bird": {
+  "hash": "9e213c8bafc16f6e",
+  "date": "2026-12-30"
+ },
+ "bluetool": {
+  "hash": "028ce6283897f7ad",
+  "date": "2026-12-30"
+ },
+ "bluetoothaudiod": {
+  "hash": "cd0dd84247d92e84",
+  "date": "2026-12-30"
+ },
+ "bluetoothd": {
+  "hash": "e2f5e380a239c958",
+  "date": "2026-12-30"
+ },
+ "bluetoothsettingsappintentswidgetextension": {
+  "hash": "2e4cb484f5e628ba",
+  "date": "2026-12-30"
+ },
+ "bluetoothsetupassistant": {
+  "hash": "86c96c494660eae6",
+  "date": "2026-12-30"
+ },
+ "bluetoothuiserver": {
+  "hash": "9367fd5b8ac2ef43",
+  "date": "2026-12-30"
+ },
+ "bluetoothuserd": {
+  "hash": "235d4af8d42481bc",
+  "date": "2026-12-30"
+ },
+ "bookassetd": {
+  "hash": "d46398ab35dffd8a",
+  "date": "2026-12-30"
+ },
+ "bookdatastored": {
+  "hash": "03b56aa2d4d396cd",
+  "date": "2026-12-30"
+ },
+ "booksspotlightextension": {
+  "hash": "9da52d667ae984c0",
+  "date": "2026-12-30"
+ },
+ "bootinstalld": {
+  "hash": "bbf918bc870c2438",
+  "date": "2026-12-30"
+ },
+ "bootpd": {
+  "hash": "61ff330d3f40cac8",
+  "date": "2026-12-30"
+ },
+ "bosupdateproxy": {
+  "hash": "9c0c5a3dcb84a680",
+  "date": "2026-12-30"
+ },
+ "btleserver": {
+  "hash": "ccfc2d0b93a9ce3e",
+  "date": "2026-12-30"
+ },
+ "btleserveragent": {
+  "hash": "79009ec47cd4cc34",
+  "date": "2026-12-30"
+ },
+ "businessservicesd": {
+  "hash": "756b7bef0c62c14a",
+  "date": "2026-12-30"
+ },
+ "calaccessd": {
+  "hash": "8522ce77d6e05604",
+  "date": "2026-12-30"
+ },
+ "calculatorwidget": {
+  "hash": "7ef919710b6071ba",
+  "date": "2026-12-30"
+ },
+ "calendaragentbookmarkmigrationservice": {
+  "hash": "69d919297958d909",
+  "date": "2026-12-30"
+ },
+ "calendarintentsextension": {
+  "hash": "a30bb94f71cf7a72",
+  "date": "2026-12-30"
+ },
+ "calendarwidgetextension": {
+  "hash": "a0ae203c11ed06eb",
+  "date": "2026-12-30"
+ },
+ "callhistoryd": {
+  "hash": "ab4959f477923dd8",
+  "date": "2026-12-30"
+ },
+ "callhistorypluginhelper": {
+  "hash": "c929181669142a64",
+  "date": "2026-12-30"
+ },
+ "callhistorysynchelper": {
+  "hash": "eb7d95ac4b0838a6",
+  "date": "2026-12-30"
+ },
+ "callintelligenced": {
+  "hash": "73d121aa2810f700",
+  "date": "2026-12-30"
+ },
+ "callservicesd": {
+  "hash": "ca5332bc387569be",
+  "date": "2026-12-30"
+ },
+ "callverificationd": {
+  "hash": "1ea8acd96f815b7d",
+  "date": "2026-12-30"
+ },
+ "cameracaptured": {
+  "hash": "1b9eabe9bdeae9a2",
+  "date": "2026-12-30"
+ },
+ "cameraispd": {
+  "hash": "24189c34ff518cf5",
+  "date": "2026-12-30"
+ },
+ "cameraispdarwinsimd": {
+  "hash": "8fc47948109bf577",
+  "date": "2026-12-30"
+ },
+ "camporemoteservice": {
+  "hash": "c4c000b3e39e6805",
+  "date": "2026-12-30"
+ },
+ "captiveagent": {
+  "hash": "7de68623ae77f167",
+  "date": "2026-12-30"
+ },
+ "categoriesservice": {
+  "hash": "b647796cdee866fc",
+  "date": "2026-12-30"
+ },
+ "cdpd": {
+  "hash": "8a9c721465187416",
+  "date": "2026-12-30"
+ },
+ "cdsanddvdssettingsintents": {
+  "hash": "b46e9f41c197aa09",
+  "date": "2026-12-30"
+ },
+ "centaurid": {
+  "hash": "aaa461adace326cf",
+  "date": "2026-12-30"
+ },
+ "cfnetworkagent": {
+  "hash": "d8d534098aa9d02d",
+  "date": "2026-12-30"
+ },
+ "cfprefsd": {
+  "hash": "6222b549e748f05b",
+  "date": "2026-12-30"
+ },
+ "cgpdfservice": {
+  "hash": "683f29570ba1410c",
+  "date": "2026-12-30"
+ },
+ "chronod": {
+  "hash": "d5715d5fc158c07e",
+  "date": "2026-12-30"
+ },
+ "ciphermld": {
+  "hash": "b4f050d6d73d93bd",
+  "date": "2026-12-30"
+ },
+ "ckdiscretionaryd": {
+  "hash": "d1efcbb14fca37eb",
+  "date": "2026-12-30"
+ },
+ "cksharingmanagementd": {
+  "hash": "972114ccecc11e00",
+  "date": "2026-12-30"
+ },
+ "classkitappintents": {
+  "hash": "524b417baf1f483e",
+  "date": "2026-12-30"
+ },
+ "classroomdeviceexpert": {
+  "hash": "b1a55a6e1502ef70",
+  "date": "2026-12-30"
+ },
+ "clockangel": {
+  "hash": "0da9bb59a8848144",
+  "date": "2026-12-30"
+ },
+ "clocksyncd": {
+  "hash": "eabe391959622b63",
+  "date": "2026-12-30"
+ },
+ "cloudd": {
+  "hash": "0a283c164397446c",
+  "date": "2026-12-30"
+ },
+ "cloudkeychainproxy": {
+  "hash": "fcb1c00ba2b122cf",
+  "date": "2026-12-30"
+ },
+ "cloudphotod": {
+  "hash": "9ff9779efd615e04",
+  "date": "2026-12-30"
+ },
+ "cloudsettingssyncagent": {
+  "hash": "0ee8a777c2e432cd",
+  "date": "2026-12-30"
+ },
+ "cloudtelemetryd": {
+  "hash": "cabd29d7da8c7e88",
+  "date": "2026-12-30"
+ },
+ "cmfsyncagent": {
+  "hash": "1c7f4bfce1b4c12f",
+  "date": "2026-12-30"
+ },
+ "colorsync.displayservices": {
+  "hash": "a7e3fc36a1ddd722",
+  "date": "2026-12-30"
+ },
+ "colorsync.useragent": {
+  "hash": "d39e084f9af1cbc7",
+  "date": "2026-12-30"
+ },
+ "colorsyncd": {
+  "hash": "eb0c96ac105d84bd",
+  "date": "2026-12-30"
+ },
+ "com.apple.accessibility.mediaaccessibilityd": {
+  "hash": "027c47b4f81f3bd0",
+  "date": "2026-12-30"
+ },
+ "com.apple.ambientdisplayagent": {
+  "hash": "96102d5e06c21b8b",
+  "date": "2026-12-30"
+ },
+ "com.apple.appkit.xpc.openandsavepanelservice": {
+  "hash": "2e6ff350f262c421",
+  "date": "2026-12-30"
+ },
+ "com.apple.appleuserhiddrivers": {
+  "hash": "e1f4b0bde2273766",
+  "date": "2026-12-30"
+ },
+ "com.apple.appstoredaemon.storeprivilegedodrservice": {
+  "hash": "9329bbe75497eaad",
+  "date": "2026-12-30"
+ },
+ "com.apple.audio.driverhelper": {
+  "hash": "be267ce06764ae51",
+  "date": "2026-12-30"
+ },
+ "com.apple.audio.sandboxhelper": {
+  "hash": "ee85201b46afed76",
+  "date": "2026-12-30"
+ },
+ "com.apple.bkagentservice": {
+  "hash": "ecdaac12ed6331e9",
+  "date": "2026-12-30"
+ },
+ "com.apple.clouddocs.iclouddrivefileprovider": {
+  "hash": "d93419b9c010a329",
+  "date": "2026-12-30"
+ },
+ "com.apple.cloudphotosconfiguration": {
+  "hash": "4b202541adaa3039",
+  "date": "2026-12-30"
+ },
+ "com.apple.cmextensionbroker": {
+  "hash": "591888cefbd237f8",
+  "date": "2026-12-30"
+ },
+ "com.apple.cmio.registerassistantservice": {
+  "hash": "cd19e0dd2a784e3a",
+  "date": "2026-12-30"
+ },
+ "com.apple.cmio.videodriverkithostextension": {
+  "hash": "ec9a64fa08987bb8",
+  "date": "2026-12-30"
+ },
+ "com.apple.codesigninghelper": {
+  "hash": "731c407319de4592",
+  "date": "2026-12-30"
+ },
+ "com.apple.colorsyncxpcagent": {
+  "hash": "b361d0898b551ab9",
+  "date": "2026-12-30"
+ },
+ "com.apple.dictionaryservicehelper": {
+  "hash": "6d21d95195f7f041",
+  "date": "2026-12-30"
+ },
+ "com.apple.dock.external.extra.arm64": {
+  "hash": "11497b75623d8712",
+  "date": "2026-12-30"
+ },
+ "com.apple.dock.extra": {
+  "hash": "2ba42ab37cadeeb9",
+  "date": "2026-12-30"
+ },
+ "com.apple.driverkit-iouserdockchannelserial": {
+  "hash": "9498a1c13b348bb7",
+  "date": "2026-12-30"
+ },
+ "com.apple.driverkit.appleuserecm": {
+  "hash": "4359fb3c0f49e764",
+  "date": "2026-12-30"
+ },
+ "com.apple.facetime.ftconversationservice": {
+  "hash": "4768a4c4b1924a9a",
+  "date": "2026-12-30"
+ },
+ "com.apple.fskit.exfat": {
+  "hash": "0c2458b225788812",
+  "date": "2026-12-30"
+ },
+ "com.apple.fskit.msdos": {
+  "hash": "73d02d53dca55002",
+  "date": "2026-12-30"
+ },
+ "com.apple.geod": {
+  "hash": "4f5a8ccedecc749e",
+  "date": "2026-12-30"
+ },
+ "com.apple.gpusw.paravirtualizedgraphicsgputask": {
+  "hash": "b174b8a03cc23b95",
+  "date": "2026-12-30"
+ },
+ "com.apple.hiservices-xpcservice": {
+  "hash": "c765c8b8dc4e03fc",
+  "date": "2026-12-30"
+ },
+ "com.apple.ifdreader": {
+  "hash": "af7fd3325f77097e",
+  "date": "2026-12-30"
+ },
+ "com.apple.mobileasset.downloadservice.builtin": {
+  "hash": "d78f49eeaf043f9e",
+  "date": "2026-12-30"
+ },
+ "com.apple.mobileinstallationhelperservice": {
+  "hash": "5ef53aa268e5ad73",
+  "date": "2026-12-30"
+ },
+ "com.apple.mobilesoftwareupdate.cleanuppreparepathservice": {
+  "hash": "2430a7e039681bba",
+  "date": "2026-12-30"
+ },
+ "com.apple.notes.intentsextension": {
+  "hash": "de4eb35c5f10c75a",
+  "date": "2026-12-30"
+ },
+ "com.apple.notes.spotlightindexextension": {
+  "hash": "dd1caef3a7e83146",
+  "date": "2026-12-30"
+ },
+ "com.apple.notes.widgetextension": {
+  "hash": "d1c95648b180b789",
+  "date": "2026-12-30"
+ },
+ "com.apple.photos.imageconversionservice": {
+  "hash": "a4549cd458b6a8f9",
+  "date": "2026-12-30"
+ },
+ "com.apple.podcasts.spotlightindexextension": {
+  "hash": "40b21b675d44a18e",
+  "date": "2026-12-30"
+ },
+ "com.apple.quicklook.thumbnailsagent": {
+  "hash": "71a3f0ebb2607776",
+  "date": "2026-12-30"
+ },
+ "com.apple.safari.history": {
+  "hash": "4ff07c6e8f70a136",
+  "date": "2026-12-30"
+ },
+ "com.apple.safari.safebrowsing.service": {
+  "hash": "5e3a8ebbb950645d",
+  "date": "2026-12-30"
+ },
+ "com.apple.safariplatformsupport.helper": {
+  "hash": "fd03b4beb5813ad6",
+  "date": "2026-12-30"
+ },
+ "com.apple.sbd": {
+  "hash": "af3119af6c2cd431",
+  "date": "2026-12-30"
+ },
+ "com.apple.speech.speechsynthesisd": {
+  "hash": "5cf32548a442b2ca",
+  "date": "2026-12-30"
+ },
+ "com.apple.streamingunzipservice.privileged": {
+  "hash": "8ea8ee13cc46d914",
+  "date": "2026-12-30"
+ },
+ "com.apple.tonelibraryd": {
+  "hash": "14dd35ae8604a7f2",
+  "date": "2026-12-30"
+ },
+ "com.apple.virtualization.applevirtualplatformidentity-applevirtualplatform": {
+  "hash": "965db8079fe77105",
+  "date": "2026-12-30"
+ },
+ "com.apple.virtualization.applevirtualplatformidentity-applevirtualplatformidentityservice": {
+  "hash": "5c61fb6209691c9e",
+  "date": "2026-12-30"
+ },
+ "com.apple.virtualization.virtualmachine": {
+  "hash": "7a8a8a5c9137ef0f",
+  "date": "2026-12-30"
+ },
+ "com.apple.webkit.gpu": {
+  "hash": "885ab158cec9771d",
+  "date": "2026-12-30"
+ },
+ "com.apple.webkit.networking": {
+  "hash": "724d5db8a66731fb",
+  "date": "2026-12-30"
+ },
+ "com.apple.webkit.webcontent": {
+  "hash": "f5d5d98c392d1024",
+  "date": "2026-12-30"
+ },
+ "commcenter": {
+  "hash": "cf8b3ac234dda95d",
+  "date": "2026-12-30"
+ },
+ "commerce": {
+  "hash": "79a8878b26a63977",
+  "date": "2026-12-30"
+ },
+ "communicationtrustd": {
+  "hash": "e3604e23cb70b932",
+  "date": "2026-12-30"
+ },
+ "companiond": {
+  "hash": "6155604d4df0a7b5",
+  "date": "2026-12-30"
+ },
+ "configd": {
+  "hash": "dc5d45dfd38371fd",
+  "date": "2026-12-30"
+ },
+ "configurelocalkdc": {
+  "hash": "22b2b397a0d8117c",
+  "date": "2026-12-30"
+ },
+ "contactscorespotlightextension": {
+  "hash": "70e29d6ceac4ecb2",
+  "date": "2026-12-30"
+ },
+ "contactsd": {
+  "hash": "2c9144ceabe9483d",
+  "date": "2026-12-30"
+ },
+ "contactsdonationagent": {
+  "hash": "1383f39da57c5551",
+  "date": "2026-12-30"
+ },
+ "containermanagerd": {
+  "hash": "b27017d4e0ef2e83",
+  "date": "2026-12-30"
+ },
+ "containermanagerd_system": {
+  "hash": "09ccaec8339c6236",
+  "date": "2026-12-30"
+ },
+ "containermetadataextractor": {
+  "hash": "a2849840cacd4da0",
+  "date": "2026-12-30"
+ },
+ "containermigrationservice": {
+  "hash": "4b8521d75860c84f",
+  "date": "2026-12-30"
+ },
+ "contentlinkingd": {
+  "hash": "bc1c3ba5222674d9",
+  "date": "2026-12-30"
+ },
+ "contextservice": {
+  "hash": "e767cacb6eeff9ee",
+  "date": "2026-12-30"
+ },
+ "contextstoreagent": {
+  "hash": "c2fc751aa7b7dc8f",
+  "date": "2026-12-30"
+ },
+ "contextstored": {
+  "hash": "9abf5ad7f20c623f",
+  "date": "2026-12-30"
+ },
+ "continuitycaptureagent": {
+  "hash": "7c489ec49d0d06fb",
+  "date": "2026-12-30"
+ },
+ "controlcenter": {
+  "hash": "63bac262c66eac7a",
+  "date": "2026-12-30"
+ },
+ "controlcenterhelper": {
+  "hash": "3bea7193b5c91af7",
+  "date": "2026-12-30"
+ },
+ "controlcentersettingsintents": {
+  "hash": "e887814309ee3718",
+  "date": "2026-12-30"
+ },
+ "controlstrip": {
+  "hash": "4b13402b7cdee053",
+  "date": "2026-12-30"
+ },
+ "coreaudiod": {
+  "hash": "cae2cda971d250db",
+  "date": "2026-12-30"
+ },
+ "coreautha": {
+  "hash": "4f410de928d57608",
+  "date": "2026-12-30"
+ },
+ "coreauthd": {
+  "hash": "664643e111d7f734",
+  "date": "2026-12-30"
+ },
+ "corebrightnessd": {
+  "hash": "7c855a1369b50cd2",
+  "date": "2026-12-30"
+ },
+ "corecaptured": {
+  "hash": "e66f81de0e493fc3",
+  "date": "2026-12-30"
+ },
+ "coredatad": {
+  "hash": "ff8f084a380444f3",
+  "date": "2026-12-30"
+ },
+ "coreduetd": {
+  "hash": "a20e3b4b1d71d8d6",
+  "date": "2026-12-30"
+ },
+ "coreidvd": {
+  "hash": "8bf7188ca53c2657",
+  "date": "2026-12-30"
+ },
+ "coreimportd": {
+  "hash": "3eb35bba6634c83a",
+  "date": "2026-12-30"
+ },
+ "corekdld": {
+  "hash": "9094b59869a807b6",
+  "date": "2026-12-30"
+ },
+ "corelocationagent": {
+  "hash": "077bd7e4c212f039",
+  "date": "2026-12-30"
+ },
+ "corercd": {
+  "hash": "a73fbb482d27654a",
+  "date": "2026-12-30"
+ },
+ "corerepaird": {
+  "hash": "f3b1226416aaea7d",
+  "date": "2026-12-30"
+ },
+ "coreservicesd": {
+  "hash": "e6054a8003330291",
+  "date": "2026-12-30"
+ },
+ "coreservicesuiagent": {
+  "hash": "7b8f1e5384f07f11",
+  "date": "2026-12-30"
+ },
+ "corespeechd": {
+  "hash": "5dfcf9cd2dc31bf8",
+  "date": "2026-12-30"
+ },
+ "corespeechd_system": {
+  "hash": "f5d7c18ef02a9228",
+  "date": "2026-12-30"
+ },
+ "corespeechxpc": {
+  "hash": "99b0e624a1f79595",
+  "date": "2026-12-30"
+ },
+ "corespotlightd": {
+  "hash": "508db1d0e51fa9ae",
+  "date": "2026-12-30"
+ },
+ "corespotlightservice": {
+  "hash": "9f9abf72556de838",
+  "date": "2026-12-30"
+ },
+ "corestoraged": {
+  "hash": "1789e512c0806088",
+  "date": "2026-12-30"
+ },
+ "corestoragehelperd": {
+  "hash": "07088f737bec5eff",
+  "date": "2026-12-30"
+ },
+ "coresymbolicationd": {
+  "hash": "a7b82e568b21cbec",
+  "date": "2026-12-30"
+ },
+ "corethreadcommissionerserviced": {
+  "hash": "bf2c73b16d40b9c9",
+  "date": "2026-12-30"
+ },
+ "countryd": {
+  "hash": "7ff353b1ba4b2a39",
+  "date": "2026-12-30"
+ },
+ "crashreportersupporthelper": {
+  "hash": "7fe64a1f76868526",
+  "date": "2026-12-30"
+ },
+ "credentialproviderextensionhelper": {
+  "hash": "b8d60af236f04497",
+  "date": "2026-12-30"
+ },
+ "cron": {
+  "hash": "96937c72dd0b29be",
+  "date": "2026-12-30"
+ },
+ "cryptexd": {
+  "hash": "b687107015110dd0",
+  "date": "2026-12-30"
+ },
+ "cscsupportd": {
+  "hash": "b712146d406d3c5d",
+  "date": "2026-12-30"
+ },
+ "csnameddatad": {
+  "hash": "1f3e3550354f14f5",
+  "date": "2026-12-30"
+ },
+ "csrutil": {
+  "hash": "f31fbd04b2e02484",
+  "date": "2026-12-30"
+ },
+ "csuseragent": {
+  "hash": "66a463bd5c8d6ca8",
+  "date": "2026-12-30"
+ },
+ "ctkahp": {
+  "hash": "68fc72ef8e0f3e19",
+  "date": "2026-12-30"
+ },
+ "ctkbind": {
+  "hash": "737094a4c0e50ec2",
+  "date": "2026-12-30"
+ },
+ "ctkd": {
+  "hash": "bc53c946d68c6cf7",
+  "date": "2026-12-30"
+ },
+ "cups-lpd": {
+  "hash": "9bb7a790eb980e9b",
+  "date": "2026-12-30"
+ },
+ "cupsd": {
+  "hash": "0b403735b8333220",
+  "date": "2026-12-30"
+ },
+ "cursoruiviewservice": {
+  "hash": "d6aaf7d1adb06a2d",
+  "date": "2026-12-30"
+ },
+ "cvmcompiler-opengl": {
+  "hash": "8348f498e8c98ec4",
+  "date": "2026-12-30"
+ },
+ "cvmcompiler-opengl-2": {
+  "hash": "5834e79bc86f3e3c",
+  "date": "2026-12-30"
+ },
+ "cvmserver": {
+  "hash": "be1605048434608c",
+  "date": "2026-12-30"
+ },
+ "dasd": {
+  "hash": "53d58b88967a7689",
+  "date": "2026-12-30"
+ },
+ "dataaccessd": {
+  "hash": "ed9aef0f2394bec7",
+  "date": "2026-12-30"
+ },
+ "datadetectorslocalsources": {
+  "hash": "447c63ba9f359c02",
+  "date": "2026-12-30"
+ },
+ "datadetectorssourceaccess": {
+  "hash": "4cc3feb67b161f2d",
+  "date": "2026-12-30"
+ },
+ "datastored": {
+  "hash": "8b9388a68917cb7b",
+  "date": "2026-12-30"
+ },
+ "datetimeintentsextension": {
+  "hash": "0c8eec4a25adfda9",
+  "date": "2026-12-30"
+ },
+ "dbtelemetryd": {
+  "hash": "4a19e37a6fb47eca",
+  "date": "2026-12-30"
+ },
+ "deleted": {
+  "hash": "c9f64c8b55643cdd",
+  "date": "2026-12-30"
+ },
+ "deleted_helper": {
+  "hash": "d3803c6ddb776b65",
+  "date": "2026-12-30"
+ },
+ "desktopserviceshelper": {
+  "hash": "f88654b86315253b",
+  "date": "2026-12-30"
+ },
+ "desktopservicesscriptinghelper": {
+  "hash": "6c1ac46c83f0e55c",
+  "date": "2026-12-30"
+ },
+ "desktopsettingsintents": {
+  "hash": "b4e0ac232015b79b",
+  "date": "2026-12-30"
+ },
+ "destinationd": {
+  "hash": "42db9540a05cdca7",
+  "date": "2026-12-30"
+ },
+ "devicecheckd": {
+  "hash": "6b6c91dc72188e25",
+  "date": "2026-12-30"
+ },
+ "deviceconfigurationagent": {
+  "hash": "422e8d313e3b19b0",
+  "date": "2026-12-30"
+ },
+ "deviceconfigurationd": {
+  "hash": "62a38b836c8475e6",
+  "date": "2026-12-30"
+ },
+ "deviceconfigurationsubscriber": {
+  "hash": "108af7f8e894653b",
+  "date": "2026-12-30"
+ },
+ "deviceinterfaced": {
+  "hash": "cd68d7f8bfb4e116",
+  "date": "2026-12-30"
+ },
+ "devicerecoveryd": {
+  "hash": "310e6164d1b8db22",
+  "date": "2026-12-30"
+ },
+ "dfrhud": {
+  "hash": "0a5dd92f6fd3d6dd",
+  "date": "2026-12-30"
+ },
+ "dhcp6d": {
+  "hash": "c90bd033076255c8",
+  "date": "2026-12-30"
+ },
+ "diagnosticd": {
+  "hash": "f8634e0bcd3856cc",
+  "date": "2026-12-30"
+ },
+ "diagnosticextensionsd": {
+  "hash": "15bfeacba7b124e1",
+  "date": "2026-12-30"
+ },
+ "diagnostics_agent": {
+  "hash": "2b60950a11899d08",
+  "date": "2026-12-30"
+ },
+ "diagnostics-reporter": {
+  "hash": "b0f7e4d62317aa5c",
+  "date": "2026-12-30"
+ },
+ "diagnosticservicesd": {
+  "hash": "30789fb168c7427d",
+  "date": "2026-12-30"
+ },
+ "diagnosticspushd": {
+  "hash": "45e0f9e94f99ae86",
+  "date": "2026-12-30"
+ },
+ "dictationim": {
+  "hash": "7134b7e0278894b8",
+  "date": "2026-12-30"
+ },
+ "digest-service": {
+  "hash": "39b4b4de77fab4ed",
+  "date": "2026-12-30"
+ },
+ "dirhelper": {
+  "hash": "a390e61f72eec061",
+  "date": "2026-12-30"
+ },
+ "diskarbitrationagent": {
+  "hash": "5bf0407e619b4062",
+  "date": "2026-12-30"
+ },
+ "diskarbitrationd": {
+  "hash": "eb2885e24e76e6e9",
+  "date": "2026-12-30"
+ },
+ "diskimages-helper": {
+  "hash": "ea19113e7b4d3281",
+  "date": "2026-12-30"
+ },
+ "diskimagesiod": {
+  "hash": "569b327188e5f58d",
+  "date": "2026-12-30"
+ },
+ "diskimagespawner": {
+  "hash": "7f8c54f5ece2db0e",
+  "date": "2026-12-30"
+ },
+ "diskmanagementstartup": {
+  "hash": "0c5f04e8d404e3bf",
+  "date": "2026-12-30"
+ },
+ "diskmanagementsubscriber": {
+  "hash": "09ca55859cff5352",
+  "date": "2026-12-30"
+ },
+ "diskspaced": {
+  "hash": "bab0138a919d62d6",
+  "date": "2026-12-30"
+ },
+ "diskunmountwatcher": {
+  "hash": "890a7c76bd672626",
+  "date": "2026-12-30"
+ },
+ "displaycontrols": {
+  "hash": "01478e6af205e51d",
+  "date": "2026-12-30"
+ },
+ "displaypolicyd": {
+  "hash": "96679304ed242f90",
+  "date": "2026-12-30"
+ },
+ "distnoted": {
+  "hash": "9cd122089df6c35c",
+  "date": "2026-12-30"
+ },
+ "dmd": {
+  "hash": "66c9b5141ba0f792",
+  "date": "2026-12-30"
+ },
+ "dock": {
+  "hash": "fb62106e3d217b0e",
+  "date": "2026-12-30"
+ },
+ "dockcontrols": {
+  "hash": "827b280958374a2e",
+  "date": "2026-12-30"
+ },
+ "dockhelper": {
+  "hash": "0bb23653bb5168d7",
+  "date": "2026-12-30"
+ },
+ "donotdisturbappintents": {
+  "hash": "7db60a6e413f6e04",
+  "date": "2026-12-30"
+ },
+ "donotdisturbd": {
+  "hash": "3b67a519e13dc5d9",
+  "date": "2026-12-30"
+ },
+ "doubleagentd": {
+  "hash": "ed350901851a038c",
+  "date": "2026-12-30"
+ },
+ "dprivacyd": {
+  "hash": "e510f429b139f08e",
+  "date": "2026-12-30"
+ },
+ "dtfetchsymbolsd": {
+  "hash": "e794da461559fc16",
+  "date": "2026-12-30"
+ },
+ "duetexpertd": {
+  "hash": "0d96c2e6d5372fb8",
+  "date": "2026-12-30"
+ },
+ "dumpgpurestart": {
+  "hash": "ebf71019dda1014f",
+  "date": "2026-12-30"
+ },
+ "dumppanic": {
+  "hash": "735cf5305b12a22a",
+  "date": "2026-12-30"
+ },
+ "dumppanicrecoveryos": {
+  "hash": "8d0f02342c1cdce9",
+  "date": "2026-12-30"
+ },
+ "dwell-control": {
+  "hash": "4ba0fe5725187fc5",
+  "date": "2026-12-30"
+ },
+ "dynamic_pager": {
+  "hash": "e6785ab262769df4",
+  "date": "2026-12-30"
+ },
+ "eapolcfg_auth": {
+  "hash": "71a276c01e886891",
+  "date": "2026-12-30"
+ },
+ "eaupdaterservice": {
+  "hash": "3f5a7aa338dfc146",
+  "date": "2026-12-30"
+ },
+ "ecosystemagent": {
+  "hash": "7757c9eff0fd707e",
+  "date": "2026-12-30"
+ },
+ "ecosystemanalyticsd": {
+  "hash": "5b9c07b27be6d462",
+  "date": "2026-12-30"
+ },
+ "ecosystemd": {
+  "hash": "f29ad3454f348103",
+  "date": "2026-12-30"
+ },
+ "efilogin-helper": {
+  "hash": "c79555d78c1aefb6",
+  "date": "2026-12-30"
+ },
+ "eligibilityd": {
+  "hash": "3f2f4d181d95ae34",
+  "date": "2026-12-30"
+ },
+ "endpointsecurityd": {
+  "hash": "ff3db5afce2244a6",
+  "date": "2026-12-30"
+ },
+ "enhancedloggingd": {
+  "hash": "ccc791433dc22129",
+  "date": "2026-12-30"
+ },
+ "eoshostd": {
+  "hash": "39bf69bae6de65a6",
+  "date": "2026-12-30"
+ },
+ "erasecontentsettingshelperd": {
+  "hash": "8c4332282b3bfaf3",
+  "date": "2026-12-30"
+ },
+ "escrowsecurityalert": {
+  "hash": "f2cea800d84588cc",
+  "date": "2026-12-30"
+ },
+ "exchangenotesd": {
+  "hash": "0586632ceb5b9b66",
+  "date": "2026-12-30"
+ },
+ "exchangesyncd": {
+  "hash": "e1fe8183cb80ac3d",
+  "date": "2026-12-30"
+ },
+ "expansionslotnotification": {
+  "hash": "8a3fc45f31a2f54b",
+  "date": "2026-12-30"
+ },
+ "extensiblessosubscriber": {
+  "hash": "b63f4bd0700fcd44",
+  "date": "2026-12-30"
+ },
+ "facetimemessagestored": {
+  "hash": "e6d36ed40f7963d9",
+  "date": "2026-12-30"
+ },
+ "facetimenotificationservice": {
+  "hash": "902d9cdc59d1cdf2",
+  "date": "2026-12-30"
+ },
+ "facetimenotificationviewbridgeservice": {
+  "hash": "5ea7f802490bb5e8",
+  "date": "2026-12-30"
+ },
+ "fairplayd": {
+  "hash": "fed1af0f97c63eee",
+  "date": "2026-12-30"
+ },
+ "fairplaydeviceidentityd": {
+  "hash": "9b7a861c44fb2b21",
+  "date": "2026-12-30"
+ },
+ "familycircled": {
+  "hash": "5df1fbb9528e3dc3",
+  "date": "2026-12-30"
+ },
+ "familycontrolsagent": {
+  "hash": "e7182040b40d78b1",
+  "date": "2026-12-30"
+ },
+ "familyintents": {
+  "hash": "a83c86658723731e",
+  "date": "2026-12-30"
+ },
+ "familynotificationd": {
+  "hash": "a48fbf3e18e5e87b",
+  "date": "2026-12-30"
+ },
+ "fbahelperd": {
+  "hash": "98e518e8cc026c36",
+  "date": "2026-12-30"
+ },
+ "fderecoveryagent": {
+  "hash": "9abab98046f32faf",
+  "date": "2026-12-30"
+ },
+ "featureaccessagent": {
+  "hash": "9307fc8c2c12a8e8",
+  "date": "2026-12-30"
+ },
+ "feedbackd": {
+  "hash": "335cad649afe1446",
+  "date": "2026-12-30"
+ },
+ "filecoordinationd": {
+  "hash": "59eccc55697e0167",
+  "date": "2026-12-30"
+ },
+ "filederivatived": {
+  "hash": "ea1a2bb854d5e311",
+  "date": "2026-12-30"
+ },
+ "fileproviderd": {
+  "hash": "5205f14aa6e70a49",
+  "date": "2026-12-30"
+ },
+ "filesystemuiagent": {
+  "hash": "b526c5aa5cc716e8",
+  "date": "2026-12-30"
+ },
+ "filevaultd": {
+  "hash": "30a699152f33e614",
+  "date": "2026-12-30"
+ },
+ "financed": {
+  "hash": "887cfccfeddf7556",
+  "date": "2026-12-30"
+ },
+ "finder": {
+  "hash": "1fccb8872176f7b0",
+  "date": "2026-12-30"
+ },
+ "findmybeaconingd": {
+  "hash": "0d554e02f16a5d86",
+  "date": "2026-12-30"
+ },
+ "findmydevice-user-agent": {
+  "hash": "1e7852ff2a1bc63d",
+  "date": "2026-12-30"
+ },
+ "findmydeviced": {
+  "hash": "36b525f053841972",
+  "date": "2026-12-30"
+ },
+ "findmydevicesharedconfigurationxpcservice": {
+  "hash": "0707e63fded887e3",
+  "date": "2026-12-30"
+ },
+ "findmylocateagent": {
+  "hash": "7f43ba4fa3e01358",
+  "date": "2026-12-30"
+ },
+ "findmymacd": {
+  "hash": "21b3dc610d21fd45",
+  "date": "2026-12-30"
+ },
+ "findmymacmessenger": {
+  "hash": "17e0f97f0d922bde",
+  "date": "2026-12-30"
+ },
+ "findmynotificationsservice": {
+  "hash": "ddf72ee399479eec",
+  "date": "2026-12-30"
+ },
+ "findmywidgetitems": {
+  "hash": "870ec4a27f7347f7",
+  "date": "2026-12-30"
+ },
+ "findmywidgetpeople": {
+  "hash": "5366a5672c47a08c",
+  "date": "2026-12-30"
+ },
+ "firewall": {
+  "hash": "4d87a58061edd80b",
+  "date": "2026-12-30"
+ },
+ "folderactionsdispatcher": {
+  "hash": "943bfd3cf79fdd76",
+  "date": "2026-12-30"
+ },
+ "followupd": {
+  "hash": "8abc01da588095bb",
+  "date": "2026-12-30"
+ },
+ "followupui": {
+  "hash": "44a76e7dd4a6d075",
+  "date": "2026-12-30"
+ },
+ "fontd": {
+  "hash": "1d59cb1e100f6d8b",
+  "date": "2026-12-30"
+ },
+ "fontmover": {
+  "hash": "5df65f3e8e05f4e5",
+  "date": "2026-12-30"
+ },
+ "fontregistryuiagent": {
+  "hash": "6510a77266a65192",
+  "date": "2026-12-30"
+ },
+ "fontvalidator": {
+  "hash": "ba9fd670f1070381",
+  "date": "2026-12-30"
+ },
+ "fontworker": {
+  "hash": "38a7ad7826a0bb85",
+  "date": "2026-12-30"
+ },
+ "fpassetmanagerd": {
+  "hash": "647e472dbd22e2d9",
+  "date": "2026-12-30"
+ },
+ "fpckservice": {
+  "hash": "8955ab4844939579",
+  "date": "2026-12-30"
+ },
+ "frauddefensed": {
+  "hash": "6fb5392fd12d465e",
+  "date": "2026-12-30"
+ },
+ "fseventsd": {
+  "hash": "40f7904a38fc2eac",
+  "date": "2026-12-30"
+ },
+ "fskit_agent": {
+  "hash": "121c9811615ae499",
+  "date": "2026-12-30"
+ },
+ "fskit_helper": {
+  "hash": "2d719322552317f7",
+  "date": "2026-12-30"
+ },
+ "fskitd": {
+  "hash": "4718e65b8515b48a",
+  "date": "2026-12-30"
+ },
+ "ftp-proxy": {
+  "hash": "c17267b0ae3b3f0c",
+  "date": "2026-12-30"
+ },
+ "fudhelperagent": {
+  "hash": "51420c3be8033fa9",
+  "date": "2026-12-30"
+ },
+ "gamecentersettingssearchextension": {
+  "hash": "d4751798ee10ee7c",
+  "date": "2026-12-30"
+ },
+ "gamecontrolleragentd": {
+  "hash": "634994184c421080",
+  "date": "2026-12-30"
+ },
+ "gamecontrollerconfigservice": {
+  "hash": "00c66a8016a97687",
+  "date": "2026-12-30"
+ },
+ "gamecontrollerd": {
+  "hash": "7b9c8f2e2b13d3ed",
+  "date": "2026-12-30"
+ },
+ "gamecontrollersettingsintents": {
+  "hash": "003d42a9c212d4b5",
+  "date": "2026-12-30"
+ },
+ "gamed": {
+  "hash": "ef1e0f0ae80e7d64",
+  "date": "2026-12-30"
+ },
+ "gameoverlayui": {
+  "hash": "24052068637743c9",
+  "date": "2026-12-30"
+ },
+ "gamepolicyagent": {
+  "hash": "8d22a84d79ba62ed",
+  "date": "2026-12-30"
+ },
+ "gamepolicyd": {
+  "hash": "d19a5cb586ada77d",
+  "date": "2026-12-30"
+ },
+ "gamesaved": {
+  "hash": "111dead670dbb071",
+  "date": "2026-12-30"
+ },
+ "generativeexperiencesd": {
+  "hash": "c38f3a4d3bbdc53b",
+  "date": "2026-12-30"
+ },
+ "generativeexperiencessafetyinferenceprovider": {
+  "hash": "c09542fcb61a7505",
+  "date": "2026-12-30"
+ },
+ "geoanalyticsd": {
+  "hash": "90618ae5f8ba778a",
+  "date": "2026-12-30"
+ },
+ "geodmachservicebridge": {
+  "hash": "3647aa344af6f1b7",
+  "date": "2026-12-30"
+ },
+ "getty": {
+  "hash": "3bbe78a46fe7dbf1",
+  "date": "2026-12-30"
+ },
+ "gputoolsserviced": {
+  "hash": "b3470b5de0fc9e6e",
+  "date": "2026-12-30"
+ },
+ "griddatad": {
+  "hash": "87d95bf310b66695",
+  "date": "2026-12-30"
+ },
+ "gsscred": {
+  "hash": "9ecd706ee7ee7414",
+  "date": "2026-12-30"
+ },
+ "gssd": {
+  "hash": "b8d05063fd7247b7",
+  "date": "2026-12-30"
+ },
+ "guidedbrowsingd": {
+  "hash": "e1bd4dab18b6ed3e",
+  "date": "2026-12-30"
+ },
+ "handwritingd": {
+  "hash": "54cb6a047614addf",
+  "date": "2026-12-30"
+ },
+ "hdiejectd": {
+  "hash": "079e38ba39cd8e5f",
+  "date": "2026-12-30"
+ },
+ "heard": {
+  "hash": "62385f2fa29786ae",
+  "date": "2026-12-30"
+ },
+ "helpd": {
+  "hash": "a8c86169da40c682",
+  "date": "2026-12-30"
+ },
+ "hidd": {
+  "hash": "9759a217cbb53de6",
+  "date": "2026-12-30"
+ },
+ "historicalaudiod": {
+  "hash": "69d15fa521385995",
+  "date": "2026-12-30"
+ },
+ "homed": {
+  "hash": "4da1ed1b37cad4b3",
+  "date": "2026-12-30"
+ },
+ "homeenergyd": {
+  "hash": "70e7c53843e93f89",
+  "date": "2026-12-30"
+ },
+ "homeenergywidgetsextension": {
+  "hash": "fa0539db4e1c99af",
+  "date": "2026-12-30"
+ },
+ "homeeventsd": {
+  "hash": "46047fb26fff944f",
+  "date": "2026-12-30"
+ },
+ "homewidget": {
+  "hash": "ea690ced248081db",
+  "date": "2026-12-30"
+ },
+ "homewidgetintentsextension": {
+  "hash": "54fe1987d8bfbb7a",
+  "date": "2026-12-30"
+ },
+ "hostinferenceproviderservice": {
+  "hash": "8546be571bd748c5",
+  "date": "2026-12-30"
+ },
+ "httpd-wrapper": {
+  "hash": "f2cd83d35c701414",
+  "date": "2026-12-30"
+ },
+ "hubbleblastdoorservice": {
+  "hash": "ebaed9c926b6fb1b",
+  "date": "2026-12-30"
+ },
+ "hybridsearchd": {
+  "hash": "d406d9a0db2f6695",
+  "date": "2026-12-30"
+ },
+ "icdd": {
+  "hash": "3d6ab2f8b9b697a5",
+  "date": "2026-12-30"
+ },
+ "icloudmailagent": {
+  "hash": "7d67839d11aecd70",
+  "date": "2026-12-30"
+ },
+ "icloudnotificationagent": {
+  "hash": "968414e6bb1f0bc6",
+  "date": "2026-12-30"
+ },
+ "icloudusernotificationsd": {
+  "hash": "540c8afb6cc388aa",
+  "date": "2026-12-30"
+ },
+ "icloudwebd": {
+  "hash": "07114c3918674a37",
+  "date": "2026-12-30"
+ },
+ "iconservicesagent": {
+  "hash": "cd497fe1084cd886",
+  "date": "2026-12-30"
+ },
+ "iconservicesd": {
+  "hash": "322250efd4fdf500",
+  "date": "2026-12-30"
+ },
+ "identityservicesd": {
+  "hash": "ccd5101de382972c",
+  "date": "2026-12-30"
+ },
+ "idsblastdoorservice": {
+  "hash": "7dc2faff62ec2288",
+  "date": "2026-12-30"
+ },
+ "idsremoteurlconnectionagent": {
+  "hash": "b2543233d0cc192b",
+  "date": "2026-12-30"
+ },
+ "ifcstart": {
+  "hash": "fa8d8c07d1bcec83",
+  "date": "2026-12-30"
+ },
+ "imagent": {
+  "hash": "30789139f0fe1584",
+  "date": "2026-12-30"
+ },
+ "imageplaygroundd": {
+  "hash": "82218844b67e4a61",
+  "date": "2026-12-30"
+ },
+ "imagethumbnailextension": {
+  "hash": "539d314241322591",
+  "date": "2026-12-30"
+ },
+ "imautomatichistorydeletionagent": {
+  "hash": "469afd5aab15a4bf",
+  "date": "2026-12-30"
+ },
+ "imdpersistenceagent": {
+  "hash": "aa8bd42e409a4b12",
+  "date": "2026-12-30"
+ },
+ "imklaunchagent": {
+  "hash": "c1bb04abf8feb1bd",
+  "date": "2026-12-30"
+ },
+ "imtranscoderagent": {
+  "hash": "7db280b4cbae2caf",
+  "date": "2026-12-30"
+ },
+ "imtransferagent": {
+  "hash": "de33484b671f64bb",
+  "date": "2026-12-30"
+ },
+ "inboxupdaterd": {
+  "hash": "62da475cd8911339",
+  "date": "2026-12-30"
+ },
+ "inputanalyticsd": {
+  "hash": "573f7ca4ed772833",
+  "date": "2026-12-30"
+ },
+ "install-command-line-developer-tools": {
+  "hash": "116f62b636b5bbba",
+  "date": "2026-12-30"
+ },
+ "install-in-progress": {
+  "hash": "4ce7f288768eb1ac",
+  "date": "2026-12-30"
+ },
+ "installcoordination_proxy": {
+  "hash": "70ad2092dbbcf84b",
+  "date": "2026-12-30"
+ },
+ "installcoordinationd": {
+  "hash": "f1d918a821fa31a0",
+  "date": "2026-12-30"
+ },
+ "installd": {
+  "hash": "874e8acf378378ea",
+  "date": "2026-12-30"
+ },
+ "installer-progress": {
+  "hash": "c53da2e6a50ee352",
+  "date": "2026-12-30"
+ },
+ "installerauthagent": {
+  "hash": "da6f4797b1b0e015",
+  "date": "2026-12-30"
+ },
+ "installerdiagd": {
+  "hash": "62f5d2375624c603",
+  "date": "2026-12-30"
+ },
+ "installerdiagwatcher": {
+  "hash": "30d4ba8b14c89fef",
+  "date": "2026-12-30"
+ },
+ "intelligencecontextd": {
+  "hash": "3bea50c0c1013d19",
+  "date": "2026-12-30"
+ },
+ "intelligenceflowd": {
+  "hash": "18587821171d7778",
+  "date": "2026-12-30"
+ },
+ "intelligenceplatformcomputeservice": {
+  "hash": "5310a1fc88eb5c1e",
+  "date": "2026-12-30"
+ },
+ "intelligenceplatformd": {
+  "hash": "bb33a9b7cdff0f8e",
+  "date": "2026-12-30"
+ },
+ "intelligencetasksd": {
+  "hash": "a088d5474e390342",
+  "date": "2026-12-30"
+ },
+ "intelligentroutingd": {
+  "hash": "289ae8fb3159b939",
+  "date": "2026-12-30"
+ },
+ "intents_helper": {
+  "hash": "e4a3d783f90803ee",
+  "date": "2026-12-30"
+ },
+ "intentsextension": {
+  "hash": "5f601652dbf88ff5",
+  "date": "2026-12-30"
+ },
+ "interactivelegacyprofilessubscriber": {
+  "hash": "1358d7d2539c3238",
+  "date": "2026-12-30"
+ },
+ "internationalsettingsextension": {
+  "hash": "c67684bed13efec3",
+  "date": "2026-12-30"
+ },
+ "internetsharing": {
+  "hash": "5c32904632b7178e",
+  "date": "2026-12-30"
+ },
+ "ioaccelmemoryinfocollector": {
+  "hash": "1a6d9395fa97c2aa",
+  "date": "2026-12-30"
+ },
+ "iomfb_bics_daemon": {
+  "hash": "4d892f1a341fa3c8",
+  "date": "2026-12-30"
+ },
+ "iomfb_fdr_loader": {
+  "hash": "7844d71577624b8f",
+  "date": "2026-12-30"
+ },
+ "ionodecache": {
+  "hash": "0ad94ad2ea64ee53",
+  "date": "2026-12-30"
+ },
+ "iosscreencaptureassistant": {
+  "hash": "18d57d61a2bea735",
+  "date": "2026-12-30"
+ },
+ "iouiagent": {
+  "hash": "3bf014c000e3a7c2",
+  "date": "2026-12-30"
+ },
+ "ioupsd": {
+  "hash": "9b98de95bc143411",
+  "date": "2026-12-30"
+ },
+ "iouserbluetoothserialdriver": {
+  "hash": "c17aedaf55c93133",
+  "date": "2026-12-30"
+ },
+ "ipconfigurationhelper": {
+  "hash": "7090123f7267915b",
+  "date": "2026-12-30"
+ },
+ "itunescloudd": {
+  "hash": "542251938baab4e5",
+  "date": "2026-12-30"
+ },
+ "jetpackassetd": {
+  "hash": "0ff753494d4b7390",
+  "date": "2026-12-30"
+ },
+ "journalwidgets": {
+  "hash": "503e36e491be4713",
+  "date": "2026-12-30"
+ },
+ "journalwidgetssecure": {
+  "hash": "771db2db68fa622a",
+  "date": "2026-12-30"
+ },
+ "kadmind": {
+  "hash": "c59d8cdce43b3c3d",
+  "date": "2026-12-30"
+ },
+ "kcgend": {
+  "hash": "70627f6da9e00e7b",
+  "date": "2026-12-30"
+ },
+ "kcm": {
+  "hash": "3c33e99437d871af",
+  "date": "2026-12-30"
+ },
+ "kcproxy": {
+  "hash": "01876558e028f05e",
+  "date": "2026-12-30"
+ },
+ "kdc": {
+  "hash": "07700c34d1bd8f43",
+  "date": "2026-12-30"
+ },
+ "kdumpd": {
+  "hash": "bbe29a7898d341b4",
+  "date": "2026-12-30"
+ },
+ "kernel_task": {
+  "hash": "bb8d7feab61ffc02",
+  "date": "2026-12-30"
+ },
+ "kerneleventagent": {
+  "hash": "7285a1a97e315101",
+  "date": "2026-12-30"
+ },
+ "kernelmanager_helper": {
+  "hash": "1bfceacdaccbb61a",
+  "date": "2026-12-30"
+ },
+ "kernelmanagerd": {
+  "hash": "cb6f657c544ede7c",
+  "date": "2026-12-30"
+ },
+ "keybagd": {
+  "hash": "27587f2161c4ee98",
+  "date": "2026-12-30"
+ },
+ "keyboardaccessagent": {
+  "hash": "3cc4c44ce6c00c2d",
+  "date": "2026-12-30"
+ },
+ "keyboardservicesd": {
+  "hash": "4699a89f553095e9",
+  "date": "2026-12-30"
+ },
+ "keyboardsettingsintents": {
+  "hash": "ddd3f4b38a17b7e7",
+  "date": "2026-12-30"
+ },
+ "keychain-circle-notification": {
+  "hash": "85b580f14dc8e6c1",
+  "date": "2026-12-30"
+ },
+ "keychainsharingmessagingd": {
+  "hash": "e9b079d9182cbdc2",
+  "date": "2026-12-30"
+ },
+ "keychainstasher": {
+  "hash": "5b6db0457fa82879",
+  "date": "2026-12-30"
+ },
+ "knowledge-agent": {
+  "hash": "8486e199be818a2c",
+  "date": "2026-12-30"
+ },
+ "knowledgeconstructiond": {
+  "hash": "d6d1676c9ff6cfb6",
+  "date": "2026-12-30"
+ },
+ "konasynthesizer": {
+  "hash": "262be82a3bfde704",
+  "date": "2026-12-30"
+ },
+ "kpasswdd": {
+  "hash": "b636c82b68b918d1",
+  "date": "2026-12-30"
+ },
+ "kuncd": {
+  "hash": "3615a54cdf9c6244",
+  "date": "2026-12-30"
+ },
+ "languageassetd": {
+  "hash": "368af3707a06c1f7",
+  "date": "2026-12-30"
+ },
+ "launchd": {
+  "hash": "10b14af3effb16f4",
+  "date": "2026-12-30"
+ },
+ "launchpolicyalertagent": {
+  "hash": "6cbae84d8ada2094",
+  "date": "2026-12-30"
+ },
+ "launchservicesd": {
+  "hash": "7690401cc9c4339c",
+  "date": "2026-12-30"
+ },
+ "legacyimporterhost": {
+  "hash": "88370d9cf8b56398",
+  "date": "2026-12-30"
+ },
+ "legacyprofilessubscriber": {
+  "hash": "06fc7cf8bc9f0b59",
+  "date": "2026-12-30"
+ },
+ "lightsoutmanagementd": {
+  "hash": "8857db3c2cc5199b",
+  "date": "2026-12-30"
+ },
+ "linkd": {
+  "hash": "8567c51075adead9",
+  "date": "2026-12-30"
+ },
+ "linkednotesuiservice": {
+  "hash": "a6f338dd9abf5964",
+  "date": "2026-12-30"
+ },
+ "liquiddetectiond": {
+  "hash": "0419b2fbeda999f6",
+  "date": "2026-12-30"
+ },
+ "live-captions": {
+  "hash": "970803d01a0f00b1",
+  "date": "2026-12-30"
+ },
+ "liveactivitiesd": {
+  "hash": "211a1a534385d95e",
+  "date": "2026-12-30"
+ },
+ "localizationswitcherd": {
+  "hash": "ade38e8b1f3004ad",
+  "date": "2026-12-30"
+ },
+ "localspeechrecognition": {
+  "hash": "e6ccd1e4fba3f292",
+  "date": "2026-12-30"
+ },
+ "locate.updatedb": {
+  "hash": "3f0338e5cd0e1791",
+  "date": "2026-12-30"
+ },
+ "locationaccessstored": {
+  "hash": "bfe7dce044cbd94d",
+  "date": "2026-12-30"
+ },
+ "locationd": {
+  "hash": "013f357be8cba5df",
+  "date": "2026-12-30"
+ },
+ "lockdownmoded": {
+  "hash": "4f29fb5df93d6f41",
+  "date": "2026-12-30"
+ },
+ "lockoutagent": {
+  "hash": "950a1833a45b7dbe",
+  "date": "2026-12-30"
+ },
+ "logd": {
+  "hash": "193b9808235fccd7",
+  "date": "2026-12-30"
+ },
+ "logd_helper": {
+  "hash": "e981b622b965864d",
+  "date": "2026-12-30"
+ },
+ "logd_reporter": {
+  "hash": "a2cb3693ded2032c",
+  "date": "2026-12-30"
+ },
+ "logind": {
+  "hash": "e2faa586a8dd5a3f",
+  "date": "2026-12-30"
+ },
+ "loginitemregisterd": {
+  "hash": "f10ebf0f710777db",
+  "date": "2026-12-30"
+ },
+ "loginuserservice": {
+  "hash": "faaf4d6b2b9bf5ee",
+  "date": "2026-12-30"
+ },
+ "loginwindow": {
+  "hash": "09af33f2260536cf",
+  "date": "2026-12-30"
+ },
+ "logkextloadsd": {
+  "hash": "8d9ad7598fece699",
+  "date": "2026-12-30"
+ },
+ "lsd": {
+  "hash": "ddecb51f32ad9840",
+  "date": "2026-12-30"
+ },
+ "lskdd": {
+  "hash": "1e8aae39d0b14812",
+  "date": "2026-12-30"
+ },
+ "lwanalytics": {
+  "hash": "9792b7f9724b17a0",
+  "date": "2026-12-30"
+ },
+ "macincallservice": {
+  "hash": "42316cfaa8ad1791",
+  "date": "2026-12-30"
+ },
+ "macintalkausp": {
+  "hash": "04107ccc966deef1",
+  "date": "2026-12-30"
+ },
+ "maild": {
+  "hash": "81c406b5f7016676",
+  "date": "2026-12-30"
+ },
+ "managed-background-assets-helper-service": {
+  "hash": "0bc9f5e26875c7ec",
+  "date": "2026-12-30"
+ },
+ "managedappdistributionagent": {
+  "hash": "59ed01891a4ec1be",
+  "date": "2026-12-30"
+ },
+ "managedappdistributiond": {
+  "hash": "7414797d2879ae22",
+  "date": "2026-12-30"
+ },
+ "managedappsd": {
+  "hash": "26764ec25190878e",
+  "date": "2026-12-30"
+ },
+ "managedappssubscriber": {
+  "hash": "92ee9ebac7b4d95d",
+  "date": "2026-12-30"
+ },
+ "managedclient": {
+  "hash": "3615d5654888a822",
+  "date": "2026-12-30"
+ },
+ "managedclientagent": {
+  "hash": "e194434573f723cb",
+  "date": "2026-12-30"
+ },
+ "managedconfigurationfilessubscriber": {
+  "hash": "c348a967c1d0e430",
+  "date": "2026-12-30"
+ },
+ "managedcorespotlightd": {
+  "hash": "c2359a6db7a2724c",
+  "date": "2026-12-30"
+ },
+ "managedeventsd": {
+  "hash": "33e399d0dacf95cd",
+  "date": "2026-12-30"
+ },
+ "managedpreferencessubscriber": {
+  "hash": "86b66f9391800951",
+  "date": "2026-12-30"
+ },
+ "managedsettingsagent": {
+  "hash": "fc8eb84b2d0211da",
+  "date": "2026-12-30"
+ },
+ "managedsettingssubscriber": {
+  "hash": "96e8a99168fbb478",
+  "date": "2026-12-30"
+ },
+ "managementtestsubscriber": {
+  "hash": "8f4218234415f8be",
+  "date": "2026-12-30"
+ },
+ "mapspushd": {
+  "hash": "a83c88f565165e88",
+  "date": "2026-12-30"
+ },
+ "mapssyncd": {
+  "hash": "5e5e3cab21ef8936",
+  "date": "2026-12-30"
+ },
+ "master": {
+  "hash": "ac8c4bddb6806cd6",
+  "date": "2026-12-30"
+ },
+ "mauiausp": {
+  "hash": "01bcb48ab5f2bd08",
+  "date": "2026-12-30"
+ },
+ "mbbackgrounduseragent": {
+  "hash": "79dab09ffcbd9e08",
+  "date": "2026-12-30"
+ },
+ "mbfloagent": {
+  "hash": "db5d4ca13c76c242",
+  "date": "2026-12-30"
+ },
+ "mbproximityhelper": {
+  "hash": "615eabda17bd745f",
+  "date": "2026-12-30"
+ },
+ "mbsystemadministration": {
+  "hash": "9d361701f1208c6f",
+  "date": "2026-12-30"
+ },
+ "mbuseragent": {
+  "hash": "de2f881a2ecc4b7f",
+  "date": "2026-12-30"
+ },
+ "mbusertrampoline": {
+  "hash": "d08b47ba400d0475",
+  "date": "2026-12-30"
+ },
+ "mdbulkimport": {
+  "hash": "be9c05ffced2791d",
+  "date": "2026-12-30"
+ },
+ "mdflagwriter": {
+  "hash": "efdcf0023497739f",
+  "date": "2026-12-30"
+ },
+ "mdmclient": {
+  "hash": "e389410f99e56ce5",
+  "date": "2026-12-30"
+ },
+ "mdnsresponder": {
+  "hash": "8074cfefff8029d3",
+  "date": "2026-12-30"
+ },
+ "mdnsresponderhelper": {
+  "hash": "8aa5b6585992952d",
+  "date": "2026-12-30"
+ },
+ "mdremoteservicesupport": {
+  "hash": "a7bdb9f1cf342c98",
+  "date": "2026-12-30"
+ },
+ "mds": {
+  "hash": "9e5b9a05f0094f8d",
+  "date": "2026-12-30"
+ },
+ "mds_stores": {
+  "hash": "a41d8c54c8f04632",
+  "date": "2026-12-30"
+ },
+ "mdsync": {
+  "hash": "e713f0d6d89f9732",
+  "date": "2026-12-30"
+ },
+ "mdworker": {
+  "hash": "c154caaafa442248",
+  "date": "2026-12-30"
+ },
+ "mdworker_shared": {
+  "hash": "78ecdf5ffab134d1",
+  "date": "2026-12-30"
+ },
+ "mdwrite": {
+  "hash": "2202f8b8b698fc51",
+  "date": "2026-12-30"
+ },
+ "media-indexer": {
+  "hash": "4d04f2cabf71b1fe",
+  "date": "2026-12-30"
+ },
+ "mediaanalysisd": {
+  "hash": "edd692f83699a660",
+  "date": "2026-12-30"
+ },
+ "mediaanalysisd-access": {
+  "hash": "9463dd1bd7c4b59c",
+  "date": "2026-12-30"
+ },
+ "mediacontinuityd": {
+  "hash": "b7b8e1543fd04796",
+  "date": "2026-12-30"
+ },
+ "mediaremoteagent": {
+  "hash": "321084fefe0ae0e4",
+  "date": "2026-12-30"
+ },
+ "mediaremoted": {
+  "hash": "13c654b8e9584bd2",
+  "date": "2026-12-30"
+ },
+ "mediaremoteui": {
+  "hash": "64ebb9eb9f3db2ba",
+  "date": "2026-12-30"
+ },
+ "mediaremoteuiservice": {
+  "hash": "cf8e78c5edaeabf8",
+  "date": "2026-12-30"
+ },
+ "mediasharingd": {
+  "hash": "fa27435bd7d24793",
+  "date": "2026-12-30"
+ },
+ "memoryslotnotification": {
+  "hash": "6c2304351161f18f",
+  "date": "2026-12-30"
+ },
+ "menotificationagent": {
+  "hash": "7bd6edc3842b312e",
+  "date": "2026-12-30"
+ },
+ "menubaragent": {
+  "hash": "84c51b0d02737f10",
+  "date": "2026-12-30"
+ },
+ "messages-assistant-extension": {
+  "hash": "2b06000780dc1f66",
+  "date": "2026-12-30"
+ },
+ "messagesactionextension": {
+  "hash": "e6de23212991c8c4",
+  "date": "2026-12-30"
+ },
+ "messagesairlockservice": {
+  "hash": "1d56f913c7db7b84",
+  "date": "2026-12-30"
+ },
+ "messagesblastdoorservice": {
+  "hash": "8cd02229a29d2f09",
+  "date": "2026-12-30"
+ },
+ "messagesescrowd": {
+  "hash": "55d742b46cf0e523",
+  "date": "2026-12-30"
+ },
+ "metrickitd": {
+  "hash": "af6302f0cd9cece5",
+  "date": "2026-12-30"
+ },
+ "micactivityd": {
+  "hash": "f05a38b7f8bdf9f8",
+  "date": "2026-12-30"
+ },
+ "microstackshot": {
+  "hash": "07442b2a65062e00",
+  "date": "2026-12-30"
+ },
+ "midiserver": {
+  "hash": "aed83d44d71ec02a",
+  "date": "2026-12-30"
+ },
+ "migrationhelper": {
+  "hash": "7022848ee4ec025c",
+  "date": "2026-12-30"
+ },
+ "migrationsubscriber": {
+  "hash": "228cd92072459fa3",
+  "date": "2026-12-30"
+ },
+ "milod": {
+  "hash": "b080f03e4767f423",
+  "date": "2026-12-30"
+ },
+ "mirrordisplays": {
+  "hash": "c6860de797f15020",
+  "date": "2026-12-30"
+ },
+ "misagent": {
+  "hash": "42b7af5f4d579ecd",
+  "date": "2026-12-30"
+ },
+ "mlhostd": {
+  "hash": "400cebe135650eb8",
+  "date": "2026-12-30"
+ },
+ "mlruntimed": {
+  "hash": "b927cf44f9abae89",
+  "date": "2026-12-30"
+ },
+ "mmaintenanced": {
+  "hash": "1f0adccf418cfd99",
+  "date": "2026-12-30"
+ },
+ "mobile_obliterator": {
+  "hash": "900542417d50c208",
+  "date": "2026-12-30"
+ },
+ "mobile_storage_proxy": {
+  "hash": "628f4833329652b5",
+  "date": "2026-12-30"
+ },
+ "mobileactivationd": {
+  "hash": "902903d20fe3ee4e",
+  "date": "2026-12-30"
+ },
+ "mobileassetd": {
+  "hash": "000960e395e1e75a",
+  "date": "2026-12-30"
+ },
+ "mobiledeviceupdater": {
+  "hash": "aab4ddc6fc4e17ae",
+  "date": "2026-12-30"
+ },
+ "mobilegestalthelper": {
+  "hash": "67f186b4dd60b204",
+  "date": "2026-12-30"
+ },
+ "mobilerepaird": {
+  "hash": "b6fb9677b143a9d9",
+  "date": "2026-12-30"
+ },
+ "mobilestoragemounter": {
+  "hash": "ca041d3c09b49b63",
+  "date": "2026-12-30"
+ },
+ "mobiletimerd": {
+  "hash": "b7379702c6c54390",
+  "date": "2026-12-30"
+ },
+ "mobiletimerintents": {
+  "hash": "b5cf744a3169bbeb",
+  "date": "2026-12-30"
+ },
+ "modelcatalogagent": {
+  "hash": "3e2ec3e949421644",
+  "date": "2026-12-30"
+ },
+ "modelcatalogd": {
+  "hash": "33f60dba92f15625",
+  "date": "2026-12-30"
+ },
+ "modelmanagerd": {
+  "hash": "dee6fb5c8ffab856",
+  "date": "2026-12-30"
+ },
+ "monogramposterextension": {
+  "hash": "8d2a5e42888869ae",
+  "date": "2026-12-30"
+ },
+ "motiontrackingagent": {
+  "hash": "f8670be76162c910",
+  "date": "2026-12-30"
+ },
+ "mount_nfs": {
+  "hash": "cbffcf3e005289f9",
+  "date": "2026-12-30"
+ },
+ "mouseintentsextension": {
+  "hash": "a64bf6cdc2dfc6fa",
+  "date": "2026-12-30"
+ },
+ "mrt": {
+  "hash": "9c60f6e9b6bbf70a",
+  "date": "2026-12-30"
+ },
+ "mstreamd": {
+  "hash": "ad524a72818b3847",
+  "date": "2026-12-30"
+ },
+ "mtlassetupgraderd": {
+  "hash": "240b1eabf6b0acef",
+  "date": "2026-12-30"
+ },
+ "mtlcompilerservice": {
+  "hash": "4b404aa31fb98564",
+  "date": "2026-12-30"
+ },
+ "multiversed": {
+  "hash": "ae13de5e93ea5ccb",
+  "date": "2026-12-30"
+ },
+ "musicd": {
+  "hash": "7f1058c9216b7831",
+  "date": "2026-12-30"
+ },
+ "nandtaskscheduler": {
+  "hash": "82553f6417915beb",
+  "date": "2026-12-30"
+ },
+ "naturallanguaged": {
+  "hash": "1c7e301ec6dfb1b2",
+  "date": "2026-12-30"
+ },
+ "navd": {
+  "hash": "17fa9bf0f6612289",
+  "date": "2026-12-30"
+ },
+ "ndoagent": {
+  "hash": "1d040e4cab7b1fa1",
+  "date": "2026-12-30"
+ },
+ "neagent": {
+  "hash": "5be2b02544e99482",
+  "date": "2026-12-30"
+ },
+ "nearbyd": {
+  "hash": "28396c842a74fd1c",
+  "date": "2026-12-30"
+ },
+ "nehelper": {
+  "hash": "d096bbc84266a212",
+  "date": "2026-12-30"
+ },
+ "nesessionmanager": {
+  "hash": "8f9cfad57858e3c4",
+  "date": "2026-12-30"
+ },
+ "netauthagent": {
+  "hash": "f6b0672e3256115a",
+  "date": "2026-12-30"
+ },
+ "netauthsysagent": {
+  "hash": "19844e1637ff4fc8",
+  "date": "2026-12-30"
+ },
+ "netbiosd": {
+  "hash": "db7347d915178e53",
+  "date": "2026-12-30"
+ },
+ "networkextensionsubscriber": {
+  "hash": "97296d3563551686",
+  "date": "2026-12-30"
+ },
+ "networkserviceproxy": {
+  "hash": "cd01952293c6ee14",
+  "date": "2026-12-30"
+ },
+ "newaliases": {
+  "hash": "6ae92e47004a0a7d",
+  "date": "2026-12-30"
+ },
+ "newsd": {
+  "hash": "a5460735849dded0",
+  "date": "2026-12-30"
+ },
+ "newstag": {
+  "hash": "0cb5acefb167145d",
+  "date": "2026-12-30"
+ },
+ "newstoday2": {
+  "hash": "95b51073b491a817",
+  "date": "2026-12-30"
+ },
+ "newstodayintents": {
+  "hash": "edfb694a2557d830",
+  "date": "2026-12-30"
+ },
+ "newsyslog": {
+  "hash": "ad6092c7d7aaad00",
+  "date": "2026-12-30"
+ },
+ "nexusd": {
+  "hash": "0b849f61be93402e",
+  "date": "2026-12-30"
+ },
+ "nfcd": {
+  "hash": "a7dbc0a7a671e5a4",
+  "date": "2026-12-30"
+ },
+ "nfsd": {
+  "hash": "5e698ccb8f9888c3",
+  "date": "2026-12-30"
+ },
+ "nfstorageserver": {
+  "hash": "8d2c6877c73b5924",
+  "date": "2026-12-30"
+ },
+ "nlcd": {
+  "hash": "c41551f0dfa09e4c",
+  "date": "2026-12-30"
+ },
+ "notification_proxy": {
+  "hash": "0fe1807aef6062dd",
+  "date": "2026-12-30"
+ },
+ "notificationcenter": {
+  "hash": "dee9d9cdc27d1932",
+  "date": "2026-12-30"
+ },
+ "notificationssettingsintents": {
+  "hash": "8236646b0d7ed855",
+  "date": "2026-12-30"
+ },
+ "notifyd": {
+  "hash": "dfb15ccc054c780f",
+  "date": "2026-12-30"
+ },
+ "nowplayingtouchui": {
+  "hash": "8ac029c54da4f855",
+  "date": "2026-12-30"
+ },
+ "nrdupdated": {
+  "hash": "88fd81117210fa26",
+  "date": "2026-12-30"
+ },
+ "nsattributedstringagent": {
+  "hash": "b134badce6b35919",
+  "date": "2026-12-30"
+ },
+ "nsurlsessiond": {
+  "hash": "a47a6fdf2f4bba72",
+  "date": "2026-12-30"
+ },
+ "ntalkd": {
+  "hash": "3912016c1900d7de",
+  "date": "2026-12-30"
+ },
+ "nvmeagent": {
+  "hash": "ee3c89a60ce9863a",
+  "date": "2026-12-30"
+ },
+ "oahd": {
+  "hash": "d0cfc0ca89e3f8b6",
+  "date": "2026-12-30"
+ },
+ "oahd-root-helper": {
+  "hash": "9f79f3626b42bf10",
+  "date": "2026-12-30"
+ },
+ "ocspd": {
+  "hash": "ae725ab36ce8f440",
+  "date": "2026-12-30"
+ },
+ "odproxyd": {
+  "hash": "6343f69b604a9e18",
+  "date": "2026-12-30"
+ },
+ "online-auth-agent": {
+  "hash": "416ccb34c5de74b1",
+  "date": "2026-12-30"
+ },
+ "opendirectoryd": {
+  "hash": "1df8791acc300b0a",
+  "date": "2026-12-30"
+ },
+ "osanalyticshelper": {
+  "hash": "9971c4f0fb3bd7db",
+  "date": "2026-12-30"
+ },
+ "osduihelper": {
+  "hash": "3d6a290217ec588b",
+  "date": "2026-12-30"
+ },
+ "ospredictiond": {
+  "hash": "989aef1fb9c7a95c",
+  "date": "2026-12-30"
+ },
+ "otherbsd": {
+  "hash": "a5d3a477c28e9d6e",
+  "date": "2026-12-30"
+ },
+ "package_script_service": {
+  "hash": "3aedd62814718a0e",
+  "date": "2026-12-30"
+ },
+ "packagethumbnailextension": {
+  "hash": "5991aae86a8d0740",
+  "date": "2026-12-30"
+ },
+ "pah_extension": {
+  "hash": "398a01a894093109",
+  "date": "2026-12-30"
+ },
+ "parentalcontrols": {
+  "hash": "c0248ff65619779c",
+  "date": "2026-12-30"
+ },
+ "parentalcontrolsd": {
+  "hash": "abea82952abc6630",
+  "date": "2026-12-30"
+ },
+ "parsec-fbf": {
+  "hash": "1e363f3d8e59e287",
+  "date": "2026-12-30"
+ },
+ "parsecd": {
+  "hash": "a7ea403e2ebc9bc3",
+  "date": "2026-12-30"
+ },
+ "passcodesettingssubscriber": {
+  "hash": "b421e0f3e1cce2e5",
+  "date": "2026-12-30"
+ },
+ "passd": {
+  "hash": "ace28047b2099dc6",
+  "date": "2026-12-30"
+ },
+ "passwordbreachagent": {
+  "hash": "a3fff80296d260a2",
+  "date": "2026-12-30"
+ },
+ "passwordservice": {
+  "hash": "dbdfd024125d1bc3",
+  "date": "2026-12-30"
+ },
+ "passwordsettingsappintentsextension": {
+  "hash": "f17e7f13878bf2bb",
+  "date": "2026-12-30"
+ },
+ "pboard": {
+  "hash": "002dec4931ab74d7",
+  "date": "2026-12-30"
+ },
+ "pbs": {
+  "hash": "0f04fc26ab7ad672",
+  "date": "2026-12-30"
+ },
+ "pcapd": {
+  "hash": "3de3cd7fcd26474e",
+  "date": "2026-12-30"
+ },
+ "pccagentclientextension": {
+  "hash": "79ae66d1fcfa02bd",
+  "date": "2026-12-30"
+ },
+ "pcdcheck": {
+  "hash": "e048a87cb3990f72",
+  "date": "2026-12-30"
+ },
+ "peakpowermanagerd": {
+  "hash": "62c5b632ce047199",
+  "date": "2026-12-30"
+ },
+ "peopled": {
+  "hash": "304080815b04c8aa",
+  "date": "2026-12-30"
+ },
+ "peoplewidget_macosextension": {
+  "hash": "8b1e19c9fa4c0f3e",
+  "date": "2026-12-30"
+ },
+ "perfpowermetricd": {
+  "hash": "daea4ec610d950f5",
+  "date": "2026-12-30"
+ },
+ "perfpowerservices": {
+  "hash": "6f45bdcb1e2ba36a",
+  "date": "2026-12-30"
+ },
+ "perfpowerservicesextended": {
+  "hash": "0231380e26c017c7",
+  "date": "2026-12-30"
+ },
+ "perfpowertelemetryclientregistrationservice": {
+  "hash": "07716e0df5ace30b",
+  "date": "2026-12-30"
+ },
+ "pfctl": {
+  "hash": "1e8d71a485703810",
+  "date": "2026-12-30"
+ },
+ "pfd": {
+  "hash": "5cf1745d8f77b95c",
+  "date": "2026-12-30"
+ },
+ "photoanalysisd": {
+  "hash": "9f8a34c85ac9fec5",
+  "date": "2026-12-30"
+ },
+ "photolibraryd": {
+  "hash": "4d061d6fc6510011",
+  "date": "2026-12-30"
+ },
+ "photosrelivewidget": {
+  "hash": "bdc93bc2b62032f8",
+  "date": "2026-12-30"
+ },
+ "pipagent": {
+  "hash": "1d0d7071714aba32",
+  "date": "2026-12-30"
+ },
+ "pkd": {
+  "hash": "32e2eeb7ca7ab6cd",
+  "date": "2026-12-30"
+ },
+ "pkreporter": {
+  "hash": "cb0d2a6e5c178446",
+  "date": "2026-12-30"
+ },
+ "placeholdersettingssearchtermsintents": {
+  "hash": "98945cba7caacb0d",
+  "date": "2026-12-30"
+ },
+ "platformssouiagent": {
+  "hash": "1d9340d55e707ed1",
+  "date": "2026-12-30"
+ },
+ "podcastcontentservice": {
+  "hash": "55c0eb776efc34a9",
+  "date": "2026-12-30"
+ },
+ "podcastswidget": {
+  "hash": "d3c1f35594e0d5d3",
+  "date": "2026-12-30"
+ },
+ "postersyncd": {
+  "hash": "2fe829b4e2b024a5",
+  "date": "2026-12-30"
+ },
+ "powerchime": {
+  "hash": "ac4923187d1ea58e",
+  "date": "2026-12-30"
+ },
+ "powerd": {
+  "hash": "d0458a5148652554",
+  "date": "2026-12-30"
+ },
+ "powerdatad": {
+  "hash": "9bafbcbb875266da",
+  "date": "2026-12-30"
+ },
+ "powerexperienced": {
+  "hash": "589c9b3558860af0",
+  "date": "2026-12-30"
+ },
+ "powerloghelperd": {
+  "hash": "3aecba2ae160a9a0",
+  "date": "2026-12-30"
+ },
+ "poweruiagent": {
+  "hash": "eb97903f1d826647",
+  "date": "2026-12-30"
+ },
+ "prefpanesearchintent": {
+  "hash": "30617cb2e0da05fe",
+  "date": "2026-12-30"
+ },
+ "preloginsystembannerrenderer": {
+  "hash": "a4b2e239984ec922",
+  "date": "2026-12-30"
+ },
+ "previewsd": {
+  "hash": "51ae3d14a993aa47",
+  "date": "2026-12-30"
+ },
+ "previewshell": {
+  "hash": "e4e8f9a0693e041f",
+  "date": "2026-12-30"
+ },
+ "previewshellmac": {
+  "hash": "f830db9d494a76eb",
+  "date": "2026-12-30"
+ },
+ "printcenterwidgetextension.macos": {
+  "hash": "45fddeaf8abe49b3",
+  "date": "2026-12-30"
+ },
+ "printtool": {
+  "hash": "2bd3096dd89dfc23",
+  "date": "2026-12-30"
+ },
+ "printuitool": {
+  "hash": "fbeedc8beee306ab",
+  "date": "2026-12-30"
+ },
+ "privatecloudcomputed": {
+  "hash": "3a76df1c566be16c",
+  "date": "2026-12-30"
+ },
+ "privatemlclientinferenceproviderservice": {
+  "hash": "6f2bb008299606f4",
+  "date": "2026-12-30"
+ },
+ "proactived": {
+  "hash": "3a34f02148c6beb1",
+  "date": "2026-12-30"
+ },
+ "proactiveeventtrackerd": {
+  "hash": "1a481a0a53e2d090",
+  "date": "2026-12-30"
+ },
+ "profilessettingsintents": {
+  "hash": "d8044e8d0c38b9ea",
+  "date": "2026-12-30"
+ },
+ "progressd": {
+  "hash": "3e0252cfbeaa87e9",
+  "date": "2026-12-30"
+ },
+ "promotedcontentd": {
+  "hash": "55c55560b56cad68",
+  "date": "2026-12-30"
+ },
+ "protectedcloudkeysyncing": {
+  "hash": "8f38694b8a9f9819",
+  "date": "2026-12-30"
+ },
+ "ptpcamerad": {
+  "hash": "c9d3fa194811a401",
+  "date": "2026-12-30"
+ },
+ "quicklookd": {
+  "hash": "7fd86894301d7f84",
+  "date": "2026-12-30"
+ },
+ "quicklookuihelper": {
+  "hash": "7e745b9d8726a224",
+  "date": "2026-12-30"
+ },
+ "quicklookuiservice": {
+  "hash": "462edd7701542c44",
+  "date": "2026-12-30"
+ },
+ "racoon": {
+  "hash": "76d3dafbc99e4a8a",
+  "date": "2026-12-30"
+ },
+ "rapportd": {
+  "hash": "5b27b0d67bbac552",
+  "date": "2026-12-30"
+ },
+ "rapportuiagent": {
+  "hash": "f48e15fc1f8cd5ca",
+  "date": "2026-12-30"
+ },
+ "rcd": {
+  "hash": "59f697bc4bcd9a73",
+  "date": "2026-12-30"
+ },
+ "receiptinstaller": {
+  "hash": "ebc8e6b20b521a8b",
+  "date": "2026-12-30"
+ },
+ "recentsd": {
+  "hash": "b2fab43be54b8dff",
+  "date": "2026-12-30"
+ },
+ "recordwidgetextension": {
+  "hash": "50f998c98fb1b365",
+  "date": "2026-12-30"
+ },
+ "relatived": {
+  "hash": "b3ef044333662c54",
+  "date": "2026-12-30"
+ },
+ "remindd": {
+  "hash": "fedc724e09760695",
+  "date": "2026-12-30"
+ },
+ "remindersintentsextension": {
+  "hash": "313fb30b7957b00e",
+  "date": "2026-12-30"
+ },
+ "remindersspotlightindexextension": {
+  "hash": "e77d39b3ac62f269",
+  "date": "2026-12-30"
+ },
+ "reminderswidgetextension": {
+  "hash": "df9564292356605f",
+  "date": "2026-12-30"
+ },
+ "remotecompositorclientd": {
+  "hash": "a8b72b00eb8aaabc",
+  "date": "2026-12-30"
+ },
+ "remoted": {
+  "hash": "fb759ce5579359ad",
+  "date": "2026-12-30"
+ },
+ "remotemanagementagent": {
+  "hash": "6ebbf794a2d6a930",
+  "date": "2026-12-30"
+ },
+ "remotemanagementd": {
+  "hash": "49b86edaa8999132",
+  "date": "2026-12-30"
+ },
+ "remotepairingd": {
+  "hash": "710e4ff225e5a08a",
+  "date": "2026-12-30"
+ },
+ "remotepairingdatavaulthelper": {
+  "hash": "606efad8dbeb5e7f",
+  "date": "2026-12-30"
+ },
+ "remotepairtool": {
+  "hash": "dba8f13b74849d84",
+  "date": "2026-12-30"
+ },
+ "replayd": {
+  "hash": "8fa91ecb33561e43",
+  "date": "2026-12-30"
+ },
+ "replicatord": {
+  "hash": "1c0acb852513c4d9",
+  "date": "2026-12-30"
+ },
+ "reportcrash": {
+  "hash": "9348d26761b75f55",
+  "date": "2026-12-30"
+ },
+ "reportgpurestart": {
+  "hash": "e56a8774654adc86",
+  "date": "2026-12-30"
+ },
+ "reportmemoryexception": {
+  "hash": "8cf39ce5ce7a748c",
+  "date": "2026-12-30"
+ },
+ "reportsystemmemory": {
+  "hash": "b7fce2f4c20e252c",
+  "date": "2026-12-30"
+ },
+ "retimerd": {
+  "hash": "83f6b504acce1572",
+  "date": "2026-12-30"
+ },
+ "reversetemplated": {
+  "hash": "a7433eef9be662fb",
+  "date": "2026-12-30"
+ },
+ "revisiond": {
+  "hash": "efe062fd5a4bb42b",
+  "date": "2026-12-30"
+ },
+ "rfbeventhelperd": {
+  "hash": "a63ee52c8d8d0139",
+  "date": "2026-12-30"
+ },
+ "routined": {
+  "hash": "c1fca8eeccc8bc92",
+  "date": "2026-12-30"
+ },
+ "rpc.lockd": {
+  "hash": "99553dd6aad316d1",
+  "date": "2026-12-30"
+ },
+ "rpc.statd": {
+  "hash": "129396dbcb339d2a",
+  "date": "2026-12-30"
+ },
+ "rpcbind": {
+  "hash": "958c2f74cd1e9003",
+  "date": "2026-12-30"
+ },
+ "rpcsvchost": {
+  "hash": "1af89a364900b465",
+  "date": "2026-12-30"
+ },
+ "rtcreportingd": {
+  "hash": "a4e3f3ce09c6ee3a",
+  "date": "2026-12-30"
+ },
+ "runningboardd": {
+  "hash": "03228920ea408465",
+  "date": "2026-12-30"
+ },
+ "safaribookmarkssyncagent": {
+  "hash": "bc64dedeb16c5a6f",
+  "date": "2026-12-30"
+ },
+ "safariconfigurationsubscriber": {
+  "hash": "4e0d16acdad79309",
+  "date": "2026-12-30"
+ },
+ "safarihistoryserviceagent": {
+  "hash": "98a89344fba4775d",
+  "date": "2026-12-30"
+ },
+ "safarilaunchagent": {
+  "hash": "d1efc54aae25ab65",
+  "date": "2026-12-30"
+ },
+ "safarilinkextension": {
+  "hash": "29d45d43fee93941",
+  "date": "2026-12-30"
+ },
+ "safarinotificationagent": {
+  "hash": "34cc485049e28e55",
+  "date": "2026-12-30"
+ },
+ "safariwidgetextension": {
+  "hash": "7ab2f6dc6da4c7cb",
+  "date": "2026-12-30"
+ },
+ "safeejectgpuagent": {
+  "hash": "dd70c72e57c1e867",
+  "date": "2026-12-30"
+ },
+ "safeejectgpustartupdaemon": {
+  "hash": "ddca9a3dc7778c1f",
+  "date": "2026-12-30"
+ },
+ "sandboxd": {
+  "hash": "401738e82717c58c",
+  "date": "2026-12-30"
+ },
+ "sandboxedservicerunner": {
+  "hash": "8bdc15caaaaf6eda",
+  "date": "2026-12-30"
+ },
+ "schelper": {
+  "hash": "4782c8b72d56ea34",
+  "date": "2026-12-30"
+ },
+ "scopedbookmarkagent": {
+  "hash": "f813533c465fb74d",
+  "date": "2026-12-30"
+ },
+ "screencaptureui": {
+  "hash": "72ccdb06c11a85e1",
+  "date": "2026-12-30"
+ },
+ "screenreaderuiserver": {
+  "hash": "0ec0454604a635d1",
+  "date": "2026-12-30"
+ },
+ "screensharingagent": {
+  "hash": "2cec031dc992a693",
+  "date": "2026-12-30"
+ },
+ "screensharingd": {
+  "hash": "12ddee4c0722fb00",
+  "date": "2026-12-30"
+ },
+ "screensharingliveactivityagent": {
+  "hash": "00a14ae3193fe0fa",
+  "date": "2026-12-30"
+ },
+ "screensharingliveactivityextension": {
+  "hash": "decb6acf9644b619",
+  "date": "2026-12-30"
+ },
+ "screensharingsubscriber": {
+  "hash": "34365f557e41cd47",
+  "date": "2026-12-30"
+ },
+ "screenshotcontrols": {
+  "hash": "b2d49ec5acbb6545",
+  "date": "2026-12-30"
+ },
+ "screentimeagent": {
+  "hash": "b716ef88f57f368c",
+  "date": "2026-12-30"
+ },
+ "screentimeappintentsextension": {
+  "hash": "8b139f5a66b63caf",
+  "date": "2026-12-30"
+ },
+ "screentimesettingsagent": {
+  "hash": "bf95566415e4ffff",
+  "date": "2026-12-30"
+ },
+ "screentimesettingsdeviceactivitymonitorextension": {
+  "hash": "007169e3a610737b",
+  "date": "2026-12-30"
+ },
+ "screentimewidgetextension": {
+  "hash": "857a6e3c059ae599",
+  "date": "2026-12-30"
+ },
+ "screentimewidgetintentsextension": {
+  "hash": "01455a420843ecfc",
+  "date": "2026-12-30"
+ },
+ "script-menu": {
+  "hash": "237e98eef0a3353e",
+  "date": "2026-12-30"
+ },
+ "scrod": {
+  "hash": "e40a7f4af4563e36",
+  "date": "2026-12-30"
+ },
+ "scsid": {
+  "hash": "4d7b7cb8bb811053",
+  "date": "2026-12-30"
+ },
+ "searchpartyd": {
+  "hash": "c47035deca5339a6",
+  "date": "2026-12-30"
+ },
+ "searchpartyuseragent": {
+  "hash": "459719a3a02c253f",
+  "date": "2026-12-30"
+ },
+ "searchtoold": {
+  "hash": "2659e951b1124df9",
+  "date": "2026-12-30"
+ },
+ "secd": {
+  "hash": "2a46d2a39b2eb2e2",
+  "date": "2026-12-30"
+ },
+ "secinitd": {
+  "hash": "2967a7787825ce57",
+  "date": "2026-12-30"
+ },
+ "securemessagingagent": {
+  "hash": "ecd1a722a706647c",
+  "date": "2026-12-30"
+ },
+ "securityagent": {
+  "hash": "ab0580376d81bde0",
+  "date": "2026-12-30"
+ },
+ "securityd": {
+  "hash": "4072c58d767d5479",
+  "date": "2026-12-30"
+ },
+ "securityd_system": {
+  "hash": "a4be273175250f86",
+  "date": "2026-12-30"
+ },
+ "securitysubscriber": {
+  "hash": "9ba4a4e7ab3e8796",
+  "date": "2026-12-30"
+ },
+ "securityuploadd": {
+  "hash": "8aea623670f602f5",
+  "date": "2026-12-30"
+ },
+ "seedusaged": {
+  "hash": "84e1f1931386a143",
+  "date": "2026-12-30"
+ },
+ "seld": {
+  "hash": "b217c4e8bfad78af",
+  "date": "2026-12-30"
+ },
+ "selectperson_ios": {
+  "hash": "6ea19359560b60f0",
+  "date": "2026-12-30"
+ },
+ "sensingpredictd": {
+  "hash": "843dc99adf7d98e5",
+  "date": "2026-12-30"
+ },
+ "seputil": {
+  "hash": "208cc94aff293f4c",
+  "date": "2026-12-30"
+ },
+ "servicespaymentangel": {
+  "hash": "2a19b761d0eb74ac",
+  "date": "2026-12-30"
+ },
+ "servicesuiagent": {
+  "hash": "6f26ef1643b158ab",
+  "date": "2026-12-30"
+ },
+ "seserviced": {
+  "hash": "48a8e86f4ba8b553",
+  "date": "2026-12-30"
+ },
+ "sessionlogoutd": {
+  "hash": "5a88777a4b3d3af0",
+  "date": "2026-12-30"
+ },
+ "setregion": {
+  "hash": "56c5e375fe35ac99",
+  "date": "2026-12-30"
+ },
+ "setstoreupdateservice": {
+  "hash": "2638d48501b41c2a",
+  "date": "2026-12-30"
+ },
+ "settingsimportextension": {
+  "hash": "d74e7e6beab9281a",
+  "date": "2026-12-30"
+ },
+ "sharedfilelistd": {
+  "hash": "55e7ddc8785166a0",
+  "date": "2026-12-30"
+ },
+ "sharereportingd": {
+  "hash": "1878dc75402e2ae6",
+  "date": "2026-12-30"
+ },
+ "sharingd": {
+  "hash": "d62a1401e973de40",
+  "date": "2026-12-30"
+ },
+ "shazamd": {
+  "hash": "31930cfc4968f01d",
+  "date": "2026-12-30"
+ },
+ "shazameventsd": {
+  "hash": "18a65981fec2b5ed",
+  "date": "2026-12-30"
+ },
+ "shortcutliveactivitywidgetextension": {
+  "hash": "7ca3b4622bdedc54",
+  "date": "2026-12-30"
+ },
+ "shortcutsviewservice": {
+  "hash": "9dbbeeb9d09af7f8",
+  "date": "2026-12-30"
+ },
+ "shortcutswidgetextension": {
+  "hash": "e79cd4c1b6db478d",
+  "date": "2026-12-30"
+ },
+ "sidecardisplayagent": {
+  "hash": "97f4c70a30896b0f",
+  "date": "2026-12-30"
+ },
+ "sidecarrelay": {
+  "hash": "ef73fc4bd4667ec0",
+  "date": "2026-12-30"
+ },
+ "signpost_reporter": {
+  "hash": "a30a716f0d096c42",
+  "date": "2026-12-30"
+ },
+ "siri": {
+  "hash": "76e68c13620ef46e",
+  "date": "2026-12-30"
+ },
+ "siri-ai": {
+  "hash": "0edd0ba13601ec22",
+  "date": "2026-12-30"
+ },
+ "siriactionsd": {
+  "hash": "74736b4572b7bb2a",
+  "date": "2026-12-30"
+ },
+ "siriappintentsd": {
+  "hash": "da9a7bd615b3ec76",
+  "date": "2026-12-30"
+ },
+ "siriausp": {
+  "hash": "ea129fec27de37ce",
+  "date": "2026-12-30"
+ },
+ "siriinferenced": {
+  "hash": "6aca07351c5a11ae",
+  "date": "2026-12-30"
+ },
+ "siriknowledged": {
+  "hash": "242fb8becf2b5cf3",
+  "date": "2026-12-30"
+ },
+ "sirisetupsettingsintents": {
+  "hash": "eaa6103bc8046000",
+  "date": "2026-12-30"
+ },
+ "sirisuggestionsbookkeepingservice": {
+  "hash": "06d75ce8c6e4cb46",
+  "date": "2026-12-30"
+ },
+ "sirittsd": {
+  "hash": "2976336aff356b3b",
+  "date": "2026-12-30"
+ },
+ "sirittstrainingagent": {
+  "hash": "58181974607a9df3",
+  "date": "2026-12-30"
+ },
+ "siriusergroundingd": {
+  "hash": "7102e0cff888b41b",
+  "date": "2026-12-30"
+ },
+ "slapd": {
+  "hash": "0b5b7c7938c41d0e",
+  "date": "2026-12-30"
+ },
+ "smb-sync-preferences": {
+  "hash": "19a777fc88bd27cc",
+  "date": "2026-12-30"
+ },
+ "smbd": {
+  "hash": "229f9258d161256e",
+  "date": "2026-12-30"
+ },
+ "smd": {
+  "hash": "5b48323318824768",
+  "date": "2026-12-30"
+ },
+ "snmpd": {
+  "hash": "de6078392e22ec3d",
+  "date": "2026-12-30"
+ },
+ "sntpd": {
+  "hash": "7d0556623c458d77",
+  "date": "2026-12-30"
+ },
+ "sociallayerd": {
+  "hash": "47cd4971c880f84b",
+  "date": "2026-12-30"
+ },
+ "socketfilterfw": {
+  "hash": "36121cc2807014d3",
+  "date": "2026-12-30"
+ },
+ "softwareupdated-mobilesoftwareupdate": {
+  "hash": "e07b09854cf3b750",
+  "date": "2026-12-30"
+ },
+ "softwareupdated-software-update": {
+  "hash": "a3bd7463a71aef35",
+  "date": "2026-12-30"
+ },
+ "softwareupdatenotificationmanager": {
+  "hash": "bc6966a9677f6a0f",
+  "date": "2026-12-30"
+ },
+ "softwareupdatesettingsextensionintents": {
+  "hash": "b79438d98ccd2a78",
+  "date": "2026-12-30"
+ },
+ "softwareupdatesubscriber": {
+  "hash": "0c9626875f8fa5ce",
+  "date": "2026-12-30"
+ },
+ "soundintentsextension": {
+  "hash": "d02c894ee613dd86",
+  "date": "2026-12-30"
+ },
+ "spacestouchbaragent": {
+  "hash": "ab7b0a629263b6dc",
+  "date": "2026-12-30"
+ },
+ "spatialpreviewd": {
+  "hash": "6eae393501067623",
+  "date": "2026-12-30"
+ },
+ "speechdatainstallerd": {
+  "hash": "12f85d7caa6c95d0",
+  "date": "2026-12-30"
+ },
+ "speechmaintenanced": {
+  "hash": "59f7073323fb617f",
+  "date": "2026-12-30"
+ },
+ "speechsynthesisserverxpc": {
+  "hash": "c7348fee4da5b892",
+  "date": "2026-12-30"
+ },
+ "spinandd": {
+  "hash": "d6b766db1803e97a",
+  "date": "2026-12-30"
+ },
+ "spindump": {
+  "hash": "cec07342e507f765",
+  "date": "2026-12-30"
+ },
+ "spindump_agent": {
+  "hash": "4ec4e7973426b752",
+  "date": "2026-12-30"
+ },
+ "sportsd": {
+  "hash": "a759fdcfb5b314a1",
+  "date": "2026-12-30"
+ },
+ "spotlight": {
+  "hash": "0674b055d43d5fde",
+  "date": "2026-12-30"
+ },
+ "spotlighthelper": {
+  "hash": "c124f1137175b207",
+  "date": "2026-12-30"
+ },
+ "spotlightknowledged": {
+  "hash": "942ab23af9a6f358",
+  "date": "2026-12-30"
+ },
+ "spotlightknowledged.importer": {
+  "hash": "47e316f05f261c07",
+  "date": "2026-12-30"
+ },
+ "spotlightknowledged.updater": {
+  "hash": "88273bac482b928b",
+  "date": "2026-12-30"
+ },
+ "spotlightsettingsintentsextension": {
+  "hash": "db035dc729ca85d9",
+  "date": "2026-12-30"
+ },
+ "srp-mdns-proxy": {
+  "hash": "674c903e77c9728a",
+  "date": "2026-12-30"
+ },
+ "ssh-agent": {
+  "hash": "f0431c338b0cec74",
+  "date": "2026-12-30"
+ },
+ "sshd-keygen-wrapper": {
+  "hash": "0d92daa5d053ab8f",
+  "date": "2026-12-30"
+ },
+ "ssinvitationagent": {
+  "hash": "abab70203680e304",
+  "date": "2026-12-30"
+ },
+ "ssmenuagent": {
+  "hash": "38eb5c40dd105cfb",
+  "date": "2026-12-30"
+ },
+ "startupdiskhelper": {
+  "hash": "2f48d741b3589ccd",
+  "date": "2026-12-30"
+ },
+ "startupdiskwidgetextension": {
+  "hash": "0244ed3c918894d2",
+  "date": "2026-12-30"
+ },
+ "statuskitagent": {
+  "hash": "e993ccb052f716dd",
+  "date": "2026-12-30"
+ },
+ "stextractionservice.privileged": {
+  "hash": "65201a3dc68c99ee",
+  "date": "2026-12-30"
+ },
+ "stickersd": {
+  "hash": "022382072765c502",
+  "date": "2026-12-30"
+ },
+ "stmuihelper": {
+  "hash": "eaebe5c93074c1a6",
+  "date": "2026-12-30"
+ },
+ "stockskitservice": {
+  "hash": "2a96b53ea60aabc9",
+  "date": "2026-12-30"
+ },
+ "stockswidget": {
+  "hash": "6900df74dc6e8fd1",
+  "date": "2026-12-30"
+ },
+ "storagedehelper": {
+  "hash": "0b13564530b5577b",
+  "date": "2026-12-30"
+ },
+ "storagekitd": {
+  "hash": "6361e2695f331ed6",
+  "date": "2026-12-30"
+ },
+ "storagemanagementservice": {
+  "hash": "53f8a6ec602a2ff9",
+  "date": "2026-12-30"
+ },
+ "storagesettingsintentsextension": {
+  "hash": "e3e565e9b3f9b2dc",
+  "date": "2026-12-30"
+ },
+ "storeaccountd": {
+  "hash": "0c237927289027f5",
+  "date": "2026-12-30"
+ },
+ "storeassetd": {
+  "hash": "e1430b2d372fcc1a",
+  "date": "2026-12-30"
+ },
+ "storedownloadd": {
+  "hash": "3d59e545547452f0",
+  "date": "2026-12-30"
+ },
+ "storekitagent": {
+  "hash": "1a9d62bac666f54e",
+  "date": "2026-12-30"
+ },
+ "storelegacy": {
+  "hash": "ba2389dd558ac34e",
+  "date": "2026-12-30"
+ },
+ "storeuid": {
+  "hash": "4fc928a91b454910",
+  "date": "2026-12-30"
+ },
+ "studentd": {
+  "hash": "54352a8b215881a8",
+  "date": "2026-12-30"
+ },
+ "submitdiaginfo": {
+  "hash": "c88c6c273b16dc5d",
+  "date": "2026-12-30"
+ },
+ "sucorehelperservice": {
+  "hash": "0e6ad3b104128161",
+  "date": "2026-12-30"
+ },
+ "suggestd": {
+  "hash": "0374464fbaa0ed4d",
+  "date": "2026-12-30"
+ },
+ "suhelperd": {
+  "hash": "4848aaea92261824",
+  "date": "2026-12-30"
+ },
+ "swcd": {
+  "hash": "ef171f1f6bb8f5c1",
+  "date": "2026-12-30"
+ },
+ "swd": {
+  "hash": "d54dd43dde3e3282",
+  "date": "2026-12-30"
+ },
+ "swiftuitraced": {
+  "hash": "b9529f6f0dff4398",
+  "date": "2026-12-30"
+ },
+ "swtransparencyd": {
+  "hash": "3a5f7bd736358ec6",
+  "date": "2026-12-30"
+ },
+ "symptomsd": {
+  "hash": "17d343f88269a74f",
+  "date": "2026-12-30"
+ },
+ "symptomsd-diag": {
+  "hash": "1cf1cdb55e218502",
+  "date": "2026-12-30"
+ },
+ "symptomsd-distributed": {
+  "hash": "f733967b4ed594c1",
+  "date": "2026-12-30"
+ },
+ "syncdefaultsd": {
+  "hash": "e014d28c425e7172",
+  "date": "2026-12-30"
+ },
+ "syncserver": {
+  "hash": "30c93810e8c4e602",
+  "date": "2026-12-30"
+ },
+ "syncuid": {
+  "hash": "14c73fca8cf38853",
+  "date": "2026-12-30"
+ },
+ "sysdiagnose_helper": {
+  "hash": "e9fef6da7d5bed85",
+  "date": "2026-12-30"
+ },
+ "sysdiagnosed": {
+  "hash": "69ff5db662d49b59",
+  "date": "2026-12-30"
+ },
+ "sysextd": {
+  "hash": "955ac393358dd14c",
+  "date": "2026-12-30"
+ },
+ "syslogd": {
+  "hash": "b660d022e8df3979",
+  "date": "2026-12-30"
+ },
+ "sysmond": {
+  "hash": "0f613125ecd890ab",
+  "date": "2026-12-30"
+ },
+ "syspolicyd": {
+  "hash": "d36baf69c7e49763",
+  "date": "2026-12-30"
+ },
+ "system_installd": {
+  "hash": "0c52feae6671fba8",
+  "date": "2026-12-30"
+ },
+ "system-information": {
+  "hash": "d55eb7263c949b2e",
+  "date": "2026-12-30"
+ },
+ "system-speech": {
+  "hash": "da97ef84b3e76477",
+  "date": "2026-12-30"
+ },
+ "systemkeychain": {
+  "hash": "c1dd33cfafa16db0",
+  "date": "2026-12-30"
+ },
+ "systemmigrationd": {
+  "hash": "4bb47048b5b34a22",
+  "date": "2026-12-30"
+ },
+ "systemsettingsagent": {
+  "hash": "2a1378dd3e9b82d9",
+  "date": "2026-12-30"
+ },
+ "systemsoundserverd": {
+  "hash": "ebba55cbb90016bd",
+  "date": "2026-12-30"
+ },
+ "systemstats": {
+  "hash": "81e37b12bf2c87b5",
+  "date": "2026-12-30"
+ },
+ "systemstatusd": {
+  "hash": "eb391f2b56b508c1",
+  "date": "2026-12-30"
+ },
+ "systemuiserver": {
+  "hash": "aa63398fb1a6852d",
+  "date": "2026-12-30"
+ },
+ "tailspind": {
+  "hash": "134a00e65df89a53",
+  "date": "2026-12-30"
+ },
+ "talagentd": {
+  "hash": "bf0b51599cf1c381",
+  "date": "2026-12-30"
+ },
+ "taskgated": {
+  "hash": "094277f48c8b41eb",
+  "date": "2026-12-30"
+ },
+ "taskgated-helper": {
+  "hash": "b551083dcff3c375",
+  "date": "2026-12-30"
+ },
+ "tccd": {
+  "hash": "1da5940ef021770d",
+  "date": "2026-12-30"
+ },
+ "teslad": {
+  "hash": "73865719048d5eeb",
+  "date": "2026-12-30"
+ },
+ "testmanagerd": {
+  "hash": "5c556e209e86eff0",
+  "date": "2026-12-30"
+ },
+ "textcomposerd": {
+  "hash": "5b0948eedd276aa8",
+  "date": "2026-12-30"
+ },
+ "textcontextd": {
+  "hash": "50af5ff9547bcaf0",
+  "date": "2026-12-30"
+ },
+ "textinputmenuagent": {
+  "hash": "cea86788be363553",
+  "date": "2026-12-30"
+ },
+ "textinputswitcher": {
+  "hash": "ff882204aa7ea301",
+  "date": "2026-12-30"
+ },
+ "textthumbnailextension": {
+  "hash": "4524e020b2a7be8c",
+  "date": "2026-12-30"
+ },
+ "textunderstandingd": {
+  "hash": "0c8ab1b6a89b59d4",
+  "date": "2026-12-30"
+ },
+ "tftpd": {
+  "hash": "c87d4d4b10ec1c7d",
+  "date": "2026-12-30"
+ },
+ "tgondeviceinferenceproviderservice": {
+  "hash": "600c56e6468be077",
+  "date": "2026-12-30"
+ },
+ "themewidgetcontrolviewservice": {
+  "hash": "dbf616bd5e425aee",
+  "date": "2026-12-30"
+ },
+ "thermalmonitord": {
+  "hash": "e5b695addd8573d4",
+  "date": "2026-12-30"
+ },
+ "thermaltrap": {
+  "hash": "9fe462bc5a653e5a",
+  "date": "2026-12-30"
+ },
+ "threadradiod": {
+  "hash": "c0203b2d07927919",
+  "date": "2026-12-30"
+ },
+ "thunderboltaccessoryupdaterservice": {
+  "hash": "a2e5ed13c444c534",
+  "date": "2026-12-30"
+ },
+ "timed": {
+  "hash": "936bf1158552ec09",
+  "date": "2026-12-30"
+ },
+ "timemachinehelper": {
+  "hash": "11f4c6e2a053e3a7",
+  "date": "2026-12-30"
+ },
+ "timemachinesettingsintents": {
+  "hash": "666b7aaead8338ce",
+  "date": "2026-12-30"
+ },
+ "timezoneadmintool": {
+  "hash": "da720213c799e67d",
+  "date": "2026-12-30"
+ },
+ "tipsd": {
+  "hash": "46ad54c039a58754",
+  "date": "2026-12-30"
+ },
+ "tmhelperagent": {
+  "hash": "8e6e32558eed19f8",
+  "date": "2026-12-30"
+ },
+ "tmp_cleaner": {
+  "hash": "b82da071332ee1bd",
+  "date": "2026-12-30"
+ },
+ "toolkitd": {
+  "hash": "04ec3fdd59be3504",
+  "date": "2026-12-30"
+ },
+ "touchbarserver": {
+  "hash": "b18f8385ba4f6324",
+  "date": "2026-12-30"
+ },
+ "touchsettingsintents": {
+  "hash": "9e01bf74423b6a84",
+  "date": "2026-12-30"
+ },
+ "tracd": {
+  "hash": "cd79f6d454412261",
+  "date": "2026-12-30"
+ },
+ "trackpadintentsextension": {
+  "hash": "e865375415151244",
+  "date": "2026-12-30"
+ },
+ "translationd": {
+  "hash": "fdc3fbcb41d9297d",
+  "date": "2026-12-30"
+ },
+ "transparencyd": {
+  "hash": "6997963f2d8ccd2c",
+  "date": "2026-12-30"
+ },
+ "transparencystatickey": {
+  "hash": "1aef78ce7ac98891",
+  "date": "2026-12-30"
+ },
+ "trialarchivingservice": {
+  "hash": "17d5be3e4cf5e4fa",
+  "date": "2026-12-30"
+ },
+ "triald": {
+  "hash": "5dad64e3660802d1",
+  "date": "2026-12-30"
+ },
+ "triald_system": {
+  "hash": "31f8543ac1851f59",
+  "date": "2026-12-30"
+ },
+ "trustd": {
+  "hash": "aa1a931aa00c2d6d",
+  "date": "2026-12-30"
+ },
+ "trustdfilehelper": {
+  "hash": "ec2dc118163b860e",
+  "date": "2026-12-30"
+ },
+ "trustedpeershelper": {
+  "hash": "841a84adf3f81581",
+  "date": "2026-12-30"
+ },
+ "trustevaluationagent": {
+  "hash": "76655f366490719c",
+  "date": "2026-12-30"
+ },
+ "tvremoted": {
+  "hash": "8bd7c255cf0ed46a",
+  "date": "2026-12-30"
+ },
+ "tzd": {
+  "hash": "3dfcae10b99f9228",
+  "date": "2026-12-30"
+ },
+ "tzlinkd": {
+  "hash": "de5191345c630cf1",
+  "date": "2026-12-30"
+ },
+ "tznotify": {
+  "hash": "0a237ff235e7d325",
+  "date": "2026-12-30"
+ },
+ "uarpassetmanagerd": {
+  "hash": "d656860d088aba82",
+  "date": "2026-12-30"
+ },
+ "uarpassetmanagerserviceicloud": {
+  "hash": "fd4831ee1ea03b1e",
+  "date": "2026-12-30"
+ },
+ "uarpassetmanagerservicemobileasset": {
+  "hash": "be8ac29f81efca40",
+  "date": "2026-12-30"
+ },
+ "uarpd": {
+  "hash": "4f9bebb146e5ef3d",
+  "date": "2026-12-30"
+ },
+ "uarphidd": {
+  "hash": "09bc1252ab50c84d",
+  "date": "2026-12-30"
+ },
+ "uarppersonalizationd": {
+  "hash": "2cd3fdd210755e2d",
+  "date": "2026-12-30"
+ },
+ "uarpupdaterserviceafu": {
+  "hash": "9028f08c581774cb",
+  "date": "2026-12-30"
+ },
+ "uarpupdaterservicedisplay": {
+  "hash": "d53145a8dfa86ba1",
+  "date": "2026-12-30"
+ },
+ "uarpupdaterservicehid": {
+  "hash": "af5d08ea317348a4",
+  "date": "2026-12-30"
+ },
+ "uarpupdaterservicelegacyaudio": {
+  "hash": "d941ab8d7de4d674",
+  "date": "2026-12-30"
+ },
+ "uarpupdaterserviceusbpd": {
+  "hash": "81ae1f8d1adc0e95",
+  "date": "2026-12-30"
+ },
+ "uasharedpasteboardprogressui": {
+  "hash": "d659a6e961ce36f1",
+  "date": "2026-12-30"
+ },
+ "uasysagent": {
+  "hash": "74f309af08bad344",
+  "date": "2026-12-30"
+ },
+ "uikitsystem": {
+  "hash": "0be98ec7ea1d1798",
+  "date": "2026-12-30"
+ },
+ "uncd": {
+  "hash": "9db9ef0899ea87a8",
+  "date": "2026-12-30"
+ },
+ "uninstalld": {
+  "hash": "668adc022c85288e",
+  "date": "2026-12-30"
+ },
+ "universalaccessauthwarn": {
+  "hash": "4aafc0daf65d42bd",
+  "date": "2026-12-30"
+ },
+ "universalaccesscontrol": {
+  "hash": "2fd3f7fa263421bc",
+  "date": "2026-12-30"
+ },
+ "universalaccessd": {
+  "hash": "f90dc1f3682375c1",
+  "date": "2026-12-30"
+ },
+ "universalcontrol": {
+  "hash": "11008243636c99ee",
+  "date": "2026-12-30"
+ },
+ "unknownsendersblastdoorservice": {
+  "hash": "0f894310635179f8",
+  "date": "2026-12-30"
+ },
+ "unmountassistantagent": {
+  "hash": "d78b23dd12be4ff1",
+  "date": "2026-12-30"
+ },
+ "updatesettingstool": {
+  "hash": "fc34f01ab497729a",
+  "date": "2026-12-30"
+ },
+ "usagetrackingagent": {
+  "hash": "d4043616dbd4d7e2",
+  "date": "2026-12-30"
+ },
+ "usbaudiod": {
+  "hash": "9941e13e17a71608",
+  "date": "2026-12-30"
+ },
+ "usbctelemetryd": {
+  "hash": "f0aaea234d4a24ca",
+  "date": "2026-12-30"
+ },
+ "usbmuxd": {
+  "hash": "49d95d6415933a0f",
+  "date": "2026-12-30"
+ },
+ "usbnotificationagent": {
+  "hash": "757aee03f39ce0ed",
+  "date": "2026-12-30"
+ },
+ "usbpowerd": {
+  "hash": "6025b2a4b8c3c3b2",
+  "date": "2026-12-30"
+ },
+ "usbsmartcardreaderd": {
+  "hash": "d06600f0cca530bc",
+  "date": "2026-12-30"
+ },
+ "useractivityd": {
+  "hash": "4742677e9c73b087",
+  "date": "2026-12-30"
+ },
+ "userauthd": {
+  "hash": "a9f869cf18dc17b8",
+  "date": "2026-12-30"
+ },
+ "usereventagent": {
+  "hash": "5f2dd569ddcf4c58",
+  "date": "2026-12-30"
+ },
+ "userfs_helper": {
+  "hash": "41e813e795a0b275",
+  "date": "2026-12-30"
+ },
+ "userfsd": {
+  "hash": "970d12d40380a73a",
+  "date": "2026-12-30"
+ },
+ "usermanagerd": {
+  "hash": "ebec4e97c678aefd",
+  "date": "2026-12-30"
+ },
+ "usermanagerhelper": {
+  "hash": "6c1b54a5f2f4d260",
+  "date": "2026-12-30"
+ },
+ "usernoted": {
+  "hash": "387bfdbff59b6050",
+  "date": "2026-12-30"
+ },
+ "usernotificationcenter": {
+  "hash": "3573e75c90ae5d6f",
+  "date": "2026-12-30"
+ },
+ "usernotificationsd": {
+  "hash": "4e1b008a212f253b",
+  "date": "2026-12-30"
+ },
+ "userpicturesyncagent": {
+  "hash": "82759507e52af6bb",
+  "date": "2026-12-30"
+ },
+ "uucico": {
+  "hash": "9b13f2e9ebaf1a72",
+  "date": "2026-12-30"
+ },
+ "uvcassistant": {
+  "hash": "7cecacbc317c237d",
+  "date": "2026-12-30"
+ },
+ "validupdater": {
+  "hash": "ed03b3c311b285c5",
+  "date": "2026-12-30"
+ },
+ "vdcassistant": {
+  "hash": "299d9f32d8ab33de",
+  "date": "2026-12-30"
+ },
+ "videosubscriptionsd": {
+  "hash": "ae3e22da65d196cf",
+  "date": "2026-12-30"
+ },
+ "viewbridgeauxiliary": {
+  "hash": "d255dd77cf94a798",
+  "date": "2026-12-30"
+ },
+ "virtual-machine-accessories": {
+  "hash": "23c27c9915da1fdf",
+  "date": "2026-12-30"
+ },
+ "visualintelligenced": {
+  "hash": "af3d57b30c3faa90",
+  "date": "2026-12-30"
+ },
+ "vncprivilegeproxy": {
+  "hash": "4c845d7c2dd66b9c",
+  "date": "2026-12-30"
+ },
+ "voicebankingd": {
+  "hash": "b25efe5e823df577",
+  "date": "2026-12-30"
+ },
+ "voicememod": {
+  "hash": "0f96e7f1e2bb0cc8",
+  "date": "2026-12-30"
+ },
+ "voicememossettingswidgetextension": {
+  "hash": "047eb666693956e7",
+  "date": "2026-12-30"
+ },
+ "voiceover": {
+  "hash": "0c23128ef9c7960b",
+  "date": "2026-12-30"
+ },
+ "vpnsettingsintents": {
+  "hash": "895194fb27f2f7a2",
+  "date": "2026-12-30"
+ },
+ "vsdbutil": {
+  "hash": "d35fb64fd6ef83d1",
+  "date": "2026-12-30"
+ },
+ "vtdecoderxpcservice": {
+  "hash": "9f81c2b050f5b7ac",
+  "date": "2026-12-30"
+ },
+ "vtencoderxpcservice": {
+  "hash": "a5bcf6c602af6874",
+  "date": "2026-12-30"
+ },
+ "wallpaperaerialsextension": {
+  "hash": "b6f472ce8520e007",
+  "date": "2026-12-30"
+ },
+ "wallpaperagent": {
+  "hash": "d07fb111281295f5",
+  "date": "2026-12-30"
+ },
+ "wallpaperexportd": {
+  "hash": "59028225f1f6b679",
+  "date": "2026-12-30"
+ },
+ "wallpapersettingsintents": {
+  "hash": "7d8e36a6950b34c7",
+  "date": "2026-12-30"
+ },
+ "wardasynthesizer": {
+  "hash": "ea3cd44336b543c6",
+  "date": "2026-12-30"
+ },
+ "warmd": {
+  "hash": "7efee5f6845e690c",
+  "date": "2026-12-30"
+ },
+ "warmd_agent": {
+  "hash": "0f78d57b8f1d71d3",
+  "date": "2026-12-30"
+ },
+ "watchdogd": {
+  "hash": "30319bbdcfa7a02c",
+  "date": "2026-12-30"
+ },
+ "watchlistd": {
+  "hash": "3ae2e7ef34347d7e",
+  "date": "2026-12-30"
+ },
+ "weatherappintents": {
+  "hash": "48fe980219fadff7",
+  "date": "2026-12-30"
+ },
+ "weatherd": {
+  "hash": "05886a061e074045",
+  "date": "2026-12-30"
+ },
+ "weatherintents": {
+  "hash": "ca775b66f3d934a7",
+  "date": "2026-12-30"
+ },
+ "weatherwidget": {
+  "hash": "eb4811d75f81f500",
+  "date": "2026-12-30"
+ },
+ "webinspectord": {
+  "hash": "e48bdaaeed4e597f",
+  "date": "2026-12-30"
+ },
+ "webprivacyd": {
+  "hash": "d4716a3624e8cb5c",
+  "date": "2026-12-30"
+ },
+ "webpushd": {
+  "hash": "ddded1b613f938fa",
+  "date": "2026-12-30"
+ },
+ "wifiagent": {
+  "hash": "7bcc59185c40bd74",
+  "date": "2026-12-30"
+ },
+ "wifianalyticsd": {
+  "hash": "cfd6c14299fd8ad0",
+  "date": "2026-12-30"
+ },
+ "wificloudassetsxpcservice": {
+  "hash": "c81eec78400b814d",
+  "date": "2026-12-30"
+ },
+ "wififirmwareloader": {
+  "hash": "85884935ebca0a79",
+  "date": "2026-12-30"
+ },
+ "wifimacsettingsintents": {
+  "hash": "7b6ea88a05e9fa8f",
+  "date": "2026-12-30"
+ },
+ "wifip2pd": {
+  "hash": "cc908db0db364f79",
+  "date": "2026-12-30"
+ },
+ "wifivelocityd": {
+  "hash": "8e4411d0715cf7b5",
+  "date": "2026-12-30"
+ },
+ "windowmanager": {
+  "hash": "a107e0042235a833",
+  "date": "2026-12-30"
+ },
+ "windowmanagercontrolsextension": {
+  "hash": "d439519da1b43958",
+  "date": "2026-12-30"
+ },
+ "windowserver": {
+  "hash": "cea6db463f46637a",
+  "date": "2026-12-30"
+ },
+ "wirelessradiomanagerd": {
+  "hash": "d6b6aaa3029693c0",
+  "date": "2026-12-30"
+ },
+ "worldclockwidget": {
+  "hash": "7668d875dbe25019",
+  "date": "2026-12-30"
+ },
+ "writeconfig": {
+  "hash": "bf15ba53d8bebd02",
+  "date": "2026-12-30"
+ },
+ "xartstorageremoted": {
+  "hash": "d011988d33c45c9d",
+  "date": "2026-12-30"
+ },
+ "xpcroleaccountd": {
+  "hash": "5ed821c5bc789890",
+  "date": "2026-12-30"
+ },
+ "xprotect": {
+  "hash": "1c5630d6ee2644b0",
+  "date": "2026-12-30"
+ },
+ "xprotectbridgeservice": {
+  "hash": "fc43ecec621c9ff3",
+  "date": "2026-12-30"
+ },
+ "xprotectd": {
+  "hash": "9f4b19fef0b50e38",
+  "date": "2026-12-30"
+ },
+ "xprotectpluginservice": {
+  "hash": "23c6ee89ea103339",
+  "date": "2026-12-30"
+ },
+ "xprotectservice": {
+  "hash": "f14791c0a3721e16",
+  "date": "2026-12-30"
+ },
+ "xprotectupdateservice": {
+  "hash": "050e2b5737c2e89a",
+  "date": "2026-12-30"
+ },
+ "xsand": {
+  "hash": "65824b97ab92f82b",
+  "date": "2026-12-30"
+ },
+ "xscertadmin": {
+  "hash": "1c35ab391b6935cb",
+  "date": "2026-12-30"
+ },
+ "xscertd": {
+  "hash": "f509c68c478596ba",
+  "date": "2026-12-30"
+ },
+ "xscertd-helper": {
+  "hash": "6f5d07f16b027b44",
+  "date": "2026-12-30"
+ }
+}

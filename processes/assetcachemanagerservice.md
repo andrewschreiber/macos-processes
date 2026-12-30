@@ -18,31 +18,47 @@ researched: 2026-12-30
 
 Manages Content Caching, which lets a Mac keep local copies of Apple software and iCloud content for other devices.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Content Caching in System Settings \> General \> Sharing, AssetCacheManagerUtil command line tool |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 27) |
-| Discuss | [GitHub issues about AssetCacheManagerService](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AssetCacheManagerService%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AssetCacheManagerService%3A%20&process=AssetCacheManagerService) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/assetcachemanagerservice)
 
-This launchd daemon runs as root, and its man page says it has no configuration options and should not be run manually. It logs to the subsystem com.apple.AssetCacheServices, category Manager, and is separate from the cache itself, AssetCache.
+## Why it gets busy
 
-**History.** The man page is dated May 1, 2017. Apple dates the Content Caching restriction to macOS 10.13.
+- Probably when Content Caching is turned on or off, or its settings change. (inferred)
+- Possibly when the cache is moved, imported or flushed. Apple says imports continue in the background, but does not name the process. ([keith.github.io](https://keith.github.io/xcode-man-pages/AssetCacheManagerUtil.8.html), inferred)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- Check the cache with AssetCacheManagerUtil status, and eligibility with AssetCacheManagerUtil canActivate. **Risk:** None to the cache; these commands only report. ([support.apple.com](https://support.apple.com/en-nz/guide/deployment/content-caching-from-the-command-line-depfaba5bc52/web), documented)
+- If activation times out, look for RegistrationError in the status output. In one 2025 case it showed a 500 error from Apple's registration server, and caching worked the next day. **Risk:** Waiting changes nothing on the Mac. One administrator reported this; Apple did not confirm the cause. ([a6n.co.uk](https://www.a6n.co.uk/2025/11/troubleshooting-apple-content-cache.html), reported)
+- To empty the cache, run sudo AssetCacheManagerUtil flushCache. **Risk:** Removes all cached content. ([support.apple.com](https://support.apple.com/en-nz/guide/deployment/content-caching-from-the-command-line-depfaba5bc52/web), documented)
+- If this Mac does not need to serve other devices, turn off Content Caching in Sharing settings. **Risk:** Other devices lose access to this Mac's cache. ([support.apple.com](https://support.apple.com/en-by/guide/mac-help/mchl3b6c3720/mac), documented)
+
+## Is AssetCacheManagerService a virus?
+
+The genuine AssetCacheManagerService is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.AssetCacheManagerService"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/PrivateFrameworks/AssetCacheServicesExtensions.framework/XPCServices/AssetCacheManagerService.xpc/Contents/MacOS/AssetCacheManagerService`.
+
+## Can I disable AssetCacheManagerService?
+
+- Probably turning Content Caching on or off and changing its settings. (inferred)
+
+**Supported way to turn it off.** System Settings \> General \> Sharing \> Content Caching
+
+## What does AssetCacheManagerService do?
+
+This launchd daemon runs as root, and its man page says it has no configuration options and should not be run manually. It logs to the subsystem com.apple.AssetCacheServices, category Manager, and is separate from the cache itself, AssetCache.
+
+**Starts.** On demand.
+
+**Connected with.** Content Caching in System Settings \> General \> Sharing, AssetCacheManagerUtil command line tool.
+
+**History.** The man page is dated May 1, 2017. Apple dates the Content Caching restriction to macOS 10.13.
 
 ## What it costs
 
@@ -55,23 +71,10 @@ Apple's file is at `/System/Library/PrivateFrameworks/AssetCacheServicesExtensio
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably turning Content Caching on or off and changing its settings. (inferred)
-
-**Supported way to turn it off.** System Settings \> General \> Sharing \> Content Caching
-
-## Why it gets busy
-
-- Probably when Content Caching is turned on or off, or its settings change. (inferred)
-- Possibly when the cache is moved, imported or flushed. Apple says imports continue in the background, but does not name the process. ([inferred](https://keith.github.io/xcode-man-pages/AssetCacheManagerUtil.8.html))
-
-## What you can do
-
-- Check the cache with AssetCacheManagerUtil status, and eligibility with AssetCacheManagerUtil canActivate. **Risk:** None to the cache; these commands only report. ([documented](https://support.apple.com/en-nz/guide/deployment/content-caching-from-the-command-line-depfaba5bc52/web))
-- If activation times out, look for RegistrationError in the status output. In one 2025 case it showed a 500 error from Apple's registration server, and caching worked the next day. **Risk:** Waiting changes nothing on the Mac. One administrator reported this; Apple did not confirm the cause. ([reported](https://www.a6n.co.uk/2025/11/troubleshooting-apple-content-cache.html))
-- To empty the cache, run sudo AssetCacheManagerUtil flushCache. **Risk:** Removes all cached content. ([documented](https://support.apple.com/en-nz/guide/deployment/content-caching-from-the-command-line-depfaba5bc52/web))
-- If this Mac does not need to serve other devices, turn off Content Caching in Sharing settings. **Risk:** Other devices lose access to this Mac's cache. ([documented](https://support.apple.com/en-by/guide/mac-help/mchl3b6c3720/mac))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 27)
 
 ## What it can reach
 
@@ -80,11 +83,15 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.AssetCacheManagerService`.
 - **Network:** Content Caching downloads a signed configuration from Apple over HTTP on port 80. It registers the Mac's private IP address and listening port with Apple, refreshing hourly or when the network changes. Apple does not say which process connects.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 2 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Other:** `com.apple.private.security.protected-system-container`
+- `com.apple.private.tcc.allow`
+
+**Other**
+
+- `com.apple.private.security.protected-system-container`
 
 </details>
 
@@ -110,17 +117,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Troubleshooting Apple Content Cache Registration Failures: A Deep Dive](https://www.a6n.co.uk/2025/11/troubleshooting-apple-content-cache.html) (a6n.co.uk, 2025-11-05): Follows a failed activation on macOS 26.0 with status output and a packet capture, and deletes the settings file.
 2. [Inside the Content Caching server: performance and troubleshooting](https://eclecticlight.co/2021/06/15/inside-the-content-caching-server-performance-and-troubleshooting/) (The Eclectic Light Company, 2021-06-15): Explains the cache's log entries, including its five-minute summary.
 3. [Content Caching server in macOS](https://georgegarside.com/blog/macos/high-sierra-content-caching/) (George Garside, 2017-09-23): Covers the "temporarily unavailable" error and testing the connection to Apple's registration server.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- How to tell normal work from a problem
+How to tell normal work from a problem, result of removing it.
 
-## Discuss AssetCacheManagerService
+Do you know more, or did you see it misbehave? [Open an issue about AssetCacheManagerService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AssetCacheManagerService%3A%20&process=AssetCacheManagerService) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AssetCacheManagerService%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about AssetCacheManagerService](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=AssetCacheManagerService%3A%20&process=AssetCacheManagerService) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22AssetCacheManagerService%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/assetcachemanagerservice.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

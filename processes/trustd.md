@@ -18,31 +18,44 @@ researched: 2026-12-30
 
 Checks whether certificates can be trusted, for secure connections and code signature checks by apps and system services.
 
-| | |
-|---|---|
-| Kind | daemon and agent |
-| Runs as | the logged-in user, \_trustd |
-| Starts | On demand |
-| Connected with | Opening apps signed with a Developer ID, HTTPS and other TLS connections, Certificate trust settings in Keychain Access, Code signature checks |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about trustd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22trustd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=trustd%3A%20&process=trustd) |
+macOS 13 to 27 · Macs and VMs · daemon and agent, runs as the logged-in user or \_trustd
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/trustd)
 
-It runs as a system daemon under the \_trustd account and as an agent for the logged-in user, so more than one copy is expected. Reports from 2020 also show it checking the status of Developer ID certificates when apps launch, while syspolicyd checks notarization.
+## Why is trustd using so much CPU?
 
-**History.** In November 2020 a slow Apple OCSP server made many Mac apps hang at launch, and reports traced the stall to trustd. The valid.sqlite3 database was reported in /Library/Keychains/crls on macOS 10.14 and 10.15, and in /private/var/protected/trustd on macOS 11.
+- It processes certificate revocation data. In 2021 a developer saw CPU use jump right after nsurlsessiond connected to valid.apple.com. He suspected bad data from Apple, which was not confirmed. ([lapcatsoftware.com](https://lapcatsoftware.com/articles/trustd.html), reported)
+- An app with a broken code signature is open. Two Codex desktop app users reported high CPU in trustd and syspolicyd in June 2026. ([github.com](https://github.com/openai/codex/issues/28583), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- If syspolicyd is also busy, check the open app with codesign --verify, then quit it and see if trustd settles. **Risk:** Low; the check only reads the app. Save your work before quitting. The source report found no lasting fix. ([github.com](https://github.com/openai/codex/issues/28583), inferred)
+- For CPU use that stays high, one developer renamed the valid.sqlite3 files on the main volume from macOS Recovery; macOS recreated them after the restart. **Risk:** Changes protected system data, so have a backup. Reported on macOS 11.3.1 and 10.14.6, not on current versions. In Recovery it is easy to pick the wrong volume. ([lapcatsoftware.com](https://lapcatsoftware.com/articles/trustd.html), reported)
+
+## Is trustd a virus?
+
+The genuine trustd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.trustd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/trustd`.
+
+## Can I disable trustd?
+
+- Processes get no answer on certificates, so secure connections and signature checks can fail or stall. (inferred)
+- App launches can hang when its online checks stall, as in November 2020, when ocsp.apple.com was reachable but very slow. ([mjtsai.com](https://mjtsai.com/blog/2020/11/13/apple-server-outage-makes-mac-apps-hang-on-launch), reported)
+
+## What does trustd do?
+
+It runs as a system daemon under the \_trustd account and as an agent for the logged-in user, so more than one copy is expected. Reports from 2020 also show it checking the status of Developer ID certificates when apps launch, while syspolicyd checks notarization.
+
+**Starts.** On demand.
+
+**Connected with.** Opening apps signed with a Developer ID, HTTPS and other TLS connections, Certificate trust settings in Keychain Access, Code signature checks.
+
+**History.** In November 2020 a slow Apple OCSP server made many Mac apps hang at launch, and reports traced the stall to trustd. The valid.sqlite3 database was reported in /Library/Keychains/crls on macOS 10.14 and 10.15, and in /private/var/protected/trustd on macOS 11.
 
 ## What it costs
 
@@ -57,20 +70,10 @@ Apple's file is at `/usr/libexec/trustd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Processes get no answer on certificates, so secure connections and signature checks can fail or stall. (inferred)
-- App launches can hang when its online checks stall, as in November 2020, when ocsp.apple.com was reachable but very slow. ([reported](https://mjtsai.com/blog/2020/11/13/apple-server-outage-makes-mac-apps-hang-on-launch))
-
-## Why it gets busy
-
-- It processes certificate revocation data. In 2021 a developer saw CPU use jump right after nsurlsessiond connected to valid.apple.com. He suspected bad data from Apple, which was not confirmed. ([reported](https://lapcatsoftware.com/articles/trustd.html))
-- An app with a broken code signature is open. Two Codex desktop app users reported high CPU in trustd and syspolicyd in June 2026. ([reported](https://github.com/openai/codex/issues/28583))
-
-## What you can do
-
-- If syspolicyd is also busy, check the open app with codesign --verify, then quit it and see if trustd settles. **Risk:** Low; the check only reads the app. Save your work before quitting. The source report found no lasting fix. ([inferred](https://github.com/openai/codex/issues/28583))
-- For CPU use that stays high, one developer renamed the valid.sqlite3 files on the main volume from macOS Recovery; macOS recreated them after the restart. **Risk:** Changes protected system data, so have a backup. Reported on macOS 11.3.1 and 10.14.6, not on current versions. In Recovery it is easy to pick the wrong volume. ([reported](https://lapcatsoftware.com/articles/trustd.html))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -78,19 +81,43 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.trustd.agent`, `com.apple.trustd`.
 - **Network:** For certificate validation, Apple lists ocsp.apple.com, ocsp2.apple.com, crl.apple.com, certs.apple.com, valid.apple.com and DigiCert hosts. Reports show trustd contacting ocsp.apple.com and crl.apple.com, and nsurlsessiond connecting to valid.apple.com.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 18 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.manager.check-by-audit-token`
+**Private user data**
 
-**Protected system storage:** `com.apple.private.security.storage.SFAnalytics`, `com.apple.private.security.storage.trustd`, `com.apple.private.security.storage.trustd-private`
+- `com.apple.private.tcc.manager.check-by-audit-token`
 
-**Security controls:** `com.apple.private.amfi.version-restriction`
+**Protected system storage**
 
-**Credentials and keys:** `com.apple.private.keychain.certificates`
+- `com.apple.private.security.storage.SFAnalytics`
+- `com.apple.private.security.storage.trustd`
+- `com.apple.private.security.storage.trustd-private`
 
-**Network and iCloud:** `com.apple.private.network.delegation-whitelist`, `com.apple.private.network.socket-delegate`
+**Security controls**
 
-**Other:** `application-identifier`, `com.apple.application-identifier`, `com.apple.private.assets.accessible-asset-types`, `com.apple.private.assets.bypass-asset-types-check`, `com.apple.private.biome.client-identifier`, `com.apple.private.biome.read-write`, `com.apple.private.cloudtelemetry`, `com.apple.private.necp.match`, `com.apple.private.trustd.FileHelp`, `com.apple.validUpdater.acccess`
+- `com.apple.private.amfi.version-restriction`
+
+**Credentials and keys**
+
+- `com.apple.private.keychain.certificates`
+
+**Network and iCloud**
+
+- `com.apple.private.network.delegation-whitelist`
+- `com.apple.private.network.socket-delegate`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.application-identifier`
+- `com.apple.private.assets.accessible-asset-types`
+- `com.apple.private.assets.bypass-asset-types-check`
+- `com.apple.private.biome.client-identifier`
+- `com.apple.private.biome.read-write`
+- `com.apple.private.cloudtelemetry`
+- `com.apple.private.necp.match`
+- `com.apple.private.trustd.FileHelp`
+- `com.apple.validUpdater.acccess`
 
 </details>
 
@@ -115,20 +142,16 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Mac trustd high CPU](https://lapcatsoftware.com/articles/trustd.html) (lapcatsoftware.com, 2021-05-11): A developer traces a CPU spike and lists the macOS versions he tested.
 2. [Apple Server Outage Makes Mac Apps Hang on Launch](https://mjtsai.com/blog/2020/11/13/apple-server-outage-makes-mac-apps-hang-on-launch) (mjtsai.com, 2020-11-13): Expert comments on the 2020 outage, including what trustd does and does not send to Apple.
 3. [High CPU Use From trustd](https://mjtsai.com/blog/2021/08/24/high-cpu-use-from-trustd) (mjtsai.com, 2021-08-24): Reader comments add file locations by macOS version and one case where the database was not the cause.
 4. [macOS Codex Desktop repeatedly invalidates code signature and triggers syspolicyd/trustd high CPU](https://github.com/openai/codex/issues/28583) (github.com, 2026-06-16): Shows codesign and spctl results beside the CPU load. A second user also reports high CPU with the app open.
 5. [AMFI: checking file integrity on your Mac](https://eclecticlight.co/2018/12/29/amfi-checking-file-integrity-on-your-mac/) (eclecticlight.co, 2018-12-29): Explains how amfid and trustd work together when macOS checks code.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- How to tell normal work from a problem
+How to tell normal work from a problem, a supported way to turn it off, result of removing it.
 
-## Discuss trustd
+Do you know more, or did you see it misbehave? [Open an issue about trustd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=trustd%3A%20&process=trustd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22trustd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about trustd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=trustd%3A%20&process=trustd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22trustd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/trustd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

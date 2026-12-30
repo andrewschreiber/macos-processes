@@ -18,31 +18,44 @@ researched: 2026-12-30
 
 Tracks the state of an uninterruptible power supply (UPS). macOS starts it when a supported UPS is connected.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | UPS connected by USB, System Settings \> Energy \> UPS Options, pmset -g ps |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about ioupsd](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ioupsd%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ioupsd%3A%20&process=ioupsd) |
+macOS 13 to 27 · Not seen running yet · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/ioupsd)
 
-The man page says configd's PowerManagement plugin launches it and that most HID-compliant USB UPS devices get basic support, with anything more left to the manufacturer. On macOS 27.3 it also has a launchd job, com.apple.ioupsd, that runs as root.
+## Normal or not?
 
-**History.** The man page is dated October 25, 2005, so the daemon is at least that old.
+Expected on a Mac with a supported UPS connected.
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- Run pmset -g ps in Terminal to see battery and UPS status, and compare it with the UPS display. **Risk:** None. It only reads status. ([keith.github.io](https://keith.github.io/xcode-man-pages/pmset.1.html), documented)
+- On a desktop Mac, check the shutdown conditions in System Settings \> Energy \> UPS Options. The Mac shuts down when the first selected condition is met. **Risk:** A wrong threshold can shut the Mac down too early, or too late to finish on UPS battery. ([support.apple.com](https://support.apple.com/guide/mac-help/mchlp2987/mac), documented)
+- If macOS does not see the UPS and apcupsd is installed, NUT says apcupsd's default install adds a kernel extension that blocks macOS. To use NUT's driver, it says to run apcupsd-uninstall and reboot. **Risk:** You lose apcupsd's monitoring and shutdown rules. The advice may not fit current apcupsd or macOS versions. ([networkupstools.org](https://networkupstools.org/docs/man/macosx-ups.html), reported)
+
+## Is ioupsd a virus?
+
+The genuine ioupsd is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.ioupsd"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/ioupsd`.
+
+## Can I disable ioupsd?
+
+- macOS would probably stop getting current UPS battery and power status. (inferred)
+- Automatic shutdown on UPS power would probably not work, because it depends on UPS battery level and remaining time. (inferred)
+
+## What does ioupsd do?
+
+The man page says configd's PowerManagement plugin launches it and that most HID-compliant USB UPS devices get basic support, with anything more left to the manufacturer. On macOS 27.3 it also has a launchd job, com.apple.ioupsd, that runs as root.
+
+**Starts.** On demand.
+
+**Connected with.** UPS connected by USB, System Settings \> Energy \> UPS Options, pmset -g ps.
+
+**History.** The man page is dated October 25, 2005, so the daemon is at least that old.
 
 ## What it costs
 
@@ -52,33 +65,30 @@ Apple's file is at `/usr/libexec/ioupsd`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- macOS would probably stop getting current UPS battery and power status. (inferred)
-- Automatic shutdown on UPS power would probably not work, because it depends on UPS battery level and remaining time. (inferred)
-
-## Why it gets busy
-
-**Normal or not?** Expected on a Mac with a supported UPS connected.
-
-## What you can do
-
-- Run pmset -g ps in Terminal to see battery and UPS status, and compare it with the UPS display. **Risk:** None. It only reads status. ([documented](https://keith.github.io/xcode-man-pages/pmset.1.html))
-- On a desktop Mac, check the shutdown conditions in System Settings \> Energy \> UPS Options. The Mac shuts down when the first selected condition is met. **Risk:** A wrong threshold can shut the Mac down too early, or too late to finish on UPS battery. ([documented](https://support.apple.com/guide/mac-help/mchlp2987/mac))
-- If macOS does not see the UPS and apcupsd is installed, NUT says apcupsd's default install adds a kernel extension that blocks macOS. To use NUT's driver, it says to run apcupsd-uninstall and reboot. **Risk:** You lose apcupsd's monitoring and shutdown rules. The advice may not fit current apcupsd or macOS versions. ([reported](https://networkupstools.org/docs/man/macosx-ups.html))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
 - **Privacy:** Apple lets it use without asking you: keyboard and mouse events.
 - **Entitlements:** 4, among them private user data (1), kernel and hardware (1). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 4 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`
+**Private user data**
 
-**Kernel and hardware:** `com.apple.security.iokit-user-client-class`
+- `com.apple.private.tcc.allow`
 
-**Other:** `com.apple.private.accessories.showallconnections`, `com.apple.private.powersource-read`
+**Kernel and hardware**
+
+- `com.apple.security.iokit-user-client-class`
+
+**Other**
+
+- `com.apple.private.accessories.showallconnections`
+- `com.apple.private.powersource-read`
 
 </details>
 
@@ -96,18 +106,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [IOUPSD(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/ioupsd.8.html) (keith.github.io, 2005-10-25): Web copy of Apple's man page, with related links.
 2. [ioupsd crashing + UPS shutdown not working](https://forums.macrumors.com/threads/ioupsd-crashing-ups-shutdown-not-working.2240720/) (MacRumors Forums): A Mac Pro owner reports repeated ioupsd crashes with a CyberPower UPS on USB.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- A supported way to turn it off
-- Why it gets busy
-- What it connects to
+Why it gets busy, a supported way to turn it off, result of removing it, what it connects to.
 
-## Discuss ioupsd
+Do you know more, or did you see it misbehave? [Open an issue about ioupsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ioupsd%3A%20&process=ioupsd) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ioupsd%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about ioupsd](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ioupsd%3A%20&process=ioupsd) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ioupsd%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/ioupsd.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

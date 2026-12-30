@@ -18,31 +18,49 @@ researched: 2026-12-30
 
 Apple's CryptoTokenKit agent, which performs smart card tasks for users and gives authentication hints to other parts of macOS.
 
-| | |
-|---|---|
-| Kind | daemon and agent |
-| Runs as | the logged-in user, root |
-| Starts | On demand |
-| Connected with | Smart card login and screen unlock, Smart card pairing, PIV security keys used as smart cards, Apps with CryptoTokenKit token extensions |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about ctkahp](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ctkahp%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ctkahp%3A%20&process=ctkahp) |
+macOS 13 to 27 · Macs and VMs · daemon and agent, runs as the logged-in user or root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/ctkahp)
 
-It runs as two launchd jobs, a logged-in user agent and a root daemon; both offer the service AuthenticationHintsProvider, and the daemon also offers IntermediateKey. Its entitlements also cover FileVault, secure tokens and Platform SSO storage, so it probably takes part in those sign-in paths too.
+## Why it gets busy
 
-**History.** Its man page is dated November 2, 2016, and is unchanged in a macOS Mojave copy.
+- A smart card or token is inserted or removed. A developer's log on macOS 13 shows it sending an event for a removal. ([developer.apple.com](https://developer.apple.com/forums/thread/717504), reported)
+- A token extension does not answer. One log shows repeated connection attempts for about 34 seconds, then CryptoTokenKit error -7. ([developer.apple.com](https://developer.apple.com/forums/content/attachment/ed1eb1e3-ef65-42ce-a012-475a2010c469), reported)
 
-## Is this the real one?
+## What you can do
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+- To get more detail on problems, turn on smart card logging: sudo defaults write /Library/Preferences/com.apple.security.smartcard Logging -bool true **Risk:** System-wide change that needs admin rights. Set it back to false when done. ([support.apple.com](https://support.apple.com/guide/deployment/dep7b2ede1e3/web), documented)
+- If macOS asks to pair at every card or key insertion, turn off the prompt: sudo defaults write /Library/Preferences/com.apple.security.smartcard UserPairing -bool FALSE **Risk:** Users no longer get the pairing prompt. ([support.apple.com](https://support.apple.com/guide/deployment/dep7b2ede1e3/web), documented)
+- If your own token extension fails, check that its bundle ID is an immediate child of the container app's bundle ID. **Risk:** Affects signing and provisioning. This fixed the extension for two developers, but the thread does not tie it to the ctkahp symptoms. ([developer.apple.com](https://developer.apple.com/forums/thread/717504), reported)
+
+## Is ctkahp a virus?
+
+The genuine ctkahp is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.ctkahp"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Library/Frameworks/CryptoTokenKit.framework/ctkahp.bundle/Contents/MacOS/ctkahp`.
+
+## Can I disable ctkahp?
+
+- Smart card login, authorization and screen unlock would probably fail or lose the card-user link. (inferred)
+- With its jobs disabled in a macOS guest, SecurityAgent logged repeated failed lookups of the daemon's service at login. Enabling them did not remove the two-minute login delay. ([github.com](https://github.com/tiann/iDroid/issues/2894), reported)
+
+**Supported way to turn it off.** Set allowSmartCard to false in a com.apple.security.smartcard configuration profile, then restart. Apple does not say that this stops the process.
+
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
+
+## What does ctkahp do?
+
+It runs as two launchd jobs, a logged-in user agent and a root daemon; both offer the service AuthenticationHintsProvider, and the daemon also offers IntermediateKey. Its entitlements also cover FileVault, secure tokens and Platform SSO storage, so it probably takes part in those sign-in paths too.
+
+**Starts.** On demand.
+
+**Connected with.** Smart card login and screen unlock, Smart card pairing, PIV security keys used as smart cards, Apps with CryptoTokenKit token extensions.
+
+**History.** Its man page is dated November 2, 2016, and is unchanged in a macOS Mojave copy.
 
 ## What it costs
 
@@ -56,40 +74,49 @@ Apple's file is at `/System/Library/Frameworks/CryptoTokenKit.framework/ctkahp.b
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
-
-- Smart card login, authorization and screen unlock would probably fail or lose the card-user link. (inferred)
-- With its jobs disabled in a macOS guest, SecurityAgent logged repeated failed lookups of the daemon's service at login. Enabling them did not remove the two-minute login delay. ([reported](https://github.com/tiann/iDroid/issues/2894))
-
-**Supported way to turn it off.** Set allowSmartCard to false in a com.apple.security.smartcard configuration profile, then restart. Apple does not say that this stops the process.
-
-## Why it gets busy
-
-- A smart card or token is inserted or removed. A developer's log on macOS 13 shows it sending an event for a removal. ([reported](https://developer.apple.com/forums/thread/717504))
-- A token extension does not answer. One log shows repeated connection attempts for about 34 seconds, then CryptoTokenKit error -7. ([reported](https://developer.apple.com/forums/content/attachment/ed1eb1e3-ef65-42ce-a012-475a2010c469))
-
-## What you can do
-
-- To get more detail on problems, turn on smart card logging: sudo defaults write /Library/Preferences/com.apple.security.smartcard Logging -bool true **Risk:** System-wide change that needs admin rights. Set it back to false when done. ([documented](https://support.apple.com/guide/deployment/dep7b2ede1e3/web))
-- If macOS asks to pair at every card or key insertion, turn off the prompt: sudo defaults write /Library/Preferences/com.apple.security.smartcard UserPairing -bool FALSE **Risk:** Users no longer get the pairing prompt. ([documented](https://support.apple.com/guide/deployment/dep7b2ede1e3/web))
-- If your own token extension fails, check that its bundle ID is an immediate child of the container app's bundle ID. **Risk:** Affects signing and provisioning. This fixed the extension for two developers, but the thread does not tie it to the ctkahp symptoms. ([reported](https://developer.apple.com/forums/thread/717504))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 20, among them protected system storage (3), security controls (1), credentials and keys (11). They show what it may do, not what it does.
 - **Mach services:** `com.apple.CryptoTokenKit.AuthenticationHintsProvider`, `com.apple.CryptoTokenKit.AuthenticationHintsProvider.agent.libxpc`, `com.apple.CryptoTokenKit.AuthenticationHintsProvider.daemon.libxpc`, `com.apple.CryptoTokenKit.IntermediateKey`.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 20 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.OpenDirectory`, `com.apple.rootless.storage.ExtensibleSSO`, `com.apple.rootless.volume.Preboot`
+**Protected system storage**
 
-**Security controls:** `com.apple.private.endpoint-security.submit.authentication.token`
+- `com.apple.private.security.storage.OpenDirectory`
+- `com.apple.rootless.storage.ExtensibleSSO`
+- `com.apple.rootless.volume.Preboot`
 
-**Credentials and keys:** `com.apple.keystore.device`, `com.apple.keystore.device.smart-card`, `com.apple.keystore.device.verify`, `com.apple.keystore.filevault`, `com.apple.private.LocalAuthentication.ExtractCredential`, `com.apple.private.LocalAuthentication.Storage`, `com.apple.private.LocalAuthentication.Storage.PSSO`, `com.apple.private.LocalAuthentication.User`, `com.apple.private.applecredentialmanager.allow`, `com.apple.private.applecredentialmanager.devicerestrictedmode.allow`, `com.apple.private.securityd.keychain-master-key-extraction`
+**Security controls**
 
-**Other:** `com.apple.ahp`, `com.apple.application-identifier`, `com.apple.authorization.extract-password`, `com.apple.private.opendirectoryd.securetoken`, `com.apple.security.smartcard`
+- `com.apple.private.endpoint-security.submit.authentication.token`
+
+**Credentials and keys**
+
+- `com.apple.keystore.device`
+- `com.apple.keystore.device.smart-card`
+- `com.apple.keystore.device.verify`
+- `com.apple.keystore.filevault`
+- `com.apple.private.LocalAuthentication.ExtractCredential`
+- `com.apple.private.LocalAuthentication.Storage`
+- `com.apple.private.LocalAuthentication.Storage.PSSO`
+- `com.apple.private.LocalAuthentication.User`
+- `com.apple.private.applecredentialmanager.allow`
+- `com.apple.private.applecredentialmanager.devicerestrictedmode.allow`
+- `com.apple.private.securityd.keychain-master-key-extraction`
+
+**Other**
+
+- `com.apple.ahp`
+- `com.apple.application-identifier`
+- `com.apple.authorization.extract-password`
+- `com.apple.private.opendirectoryd.securetoken`
+- `com.apple.security.smartcard`
 
 </details>
 
@@ -115,16 +142,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [CryptoTokenKit not working on Ventura](https://developer.apple.com/forums/thread/717504) (Apple Developer Forums, 2023): Shows ctkahp logs while a token's certificates go missing, plus a bundle ID fix for a related extension failure.
 2. [macOS login screen delayed ~2 minutes on official main beta (0.9-243-g48aa587)](https://github.com/tiann/iDroid/issues/2894) (GitHub, 2026-12-17): For VM builders: tests a slow guest login with these jobs disabled and enabled. The blocking call was not traced.
 
-## Not known yet
+## What is missing
 
-- How to tell normal work from a problem
-- What it connects to
+How to tell normal work from a problem, what it connects to.
 
-## Discuss ctkahp
+Do you know more, or did you see it misbehave? [Open an issue about ctkahp](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ctkahp%3A%20&process=ctkahp) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ctkahp%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about ctkahp](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ctkahp%3A%20&process=ctkahp) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ctkahp%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/ctkahp.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

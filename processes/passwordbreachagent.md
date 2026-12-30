@@ -18,31 +18,47 @@ researched: 2026-12-30
 
 Checks whether saved website passwords have appeared in a known data leak, so macOS can warn you.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Passwords app, Safari saved passwords, Detect Compromised Passwords, Compromised password warnings |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about PasswordBreachAgent](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PasswordBreachAgent%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PasswordBreachAgent%3A%20&process=PasswordBreachAgent) |
+macOS 13 to 27 · Macs and VMs · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/passwordbreachagent)
 
-This Safari launch agent runs as the logged-in user. It serves the feature Apple calls Password Monitoring, which checks the most common leaked passwords against a curated list on the Mac.
+## Why it gets busy
 
-**History.** The man page is dated December 10, 2020. Users reported the process on macOS Big Sur, inside SafariSupport.bundle. By Ventura it was in the App cryptex, under usr/libexec.
+- A regular check of saved passwords. Apple says the device rotates through them at an interval unrelated to how you use them. ([support.apple.com](https://support.apple.com/guide/security/sec78e79fc3b/web), documented)
+- Opening Safari, even with compromised password detection turned off, according to one MacRumors user. ([forums.macrumors.com](https://forums.macrumors.com/threads/passwordbreachagent-and-safarilaunchagent.2389182), reported, not rechecked)
 
-## Is this the real one?
+**Normal or not?** Seeing it start does not mean something is wrong.
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## What you can do
+
+- To stop the checks, open the Passwords app, choose Passwords \> Settings, and deselect Detect Compromised Passwords. **Risk:** You no longer get alerts when a saved password appears in a known leak. ([support.apple.com](https://support.apple.com/guide/passwords/mchl506a0d14), documented)
+- If a managed Mac says you do not have permission to use PasswordBreachAgent, check for a configuration profile that restricts applications. Ask the admin to review its allowed apps. **Risk:** Can loosen intentional restrictions. Users on Ventura said adding paths to the allowed list did not stop the messages. ([forums.macrumors.com](https://forums.macrumors.com/threads/passwordbreachagent-and-safarilaunchagent.2389182), reported, not rechecked)
+
+## Is PasswordBreachAgent a virus?
+
+The genuine PasswordBreachAgent is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.Safari.PasswordBreachAgent"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/Cryptexes/App/usr/libexec/PasswordBreachAgent`.
+
+## Can I disable PasswordBreachAgent?
+
+- Leak checks of saved passwords, and new compromised password warnings, would probably stop. (inferred)
+
+**Supported way to turn it off.** Passwords app \> Passwords \> Settings \> Detect Compromised Passwords
+
+## What does PasswordBreachAgent do?
+
+This Safari launch agent runs as the logged-in user. It serves the feature Apple calls Password Monitoring, which checks the most common leaked passwords against a curated list on the Mac.
+
+**Starts.** On demand.
+
+**Connected with.** Passwords app, Safari saved passwords, Detect Compromised Passwords, Compromised password warnings.
+
+**History.** The man page is dated December 10, 2020. Users reported the process on macOS Big Sur, inside SafariSupport.bundle. By Ventura it was in the App cryptex, under usr/libexec.
 
 ## What it costs
 
@@ -55,23 +71,10 @@ Apple's file is at `/System/Cryptexes/App/usr/libexec/PasswordBreachAgent`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Leak checks of saved passwords, and new compromised password warnings, would probably stop. (inferred)
-
-**Supported way to turn it off.** Passwords app \> Passwords \> Settings \> Detect Compromised Passwords
-
-## Why it gets busy
-
-- A regular check of saved passwords. Apple says the device rotates through them at an interval unrelated to how you use them. ([documented](https://support.apple.com/guide/security/sec78e79fc3b/web))
-- Opening Safari, even with compromised password detection turned off, according to one MacRumors user. ([reported](https://forums.macrumors.com/threads/passwordbreachagent-and-safarilaunchagent.2389182), not rechecked)
-
-**Normal or not?** Seeing it start does not mean something is wrong.
-
-## What you can do
-
-- To stop the checks, open the Passwords app, choose Passwords \> Settings, and deselect Detect Compromised Passwords. **Risk:** You no longer get alerts when a saved password appears in a known leak. ([documented](https://support.apple.com/guide/passwords/mchl506a0d14))
-- If a managed Mac says you do not have permission to use PasswordBreachAgent, check for a configuration profile that restricts applications. Ask the admin to review its allowed apps. **Risk:** Can loosen intentional restrictions. Users on Ventura said adding paths to the allowed list did not stop the messages. ([reported](https://forums.macrumors.com/threads/passwordbreachagent-and-safarilaunchagent.2389182), not rechecked)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 27; VM: macOS 26, 27)
 
 ## What it can reach
 
@@ -79,13 +82,24 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.Safari.PasswordBreachHelper`.
 - **Network:** For passwords not on the local list, it sends Apple's servers a 15-bit prefix of a cryptographic hash and a blinded value. Apple says actual passwords are never shared with it. No source found names the hosts.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 8 entitlements</summary>
 
-**Protected system storage:** `com.apple.private.security.storage.Safari`
+**Protected system storage**
 
-**Credentials and keys:** `keychain-access-groups`
+- `com.apple.private.security.storage.Safari`
 
-**Other:** `com.apple.application-identifier`, `com.apple.developer.usernotifications.time-sensitive`, `com.apple.private.AuthenticationServicesAgent.AutomaticSecurityUpgrade`, `com.apple.private.usernotifications.bundle-identifiers`, `com.apple.security.temporary-exception.mach-lookup.global-name`, `platform-application`
+**Credentials and keys**
+
+- `keychain-access-groups`
+
+**Other**
+
+- `com.apple.application-identifier`
+- `com.apple.developer.usernotifications.time-sensitive`
+- `com.apple.private.AuthenticationServicesAgent.AutomaticSecurityUpgrade`
+- `com.apple.private.usernotifications.bundle-identifiers`
+- `com.apple.security.temporary-exception.mach-lookup.global-name`
+- `platform-application`
 
 </details>
 
@@ -99,17 +113,14 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [Password Monitoring](https://support.apple.com/guide/security/sec78e79fc3b/web) (Apple Platform Security, 2021-02-18): Explains the cryptographic protocol and what Apple's servers can learn, without naming the process.
 2. [PasswordBreachAgent and SafariLaunchAgent](https://forums.macrumors.com/threads/passwordbreachagent-and-safarilaunchagent.2389182) (MacRumors Forums): Covers permission pop-ups on Ventura Macs with application restriction profiles, and the Monterey and Ventura paths.
 3. [Swift at Apple: Migrating the Password Monitoring service from Java](https://swift.org/blog/swift-at-apple-migrating-the-password-monitoring-service-from-java/) (Swift.org, 2025-06-02): Describes the feature's server side and scale, without naming the process.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Its files on disk
+Result of removing it, its files on disk.
 
-## Discuss PasswordBreachAgent
+Do you know more, or did you see it misbehave? [Open an issue about PasswordBreachAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PasswordBreachAgent%3A%20&process=PasswordBreachAgent) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PasswordBreachAgent%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about PasswordBreachAgent](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=PasswordBreachAgent%3A%20&process=PasswordBreachAgent) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22PasswordBreachAgent%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/passwordbreachagent.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

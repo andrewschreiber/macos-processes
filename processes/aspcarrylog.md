@@ -18,31 +18,39 @@ researched: 2026-12-30
 
 Collects patterns of read and write commands sent to built-in flash storage (NAND) on selected Macs that share analytics with Apple.
 
-| | |
-|---|---|
-| Kind | daemon |
-| Runs as | root |
-| Starts | On demand |
-| Connected with | Share Mac Analytics, Built-in SSD storage |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27) |
-| Discuss | [GitHub issues about ASPCarryLog](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ASPCarryLog%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ASPCarryLog%3A%20&process=ASPCarryLog) |
+macOS 13 to 27 · Macs and VMs · daemon, runs as root
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/aspcarrylog)
 
-Apple's man page says it analyzes command activity, not the data itself, to improve how Apple products use NAND. launchd runs it as root under the job com.apple.nand.aspcarry, and the man page says users should not launch it manually.
+## What you can do
 
-**History.** The man page, dated September 4, 2020, says it first appeared in macOS 11.0.
+- Turn off Share Mac Analytics in System Settings \> Privacy & Security \> Analytics & Improvements. This probably covers the sharing this collection depends on. The process may still appear. **Risk:** Apple stops automatically receiving this Mac's analytics, including crash and usage details, probably not only storage data. ([support.apple.com](https://support.apple.com/guide/mac-help/mh27990), inferred)
 
-## Is this the real one?
+## Is ASPCarryLog a virus?
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+The genuine ASPCarryLog is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.ASPCarryLog"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/usr/libexec/ASPCarryLog`.
+
+## Can I disable ASPCarryLog?
+
+- Probably only Apple's collection of storage command statistics; the man page describes no user-facing function. (inferred)
+
+**Supported way to turn it off.** System Settings \> Privacy & Security \> Analytics & Improvements \> Share Mac Analytics. No source confirms that the process itself stops when this is off.
+
+## What does ASPCarryLog do?
+
+Apple's man page says it analyzes command activity, not the data itself, to improve how Apple products use NAND. launchd runs it as root under the job com.apple.nand.aspcarry, and the man page says users should not launch it manually.
+
+**Starts.** On demand.
+
+**Connected with.** Share Mac Analytics, Built-in SSD storage.
+
+**History.** The man page, dated September 4, 2020, says it first appeared in macOS 11.0.
 
 ## What it costs
 
@@ -56,27 +64,42 @@ Apple's file is at `/usr/libexec/ASPCarryLog`.
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Probably only Apple's collection of storage command statistics; the man page describes no user-facing function. (inferred)
-
-**Supported way to turn it off.** System Settings \> Privacy & Security \> Analytics & Improvements \> Share Mac Analytics. No source confirms that the process itself stops when this is off.
-
-## What you can do
-
-- Turn off Share Mac Analytics in System Settings \> Privacy & Security \> Analytics & Improvements. This probably covers the sharing this collection depends on. The process may still appear. **Risk:** Apple stops automatically receiving this Mac's analytics, including crash and usage details, probably not only storage data. ([inferred](https://support.apple.com/guide/mac-help/mh27990))
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Macs and VMs (Mac: macOS 26, 27; VM: macOS 26, 27)
 
 ## What it can reach
 
 - **Entitlements:** 17, among them security controls (1), kernel and hardware (2). They show what it may do, not what it does.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 17 entitlements</summary>
 
-**Security controls:** `com.apple.private.amfi.version-restriction`
+**Security controls**
 
-**Kernel and hardware:** `com.apple.security.exception.iokit-user-client-class`, `com.apple.system.diagnostics.iokit-properties`
+- `com.apple.private.amfi.version-restriction`
 
-**Other:** `allow-softwareupdated`, `com.apple.AppleNVMeEAN.allow`, `com.apple.TapToRadarKit.service-access`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.diagnosticpipeline.request`, `com.apple.diagnosticpipeline.tasking.com.apple.coreos.nand`, `com.apple.nvmetunnel.allow`, `com.apple.private.CacheDelete`, `com.apple.private.MobileGestalt.AllowedProtectedKeys`, `com.apple.private.accounts.allaccounts`, `com.apple.security.exception.files.absolute-path.read-write`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.storage-data`, `com.apple.symptom_diagnostics.report`
+**Kernel and hardware**
+
+- `com.apple.security.exception.iokit-user-client-class`
+- `com.apple.system.diagnostics.iokit-properties`
+
+**Other**
+
+- `allow-softwareupdated`
+- `com.apple.AppleNVMeEAN.allow`
+- `com.apple.TapToRadarKit.service-access`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.diagnosticpipeline.request`
+- `com.apple.diagnosticpipeline.tasking.com.apple.coreos.nand`
+- `com.apple.nvmetunnel.allow`
+- `com.apple.private.CacheDelete`
+- `com.apple.private.MobileGestalt.AllowedProtectedKeys`
+- `com.apple.private.accounts.allaccounts`
+- `com.apple.security.exception.files.absolute-path.read-write`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.storage-data`
+- `com.apple.symptom_diagnostics.report`
 
 </details>
 
@@ -98,17 +121,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Most useful first, by focus, evidence, resolution and how recent it is.
-
 1. [com.apple.nand](https://developer.apple.com/forums/thread/703782) (Apple Developer Forums, 2022-04): A 2023 reply shows launchctl output and a power assertion log line from an M1 Mac. Nobody explains the process.
 
-## Not known yet
+## What is missing
 
-- Result of removing it
-- Why it gets busy
-- How to tell normal work from a problem
-- What it connects to
+Why it gets busy, how to tell normal work from a problem, result of removing it, what it connects to.
 
-## Discuss ASPCarryLog
+Do you know more, or did you see it misbehave? [Open an issue about ASPCarryLog](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ASPCarryLog%3A%20&process=ASPCarryLog) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ASPCarryLog%22).
 
-Seen it use too much CPU, or know what is missing here? [Open an issue about ASPCarryLog](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=ASPCarryLog%3A%20&process=ASPCarryLog) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22ASPCarryLog%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/aspcarrylog.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*

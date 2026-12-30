@@ -18,29 +18,37 @@ researched: 2026-12-30
 
 Probably the background agent that syncs the Voice Memos recordings library through iCloud.
 
-| | |
-|---|---|
-| Kind | agent |
-| Runs as | the logged-in user |
-| Starts | On demand |
-| Connected with | Voice Memos, iCloud sync for Voice Memos |
-| macOS versions | 13, 14, 15, 26, 27 |
-| Runs on | Not seen running yet |
-| Discuss | [GitHub issues about voicememod](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22voicememod%22) · [Open a new one](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=voicememod%3A%20&process=voicememod) |
+macOS 13 to 27 · Not seen running yet · agent, runs as the logged-in user
 
-## What it does
+[Web page with charts](https://usesour.com/docs/macos/voicememod)
 
-This launchd agent runs as the logged-in user from Apple's private VoiceMemos framework, has a Mach service named for a cloud datastore, and links Core Data. It also links Core Spotlight and App Intents, so it may have a part in search and Shortcuts; no Apple page describing it was found.
+## Why it gets busy
 
-## Is this the real one?
+- Probably when iCloud sends this Mac recordings added, changed or deleted on another device. (inferred)
 
-The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
+## Is voicememod a virus?
+
+The genuine voicememod is part of macOS. Malware can copy a name, so check the running process: take its PID from Activity Monitor and put it in place of `PID`.
 
 ```sh
 codesign -v -R='anchor apple and identifier "com.apple.voicememod"' PID && echo "signed by Apple"
 ```
 
 Apple's file is at `/System/iOSSupport/System/Library/PrivateFrameworks/VoiceMemos.framework/Support/voicememod`.
+
+## Can I disable voicememod?
+
+- Recordings would probably stop syncing between this Mac and other devices on the same Apple Account. (inferred)
+
+**Supported way to turn it off.** System Settings \> \[your name\] \> iCloud \> See All (next to Saved to iCloud) \> Voice Memos controls iCloud sync. No source says whether the process still runs when it is off.
+
+## What does voicememod do?
+
+This launchd agent runs as the logged-in user from Apple's private VoiceMemos framework, has a Mach service named for a cloud datastore, and links Core Data. It also links Core Spotlight and App Intents, so it may have a part in search and Shortcuts; no Apple page describing it was found.
+
+**Starts.** On demand.
+
+**Connected with.** Voice Memos, iCloud sync for Voice Memos.
 
 ## What it costs
 
@@ -50,15 +58,10 @@ Apple's file is at `/System/iOSSupport/System/Library/PrivateFrameworks/VoiceMem
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
-## What happens without it
+## Where it runs
 
-- Recordings would probably stop syncing between this Mac and other devices on the same Apple Account. (inferred)
-
-**Supported way to turn it off.** System Settings \> \[your name\] \> iCloud \> See All (next to Saved to iCloud) \> Voice Memos controls iCloud sync. No source says whether the process still runs when it is off.
-
-## Why it gets busy
-
-- Probably when iCloud sends this Mac recordings added, changed or deleted on another device. (inferred)
+- **macOS versions:** 13, 14, 15, 26, 27
+- **Mac or VM:** Not seen running yet
 
 ## What it can reach
 
@@ -67,13 +70,42 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 - **Mach services:** `com.apple.aps.voicememod`, `com.apple.voicememod.datastore.Cloud`, `com.apple.voicememod.xpc`.
 - **Network:** Its entitlements and frameworks point to iCloud (CloudKit) and the Apple Push Notification service, probably to sync recordings and learn of changes. No source lists its actual connections.
 
-<details><summary>All entitlements</summary>
+<details><summary>All 26 entitlements</summary>
 
-**Private user data:** `com.apple.private.tcc.allow`, `com.apple.private.tcc.manager.access.read`
+**Private user data**
 
-**Network and iCloud:** `aps-connection-initiate`, `aps-environment`, `com.apple.developer.aps-environment`, `com.apple.developer.icloud-container-development-container-identifiers`, `com.apple.developer.icloud-container-environment`, `com.apple.developer.icloud-container-identifiers`, `com.apple.developer.icloud-services`, `com.apple.private.aps-connection-initiate`, `com.apple.private.cloudkit.masquerade`, `com.apple.private.cloudkit.spi`, `com.apple.private.cloudkit.systemService`, `com.apple.private.cloudkit.tccmanager`
+- `com.apple.private.tcc.allow`
+- `com.apple.private.tcc.manager.access.read`
 
-**Other:** `application-identifier`, `com.apple.accounts.appleaccount.fullaccess`, `com.apple.application-identifier`, `com.apple.coreaudio.allow-amr-decode`, `com.apple.private.MobileContainerManager.lookup`, `com.apple.private.appintents.allowed-bundle-identifiers`, `com.apple.private.corespotlight.internal`, `com.apple.private.security.restricted-application-groups`, `com.apple.security.application-groups`, `com.apple.security.exception.mach-lookup.global-name`, `com.apple.security.exception.shared-preference.read-only`, `com.apple.security.exception.shared-preference.read-write`
+**Network and iCloud**
+
+- `aps-connection-initiate`
+- `aps-environment`
+- `com.apple.developer.aps-environment`
+- `com.apple.developer.icloud-container-development-container-identifiers`
+- `com.apple.developer.icloud-container-environment`
+- `com.apple.developer.icloud-container-identifiers`
+- `com.apple.developer.icloud-services`
+- `com.apple.private.aps-connection-initiate`
+- `com.apple.private.cloudkit.masquerade`
+- `com.apple.private.cloudkit.spi`
+- `com.apple.private.cloudkit.systemService`
+- `com.apple.private.cloudkit.tccmanager`
+
+**Other**
+
+- `application-identifier`
+- `com.apple.accounts.appleaccount.fullaccess`
+- `com.apple.application-identifier`
+- `com.apple.coreaudio.allow-amr-decode`
+- `com.apple.private.MobileContainerManager.lookup`
+- `com.apple.private.appintents.allowed-bundle-identifiers`
+- `com.apple.private.corespotlight.internal`
+- `com.apple.private.security.restricted-application-groups`
+- `com.apple.security.application-groups`
+- `com.apple.security.exception.mach-lookup.global-name`
+- `com.apple.security.exception.shared-preference.read-only`
+- `com.apple.security.exception.shared-preference.read-write`
 
 </details>
 
@@ -90,16 +122,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 We found no Apple security entry that names it. There may be one.
 
-## Discussion elsewhere
+## What is missing
 
-We found no useful discussion yet.
+How to tell normal work from a problem, fixes specific to this process, result of removing it, a useful discussion of it.
 
-## Not known yet
+Do you know more, or did you see it misbehave? [Open an issue about voicememod](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=voicememod%3A%20&process=voicememod) with your macOS version, or read the [existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22voicememod%22).
 
-- Result of removing it
-- How to tell normal work from a problem
-- Fixes specific to this process
-
-## Discuss voicememod
-
-Seen it use too much CPU, or know what is missing here? [Open an issue about voicememod](https://github.com/andrewschreiber/macos-processes/issues/new?template=process.yml&title=voicememod%3A%20&process=voicememod) with your macOS version and what you saw. [Existing issues](https://github.com/andrewschreiber/macos-processes/issues?q=is%3Aissue%20%22voicememod%22) · [Edit this page](https://github.com/andrewschreiber/macos-processes/edit/main/processes/voicememod.md)
+*Researched and written by AI. A second AI pass checked the sources it could open, but no person has reviewed every page. [How we work](../METHOD.md).*
