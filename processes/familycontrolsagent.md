@@ -36,11 +36,13 @@ This launchd agent runs as the logged-in user and ships inside the FamilyControl
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.FamilyControlsAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/FamilyControls.framework/Versions/A/FamilyControlsAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.FamilyControlsAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/FamilyControls.framework/Versions/A/FamilyControlsAgent`.
 
 ## What it costs
 
@@ -91,11 +93,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [FamilyControls on Mac Catalyst — can’t authorize due to sandbox; does this make ManagedSettings/DeviceActivity unusable?](https://developer.apple.com/forums/thread/814446) (Apple Developer Forums, 2026-02, 4/10): Shows the sandbox error a Mac Catalyst app gets when blocked.
-2. [FamilyControls on Mac Catalyst](https://developer.apple.com/forums/thread/726766) (Apple Developer Forums, 4/10): Has a sandbox log line for the blocked lookup and a later service-not-found error.
-3. [FamilyControlsAgent crashing in 15.5 and above](https://developer.apple.com/forums/thread/706822) (Apple Developer Forums, 4/10): 2022 developer report about iOS 15.5, not macOS, blaming authorization failures on this agent crashing.
+1. [FamilyControls on Mac Catalyst — can’t authorize due to sandbox; does this make ManagedSettings/DeviceActivity unusable?](https://developer.apple.com/forums/thread/814446) (Apple Developer Forums, 2026-02): Shows the sandbox error a Mac Catalyst app gets when blocked.
+2. [FamilyControls on Mac Catalyst](https://developer.apple.com/forums/thread/726766) (Apple Developer Forums): Has a sandbox log line for the blocked lookup and a later service-not-found error.
+3. [FamilyControlsAgent crashing in 15.5 and above](https://developer.apple.com/forums/thread/706822) (Apple Developer Forums): 2022 developer report about iOS 15.5, not macOS, blaming authorization failures on this agent crashing.
 
 ## Not known yet
 

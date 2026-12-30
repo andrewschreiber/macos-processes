@@ -36,11 +36,13 @@ It runs from the launchd job com.apple.security.authhost, and its path, job and 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.authorizationhost`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/Security.framework/Versions/A/MachServices/authorizationhost.bundle/Contents/MacOS/authorizationhost && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.authorizationhost"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/Security.framework/Versions/A/MachServices/authorizationhost.bundle/Contents/MacOS/authorizationhost`.
 
 ## What it costs
 
@@ -94,10 +96,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Keychain item ACL issue for authorizationhost](https://developer.apple.com/forums/thread/653609) (Apple Developer Forums, 2020-07, 7/10): An Apple engineer explains the third-party plug-in helper and why sharing keychain items with it is hard.
-2. [Extending authorization services with plug-ins](https://developer.apple.com/documentation/security/extending-authorization-services-with-plug-ins.md) (Apple Developer, 5/10): Apple explains the two plug-in hosts, privileged mechanisms and authorization decisions.
+1. [Keychain item ACL issue for authorizationhost](https://developer.apple.com/forums/thread/653609) (Apple Developer Forums, 2020-07): An Apple engineer explains the third-party plug-in helper and why sharing keychain items with it is hard.
+2. [Extending authorization services with plug-ins](https://developer.apple.com/documentation/security/extending-authorization-services-with-plug-ins.md) (Apple Developer): Apple explains the two plug-in hosts, privileged mechanisms and authorization decisions.
 
 ## Not known yet
 

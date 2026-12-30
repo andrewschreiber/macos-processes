@@ -36,17 +36,19 @@ This CoreServices app is started by a launchd job as the logged-in user and link
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.GameOverlayUI`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/GameOverlayUI.app/Contents/MacOS/GameOverlayUI && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.GameOverlayUI"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/GameOverlayUI.app/Contents/MacOS/GameOverlayUI`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -95,11 +97,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [CMD+ESC for Panic on macOS 26 Tahoe](https://imimot.com/help/mitti/troubleshooting/cmd-esc-for-panic-on-macos-26-tahoe) (Mitti Help (Imimot), 2026-11-26, 6/10): How the shortcut can block Command-Esc in other apps, and where to turn it off.
-2. [Use Game Mode](https://support.apple.com/en-us/105118) (Apple Support, 2026-09-14, 6/10): Apple's steps to open Game Overlay and switch Game Mode for one game.
-3. [Game Overlay am Mac: Nützliches, aber unzuverlässiges Feature von macOS Tahoe](https://www.sir-apfelot.de/game-overlay-am-mac-nuetzliches-aber-unzuverlaessiges-feature-von-macos-tahoe-68538/) (Sir Apfelot, 2025-12-24, 5/10): German hands-on test on macOS 26.2 covering each overlay tab and the failures the author saw.
+1. [CMD+ESC for Panic on macOS 26 Tahoe](https://imimot.com/help/mitti/troubleshooting/cmd-esc-for-panic-on-macos-26-tahoe) (Mitti Help (Imimot), 2026-11-26): How the shortcut can block Command-Esc in other apps, and where to turn it off.
+2. [Use Game Mode](https://support.apple.com/en-us/105118) (Apple Support, 2026-09-14): Apple's steps to open Game Overlay and switch Game Mode for one game.
+3. [Game Overlay am Mac: Nützliches, aber unzuverlässiges Feature von macOS Tahoe](https://www.sir-apfelot.de/game-overlay-am-mac-nuetzliches-aber-unzuverlaessiges-feature-von-macos-tahoe-68538/) (Sir Apfelot, 2025-12-24): German hands-on test on macOS 26.2 covering each overlay tab and the failures the author saw.
 
 ## Not known yet
 

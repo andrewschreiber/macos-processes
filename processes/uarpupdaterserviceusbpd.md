@@ -36,11 +36,13 @@ This XPC service in Apple's private MobileAccessoryUpdater framework has no know
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.UARPUpdaterServiceUSBPD`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/XPCServices/UARPUpdaterServiceUSBPD.xpc/Contents/MacOS/UARPUpdaterServiceUSBPD && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.UARPUpdaterServiceUSBPD"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/XPCServices/UARPUpdaterServiceUSBPD.xpc/Contents/MacOS/UARPUpdaterServiceUSBPD`.
 
 ## What it costs
 
@@ -88,12 +90,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [ErhaiPower issue 618: power notification storm on a weak 5V or computer USB port](https://github.com/yzddmr6/onepluspad-2pro-macos/issues/618) (GitHub, 2026-12-25, 8/10): Logs show how repeated power notifications wake this service on a tablet, not a Mac.
-2. [UARPUpdaterServiceUSBPD process consuming huge amounts of memory](https://web.archive.org/web/20261119140843/https://discussions.apple.com/thread/255580206) (Apple Community, 2024, archived copy, 6/10): Users compare memory growth, charger ports and results of updating to macOS 14.5.
-3. [rdar://FB13736647: UARPUpdaterServiceUSBPD 2Gb+ memory leak](https://openradar.appspot.com/FB13736647) (Open Radar, 2024-04-22, 5/10): Public copy of a bug report to Apple, with a citable feedback number.
-4. [UARPUpdaterServiceUSBPD memory leak?](https://forum.3dconnexion.com/viewtopic.php?t=55637) (3Dconnexion Forum, 4/10): Users of a third-party USB device maker's products ask about the memory growth.
+1. [ErhaiPower issue 618: power notification storm on a weak 5V or computer USB port](https://github.com/yzddmr6/onepluspad-2pro-macos/issues/618) (GitHub, 2026-12-25): Logs show how repeated power notifications wake this service on a tablet, not a Mac.
+2. [UARPUpdaterServiceUSBPD process consuming huge amounts of memory](https://web.archive.org/web/20261119140843/https://discussions.apple.com/thread/255580206) (Apple Community, 2024, archived copy): Users compare memory growth, charger ports and results of updating to macOS 14.5.
+3. [rdar://FB13736647: UARPUpdaterServiceUSBPD 2Gb+ memory leak](https://openradar.appspot.com/FB13736647) (Open Radar, 2024-04-22): Public copy of a bug report to Apple, with a citable feedback number.
+4. [UARPUpdaterServiceUSBPD memory leak?](https://forum.3dconnexion.com/viewtopic.php?t=55637) (3Dconnexion Forum): Users of a third-party USB device maker's products ask about the memory growth.
 
 ## Not known yet
 

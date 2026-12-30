@@ -36,17 +36,19 @@ This launchd daemon runs as root, ships inside Apple's OpenGL framework, and lin
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.DumpGPURestart`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/DumpGPURestart && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.DumpGPURestart"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/DumpGPURestart`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -81,11 +83,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [DumpGPURestart error when game freezes/has gfx issues](https://us.forums.blizzard.com/en/wow/t/dumpgpurestart-error-when-game-freezeshas-gfx-issues/1271974) (World of Warcraft Forums, 2022-06-30, 6/10): The process's log messages during freezes, and players' ideas about VSync and graphics drivers.
-2. [Freezing of screen (GPU crashes) retail and classic](https://us.forums.blizzard.com/en/wow/t/freezing-of-screen-gpu-crashes-retail-and-classic/615324) (World of Warcraft Forums, 2020-08-18, 5/10): Several Macs with AMD graphics, launchd and WindowServer logs, and a partial workaround through game settings.
-3. [Diagnosing Apple Log- com.apple.DumpGPURestart](https://forum.derivative.ca/t/diagnosing-apple-log-com-apple-dumpgpurestart/112429) (TouchDesigner forum, 2019-11-11, 4/10): The same launchd message on a MacBook Pro that froze under heavy graphics work. No confirmed cause.
+1. [DumpGPURestart error when game freezes/has gfx issues](https://us.forums.blizzard.com/en/wow/t/dumpgpurestart-error-when-game-freezeshas-gfx-issues/1271974) (World of Warcraft Forums, 2022-06-30): The process's log messages during freezes, and players' ideas about VSync and graphics drivers.
+2. [Freezing of screen (GPU crashes) retail and classic](https://us.forums.blizzard.com/en/wow/t/freezing-of-screen-gpu-crashes-retail-and-classic/615324) (World of Warcraft Forums, 2020-08-18): Several Macs with AMD graphics, launchd and WindowServer logs, and a partial workaround through game settings.
+3. [Diagnosing Apple Log- com.apple.DumpGPURestart](https://forum.derivative.ca/t/diagnosing-apple-log-com-apple-dumpgpurestart/112429) (TouchDesigner forum, 2019-11-11): The same launchd message on a MacBook Pro that froze under heavy graphics work. No confirmed cause.
 
 ## Not known yet
 

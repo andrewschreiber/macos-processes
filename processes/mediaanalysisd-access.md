@@ -33,11 +33,13 @@ This XPC service in Apple's private, undocumented MediaAnalysisAccess framework 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mediaanalysisd-access`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MediaAnalysisAccess.framework/Versions/A/XPCServices/mediaanalysisd-access.xpc/Contents/MacOS/mediaanalysisd-access && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mediaanalysisd-access"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MediaAnalysisAccess.framework/Versions/A/XPCServices/mediaanalysisd-access.xpc/Contents/MacOS/mediaanalysisd-access`.
 
 ## What it costs
 
@@ -73,9 +75,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [mediaanalysisd and mediaanalysisd-access consume a lot of CPU time](https://web.archive.org/web/20261116222456/https://discussions.apple.com/thread/255858610) (Apple Community, archived copy, 4/10): A user report of high CPU time naming this process, seen only in search results; the page did not load.
+1. [mediaanalysisd and mediaanalysisd-access consume a lot of CPU time](https://web.archive.org/web/20261116222456/https://discussions.apple.com/thread/255858610) (Apple Community, archived copy): A user report of high CPU time naming this process, seen only in search results; the page did not load.
 
 ## Not known yet
 

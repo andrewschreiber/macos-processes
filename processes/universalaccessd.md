@@ -36,11 +36,13 @@ launchd starts it as an agent at session load, even if no accessibility feature 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.universalaccessd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/universalaccessd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.universalaccessd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/universalaccessd`.
 
 ## What it costs
 
@@ -104,9 +106,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Is there a problem in Sonoma's universalaccessd?](https://eclecticlight.co/2024/03/19/is-there-a-problem-in-sonomas-universalaccessd/) (The Eclectic Light Company, 2024-03-19, 7/10): Shows log messages accompanying the CPU bursts, plus reader reports from other Macs. No confirmed fix.
+1. [Is there a problem in Sonoma's universalaccessd?](https://eclecticlight.co/2024/03/19/is-there-a-problem-in-sonomas-universalaccessd/) (The Eclectic Light Company, 2024-03-19): Shows log messages accompanying the CPU bursts, plus reader reports from other Macs. No confirmed fix.
 
 ## Not known yet
 

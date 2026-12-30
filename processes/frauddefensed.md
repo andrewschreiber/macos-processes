@@ -36,11 +36,13 @@ This launchd agent runs as the logged-in user, offers a Mach service, and has bi
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.frauddefensed`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/frauddefensed && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.frauddefensed"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/frauddefensed`.
 
 ## What it costs
 
@@ -102,10 +104,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Viewing online file analysis results for 'frauddefensed'](https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2) (Hybrid Analysis, 8/10): Lists the strings in an Apple-signed copy built with the macOS 26.2 SDK. No antivirus engine flagged it.
-2. [Frauddefensed process consuming most CPU](https://web.archive.org/web/20261120130001/https://discussions.apple.com/thread/256165324) (Apple Community, archived copy, 6/10): User report of high CPU use, without a cause; replies call the process legitimate.
+1. [Viewing online file analysis results for 'frauddefensed'](https://hybrid-analysis.com/sample/f55cc1632bc5d912429de803a9a2810afad0d4e9c544772579dbc58a99ec88de/696b9a92db484dacf709fdb2) (Hybrid Analysis): Lists the strings in an Apple-signed copy built with the macOS 26.2 SDK. No antivirus engine flagged it.
+2. [Frauddefensed process consuming most CPU](https://web.archive.org/web/20261120130001/https://discussions.apple.com/thread/256165324) (Apple Community, archived copy): User report of high CPU use, without a cause; replies call the process legitimate.
 
 ## Not known yet
 

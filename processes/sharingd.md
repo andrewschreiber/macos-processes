@@ -36,11 +36,13 @@ launchd runs it as an agent for the logged-in user and restarts it after it quit
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sharingd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/sharingd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sharingd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/sharingd`.
 
 ## What it costs
 
@@ -118,13 +120,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [AirDrop and Quick Share Flaws Let Nearby Attackers Trigger Crashes and Bypass Checks](https://thehackernews.com/2026/06/airdrop-and-quick-share-flaws-let.html) (The Hacker News, 2026-06, 8/10): Three AirDrop bugs that crash sharingd, versions tested, and fix status in June 2026.
-2. [\[macOS 26.4.x, iOS 26.4.x\] Handoff broken?](https://developer.apple.com/forums/thread/824472) (Apple Developer Forums, 2026, 8/10): sharingd log errors when Handoff fails; replies disagree on whether 26.5 fixed it.
-3. [Analysis of Apple Unified Logs: Quarantine Edition \[Entry 11\] – AirDropping Some Knowledge](https://mac4n6.com/blog/2020/6/5/analysis-of-apple-unified-logs-quarantine-edition-entry-11-airdropping-some-knowledge) (mac4n6, 2020-06-05, 5/10): Log queries for AirDrop activity, useful to defenders; focuses on iOS.
-4. [m1 macbook pro ventura process cpu usage](https://forums.macrumors.com/threads/m1-macbook-pro-ventura-process-cpu-usage.2367409/) (MacRumors Forums, 5/10): A Ventura user ties high CPU in sharingd and CMFSyncAgent to bad iCloud contacts.
-5. [stopping sharingd from loading / consuming 100% of CPU](https://web.archive.org/web/20261119161242/https://discussions.apple.com/thread/251263573) (Apple Community, archived copy, 5/10): Older user reports of high CPU use with sharing off.
+1. [AirDrop and Quick Share Flaws Let Nearby Attackers Trigger Crashes and Bypass Checks](https://thehackernews.com/2026/06/airdrop-and-quick-share-flaws-let.html) (The Hacker News, 2026-06): Three AirDrop bugs that crash sharingd, versions tested, and fix status in June 2026.
+2. [\[macOS 26.4.x, iOS 26.4.x\] Handoff broken?](https://developer.apple.com/forums/thread/824472) (Apple Developer Forums, 2026): sharingd log errors when Handoff fails; replies disagree on whether 26.5 fixed it.
+3. [Analysis of Apple Unified Logs: Quarantine Edition \[Entry 11\] – AirDropping Some Knowledge](https://mac4n6.com/blog/2020/6/5/analysis-of-apple-unified-logs-quarantine-edition-entry-11-airdropping-some-knowledge) (mac4n6, 2020-06-05): Log queries for AirDrop activity, useful to defenders; focuses on iOS.
+4. [m1 macbook pro ventura process cpu usage](https://forums.macrumors.com/threads/m1-macbook-pro-ventura-process-cpu-usage.2367409/) (MacRumors Forums): A Ventura user ties high CPU in sharingd and CMFSyncAgent to bad iCloud contacts.
+5. [stopping sharingd from loading / consuming 100% of CPU](https://web.archive.org/web/20261119161242/https://discussions.apple.com/thread/251263573) (Apple Community, archived copy): Older user reports of high CPU use with sharing off.
 
 ## Not known yet
 

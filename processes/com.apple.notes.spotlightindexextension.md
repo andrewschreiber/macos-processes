@@ -34,11 +34,13 @@ It sits inside Notes.app, links CoreSpotlight and the Notes frameworks, and has 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Notes.SpotlightIndexExtension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Notes.app/Contents/PlugIns/com.apple.Notes.SpotlightIndexExtension.appex/Contents/MacOS/com.apple.Notes.SpotlightIndexExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Notes.SpotlightIndexExtension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Notes.app/Contents/PlugIns/com.apple.Notes.SpotlightIndexExtension.appex/Contents/MacOS/com.apple.Notes.SpotlightIndexExtension`.
 
 ## What it costs
 
@@ -80,7 +82,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

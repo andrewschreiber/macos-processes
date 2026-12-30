@@ -36,11 +36,13 @@ It is the daemon behind Open Directory, and also handles mounts, managed setting
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.opendirectoryd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/opendirectoryd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.opendirectoryd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/opendirectoryd`.
 
 ## What it costs
 
@@ -115,13 +117,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS: Crew adds nonexistent /home/linuxbrew/.linuxbrew/bin to PATH, causing automountd/opendirectoryd storms](https://github.com/kirodotdev/KiroCrew/issues/54888) (GitHub, 2026-12-17, 9/10): Traces high CPU to /home lookups with odutil and fs\_usage. A commenter reproduced the lookups on macOS 26.2.
-2. [registering a new opendirectory module without restart](https://developer.apple.com/forums/thread/787330) (Apple Developer Forums, 2025-06, 8/10): Apple engineer answers whether a new module can load without a restart, and advises against signals in production.
-3. [If the opendirectoryd process CPU utilization is high after updating to OS X v10.9.5](https://support.apple.com/en-us/101034) (Apple Support, 2023-08-10, 7/10): Apple's full, archived steps for the Active Directory search path on OS X 10.9.5.
-4. [Daemon tests hit automountd and opendirectoryd on macOS](https://github.com/banditohq/bandito/issues/67) (GitHub, 2026-10-10, 6/10): Compares CPU time before and after moving test files out of /home paths.
-5. [\[macOS\]: Opendirectoryd hangs when Nightly is running.](https://bugzilla.mozilla.org/show_bug.cgi?id=1383805) (Mozilla Bugzilla, 2017, 6/10): A Mozilla engineer links the hangs to reads of nonexistent paths, likely caused by how Firefox was built.
+1. [macOS: Crew adds nonexistent /home/linuxbrew/.linuxbrew/bin to PATH, causing automountd/opendirectoryd storms](https://github.com/kirodotdev/KiroCrew/issues/54888) (GitHub, 2026-12-17): Traces high CPU to /home lookups with odutil and fs\_usage. A commenter reproduced the lookups on macOS 26.2.
+2. [registering a new opendirectory module without restart](https://developer.apple.com/forums/thread/787330) (Apple Developer Forums, 2025-06): Apple engineer answers whether a new module can load without a restart, and advises against signals in production.
+3. [If the opendirectoryd process CPU utilization is high after updating to OS X v10.9.5](https://support.apple.com/en-us/101034) (Apple Support, 2023-08-10): Apple's full, archived steps for the Active Directory search path on OS X 10.9.5.
+4. [Daemon tests hit automountd and opendirectoryd on macOS](https://github.com/banditohq/bandito/issues/67) (GitHub, 2026-10-10): Compares CPU time before and after moving test files out of /home paths.
+5. [\[macOS\]: Opendirectoryd hangs when Nightly is running.](https://bugzilla.mozilla.org/show_bug.cgi?id=1383805) (Mozilla Bugzilla, 2017): A Mozilla engineer links the hangs to reads of nonexistent paths, likely caused by how Firefox was built.
 
 ## Not known yet
 

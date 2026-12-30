@@ -36,11 +36,13 @@ launchd runs it as root, system-wide; it messages registered file presenters (ob
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.filecoordinationd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/filecoordinationd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.filecoordinationd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/filecoordinationd`.
 
 ## What it costs
 
@@ -89,11 +91,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How to Fix macOS Finder Empty Trash Hang](https://magnusviri.com/how-to-fix-macos-finder-empty-trash-hang) (magnusviri.com, 2025-02-14, 7/10): lsof shows the daemon holding a Photos library in the Trash on macOS 13.
-2. [FileManager.trashItem deadlock inside NSFileCoordinator](https://developer.apple.com/forums/thread/128381) (developer.apple.com, 2020-01, 5/10): Developers describe the Catalina deadlock, with a stack trace and a workaround.
-3. [File System Programming Guide: File Coordinators and File Presenters](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/FileCoordinators/FileCoordinators.html) (developer.apple.com, 5/10): Apple's explanation of coordinators and presenters.
+1. [How to Fix macOS Finder Empty Trash Hang](https://magnusviri.com/how-to-fix-macos-finder-empty-trash-hang) (magnusviri.com, 2025-02-14): lsof shows the daemon holding a Photos library in the Trash on macOS 13.
+2. [FileManager.trashItem deadlock inside NSFileCoordinator](https://developer.apple.com/forums/thread/128381) (developer.apple.com, 2020-01): Developers describe the Catalina deadlock, with a stack trace and a workaround.
+3. [File System Programming Guide: File Coordinators and File Presenters](https://developer.apple.com/library/archive/documentation/FileManagement/Conceptual/FileSystemProgrammingGuide/FileCoordinators/FileCoordinators.html) (developer.apple.com): Apple's explanation of coordinators and presenters.
 
 ## Not known yet
 

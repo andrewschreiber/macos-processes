@@ -36,11 +36,13 @@ macOS grafts a cryptex, which has its own file system, into the file system inst
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.security.cryptexd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/cryptexd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.security.cryptexd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/cryptexd`.
 
 ## What it costs
 
@@ -108,12 +110,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Which cryptexes does macOS Tahoe load?](https://eclecticlight.co/2026/01/19/which-cryptexes-does-macos-tahoe-load/) (The Eclectic Light Company, 2026-01-19, 6/10): Lists the cryptexes macOS 26.2 loads, including 28 extra ones for Apple Intelligence.
-2. [Cryptexes, AI and Creedence Clearwater Revival](https://eclecticlight.co/2025/07/09/cryptexes-ai-and-creedence-clearwater-revival/) (The Eclectic Light Company, 2025-07-09, 6/10): Shows log entries for grafting and explains the volumes named Creedence and Revival.
-3. [How Cryptexes are changing macOS Ventura](https://eclecticlight.co/2023/04/05/how-cryptexes-are-changing-macos-ventura/) (The Eclectic Light Company, 2023-04-05, 5/10): Gives cryptex paths on disk and when they load during startup.
-4. [Cryptex: how a custom iPhone is changing macOS updates](https://eclecticlight.co/2022/11/16/cryptex-how-a-custom-iphone-is-changing-macos-updates/) (The Eclectic Light Company, 2022-11-16, 4/10): Explains the origin of cryptexes and what each disk image held in macOS 13.0.1.
+1. [Which cryptexes does macOS Tahoe load?](https://eclecticlight.co/2026/01/19/which-cryptexes-does-macos-tahoe-load/) (The Eclectic Light Company, 2026-01-19): Lists the cryptexes macOS 26.2 loads, including 28 extra ones for Apple Intelligence.
+2. [Cryptexes, AI and Creedence Clearwater Revival](https://eclecticlight.co/2025/07/09/cryptexes-ai-and-creedence-clearwater-revival/) (The Eclectic Light Company, 2025-07-09): Shows log entries for grafting and explains the volumes named Creedence and Revival.
+3. [How Cryptexes are changing macOS Ventura](https://eclecticlight.co/2023/04/05/how-cryptexes-are-changing-macos-ventura/) (The Eclectic Light Company, 2023-04-05): Gives cryptex paths on disk and when they load during startup.
+4. [Cryptex: how a custom iPhone is changing macOS updates](https://eclecticlight.co/2022/11/16/cryptex-how-a-custom-iphone-is-changing-macos-updates/) (The Eclectic Light Company, 2022-11-16): Explains the origin of cryptexes and what each disk image held in macOS 13.0.1.
 
 ## Not known yet
 

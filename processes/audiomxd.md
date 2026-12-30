@@ -36,11 +36,13 @@ It runs under its own \_audiomxd account, holds Bluetooth entitlements and links
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.audiomxd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/audiomxd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.audiomxd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/audiomxd`.
 
 ## What it costs
 
@@ -101,12 +103,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [(macOS)\[Bluetooth\] audiomxd logs an HFP controller error every second when Bluetooth XPC is unavailable](https://github.com/tiann/iDroid/issues/5068) (GitHub, 2026-12-25, 10/10): Counts the log errors in a macOS 27.2.1 guest without bluetoothd. The project later fixed the retries.
-2. [image: keep CoreMedia routing on AirPlayXPCHelper before login](https://github.com/yzddmr6/onepluspad-2pro-macos/pull/177) (GitHub, 2026-12-10, 9/10): Analyzes the pre-login retry loop on a modified macOS 27.3 beta image; the proposed change did not solve it.
-3. [Mac screen mirroring drops: 64 s timeout with audio advertising off, and "Allow new connections" drops the session on Bluetooth LE discovery probes](https://github.com/jqssun/android-airplay-server/issues/54) (GitHub, 2026-10-05, 9/10): Uses audiomxd logs to explain why mirroring to a third-party AirPlay receiver ends after about a minute.
-4. [audiomx process maxed out](https://community.jamf.com/general-discussions-2/audiomx-process-maxed-out-34938) (Jamf Nation, 2025-01-21, 6/10): Several admins compare high CPU use, blocked logins and attempted fixes on managed Macs.
+1. [(macOS)\[Bluetooth\] audiomxd logs an HFP controller error every second when Bluetooth XPC is unavailable](https://github.com/tiann/iDroid/issues/5068) (GitHub, 2026-12-25): Counts the log errors in a macOS 27.2.1 guest without bluetoothd. The project later fixed the retries.
+2. [image: keep CoreMedia routing on AirPlayXPCHelper before login](https://github.com/yzddmr6/onepluspad-2pro-macos/pull/177) (GitHub, 2026-12-10): Analyzes the pre-login retry loop on a modified macOS 27.3 beta image; the proposed change did not solve it.
+3. [Mac screen mirroring drops: 64 s timeout with audio advertising off, and "Allow new connections" drops the session on Bluetooth LE discovery probes](https://github.com/jqssun/android-airplay-server/issues/54) (GitHub, 2026-10-05): Uses audiomxd logs to explain why mirroring to a third-party AirPlay receiver ends after about a minute.
+4. [audiomx process maxed out](https://community.jamf.com/general-discussions-2/audiomx-process-maxed-out-34938) (Jamf Nation, 2025-01-21): Several admins compare high CPU use, blocked logins and attempted fixes on managed Macs.
 
 ## Not known yet
 

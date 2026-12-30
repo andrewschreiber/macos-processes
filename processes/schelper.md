@@ -34,11 +34,13 @@ It is the root side of Apple's SystemConfiguration framework, which passes it th
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.SCHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/SystemConfiguration.framework/Versions/A/Helpers/SCHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.SCHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/Helpers/SCHelper`.
 
 ## What it costs
 
@@ -74,10 +76,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [SCHelper\_server.c](https://github.com/apple-oss-distributions/configd/blob/main/SystemConfiguration.fproj/helper/SCHelper_server.c) (Apple open source on GitHub, 6/10): Apple's source for the helper: accepted commands, access checks and denial log messages.
-2. [SCHelper\_client.c](https://raw.githubusercontent.com/apple-oss-distributions/configd/main/SystemConfiguration.fproj/helper/SCHelper_client.c) (Apple open source on GitHub, 5/10): How apps reach the helper, and the messages logged when it cannot be contacted or started.
+1. [SCHelper\_server.c](https://github.com/apple-oss-distributions/configd/blob/main/SystemConfiguration.fproj/helper/SCHelper_server.c) (Apple open source on GitHub): Apple's source for the helper: accepted commands, access checks and denial log messages.
+2. [SCHelper\_client.c](https://raw.githubusercontent.com/apple-oss-distributions/configd/main/SystemConfiguration.fproj/helper/SCHelper_client.c) (Apple open source on GitHub): How apps reach the helper, and the messages logged when it cannot be contacted or started.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ It runs as the logged-in user, while locationd obtains the location data. Locati
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CoreLocationAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/CoreLocationAgent.app/Contents/MacOS/CoreLocationAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CoreLocationAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/CoreLocationAgent.app/Contents/MacOS/CoreLocationAgent`.
 
 ## What it costs
 
@@ -92,11 +94,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Make Wi-Fi scanning work: Location prompt, entitlement, scan status](https://github.com/Marssmart/command-center/pull/22) (github.com, 2026-11-22, 8/10): Shows the locationd log message for a prompt that never appeared, and the missing entitlement.
-2. [What Location Services do in macOS](https://eclecticlight.co/2026/06/01/what-location-services-do-in-macos/) (eclecticlight.co, 2026-06-01, 5/10): Explains how the agent, locationd and clients.plist fit together, and why tccutil does not apply.
-3. [Managing access to location information](https://eclecticlight.co/2025/03/07/managing-access-to-location-information/) (eclecticlight.co, 2025-03-07, 4/10): Covers the location controls and the risk of clearing the locationd database.
+1. [Make Wi-Fi scanning work: Location prompt, entitlement, scan status](https://github.com/Marssmart/command-center/pull/22) (github.com, 2026-11-22): Shows the locationd log message for a prompt that never appeared, and the missing entitlement.
+2. [What Location Services do in macOS](https://eclecticlight.co/2026/06/01/what-location-services-do-in-macos/) (eclecticlight.co, 2026-06-01): Explains how the agent, locationd and clients.plist fit together, and why tccutil does not apply.
+3. [Managing access to location information](https://eclecticlight.co/2025/03/07/managing-access-to-location-information/) (eclecticlight.co, 2025-03-07): Covers the location controls and the risk of clearing the locationd database.
 
 ## Not known yet
 

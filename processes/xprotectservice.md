@@ -36,17 +36,19 @@ This on-demand XPC service in Apple's private XprotectFramework links the yara f
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.XprotectFramework.AnalysisService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XprotectService.xpc/Contents/MacOS/XprotectService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.XprotectFramework.AnalysisService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XprotectService.xpc/Contents/MacOS/XprotectService`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -98,13 +100,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [XProtect makes app hang when running an AppleScript](https://developer.apple.com/forums/thread/810258) (Apple Developer Forums, 2025-12, 9/10): An Apple engineer explains an XprotectFramework hang and suggests a developer workaround.
-2. [How XProtect is updated](https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/) (The Eclectic Light Company, 2026-08-20, 8/10): Explains the two rule copies, how each is updated, and why versions can differ.
-3. [Can you disable Gatekeeper and XProtect?](https://eclecticlight.co/2026/08/06/can-you-disable-gatekeeper-and-xprotect/) (The Eclectic Light Company, 2026-08-06, 8/10): Tahoe 26.6 tests show what spctl and profiles still change.
-4. [Is Tahoe quicker to launch apps first time?](https://eclecticlight.co/2025/10/13/is-tahoe-quicker-to-launch-apps-first-time/) (The Eclectic Light Company, 2025-10-13, 8/10): Compares first-launch scans in Sequoia 15.7 and Tahoe 26.0, with log messages for skipped scans.
-5. [Last Week on My Mac: Checking code can take longer now](https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/) (The Eclectic Light Company, 2025-05-04, 7/10): Timed log extracts show this service in Ventura and Sequoia.
+1. [XProtect makes app hang when running an AppleScript](https://developer.apple.com/forums/thread/810258) (Apple Developer Forums, 2025-12): An Apple engineer explains an XprotectFramework hang and suggests a developer workaround.
+2. [How XProtect is updated](https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/) (The Eclectic Light Company, 2026-08-20): Explains the two rule copies, how each is updated, and why versions can differ.
+3. [Can you disable Gatekeeper and XProtect?](https://eclecticlight.co/2026/08/06/can-you-disable-gatekeeper-and-xprotect/) (The Eclectic Light Company, 2026-08-06): Tahoe 26.6 tests show what spctl and profiles still change.
+4. [Is Tahoe quicker to launch apps first time?](https://eclecticlight.co/2025/10/13/is-tahoe-quicker-to-launch-apps-first-time/) (The Eclectic Light Company, 2025-10-13): Compares first-launch scans in Sequoia 15.7 and Tahoe 26.0, with log messages for skipped scans.
+5. [Last Week on My Mac: Checking code can take longer now](https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/) (The Eclectic Light Company, 2025-05-04): Timed log extracts show this service in Ventura and Sequoia.
 
 ## Not known yet
 

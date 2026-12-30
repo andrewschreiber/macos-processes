@@ -36,11 +36,13 @@ This launchd daemon runs as root, has no configuration options, and Apple says u
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AssetCacheTetheratorService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AssetCacheServicesExtensions.framework/XPCServices/AssetCacheTetheratorService.xpc/Contents/MacOS/AssetCacheTetheratorService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AssetCacheTetheratorService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AssetCacheServicesExtensions.framework/XPCServices/AssetCacheTetheratorService.xpc/Contents/MacOS/AssetCacheTetheratorService`.
 
 ## What it costs
 
@@ -87,12 +89,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Set up content caching on Mac](https://support.apple.com/guide/mac-help/mchl3b6c3720) (support.apple.com, 6/10): Apple's steps for sharing over USB, including those on the iPhone or iPad.
-2. [MacOS 27 Allow Tethered Caching with Blueprints](https://community.jamf.com/general-discussions-2/macos-27-allow-tethered-caching-with-blueprints-59000) (community.jamf.com, 2026-10-05, 5/10): An admin finds AllowTetheredCaching still 0 on macOS 27 after enabling the automatic setting. No replies when checked.
-3. [AssetCacheTetheratorUtil(8)](https://keith.github.io/xcode-man-pages/AssetCacheTetheratorUtil.8.html) (keith.github.io, 4/10): Man page of the companion command: enable, disable, isEnabled, status and JSON output.
-4. [Tethered caching on macOS Sierra (archived Apple article)](https://support.apple.com/kb/HT207523) (support.apple.com, 4/10): Background on the original Sierra version and its requirements.
+1. [Set up content caching on Mac](https://support.apple.com/guide/mac-help/mchl3b6c3720) (support.apple.com): Apple's steps for sharing over USB, including those on the iPhone or iPad.
+2. [MacOS 27 Allow Tethered Caching with Blueprints](https://community.jamf.com/general-discussions-2/macos-27-allow-tethered-caching-with-blueprints-59000) (community.jamf.com, 2026-10-05): An admin finds AllowTetheredCaching still 0 on macOS 27 after enabling the automatic setting. No replies when checked.
+3. [AssetCacheTetheratorUtil(8)](https://keith.github.io/xcode-man-pages/AssetCacheTetheratorUtil.8.html) (keith.github.io): Man page of the companion command: enable, disable, isEnabled, status and JSON output.
+4. [Tethered caching on macOS Sierra (archived Apple article)](https://support.apple.com/kb/HT207523) (support.apple.com): Background on the original Sierra version and its requirements.
 
 ## Not known yet
 

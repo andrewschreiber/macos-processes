@@ -36,17 +36,19 @@ Developer logs show this launchd agent, run as the logged-in user, opening the a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.accessibility.universalAccessAuthWarn`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/UniversalAccess.framework/Versions/A/Resources/universalAccessAuthWarn.app/Contents/MacOS/universalAccessAuthWarn && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.accessibility.universalAccessAuthWarn"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/UniversalAccess.framework/Versions/A/Resources/universalAccessAuthWarn.app/Contents/MacOS/universalAccessAuthWarn`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -96,13 +98,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Close the macOS runner agent's Accessibility Access alert unanswered (\#126)](https://github.com/ui-test-actions/ui-test-actions/pull/129) (GitHub, 2026-12-11, 8/10): What happens to the alert and stored permission when the process ends, for CI jobs on macOS runners.
-2. [fix(computer-use): stop Accessibility alerts piling up after the grant](https://github.com/rome-os/rome/pull/3093) (GitHub, 2026-12-06, 7/10): Why alerts can stay on screen after access is granted, and how the app was changed.
-3. [computer-use: the launch-time permission probe leaves a macOS Accessibility alert before anyone uses Computer Use](https://github.com/rome-os/rome/issues/3038) (GitHub, 2026-12-04, 7/10): Reproduced case of an app's launch check starting the process before any user action.
-4. [macOS: Screen Recording prompt is never shown on the first remote desktop session](https://web.archive.org/web/20261209000832/https://github.com/Ylianst/MeshAgent/issues/466) (GitHub, 2026-11-05, archived copy, 7/10): Log excerpts show why a second, simultaneous permission request gets no alert.
-5. [Close the Mac Accessibility guide by itself and drop the system alert](https://github.com/nauroman/arrowkeys/pull/13) (GitHub, 2026-11-24, 5/10): Unified log shows the process re-listing an app in the privacy database after a reset.
+1. [Close the macOS runner agent's Accessibility Access alert unanswered (\#126)](https://github.com/ui-test-actions/ui-test-actions/pull/129) (GitHub, 2026-12-11): What happens to the alert and stored permission when the process ends, for CI jobs on macOS runners.
+2. [fix(computer-use): stop Accessibility alerts piling up after the grant](https://github.com/rome-os/rome/pull/3093) (GitHub, 2026-12-06): Why alerts can stay on screen after access is granted, and how the app was changed.
+3. [computer-use: the launch-time permission probe leaves a macOS Accessibility alert before anyone uses Computer Use](https://github.com/rome-os/rome/issues/3038) (GitHub, 2026-12-04): Reproduced case of an app's launch check starting the process before any user action.
+4. [macOS: Screen Recording prompt is never shown on the first remote desktop session](https://web.archive.org/web/20261209000832/https://github.com/Ylianst/MeshAgent/issues/466) (GitHub, 2026-11-05, archived copy): Log excerpts show why a second, simultaneous permission request gets no alert.
+5. [Close the Mac Accessibility guide by itself and drop the system alert](https://github.com/nauroman/arrowkeys/pull/13) (GitHub, 2026-11-24): Unified log shows the process re-listing an app in the privacy database after a reset.
 
 ## Not known yet
 

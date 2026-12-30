@@ -36,11 +36,13 @@ MetricKit gives developers on-device diagnostics, plus power and performance met
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.metrickitd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/metrickitd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.metrickitd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/metrickitd`.
 
 ## What it costs
 
@@ -92,9 +94,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Need MetricKit Implementation details for MacOS background Application](https://developer.apple.com/forums/thread/821002) (Apple Developer Forums, 2026-03, 7/10): An Apple engineer shows the launchd job and explains why system extensions cannot use MetricKit.
+1. [Need MetricKit Implementation details for MacOS background Application](https://developer.apple.com/forums/thread/821002) (Apple Developer Forums, 2026-03): An Apple engineer shows the launchd job and explains why system extensions cannot use MetricKit.
 
 ## Not known yet
 

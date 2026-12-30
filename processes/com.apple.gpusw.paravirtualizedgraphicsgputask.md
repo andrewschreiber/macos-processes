@@ -36,17 +36,19 @@ It is an XPC service inside ParavirtualizedGraphics.framework. Apple says that f
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.gpusw.ParavirtualizedGraphicsGPUTask`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/ParavirtualizedGraphics.framework/Versions/A/XPCServices/com.apple.gpusw.ParavirtualizedGraphicsGPUTask.xpc/Contents/MacOS/com.apple.gpusw.ParavirtualizedGraphicsGPUTask && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.gpusw.ParavirtualizedGraphicsGPUTask"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/ParavirtualizedGraphics.framework/Versions/A/XPCServices/com.apple.gpusw.ParavirtualizedGraphicsGPUTask.xpc/Contents/MacOS/com.apple.gpusw.ParavirtualizedGraphicsGPUTask`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -76,11 +78,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [gpu-passthrough-macos-vms.md](https://github.com/trycua/cua/blob/main/blog/gpu-passthrough-macos-vms.md) (github.com/trycua/cua, 2026-08-11, 8/10): Tests GPU features and speed in a macOS 26 guest; does not name this process.
-2. [Paravirtualized Graphics](https://developer.apple.com/documentation/paravirtualizedgraphics.md) (developer.apple.com, 4/10): Apple's description of the framework and its use by a virtual machine app.
-3. [QEMU apple-gfx.m](https://qemu.googlesource.com/qemu/+/e47a9e886f2df1c8aae47dae03f07d417bb73dd5/hw/display/apple-gfx.m) (qemu.googlesource.com, 4/10): Source comments explain how a virtual machine app drives the framework and what a task means there.
+1. [gpu-passthrough-macos-vms.md](https://github.com/trycua/cua/blob/main/blog/gpu-passthrough-macos-vms.md) (github.com/trycua/cua, 2026-08-11): Tests GPU features and speed in a macOS 26 guest; does not name this process.
+2. [Paravirtualized Graphics](https://developer.apple.com/documentation/paravirtualizedgraphics.md) (developer.apple.com): Apple's description of the framework and its use by a virtual machine app.
+3. [QEMU apple-gfx.m](https://qemu.googlesource.com/qemu/+/e47a9e886f2df1c8aae47dae03f07d417bb73dd5/hw/display/apple-gfx.m) (qemu.googlesource.com): Source comments explain how a virtual machine app drives the framework and what a task means there.
 
 ## Not known yet
 

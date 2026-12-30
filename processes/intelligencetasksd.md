@@ -36,11 +36,13 @@ launchd starts it as an agent for the logged-in user. Apple's man page says it t
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.intelligencetasksd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/IntelligenceTasksEngine.framework/Support/intelligencetasksd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.intelligencetasksd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/IntelligenceTasksEngine.framework/Support/intelligencetasksd`.
 
 ## What it costs
 
@@ -89,13 +91,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 27 Beta: Multiple system services repeatedly crashing — unable to use Mac normally](https://developer.apple.com/forums/thread/842558) (Apple Developer Forums, 2026-08, 8/10): Crash reports from two users. The reply gives the crash stack, ties it to the simulator, and lists steps that failed.
-2. [App tests: one simulator, start the app once, per-test limit, keep a failed dry run (\#365)](https://github.com/DrakeAnglin/tilt/pull/366) (GitHub, 2026-12-01, 6/10): Tests whether the simulator's crash loop stalled UI tests; the stall continued with the daemon off.
-3. [CI: named iOS simulator daemon crashes and host resource reports are listed, not red](https://github.com/wwelder/herdrup/pull/47) (GitHub, 2026-12-16, 5/10): How one project keeps simulator daemon crashes from failing CI runs.
-4. [fix: daemon crash reports, captured CLAUDE.md edit](https://github.com/platypeeps/system/pull/723) (GitHub, 2026-11-23, 4/10): Why its crash reports can show a redacted volume path, which matters for path-based monitoring.
-5. [\[CI\] iOS 27 monotouch-test stalls in NSUrlSession redirect tests with simulator daemon crash loops](https://github.com/dotnet/macios/issues/26221) (GitHub, 2026-07-21, 4/10): Records the crashes alongside iOS 27 simulator test timeouts, but warns they are not a proven cause.
+1. [macOS 27 Beta: Multiple system services repeatedly crashing — unable to use Mac normally](https://developer.apple.com/forums/thread/842558) (Apple Developer Forums, 2026-08): Crash reports from two users. The reply gives the crash stack, ties it to the simulator, and lists steps that failed.
+2. [App tests: one simulator, start the app once, per-test limit, keep a failed dry run (\#365)](https://github.com/DrakeAnglin/tilt/pull/366) (GitHub, 2026-12-01): Tests whether the simulator's crash loop stalled UI tests; the stall continued with the daemon off.
+3. [CI: named iOS simulator daemon crashes and host resource reports are listed, not red](https://github.com/wwelder/herdrup/pull/47) (GitHub, 2026-12-16): How one project keeps simulator daemon crashes from failing CI runs.
+4. [fix: daemon crash reports, captured CLAUDE.md edit](https://github.com/platypeeps/system/pull/723) (GitHub, 2026-11-23): Why its crash reports can show a redacted volume path, which matters for path-based monitoring.
+5. [\[CI\] iOS 27 monotouch-test stalls in NSUrlSession redirect tests with simulator daemon crash loops](https://github.com/dotnet/macios/issues/26221) (GitHub, 2026-07-21): Records the crashes alongside iOS 27 simulator test timeouts, but warns they are not a proven cause.
 
 ## Not known yet
 

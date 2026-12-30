@@ -36,17 +36,19 @@ launchd starts cron when /etc/crontab or a file in /usr/lib/cron/tabs exists, so
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.cron`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/cron && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.cron"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/cron`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -99,13 +101,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [MacOS Sonoma cron job doesn't have access to ~/.Trash even though it has full system access](https://developer.apple.com/forums/thread/745692) (Apple Developer Forums, 2024-02, 8/10): An Apple engineer explains why privacy controls and scripts work badly together. The Trash problem stays open.
-2. [Modals & mysterious macOS Cron failures](https://brandur.org/fragments/modals-mysterious-macos-cron-failures) (brandur.org, 2024-03-05, 7/10): A nightly backup that failed under cron on Ventura, fixed with Full Disk Access.
-3. [When Cron Jobs Disappear: MacOS Sleep](https://www.josephspurrier.com/macos-sleep-cron) (josephspurrier.com, 2026-04-13, 6/10): Compares scheduled wake, caffeinate and launchd for jobs missed during sleep.
-4. [Beyond the good ol' LaunchAgents - 4 - cron jobs](https://theevilbit.github.io/beyond/beyond_0004/) (theevilbit.github.io, 2021-03-18, 6/10): For defenders: crontab locations and tools that notice a new cron job.
-5. [Scheduling Timed Jobs](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html) (Apple Developer Documentation Archive, 6/10): Apple's comparison of cron and launchd, including when the Mac sleeps or is off.
+1. [MacOS Sonoma cron job doesn't have access to ~/.Trash even though it has full system access](https://developer.apple.com/forums/thread/745692) (Apple Developer Forums, 2024-02): An Apple engineer explains why privacy controls and scripts work badly together. The Trash problem stays open.
+2. [Modals & mysterious macOS Cron failures](https://brandur.org/fragments/modals-mysterious-macos-cron-failures) (brandur.org, 2024-03-05): A nightly backup that failed under cron on Ventura, fixed with Full Disk Access.
+3. [When Cron Jobs Disappear: MacOS Sleep](https://www.josephspurrier.com/macos-sleep-cron) (josephspurrier.com, 2026-04-13): Compares scheduled wake, caffeinate and launchd for jobs missed during sleep.
+4. [Beyond the good ol' LaunchAgents - 4 - cron jobs](https://theevilbit.github.io/beyond/beyond_0004/) (theevilbit.github.io, 2021-03-18): For defenders: crontab locations and tools that notice a new cron job.
+5. [Scheduling Timed Jobs](https://developer.apple.com/library/archive/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/ScheduledJobs.html) (Apple Developer Documentation Archive): Apple's comparison of cron and launchd, including when the Mac sleeps or is off.
 
 ## Not known yet
 

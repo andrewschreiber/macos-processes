@@ -36,11 +36,13 @@ This launchd agent in the private AppleMediaServicesUI framework runs as the log
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.amsengagementd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AppleMediaServicesUI.framework/amsengagementd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.amsengagementd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AppleMediaServicesUI.framework/amsengagementd`.
 
 ## What it costs
 
@@ -84,9 +86,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [amsengagementd on macOS: Network Use and Safety](https://bytetally.app/en/process/amsengagementd/) (Bytetally, 2026-08-08, 4/10): Explains its network use from the service configuration and sandbox profile. The publisher sells a network monitor.
+1. [amsengagementd on macOS: Network Use and Safety](https://bytetally.app/en/process/amsengagementd/) (Bytetally, 2026-08-08): Explains its network use from the service configuration and sandbox profile. The publisher sells a network monitor.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ No Apple page found names the Mac version, so its exact role is inferred from it
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mobile_obliterator`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/mobile_obliterator && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mobile_obliterator"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/mobile_obliterator`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -99,9 +101,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [A (long) evening with Mobile\_Obliterator](https://newosxbook.com/articles/EveningWithMobileObliterator.html) (newosxbook.com, 2013-12-31, 6/10): Reverse engineering of the iOS 7 version: launchd start, XPC service and the entitlement it checks.
+1. [A (long) evening with Mobile\_Obliterator](https://newosxbook.com/articles/EveningWithMobileObliterator.html) (newosxbook.com, 2013-12-31): Reverse engineering of the iOS 7 version: launchd start, XPC service and the entitlement it checks.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ The Eclectic Light Company reports that Catalyst apps also depend on RunningBoar
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.UIKitSystemApp`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/UIKitSystem.app/Contents/MacOS/UIKitSystem && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.UIKitSystemApp"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/UIKitSystem.app/Contents/MacOS/UIKitSystem`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Mac Catalyst apps, reported to depend on it, would probably fail to open or work correctly. ([inferred](https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/))
 
@@ -88,9 +90,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [All aboard for Catalyst: how macOS runs iPadOS apps](https://eclecticlight.co/2019/11/28/all-aboard-for-catalyst-how-macos-runs-ipados-apps/) (The Eclectic Light Company, 2019-11-28, 4/10): When the process starts and quits, and the subsystems inside it.
+1. [All aboard for Catalyst: how macOS runs iPadOS apps](https://eclecticlight.co/2019/11/28/all-aboard-for-catalyst-how-macos-runs-ipados-apps/) (The Eclectic Light Company, 2019-11-28): When the process starts and quits, and the subsystems inside it.
 
 ## Not known yet
 

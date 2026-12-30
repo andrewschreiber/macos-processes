@@ -34,17 +34,19 @@ When its job is enabled, launchd starts atrun periodically as root. Before start
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.atrun`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/atrun && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.atrun"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/atrun`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -98,11 +100,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Beyond the good ol' LaunchAgents - 14 - atrun](https://theevilbit.github.io/beyond/beyond_0014) (theevilbit.github.io, 2021-04-27, 6/10): Describes atrun as a persistence method, explains job file names and shows how to list and read queued jobs.
-2. [Qiita article on using the at command on a Mac (in Japanese)](https://qiita.com/shge/items/6c43947a77abd9d2d1b2) (Qiita, 2021-02-17, 4/10): Setup with Full Disk Access. The author says a restart disables atrun again.
-3. [Beyond good ol' LaunchAgent - part 1](https://isc.sans.edu/diary/24274) (SANS Internet Storm Center, 2018-11-04, 4/10): Prints the launchd job with its interval and Disabled key, contrasts at with cron and covers periodic.
+1. [Beyond the good ol' LaunchAgents - 14 - atrun](https://theevilbit.github.io/beyond/beyond_0014) (theevilbit.github.io, 2021-04-27): Describes atrun as a persistence method, explains job file names and shows how to list and read queued jobs.
+2. [Qiita article on using the at command on a Mac (in Japanese)](https://qiita.com/shge/items/6c43947a77abd9d2d1b2) (Qiita, 2021-02-17): Setup with Full Disk Access. The author says a restart disables atrun again.
+3. [Beyond good ol' LaunchAgent - part 1](https://isc.sans.edu/diary/24274) (SANS Internet Storm Center, 2018-11-04): Prints the launchd job with its interval and Disabled key, contrasts at with cron and covers periodic.
 
 ## Not known yet
 

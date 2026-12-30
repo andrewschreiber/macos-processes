@@ -34,11 +34,13 @@ This XPC service in Apple's private StreamingExtractor framework starts on deman
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.STExtractionService.privileged`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/StreamingExtractor.framework/Versions/A/XPCServices/STExtractionService.privileged.xpc/Contents/MacOS/STExtractionService.privileged && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.STExtractionService.privileged"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/StreamingExtractor.framework/Versions/A/XPCServices/STExtractionService.privileged.xpc/Contents/MacOS/STExtractionService.privileged`.
 
 ## What it costs
 
@@ -79,9 +81,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [I can watch my free disk space rapidly disappear. What's happening?](https://talk.macpowerusers.com/t/i-can-watch-my-free-disk-space-rapidly-disappear-whats-happening/40618) (MPU Talk, 2025-05-05, 4/10): A first-hand report of the falling disk space, with no confirmed cause.
+1. [I can watch my free disk space rapidly disappear. What's happening?](https://talk.macpowerusers.com/t/i-can-watch-my-free-disk-space-rapidly-disappear-whats-happening/40618) (MPU Talk, 2025-05-05): A first-hand report of the falling disk space, with no confirmed cause.
 
 ## Not known yet
 

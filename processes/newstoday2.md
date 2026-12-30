@@ -36,11 +36,13 @@ It is a legitimate app extension inside News.app, with the signing identifier co
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.news.widget`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/News.app/Contents/PlugIns/NewsToday2.appex/Contents/MacOS/NewsToday2 && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.news.widget"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/News.app/Contents/PlugIns/NewsToday2.appex/Contents/MacOS/NewsToday2`.
 
 ## What it costs
 
@@ -88,11 +90,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [NewsToday2: What it is & How to Disable NewsToday2 on Mac](https://osxdaily.com/2024/03/27/disable-newstoday2-mac/) (OS X Daily, 2024-03-27, 4/10): Steps for removing the widgets and quitting the process, with reader comments.
-2. [Is there any way to delete News app on Monterey?](https://forums.macrumors.com/threads/is-there-any-way-to-delete-news-app-on-monterey.2334508/page-2) (MacRumors Forums, 4/10): A user describes when the News plug-ins start and return, and how newsd behaved after widget removal.
-3. [NewsToday2](https://forums.macrumors.com/threads/newstoday2.2280304) (MacRumors Forums, 4/10): Users trace it to News.app and discuss why it may run without a widget.
+1. [NewsToday2: What it is & How to Disable NewsToday2 on Mac](https://osxdaily.com/2024/03/27/disable-newstoday2-mac/) (OS X Daily, 2024-03-27): Steps for removing the widgets and quitting the process, with reader comments.
+2. [Is there any way to delete News app on Monterey?](https://forums.macrumors.com/threads/is-there-any-way-to-delete-news-app-on-monterey.2334508/page-2) (MacRumors Forums): A user describes when the News plug-ins start and return, and how newsd behaved after widget removal.
+3. [NewsToday2](https://forums.macrumors.com/threads/newstoday2.2280304) (MacRumors Forums): Users trace it to News.app and discuss why it may run without a widget.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ It sends HTTP requests to learn whether a web portal stands between the Mac and 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.captiveagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/captiveagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.captiveagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/captiveagent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -96,9 +98,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What Is captiveagent on Mac? The Captive Portal Daemon](https://www.ribbonmac.com/guides/captiveagent-mac) (ribbonmac.com, 2026-12-13, 7/10): Launch counts from one Mac on macOS 27.0.1, and the split between daemon and login window.
+1. [What Is captiveagent on Mac? The Captive Portal Daemon](https://www.ribbonmac.com/guides/captiveagent-mac) (ribbonmac.com, 2026-12-13): Launch counts from one Mac on macOS 27.0.1, and the split between daemon and login window.
 
 ## Not known yet
 

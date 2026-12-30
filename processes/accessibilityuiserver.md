@@ -36,11 +36,13 @@ This Apple app bundle in CoreServices links SwiftUI, AppKit and private accessib
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AccessibilityUIServer`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/AccessibilityUIServer.app/Contents/MacOS/AccessibilityUIServer && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AccessibilityUIServer"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/AccessibilityUIServer.app/Contents/MacOS/AccessibilityUIServer`.
 
 ## What it costs
 
@@ -102,12 +104,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [AccessibilityUIServer has microphone locked](https://developer.apple.com/forums/thread/759055) (Apple Developer Forums, 2024-07, 8/10): An Apple engineer names Vocal Shortcuts as the likely cause. Users confirm it, and one reports the bug on Sequoia.
-2. [Accessibility UI Server](https://www.mail-archive.com/macvisionaries@googlegroups.com/msg197750.html) (MacVisionaries mailing list, 2025-10-26, 6/10): A separate report of the Tahoe startup message, with four replies.
-3. [Accessibility window appears after logging into Mac OS Tahoe](https://www.applevis.com/forum/macos-mac-apps/accessibility-window-appears-after-logging-mac-os-tahoe) (AppleVis, 6/10): VoiceOver users discuss an empty window announced after login on Tahoe.
-4. [AccessibilityUIServer](https://developer.apple.com/forums/thread/760698) (Apple Developer Forums, 2024-07, 4/10): A user finds that the off switch appears only after adding a command. The device is not stated.
+1. [AccessibilityUIServer has microphone locked](https://developer.apple.com/forums/thread/759055) (Apple Developer Forums, 2024-07): An Apple engineer names Vocal Shortcuts as the likely cause. Users confirm it, and one reports the bug on Sequoia.
+2. [Accessibility UI Server](https://www.mail-archive.com/macvisionaries@googlegroups.com/msg197750.html) (MacVisionaries mailing list, 2025-10-26): A separate report of the Tahoe startup message, with four replies.
+3. [Accessibility window appears after logging into Mac OS Tahoe](https://www.applevis.com/forum/macos-mac-apps/accessibility-window-appears-after-logging-mac-os-tahoe) (AppleVis): VoiceOver users discuss an empty window announced after login on Tahoe.
+4. [AccessibilityUIServer](https://developer.apple.com/forums/thread/760698) (Apple Developer Forums, 2024-07): A user finds that the off switch appears only after adding a command. The device is not stated.
 
 ## Not known yet
 

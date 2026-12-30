@@ -34,17 +34,19 @@ This Quick Look extension ships inside macOS; Apple has no public page about it 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.quicklook.thumbnail.TextExtension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/ExtensionKit/Extensions/TextThumbnailExtension.appex/Contents/MacOS/TextThumbnailExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.quicklook.thumbnail.TextExtension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/ExtensionKit/Extensions/TextThumbnailExtension.appex/Contents/MacOS/TextThumbnailExtension`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -75,11 +77,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Quick Look: the thumbnail extension stays: Finder draws its page for .qmd and .Rmd where the type is listed](https://github.com/skadauke/redlines/pull/1660) (GitHub, 2026-11-30, 8/10): Tests on macOS 27.0.1 of which text file types launch this extension or a third-party one.
-2. [Quick Look: a Markdown file's Finder thumbnail is Redlines', measured](https://github.com/skadauke/redlines/pull/1737) (GitHub, 2026-11-30, 7/10): Follow-up test where a third-party extension made the Markdown thumbnail.
-3. [Quick Look: Finder's thumbnails of Markdown files come from macOS's text thumbnailer, never Redlines'](https://github.com/skadauke/redlines/issues/1560) (GitHub, 2026-11-29, 5/10): Names the process for a Markdown file. A later correction says the result could not be reproduced.
+1. [Quick Look: the thumbnail extension stays: Finder draws its page for .qmd and .Rmd where the type is listed](https://github.com/skadauke/redlines/pull/1660) (GitHub, 2026-11-30): Tests on macOS 27.0.1 of which text file types launch this extension or a third-party one.
+2. [Quick Look: a Markdown file's Finder thumbnail is Redlines', measured](https://github.com/skadauke/redlines/pull/1737) (GitHub, 2026-11-30): Follow-up test where a third-party extension made the Markdown thumbnail.
+3. [Quick Look: Finder's thumbnails of Markdown files come from macOS's text thumbnailer, never Redlines'](https://github.com/skadauke/redlines/issues/1560) (GitHub, 2026-11-29): Names the process for a Markdown file. A later correction says the result could not be reproduced.
 
 ## Not known yet
 

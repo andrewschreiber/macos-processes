@@ -33,23 +33,25 @@ This root launchd daemon in Apple's private CoreAccessories framework has Mach s
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.accessoryd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreAccessories.framework/Support/accessoryd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.accessoryd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreAccessories.framework/Support/accessoryd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - On iOS, a developer found that with this job disabled, CoreAccessories could not open its transport server, so accessory identification could not start; not tested on a Mac. ([reported](https://github.com/tiann/iDroid/pull/2707))
 - Mac features that rely on its External Accessory, HID or Now Playing services would probably lose their accessory connection. (inferred)
@@ -79,9 +81,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [location: let iOS use connected GPS accessories alongside Android location](https://github.com/tiann/iDroid/pull/2707) (GitHub, 2026-12-16, 4/10): Shows that on iOS an iAP2 accessory needs accessoryd's Mach services to be identified.
+1. [location: let iOS use connected GPS accessories alongside Android location](https://github.com/tiann/iDroid/pull/2707) (GitHub, 2026-12-16): Shows that on iOS an iAP2 accessory needs accessoryd's Mach services to be identified.
 
 ## Not known yet
 

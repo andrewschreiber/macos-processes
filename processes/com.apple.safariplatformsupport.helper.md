@@ -36,17 +36,19 @@ App developers report that it appears in Activity Monitor as "AutoFill (app name
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.SafariPlatformSupport.Helper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SafariPlatformSupport.framework/Versions/A/XPCServices/com.apple.SafariPlatformSupport.Helper.xpc/Contents/MacOS/com.apple.SafariPlatformSupport.Helper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.SafariPlatformSupport.Helper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SafariPlatformSupport.framework/Versions/A/XPCServices/com.apple.SafariPlatformSupport.Helper.xpc/Contents/MacOS/com.apple.SafariPlatformSupport.Helper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -100,13 +102,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[macOS\] Process 'AutoFill' did not close when Kitty quitted](https://github.com/kovidgoyal/kitty/issues/9299) (GitHub, 2025-12-17, 9/10): The kitty developer tests two changes that do not stop the helper, and lists other affected apps.
-2. [\[Bug\]: macOS 27: window freezes for good after an AutoFill exception in NSAutoFillHeuristicController; process left suspended](https://github.com/stablyai/orca/issues/49007) (GitHub, 2026-11-25, 8/10): Stack analysis of an app freeze in AutoFill code on macOS 27; ending the helper did not help.
-3. [cmux NIGHTLY 0.64.14: ~100% CPU from Safari autofill completion-list view-service crash/respawn loop on main thread (SPSafariPlatformSupport)](https://github.com/manaflow-ai/cmux/issues/5946) (GitHub, 2026-06-12, 8/10): Samples of an app's CPU loop on macOS 26.5 while the AutoFill view service kept ending.
-4. [macOS: each client launch leaves VideoToolbox and AutoFill helper processes running after quit](https://github.com/caitlynmeeks/darkride-interface/issues/29) (GitHub, 2026-10-25, 7/10): Measures leftover helpers on macOS 26.2 and tests a launch argument that prevents them.
-5. [macos: opt out of one-time-code AutoFill, which starts an extra helper process](https://github.com/your-moon/tern/issues/82) (GitHub, 2026-10-14, 7/10): Shows the helper in Activity Monitor and how an app opts out.
+1. [\[macOS\] Process 'AutoFill' did not close when Kitty quitted](https://github.com/kovidgoyal/kitty/issues/9299) (GitHub, 2025-12-17): The kitty developer tests two changes that do not stop the helper, and lists other affected apps.
+2. [\[Bug\]: macOS 27: window freezes for good after an AutoFill exception in NSAutoFillHeuristicController; process left suspended](https://github.com/stablyai/orca/issues/49007) (GitHub, 2026-11-25): Stack analysis of an app freeze in AutoFill code on macOS 27; ending the helper did not help.
+3. [cmux NIGHTLY 0.64.14: ~100% CPU from Safari autofill completion-list view-service crash/respawn loop on main thread (SPSafariPlatformSupport)](https://github.com/manaflow-ai/cmux/issues/5946) (GitHub, 2026-06-12): Samples of an app's CPU loop on macOS 26.5 while the AutoFill view service kept ending.
+4. [macOS: each client launch leaves VideoToolbox and AutoFill helper processes running after quit](https://github.com/caitlynmeeks/darkride-interface/issues/29) (GitHub, 2026-10-25): Measures leftover helpers on macOS 26.2 and tests a launch argument that prevents them.
+5. [macos: opt out of one-time-code AutoFill, which starts an extra helper process](https://github.com/your-moon/tern/issues/82) (GitHub, 2026-10-14): Shows the helper in Activity Monitor and how an app opts out.
 
 ## Not known yet
 

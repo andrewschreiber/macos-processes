@@ -36,11 +36,13 @@ This launchd agent runs as the logged-in user. Its Mach services cover downtime,
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ScreenTimeAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/ScreenTimeCore.framework/Versions/A/ScreenTimeAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ScreenTimeAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/ScreenTimeCore.framework/Versions/A/ScreenTimeAgent`.
 
 ## What it costs
 
@@ -111,10 +113,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Some notes on accessing / exporting Apple's Screen Time data](https://gist.github.com/0xdevalias/38cfc92278f85ae89a46f0c156208fd5) (GitHub Gist, 6/10): Lists the agent's open files and notes where Screen Time data is stored.
-2. [Screen Time plugin](https://docs-macfor-io.pages.dev/plugins/system-screentime/) (macfor documentation, 4/10): Explains for forensic work what each Screen Time database records.
+1. [Some notes on accessing / exporting Apple's Screen Time data](https://gist.github.com/0xdevalias/38cfc92278f85ae89a46f0c156208fd5) (GitHub Gist): Lists the agent's open files and notes where Screen Time data is stored.
+2. [Screen Time plugin](https://docs-macfor-io.pages.dev/plugins/system-screentime/) (macfor documentation): Explains for forensic work what each Screen Time database records.
 
 ## Not known yet
 

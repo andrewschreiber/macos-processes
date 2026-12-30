@@ -36,11 +36,13 @@ It runs as a per-user agent and backs the ReplicatorServices framework, which on
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.replicatord`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/ReplicatorCore.framework/Support/replicatord && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.replicatord"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/ReplicatorCore.framework/Support/replicatord`.
 
 ## What it costs
 
@@ -110,11 +112,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [iPhone Mirroring said "Timed Out" for months. It was two unrelated bugs.](https://gist.github.com/KauMah/a0fe0bea32fcd5079b58b829a59ed911) (GitHub Gist, 2026-10-11, 8/10): Full diagnosis with logs, a process sample and database checks, plus a separate iPhone Mirroring bug.
-2. [What Is replicatord on Mac? The Remote Widget Sync Daemon](https://www.ribbonmac.com/guides/replicatord-mac) (ribbonmac.com, 2026-11-20, 6/10): CPU time, memory, sockets and log volume from one Mac on 27.0.1. The site promotes its own app.
-3. [macOS 27 Battery Drain Overnight? Find What Wakes Your Mac](https://macos-tahoe.com/blog/macos-27-battery-drain-overnight-sleep-idle-wake-reasons-fix-2026/) (macos-tahoe.com, 2026, 4/10): Explains why it withdrew its database reset advice and what to record for Apple Support.
+1. [iPhone Mirroring said "Timed Out" for months. It was two unrelated bugs.](https://gist.github.com/KauMah/a0fe0bea32fcd5079b58b829a59ed911) (GitHub Gist, 2026-10-11): Full diagnosis with logs, a process sample and database checks, plus a separate iPhone Mirroring bug.
+2. [What Is replicatord on Mac? The Remote Widget Sync Daemon](https://www.ribbonmac.com/guides/replicatord-mac) (ribbonmac.com, 2026-11-20): CPU time, memory, sockets and log volume from one Mac on 27.0.1. The site promotes its own app.
+3. [macOS 27 Battery Drain Overnight? Find What Wakes Your Mac](https://macos-tahoe.com/blog/macos-27-battery-drain-overnight-sleep-idle-wake-reasons-fix-2026/) (macos-tahoe.com, 2026): Explains why it withdrew its database reset advice and what to record for Apple Support.
 
 ## Not known yet
 

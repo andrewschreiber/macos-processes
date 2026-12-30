@@ -34,11 +34,13 @@ This sandboxed widget extension inside Clock.app uses WidgetKit and SwiftUI and 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.clock.WorldClockWidget`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Clock.app/Contents/PlugIns/WorldClockWidget.appex/Contents/MacOS/WorldClockWidget && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.clock.WorldClockWidget"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Clock.app/Contents/PlugIns/WorldClockWidget.appex/Contents/MacOS/WorldClockWidget`.
 
 ## What it costs
 
@@ -81,9 +83,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Clock User Guide for Mac: World Clock](https://support.apple.com/guide/clock-mac/apdw7dec11e7/mac) (support.apple.com, 6/10): Apple's steps for adding, changing, and reordering cities in a World Clock widget.
+1. [Clock User Guide for Mac: World Clock](https://support.apple.com/guide/clock-mac/apdw7dec11e7/mac) (support.apple.com): Apple's steps for adding, changing, and reordering cities in a World Clock widget.
 
 ## Not known yet
 

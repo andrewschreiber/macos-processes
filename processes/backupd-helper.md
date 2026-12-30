@@ -36,11 +36,13 @@ A launchd daemon running as root, it leaves the copying to backupd; in macOS 26.
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.backupd-helper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/TimeMachine/backupd-helper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.backupd-helper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/TimeMachine/backupd-helper`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.backupd-helper`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -109,13 +111,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How DAS starts up and loads 700 background activities](https://eclecticlight.co/2026/07/20/how-das-starts-up-and-loads-700-background-activities/) (eclecticlight.co, 2026-07-20, 9/10): Shows log entries where the backup interval is reset to the user's setting.
-2. [Can you slim macOS down?](https://eclecticlight.co/2026/01/21/can-you-slim-macos-down/) (eclecticlight.co, 2026-01-21, 9/10): Explains why the process stays with Time Machine off and why its launchd job cannot be edited.
-3. [Fix background activities that don't run](https://eclecticlight.co/2026/07/16/fix-background-activities-that-dont-run/) (eclecticlight.co, 2026-07-16, 7/10): Shows how to diagnose scheduled activities that stop, using Time Machine as the example.
-4. [What happens when background scheduling fails](https://eclecticlight.co/2020/10/17/what-happens-when-background-scheduling-fails/) (eclecticlight.co, 2020-10-17, 7/10): Shows the helper's log message for a skipped backup and an old Sierra scheduling bug.
-5. [Time Machine in Sonoma: Automatic backups](https://eclecticlight.co/2023/11/02/time-machine-in-sonoma-automatic-backups/) (eclecticlight.co, 2023-11-02, 6/10): Follows a full automatic backup in the log, from trigger to cleanup.
+1. [How DAS starts up and loads 700 background activities](https://eclecticlight.co/2026/07/20/how-das-starts-up-and-loads-700-background-activities/) (eclecticlight.co, 2026-07-20): Shows log entries where the backup interval is reset to the user's setting.
+2. [Can you slim macOS down?](https://eclecticlight.co/2026/01/21/can-you-slim-macos-down/) (eclecticlight.co, 2026-01-21): Explains why the process stays with Time Machine off and why its launchd job cannot be edited.
+3. [Fix background activities that don't run](https://eclecticlight.co/2026/07/16/fix-background-activities-that-dont-run/) (eclecticlight.co, 2026-07-16): Shows how to diagnose scheduled activities that stop, using Time Machine as the example.
+4. [What happens when background scheduling fails](https://eclecticlight.co/2020/10/17/what-happens-when-background-scheduling-fails/) (eclecticlight.co, 2020-10-17): Shows the helper's log message for a skipped backup and an old Sierra scheduling bug.
+5. [Time Machine in Sonoma: Automatic backups](https://eclecticlight.co/2023/11/02/time-machine-in-sonoma-automatic-backups/) (eclecticlight.co, 2023-11-02): Follows a full automatic backup in the log, from trigger to cleanup.
 
 ## Not known yet
 

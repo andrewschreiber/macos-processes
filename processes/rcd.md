@@ -36,17 +36,19 @@ Its launchd job is an agent that runs as the logged-in user. It also has an enti
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.rcd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/rcd.app/Contents/MacOS/rcd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.rcd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/rcd.app/Contents/MacOS/rcd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -88,10 +90,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [AntiMusic](https://github.com/nift4/AntiMusic) (github.com, 4/10): Open source alternative, tested on macOS 14.1, that notes what unloading rcd breaks.
-2. [Patch installer for OS X rcd daemon](https://gist.github.com/mislav/4030afba9577443d4ad6) (gist.github.com, 4/10): Comments cover the history. The patch modifies a system file and reportedly stopped working in High Sierra.
+1. [AntiMusic](https://github.com/nift4/AntiMusic) (github.com): Open source alternative, tested on macOS 14.1, that notes what unloading rcd breaks.
+2. [Patch installer for OS X rcd daemon](https://gist.github.com/mislav/4030afba9577443d4ad6) (gist.github.com): Comments cover the history. The patch modifies a system file and reportedly stopped working in High Sierra.
 
 ## Not known yet
 

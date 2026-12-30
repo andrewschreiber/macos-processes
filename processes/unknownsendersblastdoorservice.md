@@ -36,17 +36,19 @@ Apple says BlastDoor isolates, parses, transcodes and validates untrusted data a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.UnknownSendersBlastDoorService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MessagesBlastDoorSupport.framework/Versions/A/XPCServices/UnknownSendersBlastDoorService.xpc/Contents/MacOS/UnknownSendersBlastDoorService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.UnknownSendersBlastDoorService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MessagesBlastDoorSupport.framework/Versions/A/XPCServices/UnknownSendersBlastDoorService.xpc/Contents/MacOS/UnknownSendersBlastDoorService`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -74,10 +76,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [A Look at iMessage in iOS 14](https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html) (Google Project Zero, 2021-01-28, 5/10): Explains the original BlastDoor design, sandbox and crash throttling on macOS 11.1, without mentioning unknown senders.
-2. [BlastDoor for Messages and IDS](https://support.apple.com/guide/security/blastdoor-for-messages-and-ids-secd3c881cee/web) (Apple Platform Security, 2024-05-07, 4/10): Apple's description of BlastDoor and its split between known and unknown senders.
+1. [A Look at iMessage in iOS 14](https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html) (Google Project Zero, 2021-01-28): Explains the original BlastDoor design, sandbox and crash throttling on macOS 11.1, without mentioning unknown senders.
+2. [BlastDoor for Messages and IDS](https://support.apple.com/guide/security/blastdoor-for-messages-and-ids-secd3c881cee/web) (Apple Platform Security, 2024-05-07): Apple's description of BlastDoor and its split between known and unknown senders.
 
 ## Not known yet
 

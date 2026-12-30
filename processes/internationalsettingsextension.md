@@ -34,11 +34,13 @@ This sandboxed ExtensionKit extension has a System Settings family signing ident
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.systempreferences.InternationalSettingsExtension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/ExtensionKit/Extensions/InternationalSettingsExtension.appex/Contents/MacOS/InternationalSettingsExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.systempreferences.InternationalSettingsExtension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/ExtensionKit/Extensions/InternationalSettingsExtension.appex/Contents/MacOS/InternationalSettingsExtension`.
 
 ## What it costs
 
@@ -67,7 +69,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

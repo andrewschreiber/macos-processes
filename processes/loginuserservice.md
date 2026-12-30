@@ -35,11 +35,13 @@ This sandboxed XPC service in login.framework links the OpenDirectory framework 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.LoginUserService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/login.framework/Versions/A/XPCServices/LoginUserService.xpc/Contents/MacOS/LoginUserService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.LoginUserService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/login.framework/Versions/A/XPCServices/LoginUserService.xpc/Contents/MacOS/LoginUserService`.
 
 ## What it costs
 
@@ -68,7 +70,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

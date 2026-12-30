@@ -36,11 +36,13 @@ This launchd agent has entitlements for Screen Time, Screen Time settings, manag
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.lockoutagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/lockoutagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.lockoutagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/lockoutagent`.
 
 ## What it costs
 
@@ -85,9 +87,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Deployment · Issue \#1292 · MacPass/MacPass](https://github.com/MacPass/MacPass/issues/1292) (GitHub, 2024-02-04, 4/10): Shows log output from a manual run. The issue is off topic for MacPass and closed without an answer.
+1. [Deployment · Issue \#1292 · MacPass/MacPass](https://github.com/MacPass/MacPass/issues/1292) (GitHub, 2024-02-04): Shows log output from a manual run. The issue is off topic for MacPass and closed without an answer.
 
 ## Not known yet
 

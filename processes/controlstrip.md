@@ -36,17 +36,19 @@ It is a CoreServices app that launchd runs as an agent for the logged-in user, a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.controlstrip`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/ControlStrip.app/Contents/MacOS/ControlStrip && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.controlstrip"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/ControlStrip.app/Contents/MacOS/ControlStrip`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -86,11 +88,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Adding screen lock shortcut to touchbar](https://community.jamf.com/general-discussions-2/adding-screen-lock-shortcut-to-touchbar-18224) (Jamf Nation, 2019-08-22, 6/10): Admins share a script that sets the buttons, after a simpler command removed the others.
-2. [macbook-fix-touchbar](https://github.com/miquels/macbook-fix-touchbar) (GitHub, 5/10): Describes Touch Bar hangs ending in a watchdog reboot, and a script that restarts both processes when idle.
-3. [Mac: How to fix and restart the Touch Bar](https://9to5mac.com/2020/01/20/mac-how-to-fix-and-restart-the-touch-bar/) (9to5Mac, 2020-01-20, 4/10): Shows how to restart the Touch Bar processes from Terminal, tested only on Catalina.
+1. [Adding screen lock shortcut to touchbar](https://community.jamf.com/general-discussions-2/adding-screen-lock-shortcut-to-touchbar-18224) (Jamf Nation, 2019-08-22): Admins share a script that sets the buttons, after a simpler command removed the others.
+2. [macbook-fix-touchbar](https://github.com/miquels/macbook-fix-touchbar) (GitHub): Describes Touch Bar hangs ending in a watchdog reboot, and a script that restarts both processes when idle.
+3. [Mac: How to fix and restart the Touch Bar](https://9to5mac.com/2020/01/20/mac-how-to-fix-and-restart-the-touch-bar/) (9to5Mac, 2020-01-20): Shows how to restart the Touch Bar processes from Terminal, tested only on Catalina.
 
 ## Not known yet
 

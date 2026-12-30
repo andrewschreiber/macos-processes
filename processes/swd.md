@@ -36,17 +36,19 @@ Apple's published source, which may differ from the build in macOS 27.3, shows t
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.swd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/powerd.bundle/swd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.swd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/powerd.bundle/swd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -87,11 +89,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [swd.c, PowerManagement source](https://raw.githubusercontent.com/apple-oss-distributions/PowerManagement/main/swd/swd.c) (Apple open source on GitHub, 6/10): Apple's source code, showing each step from failure code to report.
-2. [\[Fixed\] com.apple.powerd.swd Service only ran for 0 seconds](https://web.archive.org/web/20261118061057/https://discussions.apple.com/thread/251323784) (Apple Community, archived copy, 5/10): A user's log of the repeated 0 second starts and the leftover file that caused them.
-3. [com.apple.powerd.swd.plist, older version](https://github.com/aosm/PowerManagement/blob/master/swd/com.apple.powerd.swd.plist) (GitHub mirror of Apple source, 5/10): The older launchd job, with its 30 second throttle and watched files.
+1. [swd.c, PowerManagement source](https://raw.githubusercontent.com/apple-oss-distributions/PowerManagement/main/swd/swd.c) (Apple open source on GitHub): Apple's source code, showing each step from failure code to report.
+2. [\[Fixed\] com.apple.powerd.swd Service only ran for 0 seconds](https://web.archive.org/web/20261118061057/https://discussions.apple.com/thread/251323784) (Apple Community, archived copy): A user's log of the repeated 0 second starts and the leftover file that caused them.
+3. [com.apple.powerd.swd.plist, older version](https://github.com/aosm/PowerManagement/blob/master/swd/com.apple.powerd.swd.plist) (GitHub mirror of Apple source): The older launchd job, with its 30 second throttle and watched files.
 
 ## Not known yet
 

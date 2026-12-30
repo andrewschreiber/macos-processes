@@ -36,17 +36,19 @@ ClassKit lets educational apps publish activities that teachers can assign in Ap
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.progressd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/ClassKit.framework/Versions/A/progressd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.progressd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/ClassKit.framework/Versions/A/progressd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -91,9 +93,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fix(delivery): exempt sealed macOS system daemons from the worker-stall process guard](https://github.com/maba-pag/owlbear/pull/411) (GitHub, 2026-10-07, 6/10): Shows a developer tool stalled because progressd refuses open-file inspection, even by its owner, and launchd relaunches it on demand.
+1. [fix(delivery): exempt sealed macOS system daemons from the worker-stall process guard](https://github.com/maba-pag/owlbear/pull/411) (GitHub, 2026-10-07): Shows a developer tool stalled because progressd refuses open-file inspection, even by its owner, and launchd relaunches it on demand.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ Security researcher Csaba Fitzl identified this XPC service inside Dock.app as t
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.dock.external.extra.arm64`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/Dock.app/Contents/XPCServices/com.apple.dock.external.extra.arm64.xpc/Contents/MacOS/com.apple.dock.external.extra.arm64 && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.dock.external.extra.arm64"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Dock.app/Contents/XPCServices/com.apple.dock.external.extra.arm64.xpc/Contents/MacOS/com.apple.dock.external.extra.arm64`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -90,13 +92,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Codex Desktop 26.609.30741 crashes Dock external extra via CodexDockTilePlugin setDockTile recursion on macOS](https://github.com/openai/codex/issues/27694) (GitHub, 2026-06-11, 10/10): Crash logs, a likely cause, and workarounds with side effects, from several users.
-2. [Dock tile plugins persistence](https://www.iru.com/blog/dock-tile-plugins-persistence) (Iru (formerly Kandji), 2024-07-19, 8/10): The plug-in loading flaw and the check added in macOS 14.4.
-3. [macOS Dock helper crashes recursively in CodexDockTilePlugin setDockTile after app update](https://github.com/openai/codex/issues/27776) (GitHub, 8/10): Main tracking issue for the Codex crash, with a backtrace and other users' reports.
-4. [Beyond the good ol' LaunchAgents - 32 - Dock Tile Plugins](https://theevilbit.github.io/beyond/beyond_0032) (theevilbit blog, 2023-09-29, 7/10): How plug-ins load, and which exec and library load events defenders should monitor.
-5. [Dock extras crashes after updating](https://forum.emclient.com/t/dock-extras-crashes-after-updating/70925) (eM Client forum, 2021-02-20, 5/10): Older crash report that lists another app's Dock tile plug-in.
+1. [Codex Desktop 26.609.30741 crashes Dock external extra via CodexDockTilePlugin setDockTile recursion on macOS](https://github.com/openai/codex/issues/27694) (GitHub, 2026-06-11): Crash logs, a likely cause, and workarounds with side effects, from several users.
+2. [Dock tile plugins persistence](https://www.iru.com/blog/dock-tile-plugins-persistence) (Iru (formerly Kandji), 2024-07-19): The plug-in loading flaw and the check added in macOS 14.4.
+3. [macOS Dock helper crashes recursively in CodexDockTilePlugin setDockTile after app update](https://github.com/openai/codex/issues/27776) (GitHub): Main tracking issue for the Codex crash, with a backtrace and other users' reports.
+4. [Beyond the good ol' LaunchAgents - 32 - Dock Tile Plugins](https://theevilbit.github.io/beyond/beyond_0032) (theevilbit blog, 2023-09-29): How plug-ins load, and which exec and library load events defenders should monitor.
+5. [Dock extras crashes after updating](https://forum.emclient.com/t/dock-extras-crashes-after-updating/70925) (eM Client forum, 2021-02-20): Older crash report that lists another app's Dock tile plug-in.
 
 ## Not known yet
 

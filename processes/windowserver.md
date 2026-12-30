@@ -36,11 +36,13 @@ launchd starts it as a system daemon, and it works from the moment the login win
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.WindowServer`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.WindowServer"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SkyLight.framework/Resources/WindowServer`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - All displays freeze. ([reported](https://eclecticlight.co/2025/12/13/explainer-windowserver-2/))
 - Input no longer reaches apps. ([reported](https://eclecticlight.co/2025/12/13/explainer-windowserver-2/))
@@ -115,13 +117,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [P: (MacOS26) Photoshop v27.5 & later extremely high GPU usage from the WindowServer process](https://community.adobe.com/bug-reports-711/p-macos26-photoshop-v27-5-later-extremely-high-gpu-usage-from-the-windowserver-process-1558221/index1.html) (Adobe Community, 2026-04-19, 9/10): Users' GPU measurements on macOS 26 and 27, workarounds, and Adobe staff replies.
-2. [Repeated WindowServer watchdog kernel panics with DCP immediate\_swap\_denied on macOS 27.0.1](https://developer.apple.com/forums/thread/852960) (Apple Developer Forums, 2026-10, 8/10): Panic timeline and log lines from a Mac mini. It had no replies when checked.
-3. [Electron Apps Causing System-Wide Lag on Tahoe](https://mjtsai.com/blog/2025/09/30/electron-apps-causing-system-wide-lag-on-tahoe/) (Michael Tsai, 2025-09-30, 8/10): Cause, workarounds, scripts that find old Electron apps, and the reported fix in the macOS 26.2 betas.
-4. [Electron pull request 48376](https://releases.electronjs.org/pr/48376) (Electron Releases, 2025-09-26, 8/10): The Electron fix's code change, cause and every release that contains it.
-5. [Explainer: WindowServer](https://eclecticlight.co/2025/12/13/explainer-windowserver-2/) (The Eclectic Light Company, 2025-12-13, 5/10): Clear overview of its work, load and failures.
+1. [P: (MacOS26) Photoshop v27.5 & later extremely high GPU usage from the WindowServer process](https://community.adobe.com/bug-reports-711/p-macos26-photoshop-v27-5-later-extremely-high-gpu-usage-from-the-windowserver-process-1558221/index1.html) (Adobe Community, 2026-04-19): Users' GPU measurements on macOS 26 and 27, workarounds, and Adobe staff replies.
+2. [Repeated WindowServer watchdog kernel panics with DCP immediate\_swap\_denied on macOS 27.0.1](https://developer.apple.com/forums/thread/852960) (Apple Developer Forums, 2026-10): Panic timeline and log lines from a Mac mini. It had no replies when checked.
+3. [Electron Apps Causing System-Wide Lag on Tahoe](https://mjtsai.com/blog/2025/09/30/electron-apps-causing-system-wide-lag-on-tahoe/) (Michael Tsai, 2025-09-30): Cause, workarounds, scripts that find old Electron apps, and the reported fix in the macOS 26.2 betas.
+4. [Electron pull request 48376](https://releases.electronjs.org/pr/48376) (Electron Releases, 2025-09-26): The Electron fix's code change, cause and every release that contains it.
+5. [Explainer: WindowServer](https://eclecticlight.co/2025/12/13/explainer-windowserver-2/) (The Eclectic Light Company, 2025-12-13): Clear overview of its work, load and failures.
 
 ## Not known yet
 

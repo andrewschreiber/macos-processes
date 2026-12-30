@@ -36,17 +36,19 @@ Its signing identifier ties this XPC service to CloudDocsDaemon, and Apple says 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CloudDocsDaemon.container-metadata-extractor`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/iCloudDriveService.framework/XPCServices/ContainerMetadataExtractor.xpc/Contents/MacOS/ContainerMetadataExtractor && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CloudDocsDaemon.container-metadata-extractor"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/iCloudDriveService.framework/XPCServices/ContainerMetadataExtractor.xpc/Contents/MacOS/ContainerMetadataExtractor`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -76,9 +78,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [BRContainerMetadataExtractorProtocol.h](https://github.com/ichitaso/iOS-iphoneheaders/blob/master/iOS8.3/System/Library/PrivateFrameworks/CloudDocsDaemon.framework/XPCServices/ContainerMetadataExtractor.xpc/BRContainerMetadataExtractorProtocol.h) (GitHub, 5/10): Shows the exact request the iOS 8.3 version of the service accepts, dumped from Apple's binary.
+1. [BRContainerMetadataExtractorProtocol.h](https://github.com/ichitaso/iOS-iphoneheaders/blob/master/iOS8.3/System/Library/PrivateFrameworks/CloudDocsDaemon.framework/XPCServices/ContainerMetadataExtractor.xpc/BRContainerMetadataExtractorProtocol.h) (GitHub): Shows the exact request the iOS 8.3 version of the service accepts, dumped from Apple's binary.
 
 ## Not known yet
 

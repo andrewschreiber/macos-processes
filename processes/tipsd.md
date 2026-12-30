@@ -34,11 +34,13 @@ launchd runs it per logged-in user as com.apple.tipsd, linking the private TipsC
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.tipsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/tipsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.tipsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/tipsd`.
 
 ## What it costs
 
@@ -97,10 +99,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How to completely disable tips](https://forums.macrumors.com/threads/how-to-completely-disable-tips.2328932) (MacRumors Forums, 5/10): Users discuss why tipsd runs with notifications off and how they tried to stop it.
-2. [Tips app consume hours of screen time on my Mac](https://web.archive.org/web/20261114063725/https://discussions.apple.com/thread/255165337) (Apple Community, archived copy, 4/10): Tips showing hours of Screen Time use, with a user workaround that ends both processes.
+1. [How to completely disable tips](https://forums.macrumors.com/threads/how-to-completely-disable-tips.2328932) (MacRumors Forums): Users discuss why tipsd runs with notifications off and how they tried to stop it.
+2. [Tips app consume hours of screen time on my Mac](https://web.archive.org/web/20261114063725/https://discussions.apple.com/thread/255165337) (Apple Community, archived copy): Tips showing hours of Screen Time use, with a user workaround that ends both processes.
 
 ## Not known yet
 

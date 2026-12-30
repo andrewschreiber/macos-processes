@@ -36,11 +36,13 @@ The lists also cover volumes, and its entitlements include access to their prote
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sharedfilelistd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/sharedfilelistd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sharedfilelistd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/sharedfilelistd`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.coreservices.sharedfilelistd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -114,13 +116,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Hide/remove list of recent files on right click on dock icon MAC](https://forum.sublimetext.com/t/hide-remove-list-of-recent-files-on-right-click-on-dock-icon-mac/65920) (Sublime Forum, 2022-11-10, 6/10): Full steps to clear one app's recent files, with later confirmations, including one on macOS Sequoia.
-2. [Recent Items, Launch Services, and SharedFileLists](https://eclecticlight.co/2017/08/10/recent-items-launch-services-and-sharedfilelists/) (The Eclectic Light Company, 2017-08-10, 6/10): How lists are updated and trimmed, how to find their log entries, and one failure case.
-3. [Modify 10.13 (SFL2) Server Favorites list](https://gist.github.com/korylprince/be2e09e049d2fd721ce769770d983850) (GitHub Gist, 6/10): Admin scripts that edit the server favorites list, with user reports on which macOS versions they work.
-4. [sharedfilelistd freezes Finder](https://web.archive.org/web/20261120154647/https://discussions.apple.com/thread/7263693) (Apple Community, archived copy, 5/10): Report linking Finder hangs to Open and Save dialogs on network shares.
-5. [Sharedfilelistd is recently causing 7 minute startup time](https://web.archive.org/web/20261118105619/https://discussions.apple.com/thread/253789049) (Apple Community, archived copy, 4/10): Report of high CPU use at startup on Catalina, narrowed to one user account.
+1. [Hide/remove list of recent files on right click on dock icon MAC](https://forum.sublimetext.com/t/hide-remove-list-of-recent-files-on-right-click-on-dock-icon-mac/65920) (Sublime Forum, 2022-11-10): Full steps to clear one app's recent files, with later confirmations, including one on macOS Sequoia.
+2. [Recent Items, Launch Services, and SharedFileLists](https://eclecticlight.co/2017/08/10/recent-items-launch-services-and-sharedfilelists/) (The Eclectic Light Company, 2017-08-10): How lists are updated and trimmed, how to find their log entries, and one failure case.
+3. [Modify 10.13 (SFL2) Server Favorites list](https://gist.github.com/korylprince/be2e09e049d2fd721ce769770d983850) (GitHub Gist): Admin scripts that edit the server favorites list, with user reports on which macOS versions they work.
+4. [sharedfilelistd freezes Finder](https://web.archive.org/web/20261120154647/https://discussions.apple.com/thread/7263693) (Apple Community, archived copy): Report linking Finder hangs to Open and Save dialogs on network shares.
+5. [Sharedfilelistd is recently causing 7 minute startup time](https://web.archive.org/web/20261118105619/https://discussions.apple.com/thread/253789049) (Apple Community, archived copy): Report of high CPU use at startup on Catalina, narrowed to one user account.
 
 ## Not known yet
 

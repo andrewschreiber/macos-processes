@@ -34,11 +34,13 @@ This launchd agent runs as the logged-in user, starts when its job loads, links 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mobilerepaird`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/mobilerepaird && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mobilerepaird"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/mobilerepaird`.
 
 ## What it costs
 
@@ -84,10 +86,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [apply: switch mobilerepaird off for every account, it needs repair frameworks no x86 cache has](https://github.com/summythq/anathema/pull/404) (GitHub, 2026-12-20, 10/10): Crash analysis on build 26C62 from an unofficial project that runs macOS on PCs, not normal Macs.
-2. [About Mac parts and service history](https://support.apple.com/en-au/123123) (Apple Support, 2026-11-08, 7/10): Explains part statuses, notifications and supported Macs for the probably related feature, without naming the process.
+1. [apply: switch mobilerepaird off for every account, it needs repair frameworks no x86 cache has](https://github.com/summythq/anathema/pull/404) (GitHub, 2026-12-20): Crash analysis on build 26C62 from an unofficial project that runs macOS on PCs, not normal Macs.
+2. [About Mac parts and service history](https://support.apple.com/en-au/123123) (Apple Support, 2026-11-08): Explains part statuses, notifications and supported Macs for the probably related feature, without naming the process.
 
 ## Not known yet
 

@@ -34,11 +34,13 @@ launchd runs this AddressBook framework helper as the per-user agent com.apple.A
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AddressBookSourceSync`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/AddressBook.framework/Versions/A/Helpers/AddressBookSourceSync.app/Contents/MacOS/AddressBookSourceSync && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AddressBookSourceSync"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/AddressBook.framework/Versions/A/Helpers/AddressBookSourceSync.app/Contents/MacOS/AddressBookSourceSync`.
 
 ## What it costs
 
@@ -106,9 +108,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [High Sierra: address book does not sync](https://help.nextcloud.com/t/high-sierra-address-book-does-not-sync/23007) (Nextcloud community, 2017-11-09, 5/10): Shows how to follow CardDAV sync in Console, with this process's log output.
+1. [High Sierra: address book does not sync](https://help.nextcloud.com/t/high-sierra-address-book-does-not-sync/23007) (Nextcloud community, 2017-11-09): Shows how to follow CardDAV sync in Console, with this process's log output.
 
 ## Not known yet
 

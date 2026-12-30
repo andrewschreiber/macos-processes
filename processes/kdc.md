@@ -36,11 +36,13 @@ The Key Distribution Center serves the Local KDC (LKDC), a realm unique to this 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.kdc`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/Heimdal.framework/Helpers/kdc && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.kdc"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/Heimdal.framework/Helpers/kdc`.
 
 ## What it costs
 
@@ -94,11 +96,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Mounting a Mac's SMB share from Linux without gutting the Mac's security](https://dev.to/tmlr/mounting-a-macs-smb-share-from-linux-without-gutting-the-macs-security-4ih5) (DEV Community, 2026-07-08, 5/10): How a Linux client can use the Mac's Local KDC for SMB sign-in.
-2. [lkdc(5) manual page source](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/lkdc.5) (Apple open source on GitHub, 5/10): Apple's explanation of the Local KDC, Bonjour realm lookup and sign-in when the KDC is not directly reachable.
-3. [Disable and Enable kdc on Mac OS X](https://gist.github.com/zhiguangwang/98e58c7b696e2d120bff9e8b57dc1e20) (GitHub Gist, 2025-02-26, 4/10): One user's launchctl workaround for the port 88 listener. It does not say what stops working.
+1. [Mounting a Mac's SMB share from Linux without gutting the Mac's security](https://dev.to/tmlr/mounting-a-macs-smb-share-from-linux-without-gutting-the-macs-security-4ih5) (DEV Community, 2026-07-08): How a Linux client can use the Mac's Local KDC for SMB sign-in.
+2. [lkdc(5) manual page source](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/lkdc.5) (Apple open source on GitHub): Apple's explanation of the Local KDC, Bonjour realm lookup and sign-in when the KDC is not directly reachable.
+3. [Disable and Enable kdc on Mac OS X](https://gist.github.com/zhiguangwang/98e58c7b696e2d120bff9e8b57dc1e20) (GitHub Gist, 2025-02-26): One user's launchctl workaround for the port 88 listener. It does not say what stops working.
 
 ## Not known yet
 

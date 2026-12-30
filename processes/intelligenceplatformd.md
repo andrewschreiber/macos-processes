@@ -35,11 +35,13 @@ It runs as an agent for the logged-in user, with Mach services including EntityR
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.intelligenceplatformd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/intelligenceplatformd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.intelligenceplatformd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/intelligenceplatformd`.
 
 ## What it costs
 
@@ -94,10 +96,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Anatomy of Apple's Personal Knowledge Graph](https://8rank.ai/game/apple-intelligence-personal-knowledge-graph) (Eighth Rank, 7/10): Original analysis of the databases, data sources and family scoring, using macOS 26 data.
-2. [Reversing Apple Intelligence - Knosis](https://onetw0three.github.io/blog/2026-apple-knosis) (onetw0three's blog, 2026-01-07, 5/10): Static analysis of Knosis, the graph's query service, on iOS 26.1, not macOS.
+1. [Anatomy of Apple's Personal Knowledge Graph](https://8rank.ai/game/apple-intelligence-personal-knowledge-graph) (Eighth Rank): Original analysis of the databases, data sources and family scoring, using macOS 26 data.
+2. [Reversing Apple Intelligence - Knosis](https://onetw0three.github.io/blog/2026-apple-knosis) (onetw0three's blog, 2026-01-07): Static analysis of Knosis, the graph's query service, on iOS 26.1, not macOS.
 
 ## Not known yet
 

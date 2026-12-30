@@ -36,17 +36,19 @@ launchd runs it as an agent for the logged-in user, under the job com.apple.blue
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.BluetoothUIServer`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/BluetoothUIServer.app/Contents/MacOS/BluetoothUIServer && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.BluetoothUIServer"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/BluetoothUIServer.app/Contents/MacOS/BluetoothUIServer`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -94,11 +96,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Magic Mouse handoff leaves a redundant macOS connection-request dialog even though the mouse works](https://github.com/squizzeak/magic-switch/issues/2) (GitHub, 2026-10-16, 7/10): Timestamped logs from two reproductions show the pairing message arriving and the panel opening. The cause is not proven.
-2. [pair-assist --auto: first BLE pairing on macOS with no clicks](https://github.com/LeeNX/ESP32-BLE-Gamepad-HIL/pull/128) (GitHub, 2026-12-15, 5/10): Shows that a connection from a developer's own Bluetooth LE script also triggers the dialog on macOS 27.
-3. [Bluetooth Discovery Update](https://ruk.ca/content/bluetooth-discovery-update) (ruk.ca, 2010-07-14, 4/10): An old account of a card terminal that kept sending pairing requests, and how the author closed the dialogs.
+1. [Magic Mouse handoff leaves a redundant macOS connection-request dialog even though the mouse works](https://github.com/squizzeak/magic-switch/issues/2) (GitHub, 2026-10-16): Timestamped logs from two reproductions show the pairing message arriving and the panel opening. The cause is not proven.
+2. [pair-assist --auto: first BLE pairing on macOS with no clicks](https://github.com/LeeNX/ESP32-BLE-Gamepad-HIL/pull/128) (GitHub, 2026-12-15): Shows that a connection from a developer's own Bluetooth LE script also triggers the dialog on macOS 27.
+3. [Bluetooth Discovery Update](https://ruk.ca/content/bluetooth-discovery-update) (ruk.ca, 2010-07-14): An old account of a card terminal that kept sending pairing requests, and how the author closed the dialogs.
 
 ## Not known yet
 

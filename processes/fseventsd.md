@@ -36,11 +36,13 @@ It filters raw events from the kernel, merges repeated changes in the same folde
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.fseventsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.fseventsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/FSEvents.framework/Versions/A/Support/fseventsd`.
 
 ## What it costs
 
@@ -105,13 +107,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fseventsd cleanup cursor exhaustion and notification stalls on macOS 26.7.1](https://developer.apple.com/forums/thread/849819) (Apple Developer Forums, 9/10): Analyzes memory growth and slow notifications in detail, with reports from several users. The cause is still a hypothesis.
-2. [macOS FSEventStream limits](https://gist.github.com/davidfirst/713e33812617bcbd0b01e3d1b592fbd7) (GitHub Gist, 2026-03-13, 7/10): Tests the limits on watching clients, 512 per process and 1024 for the system, with log messages.
-3. [Using OS X FSEvents to Discover Deleted Malicious Artifacts](https://www.crowdstrike.com/en-us/blog/using-os-x-fsevents-discover-deleted-malicious-artifact/) (CrowdStrike, 5/10): Shows defenders what the event logs hold and lack, and how long they last.
-4. [Watching macOS file systems: FSEvents and volume journals](https://eclecticlight.co/2017/09/12/watching-macos-file-systems-fsevents-and-volume-journals) (The Eclectic Light Company, 2017-09-12, 4/10): Explains the event database, Time Machine's use of it, deep scans, and how Spotlight watches for changes.
-5. [Constructing a filesystem sandbox, how to disable file events](https://developer.apple.com/forums/thread/785955) (Apple Developer Forums, 4/10): A developer reports CPU use during builds and the no\_log failure on macOS 15.5.
+1. [fseventsd cleanup cursor exhaustion and notification stalls on macOS 26.7.1](https://developer.apple.com/forums/thread/849819) (Apple Developer Forums): Analyzes memory growth and slow notifications in detail, with reports from several users. The cause is still a hypothesis.
+2. [macOS FSEventStream limits](https://gist.github.com/davidfirst/713e33812617bcbd0b01e3d1b592fbd7) (GitHub Gist, 2026-03-13): Tests the limits on watching clients, 512 per process and 1024 for the system, with log messages.
+3. [Using OS X FSEvents to Discover Deleted Malicious Artifacts](https://www.crowdstrike.com/en-us/blog/using-os-x-fsevents-discover-deleted-malicious-artifact/) (CrowdStrike): Shows defenders what the event logs hold and lack, and how long they last.
+4. [Watching macOS file systems: FSEvents and volume journals](https://eclecticlight.co/2017/09/12/watching-macos-file-systems-fsevents-and-volume-journals) (The Eclectic Light Company, 2017-09-12): Explains the event database, Time Machine's use of it, deep scans, and how Spotlight watches for changes.
+5. [Constructing a filesystem sandbox, how to disable file events](https://developer.apple.com/forums/thread/785955) (Apple Developer Forums): A developer reports CPU use during builds and the no\_log failure on macOS 15.5.
 
 ## Not known yet
 

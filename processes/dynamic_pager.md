@@ -36,17 +36,19 @@ Apple's published source sets or reads the kernel setting vm.swapfileprefix, del
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.dynamic_pager`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /sbin/dynamic_pager && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.dynamic_pager"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/sbin/dynamic_pager`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -86,12 +88,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [system\_cmds/dynamic\_pager/dynamic\_pager.c](https://github.com/apple-oss-distributions/system_cmds/blob/main/dynamic_pager/dynamic_pager.c) (GitHub (Apple open source), 8/10): Apple's code shows each step and why it never exits with a failure status.
-2. [Apple's Darwin OS and XNU Kernel Deep Dive](https://news.ycombinator.com/item?id=43597778) (Hacker News, 2025-04-06, 5/10): Comments compare old and current versions and explain how swap file creation moved into the kernel.
-3. [Section 8.11. The Dynamic Pager Program](https://flylib.com/books/en/3.126.1.94/1/) (flylib.com, 5/10): Book chapter on Mac OS X memory, partly on the original dynamic\_pager design; current macOS works differently.
-4. [Mac Virtual Memory – What it is, the Swap Location, and How to Disable Swap in Mac OS X](https://osxdaily.com/?p=8412) (OS X Daily, 2010-10-08, 4/10): Old article on turning swap off, with its own warning against it and mixed reader reports.
+1. [system\_cmds/dynamic\_pager/dynamic\_pager.c](https://github.com/apple-oss-distributions/system_cmds/blob/main/dynamic_pager/dynamic_pager.c) (GitHub (Apple open source)): Apple's code shows each step and why it never exits with a failure status.
+2. [Apple's Darwin OS and XNU Kernel Deep Dive](https://news.ycombinator.com/item?id=43597778) (Hacker News, 2025-04-06): Comments compare old and current versions and explain how swap file creation moved into the kernel.
+3. [Section 8.11. The Dynamic Pager Program](https://flylib.com/books/en/3.126.1.94/1/) (flylib.com): Book chapter on Mac OS X memory, partly on the original dynamic\_pager design; current macOS works differently.
+4. [Mac Virtual Memory – What it is, the Swap Location, and How to Disable Swap in Mac OS X](https://osxdaily.com/?p=8412) (OS X Daily, 2010-10-08): Old article on turning swap off, with its own warning against it and mixed reader reports.
 
 ## Not known yet
 

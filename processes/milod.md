@@ -35,11 +35,13 @@ This launchd agent offers the service com.apple.milod.xpc.service, and its manua
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.milod`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/milod && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.milod"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/milod`.
 
 ## What it costs
 
@@ -88,10 +90,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Backing up home folder on macOS Sequoia throws "operation not permitted" and "stale NFS file handle" errors](https://github.com/restic/restic/issues/5178) (GitHub (restic), 2024-12-14, 6/10): Shows the exact errors, a maintainer's explanation, and a similar Time Machine report.
-2. [Does this file exist for you? ("milod" service)](https://forums.macrumors.com/threads/does-this-file-exist-for-you-milod-service.2430197/) (MacRumors Forums, 5/10): Users discuss an Arq backup failure on milod's file and milod's activity in Console.
+1. [Backing up home folder on macOS Sequoia throws "operation not permitted" and "stale NFS file handle" errors](https://github.com/restic/restic/issues/5178) (GitHub (restic), 2024-12-14): Shows the exact errors, a maintainer's explanation, and a similar Time Machine report.
+2. [Does this file exist for you? ("milod" service)](https://forums.macrumors.com/threads/does-this-file-exist-for-you-milod-service.2430197/) (MacRumors Forums): Users discuss an Arq backup failure on milod's file and milod's activity in Console.
 
 ## Not known yet
 

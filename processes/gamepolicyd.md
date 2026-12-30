@@ -36,11 +36,13 @@ This launchd daemon runs as root, should not be launched manually according to i
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.gamepolicyd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/gamepolicyd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.gamepolicyd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/gamepolicyd`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.gamepolicyd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -99,13 +101,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [gui/mac: Game Mode on the GUI makes other apps' audio crackle while it is frontmost](https://github.com/seedds/nxnative/issues/4227) (GitHub, 2026-12-19, 10/10): Traces crackling Chrome audio to an app wrongly labeled as a game, with logs and the developer's fix.
-2. [What does Game Mode do?](https://eclecticlight.co/2023/10/17/what-does-game-mode-do/) (The Eclectic Light Company, 2023-10-17, 7/10): Follows Game Mode through the log and measures CPU core and GPU use with it on and off.
-3. [TASK: Game Mode on from the macOS bundle at full screen, shown on an unlocked screen](https://github.com/BeauBender/quake2/issues/1181) (GitHub, 2026-12-11, 6/10): Logs show Game Mode paused behind a locked screen and on after unlocking.
-4. [Use Game Mode](https://support.apple.com/105118) (Apple Support, 2026-09-14, 6/10): Apple's requirements and steps to turn Game Mode on or off in each macOS version.
-5. [Gamely-app README](https://github.com/rocavence/Gamely-app/blob/main/README.en.md) (GitHub, 5/10): Explains detecting Game Mode changes from the unified log.
+1. [gui/mac: Game Mode on the GUI makes other apps' audio crackle while it is frontmost](https://github.com/seedds/nxnative/issues/4227) (GitHub, 2026-12-19): Traces crackling Chrome audio to an app wrongly labeled as a game, with logs and the developer's fix.
+2. [What does Game Mode do?](https://eclecticlight.co/2023/10/17/what-does-game-mode-do/) (The Eclectic Light Company, 2023-10-17): Follows Game Mode through the log and measures CPU core and GPU use with it on and off.
+3. [TASK: Game Mode on from the macOS bundle at full screen, shown on an unlocked screen](https://github.com/BeauBender/quake2/issues/1181) (GitHub, 2026-12-11): Logs show Game Mode paused behind a locked screen and on after unlocking.
+4. [Use Game Mode](https://support.apple.com/105118) (Apple Support, 2026-09-14): Apple's requirements and steps to turn Game Mode on or off in each macOS version.
+5. [Gamely-app README](https://github.com/rocavence/Gamely-app/blob/main/README.en.md) (GitHub): Explains detecting Game Mode changes from the unified log.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ It runs as root from the launchd job com.apple.AppSSODaemon and offers the Mach 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AppSSODaemon`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSODaemon && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AppSSODaemon"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSODaemon`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Platform SSO registration, password sync with the identity provider, and login policies would probably fail. (inferred)
 - The login window may hang. On a custom-booted macOS 27 system without kern.bootuuid, one developer saw this daemon fail at launch and SecurityAgent block while it built the login panel. ([reported](https://github.com/summythq/anathema/pull/57))
@@ -111,11 +113,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS Platform single sign-on known issues and troubleshooting](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension) (Microsoft Learn, 2026-12-08, 8/10): Full error text, hosts to exempt from TLS inspection, and log collection steps.
-2. [Platform SSO for macOS: A Deep Dive into Configuration & Troubleshooting](https://intuneirl.com/implementing-platform-sso-for-macos-a-deep-dive-into-configuration-troubleshooting/) (Intune - In Real Life, 2024-05-09, 6/10): Daemon and agent log lines during Platform SSO, with Intune setup steps.
-3. [Troubleshooting PSSO Issues](https://docs.omnissa.com/macOS-Device-Management-VSaaS/Troubleshooting) (Omnissa Docs, 5/10): Platform SSO checks for Workspace ONE UEM admins, including profile and compliance logs.
+1. [macOS Platform single sign-on known issues and troubleshooting](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension) (Microsoft Learn, 2026-12-08): Full error text, hosts to exempt from TLS inspection, and log collection steps.
+2. [Platform SSO for macOS: A Deep Dive into Configuration & Troubleshooting](https://intuneirl.com/implementing-platform-sso-for-macos-a-deep-dive-into-configuration-troubleshooting/) (Intune - In Real Life, 2024-05-09): Daemon and agent log lines during Platform SSO, with Intune setup steps.
+3. [Troubleshooting PSSO Issues](https://docs.omnissa.com/macOS-Device-Management-VSaaS/Troubleshooting) (Omnissa Docs): Platform SSO checks for Workspace ONE UEM admins, including profile and compliance logs.
 
 ## Not known yet
 

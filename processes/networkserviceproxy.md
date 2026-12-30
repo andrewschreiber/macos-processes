@@ -36,11 +36,13 @@ The man page calls it the control plane of the NetworkServiceProxy framework. It
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.networkserviceproxy`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/networkserviceproxy && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.networkserviceproxy"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/networkserviceproxy`.
 
 ## What it costs
 
@@ -109,10 +111,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Too Private to Tell: Practical Token Theft Attacks on Apple Intelligence](https://arxiv.org/html/2604.15637v1) (arXiv, 2026-04-17, 8/10): Explains the token-fetching service, the theft risk and the macOS 26.2 change.
-2. [Unlocking Apple's Private Cloud Compute: An Analysis of Privacy-Preserving Artificial Intelligence](https://arxiv.org/html/2605.24239) (arXiv, 2026, 7/10): Shows how the process supplies Private Cloud Compute tokens and where they are kept.
+1. [Too Private to Tell: Practical Token Theft Attacks on Apple Intelligence](https://arxiv.org/html/2604.15637v1) (arXiv, 2026-04-17): Explains the token-fetching service, the theft risk and the macOS 26.2 change.
+2. [Unlocking Apple's Private Cloud Compute: An Analysis of Privacy-Preserving Artificial Intelligence](https://arxiv.org/html/2605.24239) (arXiv, 2026): Shows how the process supplies Private Cloud Compute tokens and where they are kept.
 
 ## Not known yet
 

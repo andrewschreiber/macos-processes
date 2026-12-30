@@ -34,17 +34,19 @@ This launchd agent in Apple's private CommerceKit framework runs as the logged-i
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.storeassetd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/storeassetd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.storeassetd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/storeassetd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -89,10 +91,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[Mac\] "Storeassetd" is requesting to install new software](https://community.jamf.com/t5/jamf-pro/mac-quot-storeassetd-quot-is-requesting-to-install-new-software/td-p/257486) (Jamf Nation Community, 2022-02-01, 5/10): Admins report repeated credential prompts on managed macOS 10.14.6 Macs, with one unconfirmed cause.
-2. [Mac IT Help: Slow Mac - What's going on?](http://macithelp.blogspot.com/2015/10/slow-mac-whats-going-on.html) (Mac IT Help, 2015-10-23, 4/10): First-hand report of high CPU use after App Store updates, with a similar case in the comments.
+1. [\[Mac\] "Storeassetd" is requesting to install new software](https://community.jamf.com/t5/jamf-pro/mac-quot-storeassetd-quot-is-requesting-to-install-new-software/td-p/257486) (Jamf Nation Community, 2022-02-01): Admins report repeated credential prompts on managed macOS 10.14.6 Macs, with one unconfirmed cause.
+2. [Mac IT Help: Slow Mac - What's going on?](http://macithelp.blogspot.com/2015/10/slow-mac-whats-going-on.html) (Mac IT Help, 2015-10-23): First-hand report of high CPU use after App Store updates, with a similar case in the comments.
 
 ## Not known yet
 

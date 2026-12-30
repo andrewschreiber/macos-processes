@@ -36,11 +36,13 @@ This sandboxed XPC service in Apple's private BookKit framework has entitlements
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.BKAgentService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/BookKit.framework/Versions/A/XPCServices/com.apple.BKAgentService.xpc/Contents/MacOS/com.apple.BKAgentService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.BKAgentService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/BookKit.framework/Versions/A/XPCServices/com.apple.BKAgentService.xpc/Contents/MacOS/com.apple.BKAgentService`.
 
 ## What it costs
 
@@ -95,11 +97,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [com.apple.BKAgentService running at \>100% CPU](https://web.archive.org/web/20261119180456/https://discussions.apple.com/thread/7630503) (discussions.apple.com, archived copy, 5/10): High CPU after sign-out, with a log line about com.apple.bird. No confirmed fix.
-2. [The Operation Couldn't Be Completed. (BKAgentServiceErrorDomain Error 8.); Fix](https://macreports.com/the-operation-couldnt-be-completed-bkagentserviceerrordomain-error-8-fix/) (macreports.com, 2019-11-26, 4/10): Full steps for error 8.
-3. [macOS - Archive/Restore Library](https://tnahs.github.io/readstor/latest/apple-books/macos/archive-restore-library.html) (tnahs.github.io, 4/10): How to archive and restore the Books containers, and why username and Books version must match.
+1. [com.apple.BKAgentService running at \>100% CPU](https://web.archive.org/web/20261119180456/https://discussions.apple.com/thread/7630503) (discussions.apple.com, archived copy): High CPU after sign-out, with a log line about com.apple.bird. No confirmed fix.
+2. [The Operation Couldn't Be Completed. (BKAgentServiceErrorDomain Error 8.); Fix](https://macreports.com/the-operation-couldnt-be-completed-bkagentserviceerrordomain-error-8-fix/) (macreports.com, 2019-11-26): Full steps for error 8.
+3. [macOS - Archive/Restore Library](https://tnahs.github.io/readstor/latest/apple-books/macos/archive-restore-library.html) (tnahs.github.io): How to archive and restore the Books containers, and why username and Books version must match.
 
 ## Not known yet
 

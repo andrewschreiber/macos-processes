@@ -36,11 +36,13 @@ launchd runs this Apple app as an agent for the logged-in user, with entitlement
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.EscrowSecurityAlert`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/EscrowSecurityAlert.app/Contents/MacOS/EscrowSecurityAlert && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.EscrowSecurityAlert"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/EscrowSecurityAlert.app/Contents/MacOS/EscrowSecurityAlert`.
 
 ## What it costs
 
@@ -91,11 +93,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Escrow security for iCloud Keychain](https://support.apple.com/en-gb/guide/security-pdf/sec3e341e75d/web) (Apple Platform Security, 7/10): Explains escrow records, the 10-attempt limit and the message about a lost record. It does not name the process.
-2. [What is Escrow Security Alert.app?](https://web.archive.org/web/20261116231547/https://discussions.apple.com/thread/5500091) (Apple Community, archived copy, 6/10): Gives an older version's alert text and former path. The link may redirect to Apple Support.
-3. [EscrowSecurityAlert on Activity Monitor?](https://forums.macrumors.com/threads/escrowsecurityalert-on-activity-monitor.1702887/) (MacRumors Forums, 4/10): Mavericks-era users conclude that it comes from Apple.
+1. [Escrow security for iCloud Keychain](https://support.apple.com/en-gb/guide/security-pdf/sec3e341e75d/web) (Apple Platform Security): Explains escrow records, the 10-attempt limit and the message about a lost record. It does not name the process.
+2. [What is Escrow Security Alert.app?](https://web.archive.org/web/20261116231547/https://discussions.apple.com/thread/5500091) (Apple Community, archived copy): Gives an older version's alert text and former path. The link may redirect to Apple Support.
+3. [EscrowSecurityAlert on Activity Monitor?](https://forums.macrumors.com/threads/escrowsecurityalert-on-activity-monitor.1702887/) (MacRumors Forums): Mavericks-era users conclude that it comes from Apple.
 
 ## Not known yet
 

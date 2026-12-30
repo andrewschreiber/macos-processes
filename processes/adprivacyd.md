@@ -36,11 +36,13 @@ launchd runs it as an agent for the logged-in user, with Mach services for opt-o
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ap.adprivacyd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/adprivacyd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ap.adprivacyd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/adprivacyd`.
 
 ## What it costs
 
@@ -108,10 +110,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS "Limit Ad Tracking"](https://community.jamf.com/t5/jamf-pro/macos-quot-limit-ad-tracking-quot/td-p/217001) (Jamf Community, 2018-10-26, 5/10): Admins compare scripts and profiles for the ad setting and report that scripted values do not always stick.
-2. [The Inaccessible 'com.apple.ap.adprivacyd'](https://www.mac-forums.com/threads/the-inaccessible-com-apple-ap-adprivacyd.363016/) (Mac-Forums, 2021-03-10, 4/10): Shows the cache folder permission error. The only reply describing the process is a guess.
+1. [macOS "Limit Ad Tracking"](https://community.jamf.com/t5/jamf-pro/macos-quot-limit-ad-tracking-quot/td-p/217001) (Jamf Community, 2018-10-26): Admins compare scripts and profiles for the ad setting and report that scripted values do not always stick.
+2. [The Inaccessible 'com.apple.ap.adprivacyd'](https://www.mac-forums.com/threads/the-inaccessible-com-apple-ap-adprivacyd.363016/) (Mac-Forums, 2021-03-10): Shows the cache folder permission error. The only reply describing the process is a guess.
 
 ## Not known yet
 

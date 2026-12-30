@@ -34,17 +34,19 @@ It is an app extension in the system ExtensionKit folder, not a launchd job, wit
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.quicklook.thumbnail.AudiovisualExtension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/ExtensionKit/Extensions/AudiovisualThumbnailExtension.appex/Contents/MacOS/AudiovisualThumbnailExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.quicklook.thumbnail.AudiovisualExtension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/ExtensionKit/Extensions/AudiovisualThumbnailExtension.appex/Contents/MacOS/AudiovisualThumbnailExtension`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -80,10 +82,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Explainer: QuickLook](https://eclecticlight.co/2026/05/16/explainer-quicklook/) (eclecticlight.co, 2026-05-16, 5/10): Explains how Finder requests and caches thumbnails and why some files get generic icons. Does not name this process.
-2. [Troubleshooting, QuickLook Video wiki](https://github.com/Marginal/QuickLookVideo/wiki/Troubleshooting) (github.com, 2026-11-20, 4/10): A video thumbnail add-on's developer explains blocked volumes, missing thumbnails and Spotlight load.
+1. [Explainer: QuickLook](https://eclecticlight.co/2026/05/16/explainer-quicklook/) (eclecticlight.co, 2026-05-16): Explains how Finder requests and caches thumbnails and why some files get generic icons. Does not name this process.
+2. [Troubleshooting, QuickLook Video wiki](https://github.com/Marginal/QuickLookVideo/wiki/Troubleshooting) (github.com, 2026-11-20): A video thumbnail add-on's developer explains blocked volumes, missing thumbnails and Spotlight load.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ Several WebContent processes, which run the pages, can share one network process
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.WebKit.Networking`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.WebKit.Networking"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.Networking.xpc/Contents/MacOS/com.apple.WebKit.Networking`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -89,13 +91,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [REGRESSION (Safari 26.5.2): Random page crashes due to invalid IPC message WebResourceLoader\_WillSendRequestReply](https://bugs.webkit.org/show_bug.cgi?id=318878) (WebKit Bugzilla, 2026-07-08, 9/10): Explains Safari 26.5.2 page crashes where the network process rejected a message and had the page's process terminated.
-2. [How to find the pid of the UI process associated with the networking process? (ex Safari and WebKit.WebContent.xpc)](https://developer.apple.com/forums/thread/95612) (Apple Developer Forums, 2018, 8/10): An Apple engineer explains why tools cannot easily link this process to its app.
-3. [\[macOS\] Stop leaking a boost on GPU and Network processes](https://bugs.webkit.org/show_bug.cgi?id=245796) (WebKit Bugzilla, 2022-09-28, 7/10): Shows why the process once held high CPU and I/O priority on macOS, and how WebKit changed that.
-4. [Safari Networking high % CPU when Caches/WebKit/ServiceWorkers folder not writable](https://bugs.webkit.org/show_bug.cgi?id=220220) (WebKit Bugzilla, 2021-01-01, 7/10): Traces one high CPU case to a locked folder, with log messages and a WebKit fix.
-5. [WebKit2 architecture](https://docs.webkit.org/Deep%20Dive/Architecture/WebKit2.html) (WebKit Documentation, 4/10): The WebKit project's own description of its process architecture.
+1. [REGRESSION (Safari 26.5.2): Random page crashes due to invalid IPC message WebResourceLoader\_WillSendRequestReply](https://bugs.webkit.org/show_bug.cgi?id=318878) (WebKit Bugzilla, 2026-07-08): Explains Safari 26.5.2 page crashes where the network process rejected a message and had the page's process terminated.
+2. [How to find the pid of the UI process associated with the networking process? (ex Safari and WebKit.WebContent.xpc)](https://developer.apple.com/forums/thread/95612) (Apple Developer Forums, 2018): An Apple engineer explains why tools cannot easily link this process to its app.
+3. [\[macOS\] Stop leaking a boost on GPU and Network processes](https://bugs.webkit.org/show_bug.cgi?id=245796) (WebKit Bugzilla, 2022-09-28): Shows why the process once held high CPU and I/O priority on macOS, and how WebKit changed that.
+4. [Safari Networking high % CPU when Caches/WebKit/ServiceWorkers folder not writable](https://bugs.webkit.org/show_bug.cgi?id=220220) (WebKit Bugzilla, 2021-01-01): Traces one high CPU case to a locked folder, with log messages and a WebKit fix.
+5. [WebKit2 architecture](https://docs.webkit.org/Deep%20Dive/Architecture/WebKit2.html) (WebKit Documentation): The WebKit project's own description of its process architecture.
 
 ## Not known yet
 

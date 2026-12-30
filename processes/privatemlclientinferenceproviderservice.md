@@ -34,11 +34,13 @@ Apple's Private Cloud Compute security guide says the modelmanagerd daemon route
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.cloudml.inference.PrivateMLClientInferenceProviderService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/ExtensionKit/Extensions/PrivateMLClientInferenceProviderService.appex/Contents/MacOS/PrivateMLClientInferenceProviderService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.cloudml.inference.PrivateMLClientInferenceProviderService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/ExtensionKit/Extensions/PrivateMLClientInferenceProviderService.appex/Contents/MacOS/PrivateMLClientInferenceProviderService`.
 
 ## What it costs
 
@@ -87,10 +89,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Anonymous Request Routing](https://security.apple.com/documentation/private-cloud-compute/requestflow) (Apple Security Research, 7/10): Apple's description of the full request path, including authentication, one-time tokens and rate limits.
-2. [Unlocking Apple's Private Cloud Compute: An Analysis of Privacy-Preserving Artificial Intelligence](https://arxiv.org/html/2605.24239v1) (arXiv, 2026, 6/10): Independent study of the Private Cloud Compute client on macOS 15.5, covering related daemons.
+1. [Anonymous Request Routing](https://security.apple.com/documentation/private-cloud-compute/requestflow) (Apple Security Research): Apple's description of the full request path, including authentication, one-time tokens and rate limits.
+2. [Unlocking Apple's Private Cloud Compute: An Analysis of Privacy-Preserving Artificial Intelligence](https://arxiv.org/html/2605.24239v1) (arXiv, 2026): Independent study of the Private Cloud Compute client on macOS 15.5, covering related daemons.
 
 ## Not known yet
 

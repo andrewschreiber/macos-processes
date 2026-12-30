@@ -36,17 +36,19 @@ Apple's man page says launchd starts pfd and that it is not meant to be run by h
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.pfd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/pfd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.pfd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/pfd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -70,9 +72,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\*OS Internals, Volume I, Chapter 16: Darwin Networking](https://newosxbook.com/bonus/vol1ch16.html) (newosxbook.com, 4/10): Explains how the PacketFilter framework, pfd, the kernel and nlcd fit together.
+1. [\*OS Internals, Volume I, Chapter 16: Darwin Networking](https://newosxbook.com/bonus/vol1ch16.html) (newosxbook.com): Explains how the PacketFilter framework, pfd, the kernel and nlcd fit together.
 
 ## Not known yet
 

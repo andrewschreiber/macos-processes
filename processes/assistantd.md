@@ -34,11 +34,13 @@ This launchd agent in Apple's private AssistantServices framework registers Mach
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.assistantd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/Support/assistantd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.assistantd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/Support/assistantd`.
 
 ## What it costs
 
@@ -115,12 +117,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Keep assistantd enabled: without it the simulator's Spotlight app leaks memory without bound](https://github.com/MobAI-App/simslim/pull/59) (GitHub, 2026-10-09, 8/10): Shows a side effect of disabling assistantd in the iOS 26.4 simulator, not in macOS itself.
-2. [AppleStorm: Unmasking the Privacy Risks of Apple Intelligence](https://www.lumia.security/blog/applestorm) (Lumia Security, 2025-08-08, 7/10): Analyzes Siri traffic to Apple's servers and includes Apple's response.
-3. [Kill Siri](https://term7.info/kill-siri/) (term7.info, 2022-12-13, 5/10): Details Siri processes and files after Siri is off. The page warns that some steps weaken system security.
-4. [What Are assistant\_service and assistantd, and Why Are They Running on my Mac?](https://www.howtogeek.com/354897/what-are-assistant_service-and-assistantd-and-why-are-they-running-on-my-mac/) (How-To Geek, 2018-06-07, 4/10): Short explainer that includes reports of prompts for access to Contacts.
+1. [Keep assistantd enabled: without it the simulator's Spotlight app leaks memory without bound](https://github.com/MobAI-App/simslim/pull/59) (GitHub, 2026-10-09): Shows a side effect of disabling assistantd in the iOS 26.4 simulator, not in macOS itself.
+2. [AppleStorm: Unmasking the Privacy Risks of Apple Intelligence](https://www.lumia.security/blog/applestorm) (Lumia Security, 2025-08-08): Analyzes Siri traffic to Apple's servers and includes Apple's response.
+3. [Kill Siri](https://term7.info/kill-siri/) (term7.info, 2022-12-13): Details Siri processes and files after Siri is off. The page warns that some steps weaken system security.
+4. [What Are assistant\_service and assistantd, and Why Are They Running on my Mac?](https://www.howtogeek.com/354897/what-are-assistant_service-and-assistantd-and-why-are-they-running-on-my-mac/) (How-To Geek, 2018-06-07): Short explainer that includes reports of prompts for access to Contacts.
 
 ## Not known yet
 

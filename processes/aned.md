@@ -34,11 +34,13 @@ Third-party researchers say clients without the right entitlement send their req
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.aned`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/aned && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.aned"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/aned`.
 
 ## What it costs
 
@@ -53,7 +55,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Apps would probably lose Neural Engine access. Models might fail to load, or run on the CPU or GPU if the app allows it. ([inferred](https://ane-guide.readthedocs.io/en/latest/appendices/d-glossary.html))
 
@@ -103,12 +105,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [release-0.2 bundle: every chunk nilErrors on first load on M6 -\> purge/recompile per chunk (~35 min/start), and the retry churn exhausts the disk](https://github.com/Anemll/anemll-forge/issues/12) (GitHub (Anemll/anemll-forge), 2026-10-11, 9/10): Developer's logs, tests and cleanup advice on how low disk space breaks compiled models.
-2. [M5 Max: compiled ANE cache ~20 GB per chunk (~340 GB total); topological-sort retry on every chunk; quick-test jetsam-killed at 36 GB](https://github.com/Anemll/anemll-forge/issues/14) (GitHub (Anemll/anemll-forge), 2026-10-13, 8/10): Measures the aned cache filling the internal disk with a very large model.
-3. [ANEForge: Python for direct computation on the Apple Neural Engine](https://arxiv.org/html/2606.17090) (arXiv, 2026-10-15, 6/10): Research paper, tested on macOS 26, on how work reaches the Neural Engine.
-4. [5. Software stack](https://ane-guide.readthedocs.io/en/latest/part-2-reaching/05-software-stack.html) (ane-guide.readthedocs.io, 5/10): Shows aned's place between apps, the compiler service and the kernel driver.
+1. [release-0.2 bundle: every chunk nilErrors on first load on M6 -\> purge/recompile per chunk (~35 min/start), and the retry churn exhausts the disk](https://github.com/Anemll/anemll-forge/issues/12) (GitHub (Anemll/anemll-forge), 2026-10-11): Developer's logs, tests and cleanup advice on how low disk space breaks compiled models.
+2. [M5 Max: compiled ANE cache ~20 GB per chunk (~340 GB total); topological-sort retry on every chunk; quick-test jetsam-killed at 36 GB](https://github.com/Anemll/anemll-forge/issues/14) (GitHub (Anemll/anemll-forge), 2026-10-13): Measures the aned cache filling the internal disk with a very large model.
+3. [ANEForge: Python for direct computation on the Apple Neural Engine](https://arxiv.org/html/2606.17090) (arXiv, 2026-10-15): Research paper, tested on macOS 26, on how work reaches the Neural Engine.
+4. [5. Software stack](https://ane-guide.readthedocs.io/en/latest/part-2-reaching/05-software-stack.html) (ane-guide.readthedocs.io): Shows aned's place between apps, the compiler service and the kernel driver.
 
 ## Not known yet
 

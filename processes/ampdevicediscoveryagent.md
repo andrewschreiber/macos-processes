@@ -36,11 +36,13 @@ Apple's man page calls it a per-user daemon with no configuration options that u
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AMPDeviceDiscoveryAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AMPDevices.framework/Versions/A/Support/AMPDeviceDiscoveryAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AMPDeviceDiscoveryAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AMPDevices.framework/Versions/A/Support/AMPDeviceDiscoveryAgent`.
 
 ## What it costs
 
@@ -101,11 +103,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [AMPDevicesAgent explained](https://georgegarside.com/blog/macos/stop-finder-opening-when-connecting-iphone/) (George Garside, 2019-12-13, 5/10): Mainly about AMPDevicesAgent. Says this process discovers devices over Wi-Fi. A comment discusses one of its log entries.
-2. [Big Sur crashes few minutes after loggin in](https://www.insanelymac.com/forum/topic/349932-big-sur-crashes-few-minutes-after-loggin-in/) (InsanelyMac, 2021-12-12, 4/10): Shows the exact errors when the device listener cannot start. The thread has no replies or fix.
-3. [How do I silence AMPDeviceDiscoveryAgent entries in Console](https://forums.macrumors.com/threads/how-do-i-silence-ampdevicediscoveryagent-entries-in-console.2423226/) (MacRumors Forums, 4/10): A user asks how to silence repeated disconnect entries in Console.
+1. [AMPDevicesAgent explained](https://georgegarside.com/blog/macos/stop-finder-opening-when-connecting-iphone/) (George Garside, 2019-12-13): Mainly about AMPDevicesAgent. Says this process discovers devices over Wi-Fi. A comment discusses one of its log entries.
+2. [Big Sur crashes few minutes after loggin in](https://www.insanelymac.com/forum/topic/349932-big-sur-crashes-few-minutes-after-loggin-in/) (InsanelyMac, 2021-12-12): Shows the exact errors when the device listener cannot start. The thread has no replies or fix.
+3. [How do I silence AMPDeviceDiscoveryAgent entries in Console](https://forums.macrumors.com/threads/how-do-i-silence-ampdevicediscoveryagent-entries-in-console.2423226/) (MacRumors Forums): A user asks how to silence repeated disconnect entries in Console.
 
 ## Not known yet
 

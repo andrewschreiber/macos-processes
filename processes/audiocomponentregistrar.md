@@ -36,11 +36,13 @@ Developers report that it adds valid plug-ins to an internal database, and that 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AudioComponentRegistrar`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/AudioToolbox.framework/AudioComponentRegistrar && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AudioComponentRegistrar"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/AudioToolbox.framework/AudioComponentRegistrar`.
 
 ## What it costs
 
@@ -99,13 +101,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [First sound is lost when macOS takes more than 2 seconds to open the audio output](https://github.com/evill33t/MacWin3/issues/1) (github.com, 2026-12-29, 8/10): Timed logs of two cold starts, a reproduction, and a proposed longer app timeout.
-2. [The recording glyph stays on while macOS blocks the start of the microphone](https://github.com/Akurganow/slovo/issues/319) (github.com, 2026-12-22, 8/10): Log times and a stack sample show the almost 4-minute scan waiting on the file events service.
-3. [Packages / post script & AudioComponentRegistrar](https://forum.juce.com/t/packages-post-script-audiocomponentregistrar/54127) (forum.juce.com, 2022-12-14, 5/10): Explains why an installer script that kills the process can fail, with a safer command.
-4. [Ask macOS for the audio components at launch](https://github.com/pe-menezes/never-type/pull/35) (github.com, 2026-12-22, 4/10): For app developers: requests the component list at launch to avoid a later wait.
-5. [\[macOS\]\[GPUP\] Remove access in sandbox to com.apple.audio.AudioComponentRegistrar](https://bugs.webkit.org/show_bug.cgi?id=231694) (bugs.webkit.org, 2021-10-13, 4/10): WebKit developers work on removing the browser GPU process's sandbox access to this service.
+1. [First sound is lost when macOS takes more than 2 seconds to open the audio output](https://github.com/evill33t/MacWin3/issues/1) (github.com, 2026-12-29): Timed logs of two cold starts, a reproduction, and a proposed longer app timeout.
+2. [The recording glyph stays on while macOS blocks the start of the microphone](https://github.com/Akurganow/slovo/issues/319) (github.com, 2026-12-22): Log times and a stack sample show the almost 4-minute scan waiting on the file events service.
+3. [Packages / post script & AudioComponentRegistrar](https://forum.juce.com/t/packages-post-script-audiocomponentregistrar/54127) (forum.juce.com, 2022-12-14): Explains why an installer script that kills the process can fail, with a safer command.
+4. [Ask macOS for the audio components at launch](https://github.com/pe-menezes/never-type/pull/35) (github.com, 2026-12-22): For app developers: requests the component list at launch to avoid a later wait.
+5. [\[macOS\]\[GPUP\] Remove access in sandbox to com.apple.audio.AudioComponentRegistrar](https://bugs.webkit.org/show_bug.cgi?id=231694) (bugs.webkit.org, 2021-10-13): WebKit developers work on removing the browser GPU process's sandbox access to this service.
 
 ## Not known yet
 

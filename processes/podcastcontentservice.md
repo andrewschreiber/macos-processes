@@ -34,11 +34,13 @@ This XPC service in Apple's private PodcastServices framework links PodcastsFoun
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.podcasts.PodcastContentService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/PodcastServices.framework/XPCServices/PodcastContentService.xpc/Contents/MacOS/PodcastContentService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.podcasts.PodcastContentService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/PodcastServices.framework/XPCServices/PodcastContentService.xpc/Contents/MacOS/PodcastContentService`.
 
 ## What it costs
 
@@ -80,7 +82,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

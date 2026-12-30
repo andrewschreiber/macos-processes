@@ -36,11 +36,13 @@ This launchd daemon runs as root, periodically according to its man page, and su
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.SubmitDiagInfo`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/SubmitDiagInfo && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.SubmitDiagInfo"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/SubmitDiagInfo`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.SubmitDiagInfo`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -114,13 +116,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Golden Gate appears to send analytics despite Share Mac Analytics disabled](https://lapcatsoftware.com/articles/2026/12/3.html) (lapcatsoftware.com, 2026-12-09, 8/10): Original report with Little Snitch logs and a Sequoia comparison; the author did not analyze the data.
-2. [analyticsproof: read-only audit of diagnostics submissions while Share Mac Analytics is off](https://github.com/00xmorty/analyticsproof) (github.com, 7/10): Explains why the submission timestamps on disk do not prove an automatic upload.
-3. [Share analytics information from your Mac with Apple](https://support.apple.com/guide/mac-help/mh27990) (support.apple.com, 7/10): Apple's steps for changing the setting and viewing the data in Console.
-4. [macOS 27.2.1: Diagnoseprozess versucht trotz deaktivierter Freigabe Apple zu erreichen](https://borncity.com/news/macos-27-2-1-diagnoseprozess-versucht-trotz-deaktivierter-freigabe-apple-zu-erreichen) (borncity.com, 2026-12-11, 6/10): German summary of the 27.2.1 report that clearly states what is not proven.
-5. [Stop Apple SubmitDiagInfo Radar Submissions](https://best-mac-tips.com/2011/06/30/stop-apple-submitdiaginfo-radar-submissions/) (best-mac-tips.com, 2011-06-30, 5/10): Shows similar complaints about the opt-out setting going back to OS X Lion.
+1. [Golden Gate appears to send analytics despite Share Mac Analytics disabled](https://lapcatsoftware.com/articles/2026/12/3.html) (lapcatsoftware.com, 2026-12-09): Original report with Little Snitch logs and a Sequoia comparison; the author did not analyze the data.
+2. [analyticsproof: read-only audit of diagnostics submissions while Share Mac Analytics is off](https://github.com/00xmorty/analyticsproof) (github.com): Explains why the submission timestamps on disk do not prove an automatic upload.
+3. [Share analytics information from your Mac with Apple](https://support.apple.com/guide/mac-help/mh27990) (support.apple.com): Apple's steps for changing the setting and viewing the data in Console.
+4. [macOS 27.2.1: Diagnoseprozess versucht trotz deaktivierter Freigabe Apple zu erreichen](https://borncity.com/news/macos-27-2-1-diagnoseprozess-versucht-trotz-deaktivierter-freigabe-apple-zu-erreichen) (borncity.com, 2026-12-11): German summary of the 27.2.1 report that clearly states what is not proven.
+5. [Stop Apple SubmitDiagInfo Radar Submissions](https://best-mac-tips.com/2011/06/30/stop-apple-submitdiaginfo-radar-submissions/) (best-mac-tips.com, 2011-06-30): Shows similar complaints about the opt-out setting going back to OS X Lion.
 
 ## Discuss SubmitDiagInfo
 

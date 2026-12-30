@@ -36,11 +36,13 @@ It runs as a per-user agent, and a second launchd job, com.apple.AppSSOAgent.log
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AppSSOAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSOAgent.app/Contents/MacOS/AppSSOAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AppSSOAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AppSSO.framework/Support/AppSSOAgent.app/Contents/MacOS/AppSSOAgent`.
 
 ## What it costs
 
@@ -110,13 +112,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS Platform single sign-on known issues and troubleshooting](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension) (Microsoft Learn, 2026-12-08, 8/10): Gives the full macOS 15 log error, domains to exempt from TLS inspection, and log capture steps.
-2. [Platform SSO for macOS: A Deep Dive into Configuration & Troubleshooting](https://intuneirl.com/implementing-platform-sso-for-macos-a-deep-dive-into-configuration-troubleshooting/) (Intune - In Real Life, 2024-10-06, 7/10): Shows real AppSSOAgent log lines for registration, extension loading and authorization to compare with your own.
-3. [Empty initiatorOrigin in Redirect SSO extension authorization options on macOS 27](https://developer.apple.com/forums/thread/857146) (Apple Developer Forums, 2026-11, 6/10): Shows a macOS 27 authorization log; Apple staff pointed a duplicate thread here.
-4. [Platform SSO duplicate registration notifications after cancelled user registration during Setup Assistant / after login](https://developer.apple.com/forums/thread/827496) (Apple Developer Forums, 2026-05, 5/10): A developer asks whether the agent's repeated registration cycles are expected.
-5. [Troubleshooting the Microsoft Enterprise SSO Extension plugin on Apple devices](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/identity/devices/troubleshoot-mac-sso-extension-plugin.md) (GitHub (MicrosoftDocs), 2026-02-23, 4/10): Covers network checks and TLS inspection problems that stop the SSO extension.
+1. [macOS Platform single sign-on known issues and troubleshooting](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension) (Microsoft Learn, 2026-12-08): Gives the full macOS 15 log error, domains to exempt from TLS inspection, and log capture steps.
+2. [Platform SSO for macOS: A Deep Dive into Configuration & Troubleshooting](https://intuneirl.com/implementing-platform-sso-for-macos-a-deep-dive-into-configuration-troubleshooting/) (Intune - In Real Life, 2024-10-06): Shows real AppSSOAgent log lines for registration, extension loading and authorization to compare with your own.
+3. [Empty initiatorOrigin in Redirect SSO extension authorization options on macOS 27](https://developer.apple.com/forums/thread/857146) (Apple Developer Forums, 2026-11): Shows a macOS 27 authorization log; Apple staff pointed a duplicate thread here.
+4. [Platform SSO duplicate registration notifications after cancelled user registration during Setup Assistant / after login](https://developer.apple.com/forums/thread/827496) (Apple Developer Forums, 2026-05): A developer asks whether the agent's repeated registration cycles are expected.
+5. [Troubleshooting the Microsoft Enterprise SSO Extension plugin on Apple devices](https://github.com/MicrosoftDocs/entra-docs/blob/main/docs/identity/devices/troubleshoot-mac-sso-extension-plugin.md) (GitHub (MicrosoftDocs), 2026-02-23): Covers network checks and TLS inspection problems that stop the SSO extension.
 
 ## Not known yet
 

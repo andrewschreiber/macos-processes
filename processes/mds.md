@@ -36,11 +36,13 @@ launchd starts mds at load and keeps it alive; Microsoft says file changes trigg
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mds`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mds"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds`.
 
 ## What it costs
 
@@ -48,6 +50,7 @@ codesign -v -R='anchor apple' /System/Library/Frameworks/CoreServices.framework/
 |---|---|
 | Memory, idle desktop | 40 MB |
 | CPU time, idle desktop | 94.25 s in 30 minutes, 98.74 s in the first hour after startup |
+| Note | Spotlight was probably still indexing the new disk, so this is more than normal idle use |
 | Wakeups, idle desktop | 701 in 30 minutes |
 | Memory, login screen | 15 to 16 MB (4 runs) |
 
@@ -55,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.metadata.mds`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -116,13 +119,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [In the background: Spotlight indexing](https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/) (eclecticlight.co, 2026-02-10, 9/10): Times indexing steps on macOS 26.2 and explains why long maintenance can be normal.
-2. [Sploitlight: Analyzing a Spotlight-based macOS TCC vulnerability](https://www.microsoft.com/en-us/security/blog/2025/07/28/sploitlight-analyzing-a-spotlight-based-macos-tcc-vulnerability) (microsoft.com, 2025-07-28, 8/10): For defenders: how mds starts mdworker, and how a Spotlight plugin flaw fixed in March 2025 worked.
-3. [How Spotlight indexes in Golden Gate](https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/) (eclecticlight.co, 2026-10-20, 7/10): Follows the indexing of test files in the macOS 27.0.1 log, second by second.
-4. [Spotlight problems: mds\_stores and mdworker in trouble](https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/) (eclecticlight.co, 2022-12-08, 7/10): Explains mdworker crash loops and mds\_stores load from Time Machine backups, with ordered diagnostic steps.
-5. [When and how to rebuild Spotlight indexes](https://eclecticlight.co/2024/11/19/when-and-how-to-rebuild-spotlight-indexes/) (eclecticlight.co, 2024-11-19, 6/10): Says when a rebuild helps or does not, and which mdutil options to avoid.
+1. [In the background: Spotlight indexing](https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/) (eclecticlight.co, 2026-02-10): Times indexing steps on macOS 26.2 and explains why long maintenance can be normal.
+2. [Sploitlight: Analyzing a Spotlight-based macOS TCC vulnerability](https://www.microsoft.com/en-us/security/blog/2025/07/28/sploitlight-analyzing-a-spotlight-based-macos-tcc-vulnerability) (microsoft.com, 2025-07-28): For defenders: how mds starts mdworker, and how a Spotlight plugin flaw fixed in March 2025 worked.
+3. [How Spotlight indexes in Golden Gate](https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/) (eclecticlight.co, 2026-10-20): Follows the indexing of test files in the macOS 27.0.1 log, second by second.
+4. [Spotlight problems: mds\_stores and mdworker in trouble](https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/) (eclecticlight.co, 2022-12-08): Explains mdworker crash loops and mds\_stores load from Time Machine backups, with ordered diagnostic steps.
+5. [When and how to rebuild Spotlight indexes](https://eclecticlight.co/2024/11/19/when-and-how-to-rebuild-spotlight-indexes/) (eclecticlight.co, 2024-11-19): Says when a rebuild helps or does not, and which mdutil options to avoid.
 
 ## Not known yet
 

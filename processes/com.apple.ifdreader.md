@@ -36,11 +36,13 @@ A system daemon that launchd runs as root and keeps alive, it loads PCSClite dri
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ifdreader`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CryptoTokenKit/com.apple.ifdreader.slotd/Contents/MacOS/com.apple.ifdreader && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ifdreader"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CryptoTokenKit/com.apple.ifdreader.slotd/Contents/MacOS/com.apple.ifdreader`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Apps would probably lose readers and tokens that depend on a driver bundle. Readers using Apple's own CCID driver may not be affected. (inferred)
 
@@ -101,12 +103,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Failed to register IFD/CCID driver after installing vsmartcard 0.9 on Mac OS 15.3.2](https://github.com/frankmorgner/vsmartcard/issues/303) (GitHub, 2025-03-16, 7/10): Logs of a failed driver registration, with device ID experiments that got it loading.
-2. [Debug a smart card reader driver on Yosemite](https://ludovicrousseau.blogspot.com/2015/02/debug-smart-card-reader-driver-on.html) (Ludovic Rousseau's blog, 2015-02-13, 7/10): The CCID driver's author shows how the daemon starts, restarts and logs.
-3. [dsc-signer: Sign PDFs with an Indian Class-3 DSC USB token](https://github.com/stricker67-ai/dsc-signer) (GitHub, 7/10): How Apple's driver has overridden vendor drivers since Sonoma, with steps to switch, restart the daemons and check logs.
-4. [Mac OSX Sonoma and higher Smart-card reader issue](https://t1t.gitbook.io/t1c-js-guide-v3/miscellaneous/troubleshooting/mac-osx-sonoma-and-higher-smart-card-reader-issue) (T1C documentation, 6/10): Steps to switch drivers and undo it, with commands to list readers, cards and logs.
+1. [Failed to register IFD/CCID driver after installing vsmartcard 0.9 on Mac OS 15.3.2](https://github.com/frankmorgner/vsmartcard/issues/303) (GitHub, 2025-03-16): Logs of a failed driver registration, with device ID experiments that got it loading.
+2. [Debug a smart card reader driver on Yosemite](https://ludovicrousseau.blogspot.com/2015/02/debug-smart-card-reader-driver-on.html) (Ludovic Rousseau's blog, 2015-02-13): The CCID driver's author shows how the daemon starts, restarts and logs.
+3. [dsc-signer: Sign PDFs with an Indian Class-3 DSC USB token](https://github.com/stricker67-ai/dsc-signer) (GitHub): How Apple's driver has overridden vendor drivers since Sonoma, with steps to switch, restart the daemons and check logs.
+4. [Mac OSX Sonoma and higher Smart-card reader issue](https://t1t.gitbook.io/t1c-js-guide-v3/miscellaneous/troubleshooting/mac-osx-sonoma-and-higher-smart-card-reader-issue) (T1C documentation): Steps to switch drivers and undo it, with commands to list readers, cards and logs.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ Published logs show it answering an mdmclient request about enrollment state, an
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mobileactivationd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/mobileactivationd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mobileactivationd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/mobileactivationd`.
 
 ## What it costs
 
@@ -107,13 +109,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[macOS\]\[26.1013.40934\] Your dot missing and workspace settings blocked; DeviceCheck fails with UCRT unavailable](https://github.com/openai/codex/issues/54923) (github.com, 2026-10-17, 8/10): Logs from several macOS 27 users with the UCRT error. Closed without a confirmed system fix.
-2. [Enrolling macOS Golden Gate 27.0.0 virtual machines with MDM servers does not work correctly](https://derflounder.wordpress.com/2026/09/15/enrolling-macos-golden-gate-27-0-0-virtual-machines-with-mdm-servers-does-not-work-correctly/) (derflounder.wordpress.com, 2026-09-15, 8/10): Compares logs from a failing macOS 27.0 VM and a working 26.6.2 VM; names MobileActivation, not the daemon.
-3. [\[macOS M1\]\[26.1002.52244\] New-chat composer blocked by DeviceCheck failure; existing chats still work](https://github.com/openai/codex/issues/52001) (github.com, 2026-10-08, 7/10): Shows the same error on macOS 15.7.4 and 27.3. One user still had it after upgrading to 27.3.
-4. [Mitigating Mac Enrollment Failures](https://nwstrauss.com/posts/2020-08-11-mitigating-mac-enrollment-failures/) (nwstrauss.com, 2020-08-11, 7/10): Logs showing how a hot Mac delays the UCRT task and breaks enrollment, with a retry script.
-5. [Apple Silicon and Virtual Machines: Custom Serials, DEP Enrolment and the Secure Enclave](https://khronokernel.com/macos/2023/08/18/AS-VM-SERIAL.html) (khronokernel.com, 2023-08-18, 6/10): Follows the UCRT request between processes and explains why it fails in a VM.
+1. [\[macOS\]\[26.1013.40934\] Your dot missing and workspace settings blocked; DeviceCheck fails with UCRT unavailable](https://github.com/openai/codex/issues/54923) (github.com, 2026-10-17): Logs from several macOS 27 users with the UCRT error. Closed without a confirmed system fix.
+2. [Enrolling macOS Golden Gate 27.0.0 virtual machines with MDM servers does not work correctly](https://derflounder.wordpress.com/2026/09/15/enrolling-macos-golden-gate-27-0-0-virtual-machines-with-mdm-servers-does-not-work-correctly/) (derflounder.wordpress.com, 2026-09-15): Compares logs from a failing macOS 27.0 VM and a working 26.6.2 VM; names MobileActivation, not the daemon.
+3. [\[macOS M1\]\[26.1002.52244\] New-chat composer blocked by DeviceCheck failure; existing chats still work](https://github.com/openai/codex/issues/52001) (github.com, 2026-10-08): Shows the same error on macOS 15.7.4 and 27.3. One user still had it after upgrading to 27.3.
+4. [Mitigating Mac Enrollment Failures](https://nwstrauss.com/posts/2020-08-11-mitigating-mac-enrollment-failures/) (nwstrauss.com, 2020-08-11): Logs showing how a hot Mac delays the UCRT task and breaks enrollment, with a retry script.
+5. [Apple Silicon and Virtual Machines: Custom Serials, DEP Enrolment and the Secure Enclave](https://khronokernel.com/macos/2023/08/18/AS-VM-SERIAL.html) (khronokernel.com, 2023-08-18): Follows the UCRT request between processes and explains why it fails in a VM.
 
 ## Not known yet
 

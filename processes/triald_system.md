@@ -36,11 +36,13 @@ Its launchd job runs as root, links the private TrialServer framework, and has M
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.triald.system`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/triald_system && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.triald.system"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/triald_system`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.triald.system`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -98,10 +100,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What is triald and why is it taking so much disk space?](https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/) (The Eclectic Light Company, 2022-03-31, 6/10): Covers the per-user triald: frameworks, CloudKit use, nightly maintenance, log subsystems and disk use. Does not mention triald\_system.
-2. [Digging deeper into Trial using Mints](https://eclecticlight.co/2022/04/04/digging-deeper-into-trial-using-mints/) (The Eclectic Light Company, 2022-04-04, 5/10): Follows a day of Trial log entries, with namespace names and the nightly cleanup.
+1. [What is triald and why is it taking so much disk space?](https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/) (The Eclectic Light Company, 2022-03-31): Covers the per-user triald: frameworks, CloudKit use, nightly maintenance, log subsystems and disk use. Does not mention triald\_system.
+2. [Digging deeper into Trial using Mints](https://eclecticlight.co/2022/04/04/digging-deeper-into-trial-using-mints/) (The Eclectic Light Company, 2022-04-04): Follows a day of Trial log entries, with namespace names and the nightly cleanup.
 
 ## Not known yet
 

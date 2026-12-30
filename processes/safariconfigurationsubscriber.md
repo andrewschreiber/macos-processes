@@ -36,11 +36,13 @@ It is an XPC service inside the private SafariFoundation framework, and it has A
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.SafariShared.SafariConfigurationSubscriber`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SafariFoundation.framework/Versions/A/XPCServices/SafariConfigurationSubscriber.xpc/Contents/MacOS/SafariConfigurationSubscriber && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.SafariShared.SafariConfigurationSubscriber"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SafariFoundation.framework/Versions/A/XPCServices/SafariConfigurationSubscriber.xpc/Contents/MacOS/SafariConfigurationSubscriber`.
 
 ## What it costs
 
@@ -92,10 +94,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Safari Extension state using declarative device management](https://developer.apple.com/forums/thread/764613) (developer.apple.com, 2024-09, 7/10): An Apple engineer lists the mistakes in a failed Safari extension declaration.
-2. [Reading DDM logging on macOS Sequoia](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/) (derflounder.wordpress.com, 2025-08-19, 6/10): Full log output showing this process at work, with the commands to collect it.
+1. [Safari Extension state using declarative device management](https://developer.apple.com/forums/thread/764613) (developer.apple.com, 2024-09): An Apple engineer lists the mistakes in a failed Safari extension declaration.
+2. [Reading DDM logging on macOS Sequoia](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/) (derflounder.wordpress.com, 2025-08-19): Full log output showing this process at work, with the commands to collect it.
 
 ## Not known yet
 

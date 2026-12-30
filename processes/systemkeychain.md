@@ -36,11 +36,13 @@ The System keychain is the file /Library/Keychains/System.keychain, and the syst
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.systemkeychain`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/systemkeychain && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.systemkeychain"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/systemkeychain`.
 
 ## What it costs
 
@@ -94,10 +96,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [security\_systemkeychain/src/systemkeychain.cpp](https://github.com/Apple-FOSS-Mirror/security_systemkeychain/blob/master/src/systemkeychain.cpp) (GitHub (Apple-FOSS-Mirror), 6/10): Mirror of older Apple source with each option, the background mode, and exact log messages.
-2. [System keychain is renamed and all contents deleted after reboot](https://community.jamf.com/t5/jamf-pro/system-keychain-is-renamed-and-all-contents-deleted-after-reboot/m-p/150353) (Jamf Nation, 2016-12-09, 4/10): Admins describe a System keychain replaced at every restart, with the log line. No fix except re-imaging.
+1. [security\_systemkeychain/src/systemkeychain.cpp](https://github.com/Apple-FOSS-Mirror/security_systemkeychain/blob/master/src/systemkeychain.cpp) (GitHub (Apple-FOSS-Mirror)): Mirror of older Apple source with each option, the background mode, and exact log messages.
+2. [System keychain is renamed and all contents deleted after reboot](https://community.jamf.com/t5/jamf-pro/system-keychain-is-renamed-and-all-contents-deleted-after-reboot/m-p/150353) (Jamf Nation, 2016-12-09): Admins describe a System keychain replaced at every restart, with the log line. No fix except re-imaging.
 
 ## Not known yet
 

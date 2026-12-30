@@ -36,11 +36,13 @@ Apple's man page calls it a launch agent with no configuration options, not to b
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.audioanalyticsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/audioanalyticsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.audioanalyticsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/audioanalyticsd`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.audioanalyticsd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -99,12 +101,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Correct audioanalyticsd entitlement guidance in status and runbook](https://github.com/jessiegibson/deep-state/pull/30) (GitHub, 2026-08-04, 5/10): A December 2026 documentation fix recording that the project removed the sandbox exception after App Store Connect error 90285.
-2. [MGL Weekly Report \#118 - Audio Playback Issues in Sandboxed macOS Apps](https://note.com/acerola_software/n/n0a1d0cc6e473?hl=en) (note.com, 2026-05-10, 5/10): A developer traces the sandbox error to specific audio API calls and lists failed workarounds.
-3. [MacBook after macOS Sonoma update, "audio…](https://web.archive.org/web/20261116203429/https://discussions.apple.com/thread/255532304) (Apple Community, archived copy, 5/10): The one user report found of high CPU use, on Sonoma 14.4.
-4. [com.apple.audioanalyticsd - inframac](https://inframac.run/services/com.apple.audioanalyticsd) (inframac.run, 5/10): Service catalog entry for server admins, noting SIP limits when turning services off.
+1. [Correct audioanalyticsd entitlement guidance in status and runbook](https://github.com/jessiegibson/deep-state/pull/30) (GitHub, 2026-08-04): A December 2026 documentation fix recording that the project removed the sandbox exception after App Store Connect error 90285.
+2. [MGL Weekly Report \#118 - Audio Playback Issues in Sandboxed macOS Apps](https://note.com/acerola_software/n/n0a1d0cc6e473?hl=en) (note.com, 2026-05-10): A developer traces the sandbox error to specific audio API calls and lists failed workarounds.
+3. [MacBook after macOS Sonoma update, "audio…](https://web.archive.org/web/20261116203429/https://discussions.apple.com/thread/255532304) (Apple Community, archived copy): The one user report found of high CPU use, on Sonoma 14.4.
+4. [com.apple.audioanalyticsd - inframac](https://inframac.run/services/com.apple.audioanalyticsd) (inframac.run): Service catalog entry for server admins, noting SIP limits when turning services off.
 
 ## Not known yet
 

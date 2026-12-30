@@ -36,17 +36,19 @@ In Apple's libutil source, the function tzlink sends a time zone name, such as A
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.tzlinkd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/tzlinkd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.tzlinkd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/tzlinkd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -86,11 +88,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [device timezone: read and set the system time zone](https://github.com/owngoal-dev/icli/pull/2) (github.com, 2026-10-04, 4/10): Developer notes on how tzlinkd, timed and notifyd interact, tested on iOS 27, not macOS.
-2. [libutil: tzlink.h](https://github.com/apple-oss-distributions/libutil/blob/main/tzlink.h) (github.com/apple-oss-distributions, 4/10): Apple's description of the tzlink call, root daemon, file checks and main error codes.
-3. [libutil: tzlink.c](https://github.com/apple-oss-distributions/libutil/blob/main/tzlink.c) (github.com/apple-oss-distributions, 4/10): Shows how a client sends the zone name to the privileged Mach service and reads the reply.
+1. [device timezone: read and set the system time zone](https://github.com/owngoal-dev/icli/pull/2) (github.com, 2026-10-04): Developer notes on how tzlinkd, timed and notifyd interact, tested on iOS 27, not macOS.
+2. [libutil: tzlink.h](https://github.com/apple-oss-distributions/libutil/blob/main/tzlink.h) (github.com/apple-oss-distributions): Apple's description of the tzlink call, root daemon, file checks and main error codes.
+3. [libutil: tzlink.c](https://github.com/apple-oss-distributions/libutil/blob/main/tzlink.c) (github.com/apple-oss-distributions): Shows how a client sends the zone name to the privileged Mach service and reads the reply.
 
 ## Not known yet
 

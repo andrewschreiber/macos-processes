@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user and serves the mode used by UI tes
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.dt.AutomationModeUI`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AutomationMode.framework/AutomationModeUI.app/Contents/MacOS/AutomationModeUI && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.dt.AutomationModeUI"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AutomationMode.framework/AutomationModeUI.app/Contents/MacOS/AutomationModeUI`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -87,11 +89,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [testmanagerd constantly requests password to enable UI Automation on macOS Monterey](https://developer.apple.com/forums/thread/693850) (Apple Developer Forums, 2021-11, 6/10): Covers the password prompt and timeout, with a fix relayed from an Apple support engineer.
-2. [How to Setup Xcode 13 Server for macOS Development](https://indiespark.org/software/setup-xcode-13-server-macos-development/) (indiespark.org, 2021-08-19, 5/10): Shows the overlay on a test server and quotes Apple on why it exists.
-3. [automationmodetool man page](https://keith.github.io/xcode-man-pages/automationmodetool.1.html) (keith.github.io, 2021-03-18, 5/10): Copy of Apple's man page for automationmodetool.
+1. [testmanagerd constantly requests password to enable UI Automation on macOS Monterey](https://developer.apple.com/forums/thread/693850) (Apple Developer Forums, 2021-11): Covers the password prompt and timeout, with a fix relayed from an Apple support engineer.
+2. [How to Setup Xcode 13 Server for macOS Development](https://indiespark.org/software/setup-xcode-13-server-macos-development/) (indiespark.org, 2021-08-19): Shows the overlay on a test server and quotes Apple on why it exists.
+3. [automationmodetool man page](https://keith.github.io/xcode-man-pages/automationmodetool.1.html) (keith.github.io, 2021-03-18): Copy of Apple's man page for automationmodetool.
 
 ## Not known yet
 

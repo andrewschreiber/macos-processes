@@ -36,11 +36,13 @@ A launchd agent from the private DoNotDisturbServer framework, run as the logged
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.donotdisturbd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/DoNotDisturbServer.framework/Support/donotdisturbd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.donotdisturbd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/DoNotDisturbServer.framework/Support/donotdisturbd`.
 
 ## What it costs
 
@@ -100,12 +102,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Script to read the current Focus mode](https://gist.github.com/drewkerr/0f2b61ce34e2b9e3ce0ec6a92ab05c18) (GitHub Gist, 8/10): Shows the layout of the Focus data files. Comments cover Full Disk Access and mixed results on macOS 26.
-2. [macOS 12 beta - background task "donotdisturbd" causes CPU overload for MacBook Pro 2019](https://developer.apple.com/forums/thread/681860) (Apple Developer Forums, 2021-06, 5/10): Several users report high CPU, from the macOS 12 betas to macOS 13.0, with no fix posted.
-3. [what's with the donotdisturbd using such high cpu](https://web.archive.org/web/20261116204021/https://discussions.apple.com/thread/254801861) (Apple Community, archived copy, 5/10): An iMac user on macOS 13.2 reports frequent high CPU. No clear fix was found.
-4. [Diagnostic report with donotdisturbd high CPU entries](https://gist.github.com/trebolcinco/bb55b6dfe7261091a04d1edccdfb768d) (GitHub Gist, 2023-06-18, 4/10): Full system report from a Mac with memory complaints and logged high CPU events for this process.
+1. [Script to read the current Focus mode](https://gist.github.com/drewkerr/0f2b61ce34e2b9e3ce0ec6a92ab05c18) (GitHub Gist): Shows the layout of the Focus data files. Comments cover Full Disk Access and mixed results on macOS 26.
+2. [macOS 12 beta - background task "donotdisturbd" causes CPU overload for MacBook Pro 2019](https://developer.apple.com/forums/thread/681860) (Apple Developer Forums, 2021-06): Several users report high CPU, from the macOS 12 betas to macOS 13.0, with no fix posted.
+3. [what's with the donotdisturbd using such high cpu](https://web.archive.org/web/20261116204021/https://discussions.apple.com/thread/254801861) (Apple Community, archived copy): An iMac user on macOS 13.2 reports frequent high CPU. No clear fix was found.
+4. [Diagnostic report with donotdisturbd high CPU entries](https://gist.github.com/trebolcinco/bb55b6dfe7261091a04d1edccdfb768d) (GitHub Gist, 2023-06-18): Full system report from a Mac with memory complaints and logged high CPU events for this process.
 
 ## Not known yet
 

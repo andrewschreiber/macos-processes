@@ -36,17 +36,19 @@ Apple documents that the dialog appears after xcode-select --install. On a fresh
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.dt.CommandLineTools.installondemand`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/Install Command Line Developer Tools.app/Contents/MacOS/Install Command Line Developer Tools' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.dt.CommandLineTools.installondemand"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Install Command Line Developer Tools.app/Contents/MacOS/Install Command Line Developer Tools`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -96,12 +98,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Installing the command-line tools](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools.md) (Apple Developer Documentation, 2026, 9/10): Apple's full guide to installing, checking, updating and removing the tools, and stopping later update offers.
-2. [prompt keeps popping up asking me to install the command line developer tools](https://developer.apple.com/forums/thread/704099) (Apple Developer Forums, 2022-04, 7/10): Apple engineer explains the python cause, and users compare fixes for a recurring prompt.
-3. [Automate the Install of Xcode Command Line Tools](https://developer.apple.com/forums/thread/698954) (Apple Developer Forums, 2022-01, 6/10): For image builders: why scripting the dialog fails on first run, and a softwareupdate script that avoids it.
-4. [Technical Note TN2339: Building from the Command Line with Xcode FAQ](https://developer.apple.com/library/archive/technotes/tn2339/_index.html) (Apple Developer Documentation Archive, 4/10): Explains the /usr/bin wrapper commands and how they map to tools inside Xcode.
+1. [Installing the command-line tools](https://developer.apple.com/documentation/xcode/installing-the-command-line-tools.md) (Apple Developer Documentation, 2026): Apple's full guide to installing, checking, updating and removing the tools, and stopping later update offers.
+2. [prompt keeps popping up asking me to install the command line developer tools](https://developer.apple.com/forums/thread/704099) (Apple Developer Forums, 2022-04): Apple engineer explains the python cause, and users compare fixes for a recurring prompt.
+3. [Automate the Install of Xcode Command Line Tools](https://developer.apple.com/forums/thread/698954) (Apple Developer Forums, 2022-01): For image builders: why scripting the dialog fails on first run, and a softwareupdate script that avoids it.
+4. [Technical Note TN2339: Building from the Command Line with Xcode FAQ](https://developer.apple.com/library/archive/technotes/tn2339/_index.html) (Apple Developer Documentation Archive): Explains the /usr/bin wrapper commands and how they map to tools inside Xcode.
 
 ## Not known yet
 

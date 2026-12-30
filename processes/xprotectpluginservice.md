@@ -36,11 +36,13 @@ It is an XPC service inside XProtect.app. The macOS background scheduler (DAS-CT
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.XprotectFramework.PluginService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.XprotectFramework.PluginService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/XPCServices/XProtectPluginService.xpc/Contents/MacOS/XProtectPluginService`.
 
 ## What it costs
 
@@ -96,13 +98,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Why macOS anti-malware scans can behave oddly](https://eclecticlight.co/2023/08/12/why-macos-anti-malware-scans-can-behave-oddly/) (The Eclectic Light Company, 2023-08-12, 9/10): Uses the log to show why scans fail after an update and how the service recovers.
-2. [How a security update threw errors in XProtect Remediator](https://eclecticlight.co/2023/02/06/how-a-security-update-threw-errors-in-xprotect-remediator/) (The Eclectic Light Company, 2023-02-06, 8/10): Explains the signature mismatch between the old running service and new modules.
-3. [XProtect Remediator has changed its behaviour](https://eclecticlight.co/2025/03/11/xprotect-remediator-has-changed-its-behaviour/) (The Eclectic Light Company, 2025-03-11, 7/10): Shows why version 151 scans can end early with status\_code 30 and differ between Macs.
-4. [Watch your background: Scheduling XProtect Remediator scans](https://eclecticlight.co/2025/02/05/watch-your-background-scheduling-xprotect-remediator-scans/) (The Eclectic Light Company, 2025-02-05, 7/10): Details the schedule and what defers a scan, such as battery power, heat or heavy tasks.
-5. [macOS now scans for malware whenever it gets a chance](https://eclecticlight.co/2022/08/30/macos-now-scans-for-malware-whenever-it-gets-a-chance/) (The Eclectic Light Company, 2022-08-30, 4/10): Early account of how often individual modules ran and for how long.
+1. [Why macOS anti-malware scans can behave oddly](https://eclecticlight.co/2023/08/12/why-macos-anti-malware-scans-can-behave-oddly/) (The Eclectic Light Company, 2023-08-12): Uses the log to show why scans fail after an update and how the service recovers.
+2. [How a security update threw errors in XProtect Remediator](https://eclecticlight.co/2023/02/06/how-a-security-update-threw-errors-in-xprotect-remediator/) (The Eclectic Light Company, 2023-02-06): Explains the signature mismatch between the old running service and new modules.
+3. [XProtect Remediator has changed its behaviour](https://eclecticlight.co/2025/03/11/xprotect-remediator-has-changed-its-behaviour/) (The Eclectic Light Company, 2025-03-11): Shows why version 151 scans can end early with status\_code 30 and differ between Macs.
+4. [Watch your background: Scheduling XProtect Remediator scans](https://eclecticlight.co/2025/02/05/watch-your-background-scheduling-xprotect-remediator-scans/) (The Eclectic Light Company, 2025-02-05): Details the schedule and what defers a scan, such as battery power, heat or heavy tasks.
+5. [macOS now scans for malware whenever it gets a chance](https://eclecticlight.co/2022/08/30/macos-now-scans-for-malware-whenever-it-gets-a-chance/) (The Eclectic Light Company, 2022-08-30): Early account of how often individual modules ran and for how long.
 
 ## Not known yet
 

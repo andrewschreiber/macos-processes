@@ -36,17 +36,19 @@ PF itself does the filtering; administrators also use pfctl to manage named rule
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.pfctl`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /sbin/pfctl && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.pfctl"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/sbin/pfctl`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -88,13 +90,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [PV issue 304: macOS update removes the PF anchor reference from pf.conf](https://github.com/prvious/pv/issues/304) (github.com, 2026-07-29, 9/10): Traces lost redirect rules to macOS 26.5.2 replacing /etc/pf.conf.
-2. [Packet filter and iCloud private relay conflict](https://developer.apple.com/forums/thread/837608) (developer.apple.com, 2026-07, 7/10): Reports that enabling PF makes Private Relay unavailable on a macOS 27 beta. Apple's reply offers no fix.
-3. [PF rules issue on MacOS 15](https://developer.apple.com/forums/thread/776914) (developer.apple.com, 2025-03, 7/10): Test where a block all rule stopped traffic on macOS 14 but not on 15. No fix.
-4. [TN3165: Packet Filter is not API](https://developer.apple.com/documentation/technotes/tn3165-packet-filter-is-not-api.md) (developer.apple.com, 2024-02-27, 7/10): Apple on why products should not depend on PF, with supported replacements and features to test.
-5. [PF on Mac OS X](https://manjusri.ucsc.edu/2015/03/10/PF-on-Mac-OS-X) (manjusri.ucsc.edu, 2015-03-10, 7/10): Covers enable references, tokens, Apple's anchors and the Application Firewall link. Old, so check details.
+1. [PV issue 304: macOS update removes the PF anchor reference from pf.conf](https://github.com/prvious/pv/issues/304) (github.com, 2026-07-29): Traces lost redirect rules to macOS 26.5.2 replacing /etc/pf.conf.
+2. [Packet filter and iCloud private relay conflict](https://developer.apple.com/forums/thread/837608) (developer.apple.com, 2026-07): Reports that enabling PF makes Private Relay unavailable on a macOS 27 beta. Apple's reply offers no fix.
+3. [PF rules issue on MacOS 15](https://developer.apple.com/forums/thread/776914) (developer.apple.com, 2025-03): Test where a block all rule stopped traffic on macOS 14 but not on 15. No fix.
+4. [TN3165: Packet Filter is not API](https://developer.apple.com/documentation/technotes/tn3165-packet-filter-is-not-api.md) (developer.apple.com, 2024-02-27): Apple on why products should not depend on PF, with supported replacements and features to test.
+5. [PF on Mac OS X](https://manjusri.ucsc.edu/2015/03/10/PF-on-Mac-OS-X) (manjusri.ucsc.edu, 2015-03-10): Covers enable references, tokens, Apple's anchors and the Application Firewall link. Old, so check details.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ It is a launchd agent that runs as the logged-in user. It sits in Apple's privat
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.animoji`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AvatarPersistence.framework/Support/avatarsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.animoji"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AvatarPersistence.framework/Support/avatarsd`.
 
 ## What it costs
 
@@ -93,9 +95,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Process 'avatarsd' preventing automatic sleep...](https://www.insanelymac.com/forum/topic/348486-process-avatarsd-preventing-automatic-sleep/) (InsanelyMac, 2021-08-06, 5/10): One user's Hackintosh forum report of blocked sleep, with a crude workaround that repeatedly kills the process.
+1. [Process 'avatarsd' preventing automatic sleep...](https://www.insanelymac.com/forum/topic/348486-process-avatarsd-preventing-automatic-sleep/) (InsanelyMac, 2021-08-06): One user's Hackintosh forum report of blocked sleep, with a crude workaround that repeatedly kills the process.
 
 ## Not known yet
 

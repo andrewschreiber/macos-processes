@@ -36,11 +36,13 @@ It is an XPC service inside Apple's CoreAudio framework, so it runs on request a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.audio.DriverHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreAudio.framework/Versions/A/XPCServices/com.apple.audio.DriverHelper.xpc/Contents/MacOS/com.apple.audio.DriverHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.audio.DriverHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreAudio.framework/Versions/A/XPCServices/com.apple.audio.DriverHelper.xpc/Contents/MacOS/com.apple.audio.DriverHelper`.
 
 ## What it costs
 
@@ -73,9 +75,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Coreaudio issues High Sierra](https://developer.apple.com/forums/thread/86582) (Apple Developer Forums, 2017-09, 6/10): Shows its log messages about plug-ins and a no-sound problem that several users fixed by removing a driver.
+1. [Coreaudio issues High Sierra](https://developer.apple.com/forums/thread/86582) (Apple Developer Forums, 2017-09): Shows its log messages about plug-ins and a no-sound problem that several users fixed by removing a driver.
 
 ## Not known yet
 

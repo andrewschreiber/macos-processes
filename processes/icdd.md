@@ -36,11 +36,13 @@ It has no configuration options, and Apple says users should not run it manually
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.icdd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/Image Capture/Support/icdd' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.icdd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Image Capture/Support/icdd`.
 
 ## What it costs
 
@@ -105,12 +107,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Plan 2 task 2: ICA session/open callbacks (clear -21345)](https://github.com/tthoma24/brscan-mac/pull/62) (GitHub, 2026-09-05, 7/10): For driver developers: why a scanner driver failed with connection error -21345, and the code fix.
-2. [icdd and mds\_store constantly writing on disc after update to ventura 13.3](https://web.archive.org/web/20261118121316/https://discussions.apple.com/thread/254751180) (Apple Community, 2023, archived copy, 6/10): Covers constant disk writes and warns that the deleted cache slowly grows again.
-3. [Mac OS Big Sur Does Not See Canon Camera, Epson Scanner](https://web.archive.org/web/20261116195006/https://discussions.apple.com/thread/252765896) (Apple Community, archived copy, 5/10): Links high CPU use and an undetected camera to an oversized cache, with before and after sizes.
-4. [icdd permanently uses 100% CPU after update to 11.3.1](https://web.archive.org/web/20261116194858/https://discussions.apple.com/thread/252749408) (Apple Community, archived copy, 5/10): Reports sustained CPU use on a 2018 MacBook Pro after a macOS update.
+1. [Plan 2 task 2: ICA session/open callbacks (clear -21345)](https://github.com/tthoma24/brscan-mac/pull/62) (GitHub, 2026-09-05): For driver developers: why a scanner driver failed with connection error -21345, and the code fix.
+2. [icdd and mds\_store constantly writing on disc after update to ventura 13.3](https://web.archive.org/web/20261118121316/https://discussions.apple.com/thread/254751180) (Apple Community, 2023, archived copy): Covers constant disk writes and warns that the deleted cache slowly grows again.
+3. [Mac OS Big Sur Does Not See Canon Camera, Epson Scanner](https://web.archive.org/web/20261116195006/https://discussions.apple.com/thread/252765896) (Apple Community, archived copy): Links high CPU use and an undetected camera to an oversized cache, with before and after sizes.
+4. [icdd permanently uses 100% CPU after update to 11.3.1](https://web.archive.org/web/20261116194858/https://discussions.apple.com/thread/252749408) (Apple Community, archived copy): Reports sustained CPU use on a 2018 MacBook Pro after a macOS update.
 
 ## Not known yet
 

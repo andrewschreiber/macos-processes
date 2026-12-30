@@ -36,11 +36,13 @@ launchd runs this helper daemon as the dedicated user \_datadetectors, and clien
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.DataDetectorsSourceAccess`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/DataDetectorsSourceAccess && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.DataDetectorsSourceAccess"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/DataDetectorsSourceAccess`.
 
 ## What it costs
 
@@ -80,9 +82,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [DataDetectorsSourceAccess(8) man page](https://www.manpagez.com/man/8/DataDetectorsSourceAccess/) (manpagez.com, 2016-06-16, 4/10): Apple's man page, from Mac OS X 10.12.3.
+1. [DataDetectorsSourceAccess(8) man page](https://www.manpagez.com/man/8/DataDetectorsSourceAccess/) (manpagez.com, 2016-06-16): Apple's man page, from Mac OS X 10.12.3.
 
 ## Not known yet
 

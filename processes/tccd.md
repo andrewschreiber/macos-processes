@@ -36,11 +36,13 @@ tccd implements Transparency, Consent and Control (TCC), with one instance runni
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.tccd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/TCC.framework/Support/tccd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.tccd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/TCC.framework/Support/tccd`.
 
 ## What it costs
 
@@ -119,13 +121,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 27.3 Adds More Granular Controls to Apple's TCC Permissions](https://www.huntress.com/blog/macos-tcc-privacy-controls) (Huntress, 2026-12-17, 6/10): Explains the permission changes in macOS 27.0 and 27.3 and their meaning for managed Macs.
-2. [TCCing is Believing](https://objective-see.org/blog/blog_0x7F.html) (Objective-See, 2025-03-27, 6/10): Shows how defenders can watch permission changes through Endpoint Security, and where events have gaps.
-3. [New macOS vulnerability, "powerdir," could lead to unauthorized user data access](https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/) (Microsoft Security Blog, 2022-01-10, 6/10): Covers the two instances, their databases and a flaw Apple fixed in December 2021.
-4. [Watching Mojave's privacy protection at work](https://eclecticlight.co/2018/10/10/watching-mojaves-privacy-protection-at-work/) (The Eclectic Light Company, 2018-10-10, 6/10): Explains log entries at startup and during access requests, with a filter to find them.
-5. [Should you reset its database or delete it? The woes of TCC](https://eclecticlight.co/2023/02/09/should-you-reset-its-database-or-delete-it-the-woes-of-tcc/) (The Eclectic Light Company, 2023-02-09, 4/10): Compares tccutil resets with deleting the database, and explains why deletion is a last resort.
+1. [macOS 27.3 Adds More Granular Controls to Apple's TCC Permissions](https://www.huntress.com/blog/macos-tcc-privacy-controls) (Huntress, 2026-12-17): Explains the permission changes in macOS 27.0 and 27.3 and their meaning for managed Macs.
+2. [TCCing is Believing](https://objective-see.org/blog/blog_0x7F.html) (Objective-See, 2025-03-27): Shows how defenders can watch permission changes through Endpoint Security, and where events have gaps.
+3. [New macOS vulnerability, "powerdir," could lead to unauthorized user data access](https://www.microsoft.com/en-us/security/blog/2022/01/10/new-macos-vulnerability-powerdir-could-lead-to-unauthorized-user-data-access/) (Microsoft Security Blog, 2022-01-10): Covers the two instances, their databases and a flaw Apple fixed in December 2021.
+4. [Watching Mojave's privacy protection at work](https://eclecticlight.co/2018/10/10/watching-mojaves-privacy-protection-at-work/) (The Eclectic Light Company, 2018-10-10): Explains log entries at startup and during access requests, with a filter to find them.
+5. [Should you reset its database or delete it? The woes of TCC](https://eclecticlight.co/2023/02/09/should-you-reset-its-database-or-delete-it-the-woes-of-tcc/) (The Eclectic Light Company, 2023-02-09): Compares tccutil resets with deleting the database, and explains why deletion is a last resort.
 
 ## Not known yet
 

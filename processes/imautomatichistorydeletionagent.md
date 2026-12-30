@@ -36,11 +36,13 @@ It is a launchd agent from the private framework IMDPersistence, runs as the log
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.IMAutomaticHistoryDeletionAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/IMDPersistence.framework/IMAutomaticHistoryDeletionAgent.app/Contents/MacOS/IMAutomaticHistoryDeletionAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.IMAutomaticHistoryDeletionAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/IMDPersistence.framework/IMAutomaticHistoryDeletionAgent.app/Contents/MacOS/IMAutomaticHistoryDeletionAgent`.
 
 ## What it costs
 
@@ -93,10 +95,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [com.apple.imautomatichistorydeletionagent - inframac](https://inframac.run/services/com.apple.imautomatichistorydeletionagent) (inframac.run, 2026-12-30, 5/10): Lists how the job starts, its macOS versions, and the general rule on stopping services while SIP is on.
-2. [System log with iOS Simulator launchd errors](https://gist.github.com/Rajneesh360Logica/0260270c25348ecf102c) (gist.github.com, 2016-01-13, 4/10): Raw log of the simulator's copy failing to start about every 10 seconds, with no explanation or fix.
+1. [com.apple.imautomatichistorydeletionagent - inframac](https://inframac.run/services/com.apple.imautomatichistorydeletionagent) (inframac.run, 2026-12-30): Lists how the job starts, its macOS versions, and the general rule on stopping services while SIP is on.
+2. [System log with iOS Simulator launchd errors](https://gist.github.com/Rajneesh360Logica/0260270c25348ecf102c) (gist.github.com, 2016-01-13): Raw log of the simulator's copy failing to start about every 10 seconds, with no explanation or fix.
 
 ## Not known yet
 

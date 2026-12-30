@@ -36,11 +36,13 @@ Apple's man page calls this per-user agent a helper for the Transparent App Life
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.talagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/talagentd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.talagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/talagentd`.
 
 ## What it costs
 
@@ -100,13 +102,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS: window-save-state = always causes continuous multi-GB window-snapshot disk writes (talagentd) and slow login/unlock](https://github.com/ghostty-org/ghostty/discussions/13354) (github.com, 2026-07-16, 9/10): Measures heavy disk writes, with the setting that stopped them and a maintainer's reply.
-2. [Launch without waiting on macOS window restoration](https://github.com/zero-abd/teamree/pull/170) (github.com, 2026-09-23, 6/10): For developers: traces a launch hang to talagentd and shows how the app avoided it.
-3. [Archaeology: saved application state](https://mothersruin.com/software/Archaeology/reverse/appstate.html) (mothersruin.com, 2025-08-02, 6/10): Explains the file formats, encryption keys and macOS 15 move to a daemon container.
-4. [Name macOS 15+ saved state folders through ApplicationMapping.plist](https://github.com/abrignoni/DLEAPP/pull/296) (github.com, 2026-09-26, 5/10): For forensics: matching UUID folders to app names.
-5. [MacOS.Applications.SavedState](https://docs.velociraptor.app/exchange/artifacts/pages/macos.applications.savedstate/) (docs.velociraptor.app, 5/10): For defenders: what saved state can show about app use, and an artifact that collects it.
+1. [macOS: window-save-state = always causes continuous multi-GB window-snapshot disk writes (talagentd) and slow login/unlock](https://github.com/ghostty-org/ghostty/discussions/13354) (github.com, 2026-07-16): Measures heavy disk writes, with the setting that stopped them and a maintainer's reply.
+2. [Launch without waiting on macOS window restoration](https://github.com/zero-abd/teamree/pull/170) (github.com, 2026-09-23): For developers: traces a launch hang to talagentd and shows how the app avoided it.
+3. [Archaeology: saved application state](https://mothersruin.com/software/Archaeology/reverse/appstate.html) (mothersruin.com, 2025-08-02): Explains the file formats, encryption keys and macOS 15 move to a daemon container.
+4. [Name macOS 15+ saved state folders through ApplicationMapping.plist](https://github.com/abrignoni/DLEAPP/pull/296) (github.com, 2026-09-26): For forensics: matching UUID folders to app names.
+5. [MacOS.Applications.SavedState](https://docs.velociraptor.app/exchange/artifacts/pages/macos.applications.savedstate/) (docs.velociraptor.app): For defenders: what saved state can show about app use, and an artifact that collects it.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ It is an XPC service in Apple's private TextInputUIMacHelper framework, and a de
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.TextInputUI.xpc.CursorUIViewService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/TextInputUIMacHelper.framework/Versions/A/XPCServices/CursorUIViewService.xpc/Contents/MacOS/CursorUIViewService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.TextInputUI.xpc.CursorUIViewService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/TextInputUIMacHelper.framework/Versions/A/XPCServices/CursorUIViewService.xpc/Contents/MacOS/CursorUIViewService`.
 
 ## What it costs
 
@@ -80,13 +82,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Does Every Apple Silicon MacBook Suffer from This Memory Leak? The Pitfalls of macOS CursorUIViewService](https://cheerchen.me/en/posts/macos-cursoruiviewservice-hang-fix-and-why/) (cheerchen.me, 2026-07-04, 9/10): Gives log lines, a check command and a detailed leak theory, tested on Tahoe.
-2. [macOS: an empty frosted panel of the system cursor accessory flashes under the caret once per launch](https://github.com/juev/lists/issues/307) (github.com, 2026-10-16, 6/10): A developer's logs show how an app connects and which window appears.
-3. [Is Keyboard Maestro related to macos cursoruiviewservice not responding problem?](https://forum.keyboardmaestro.com/t/is-keyboard-maestro-related-to-macos-cursoruiviewservice-not-responding-problem/40955) (forum.keyboardmaestro.com, 2025-06-16, 6/10): Links the hangs to automatic input source switching, with a ten-day follow-up.
-4. [Turning Off the Caps Lock and Other Text Cursor Indicators on Your Mac](https://macmost.com/turning-off-the-caps-lock-and-other-text-cursor-indicators-on-your-mac.html) (macmost.com, 2024-06-28, 6/10): Explains the unsupported flag, its effects and how to undo it, but does not name the process.
-5. [What is CursorUIViewService on Mac?](https://trybondi.app/blog/cursoruiviewservice-mac/) (trybondi.app, 2026-11-30, 4/10): Reports 6.66 GB of memory on one Mac and separates the process from the Cursor editor.
+1. [Does Every Apple Silicon MacBook Suffer from This Memory Leak? The Pitfalls of macOS CursorUIViewService](https://cheerchen.me/en/posts/macos-cursoruiviewservice-hang-fix-and-why/) (cheerchen.me, 2026-07-04): Gives log lines, a check command and a detailed leak theory, tested on Tahoe.
+2. [macOS: an empty frosted panel of the system cursor accessory flashes under the caret once per launch](https://github.com/juev/lists/issues/307) (github.com, 2026-10-16): A developer's logs show how an app connects and which window appears.
+3. [Is Keyboard Maestro related to macos cursoruiviewservice not responding problem?](https://forum.keyboardmaestro.com/t/is-keyboard-maestro-related-to-macos-cursoruiviewservice-not-responding-problem/40955) (forum.keyboardmaestro.com, 2025-06-16): Links the hangs to automatic input source switching, with a ten-day follow-up.
+4. [Turning Off the Caps Lock and Other Text Cursor Indicators on Your Mac](https://macmost.com/turning-off-the-caps-lock-and-other-text-cursor-indicators-on-your-mac.html) (macmost.com, 2024-06-28): Explains the unsupported flag, its effects and how to undo it, but does not name the process.
+5. [What is CursorUIViewService on Mac?](https://trybondi.app/blog/cursoruiviewservice-mac/) (trybondi.app, 2026-11-30): Reports 6.66 GB of memory on one Mac and separates the process from the Cursor editor.
 
 ## Not known yet
 

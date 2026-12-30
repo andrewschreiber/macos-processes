@@ -36,17 +36,19 @@ This root daemon is kept alive by launchd and uses Apple's Endpoint Security API
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.devicemanagementclient.managedeventsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/managedeventsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.devicemanagementclient.managedeventsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/managedeventsd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -107,11 +109,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [WDAC for macOS? App Control on macOS 27 with Intune](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/) (Intune - In Real Life, 2026-10-01, 9/10): Allow and deny rule tests on a test Mac, with this daemon's log lines and mistakes to avoid.
-2. [Allowing and denying apps and binaries](https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries) (Apple Developer Documentation, 2026, 8/10): How to write matching rules, with example configurations and codesign commands.
-3. [Allow and deny apps and binaries on Apple devices](https://support.apple.com/en-mt/guide/deployment/dep001044b08/web) (Apple Support, 8/10): Apple's account of the decision process, built-in core policy and always-allowed paths.
+1. [WDAC for macOS? App Control on macOS 27 with Intune](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/) (Intune - In Real Life, 2026-10-01): Allow and deny rule tests on a test Mac, with this daemon's log lines and mistakes to avoid.
+2. [Allowing and denying apps and binaries](https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries) (Apple Developer Documentation, 2026): How to write matching rules, with example configurations and codesign commands.
+3. [Allow and deny apps and binaries on Apple devices](https://support.apple.com/en-mt/guide/deployment/dep001044b08/web) (Apple Support): Apple's account of the decision process, built-in core policy and always-allowed paths.
 
 ## Not known yet
 

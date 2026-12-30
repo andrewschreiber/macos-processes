@@ -36,11 +36,13 @@ It runs as the \_locationd user, kept alive by launchd, and locates the Mac main
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.locationd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/locationd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.locationd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/locationd`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.locationd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -115,13 +117,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [MDM Support for Enabling Location Services on Managed Macs](https://developer.apple.com/forums/thread/831690) (Apple Developer Forums, 2026-06, 8/10): Apple staff explain why device management cannot turn Location Services on, and what admins can use instead.
-2. [CoreLocation never obtains a location fix (knownCount=0, AlsWifi=unknown) on MacBook Air M4](https://developer.apple.com/forums/thread/835894) (Apple Developer Forums, 2026-06, 7/10): Log values from a Mac that scans Wi-Fi but never gets a location; no fix posted.
-3. [Very high CPU usage after upgrading to 15.4 when idle](https://github.com/cormiertyshawn895/RecordingIndicatorUtility/issues/24) (GitHub, 2025-04-02, 6/10): Several users report the same load; the developer explains the cause and gives a fix.
-4. [What Location Services do in macOS](https://eclecticlight.co/2026/06/01/what-location-services-do-in-macos/) (The Eclectic Light Company, 2026-06-01, 5/10): Explains the parts of Location Services, the macOS 13.5 bug, and why location fails in Apple silicon virtual machines.
-5. [Managing access to location information](https://eclecticlight.co/2025/03/07/managing-access-to-location-information/) (The Eclectic Light Company, 2025-03-07, 4/10): Shows how to read clients.plist and why location permissions have no simple reset.
+1. [MDM Support for Enabling Location Services on Managed Macs](https://developer.apple.com/forums/thread/831690) (Apple Developer Forums, 2026-06): Apple staff explain why device management cannot turn Location Services on, and what admins can use instead.
+2. [CoreLocation never obtains a location fix (knownCount=0, AlsWifi=unknown) on MacBook Air M4](https://developer.apple.com/forums/thread/835894) (Apple Developer Forums, 2026-06): Log values from a Mac that scans Wi-Fi but never gets a location; no fix posted.
+3. [Very high CPU usage after upgrading to 15.4 when idle](https://github.com/cormiertyshawn895/RecordingIndicatorUtility/issues/24) (GitHub, 2025-04-02): Several users report the same load; the developer explains the cause and gives a fix.
+4. [What Location Services do in macOS](https://eclecticlight.co/2026/06/01/what-location-services-do-in-macos/) (The Eclectic Light Company, 2026-06-01): Explains the parts of Location Services, the macOS 13.5 bug, and why location fails in Apple silicon virtual machines.
+5. [Managing access to location information](https://eclecticlight.co/2025/03/07/managing-access-to-location-information/) (The Eclectic Light Company, 2025-03-07): Shows how to read clients.plist and why location permissions have no simple reset.
 
 ## Not known yet
 

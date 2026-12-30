@@ -34,11 +34,13 @@ For normal app force quits, it can show a dialog that offers more details or sen
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.spindump`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/spindump && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.spindump"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/spindump`.
 
 ## What it costs
 
@@ -54,7 +56,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.spindump`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -101,11 +103,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Application Hang issue](https://developer.apple.com/forums/thread/671447) (Apple Developer Forums, 2021-01, 7/10): An Apple engineer reads a real spindump and explains the sample counts.
-2. [spindump(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/spindump.8.html) (keith.github.io, 2016-04-19, 5/10): Web copy of Apple's man page with command options.
-3. [Run system diagnostics in Activity Monitor on Mac](https://support.apple.com/en-gu/guide/activity-monitor/actmntr2225/mac) (Apple Support, 4/10): Apple's list of Activity Monitor diagnostics, including Spindump, Sample Process and System Diagnostics.
+1. [Application Hang issue](https://developer.apple.com/forums/thread/671447) (Apple Developer Forums, 2021-01): An Apple engineer reads a real spindump and explains the sample counts.
+2. [spindump(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/spindump.8.html) (keith.github.io, 2016-04-19): Web copy of Apple's man page with command options.
+3. [Run system diagnostics in Activity Monitor on Mac](https://support.apple.com/en-gu/guide/activity-monitor/actmntr2225/mac) (Apple Support): Apple's list of Activity Monitor diagnostics, including Spindump, Sample Process and System Diagnostics.
 
 ## Not known yet
 

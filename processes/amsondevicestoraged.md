@@ -35,11 +35,13 @@ A launchd agent from Apple's private OnDeviceStorage framework, it runs as the l
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.amsondevicestoraged`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/OnDeviceStorage.framework/Support/amsondevicestoraged && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.amsondevicestoraged"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/OnDeviceStorage.framework/Support/amsondevicestoraged`.
 
 ## What it costs
 
@@ -86,7 +88,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

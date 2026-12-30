@@ -36,11 +36,13 @@ The Apple Wiki says tzd fetches the com.apple.MobileAsset.TimeZoneUpdate asset, 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.tzd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/tzd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.tzd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/tzd`.
 
 ## What it costs
 
@@ -100,11 +102,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[tz\] Re: New Apple time zone data for Canada?](https://lists.iana.org/hyperkitty/list/tz@iana.org/message/4RFRUB3HUBVTLMSD7LEES6TUNP4BLDYY/) (IANA tz mailing list, 2026-05-31, 6/10): Compares two downloaded data versions on macOS 26.5 and shows how long one rule change took to arrive.
-2. [com.apple.MobileAsset.TimeZoneUpdate](https://theapplewiki.com/wiki/Com.apple.MobileAsset.TimeZoneUpdate) (The Apple Wiki, 5/10): Describes the update asset, its contents, its version numbers and the separate restart notice agent.
-3. [\[tz\] macOS implements Links with file copies?](https://lists.iana.org/hyperkitty/list/tz@iana.org/message/JEGCF7JQGVGAHH7EDMUXHLLDAU7SXFPQ/) (IANA tz mailing list, 2021-02-13, 4/10): Discusses how a Mac stores downloaded updates and why hard links are missing.
+1. [\[tz\] Re: New Apple time zone data for Canada?](https://lists.iana.org/hyperkitty/list/tz@iana.org/message/4RFRUB3HUBVTLMSD7LEES6TUNP4BLDYY/) (IANA tz mailing list, 2026-05-31): Compares two downloaded data versions on macOS 26.5 and shows how long one rule change took to arrive.
+2. [com.apple.MobileAsset.TimeZoneUpdate](https://theapplewiki.com/wiki/Com.apple.MobileAsset.TimeZoneUpdate) (The Apple Wiki): Describes the update asset, its contents, its version numbers and the separate restart notice agent.
+3. [\[tz\] macOS implements Links with file copies?](https://lists.iana.org/hyperkitty/list/tz@iana.org/message/JEGCF7JQGVGAHH7EDMUXHLLDAU7SXFPQ/) (IANA tz mailing list, 2021-02-13): Discusses how a Mac stores downloaded updates and why hard links are missing.
 
 ## Not known yet
 

@@ -34,23 +34,25 @@ Apple's man page says it is not meant to be invoked directly; it is a launchd ag
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Firewall`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/ApplicationFirewall/Firewall && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Firewall"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/ApplicationFirewall/Firewall`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Application Firewall user authorization requests would probably fail or go unanswered. (inferred)
 
@@ -85,9 +87,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\*OS Internals::User Space, bonus chapter 16](https://newosxbook.com/bonus/vol1ch16.html) (newosxbook.com, 4/10): Explains how the firewall daemon, this helper and the dialogs fit together.
+1. [\*OS Internals::User Space, bonus chapter 16](https://newosxbook.com/bonus/vol1ch16.html) (newosxbook.com): Explains how the firewall daemon, this helper and the dialogs fit together.
 
 ## Not known yet
 

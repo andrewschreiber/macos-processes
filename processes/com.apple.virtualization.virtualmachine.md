@@ -36,17 +36,19 @@ Eclectic Light saw this XPC service start about 0.3 seconds after an app request
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Virtualization.VirtualMachine`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Virtualization.VirtualMachine"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/Virtualization.framework/Versions/A/XPCServices/com.apple.Virtualization.VirtualMachine.xpc/Contents/MacOS/com.apple.Virtualization.VirtualMachine`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -96,13 +98,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[Bug\]: Cloud Hypervisor kernels fail to start on macOS 27 (VZErrorDomain Code=1)](https://github.com/apple/container/issues/2360) (GitHub, 2026-10-07, 9/10): Explains a crash on macOS 27.0.1 with certain custom Linux kernels.
-2. [macOS guest freezes after update reboot on M4 host with Virtualization.framework](https://developer.apple.com/forums/thread/848707) (Apple Developer Forums, 2026-09, 9/10): Tracks a guest freeze across host and guest builds, with a user-confirmed fix.
-3. [claude cowork: VM process spins CPU indefinitely on macOS 26.3 (Apple M5)](https://github.com/anthropics/claude-code/issues/26194) (GitHub, 2026-02-16, 9/10): Shows the app's log of the guest kernel panic and the maintainer's reply.
-4. [macos-container-vm-memory](https://github.com/nagstaku/macos-container-vm-memory) (GitHub, 2026, 9/10): Measures host memory with Colima and Lima on macOS 26.5.2 and compares another VM driver.
-5. [Virtualization.framework VM execution ownership and crash reclamation on Intel macOS Monterey](https://developer.apple.com/forums/thread/848542) (Apple Developer Forums, 2026-09, 8/10): An Apple engineer explains what should happen to a VM when its app dies and how to test it.
+1. [\[Bug\]: Cloud Hypervisor kernels fail to start on macOS 27 (VZErrorDomain Code=1)](https://github.com/apple/container/issues/2360) (GitHub, 2026-10-07): Explains a crash on macOS 27.0.1 with certain custom Linux kernels.
+2. [macOS guest freezes after update reboot on M4 host with Virtualization.framework](https://developer.apple.com/forums/thread/848707) (Apple Developer Forums, 2026-09): Tracks a guest freeze across host and guest builds, with a user-confirmed fix.
+3. [claude cowork: VM process spins CPU indefinitely on macOS 26.3 (Apple M5)](https://github.com/anthropics/claude-code/issues/26194) (GitHub, 2026-02-16): Shows the app's log of the guest kernel panic and the maintainer's reply.
+4. [macos-container-vm-memory](https://github.com/nagstaku/macos-container-vm-memory) (GitHub, 2026): Measures host memory with Colima and Lima on macOS 26.5.2 and compares another VM driver.
+5. [Virtualization.framework VM execution ownership and crash reclamation on Intel macOS Monterey](https://developer.apple.com/forums/thread/848542) (Apple Developer Forums, 2026-09): An Apple engineer explains what should happen to a VM when its app dies and how to test it.
 
 ## Not known yet
 

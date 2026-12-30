@@ -36,11 +36,13 @@ Extensions ship inside an app's bundle; activation checks the app's location, co
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sysextd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/SystemExtensions.framework/Versions/A/Helpers/sysextd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sysextd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/SystemExtensions.framework/Versions/A/Helpers/sysextd`.
 
 ## What it costs
 
@@ -105,12 +107,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [sysextd silently fails to realize a signed DriverKit extension after "attempting to realize"](https://developer.apple.com/forums/thread/824746) (Apple Developer Forums, 2026-04, 10/10): An Apple engineer explains a failed activation on macOS 26.4.1: the bundle name did not match its identifier.
-2. [Deletion Impossible 2](https://obdev.at/blog/deletion-impossible-2) (Objective Development, 2025-09-29, 6/10): Shows how to find and delete an extension that macOS 26 leaves behind after app deletion.
-3. [I Hate Black Boxes: An Apple Love Story, Part ${random}: System Extensions](https://developer.apple.com/forums/thread/746294) (Apple Developer Forums, 2024-02, 5/10): A developer sees sysextd crash on each extension request until a restart.
-4. [NE SystemExtension upgrade deadlock (OSSystemExtensionErrorDomain 1)](https://developer.apple.com/forums/thread/657162) (Apple Developer Forums, 2020-08, 5/10): Logs of crashes on an extension stuck between versions, with Apple staff replies but no confirmed fix.
+1. [sysextd silently fails to realize a signed DriverKit extension after "attempting to realize"](https://developer.apple.com/forums/thread/824746) (Apple Developer Forums, 2026-04): An Apple engineer explains a failed activation on macOS 26.4.1: the bundle name did not match its identifier.
+2. [Deletion Impossible 2](https://obdev.at/blog/deletion-impossible-2) (Objective Development, 2025-09-29): Shows how to find and delete an extension that macOS 26 leaves behind after app deletion.
+3. [I Hate Black Boxes: An Apple Love Story, Part ${random}: System Extensions](https://developer.apple.com/forums/thread/746294) (Apple Developer Forums, 2024-02): A developer sees sysextd crash on each extension request until a restart.
+4. [NE SystemExtension upgrade deadlock (OSSystemExtensionErrorDomain 1)](https://developer.apple.com/forums/thread/657162) (Apple Developer Forums, 2020-08): Logs of crashes on an extension stuck between versions, with Apple staff replies but no confirmed fix.
 
 ## Not known yet
 

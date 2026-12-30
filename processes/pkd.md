@@ -36,11 +36,13 @@ pkd is a launch agent that runs as the logged-in user. PlugInKit fills the regis
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.pluginkit.pkd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/pkd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.pluginkit.pkd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/pkd`.
 
 ## What it costs
 
@@ -112,11 +114,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How PlugInKit enables app extensions](https://eclecticlight.co/2025/04/16/how-pluginkit-enables-app-extensions/) (The Eclectic Light Company, 2025-04-16, 8/10): Explains startup and continuous discovery from logs, and how LaunchServices damage affects extensions.
-2. [\[mac\] Remove com.apple.pluginkit.pkd access from content process](https://bugzilla.mozilla.org/show_bug.cgi?id=1385332) (Mozilla Bugzilla, 2017, 6/10): Shows why Firefox blocked its sandboxed content process from the pkd Mach service.
-3. [Extreme slowing down of MacBook Pro due to pkd process](https://forums.macrumors.com/threads/extreme-slowing-down-of-macbook-pro-due-to-pkd-process.2230242/) (MacRumors Forums, 5/10): Several users compare pkd slowdowns, suspected apps and workarounds. The cause is not confirmed.
+1. [How PlugInKit enables app extensions](https://eclecticlight.co/2025/04/16/how-pluginkit-enables-app-extensions/) (The Eclectic Light Company, 2025-04-16): Explains startup and continuous discovery from logs, and how LaunchServices damage affects extensions.
+2. [\[mac\] Remove com.apple.pluginkit.pkd access from content process](https://bugzilla.mozilla.org/show_bug.cgi?id=1385332) (Mozilla Bugzilla, 2017): Shows why Firefox blocked its sandboxed content process from the pkd Mach service.
+3. [Extreme slowing down of MacBook Pro due to pkd process](https://forums.macrumors.com/threads/extreme-slowing-down-of-macbook-pro-due-to-pkd-process.2230242/) (MacRumors Forums): Several users compare pkd slowdowns, suspected apps and workarounds. The cause is not confirmed.
 
 ## Not known yet
 

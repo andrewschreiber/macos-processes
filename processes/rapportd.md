@@ -36,11 +36,13 @@ launchd defines a user agent, offering the CompanionLink, PairingManager and Rem
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.rapportd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/rapportd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.rapportd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/rapportd`.
 
 ## What it costs
 
@@ -115,13 +117,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What Is rapportd on Mac? 22 Devices Could See My Mac's Name](https://www.picklog.cc/blog/what-is-rapportd-mac) (picklog.cc, 2026-10-20, 9/10): macOS 26.4.1 measurements: ports, Bonjour records, both launchd jobs, and why the -V option gets killed.
-2. [What Is rapportd? The Apple Processes Listening on Your Mac](https://portisapp.com/blog/apple-processes-listening-on-mac/) (portisapp.com, 2026-11-12, 6/10): Compares it with other Apple listeners on macOS 27.2, with commands to check them.
-3. [What Is rapportd on Mac and Why Does It Want Network Access](https://mole.fit/blog/what-is-rapportd-mac) (mole.fit, 2026-11-09, 5/10): Commands to list its ports, watch traffic and check its signature.
-4. [what is rapportd?](https://applehelpwriter.com/2017/12/08/what-is-rapportd/) (applehelpwriter.com, 2017-12-08, 5/10): Early history, and how to tell it from the IBM Trusteer process of the same name.
-5. [Protocols](https://pyatv.dev/documentation/protocols/) (pyatv.dev, 5/10): Outside research on the Companion protocol's discovery records, message types and sessions, with speculation marked.
+1. [What Is rapportd on Mac? 22 Devices Could See My Mac's Name](https://www.picklog.cc/blog/what-is-rapportd-mac) (picklog.cc, 2026-10-20): macOS 26.4.1 measurements: ports, Bonjour records, both launchd jobs, and why the -V option gets killed.
+2. [What Is rapportd? The Apple Processes Listening on Your Mac](https://portisapp.com/blog/apple-processes-listening-on-mac/) (portisapp.com, 2026-11-12): Compares it with other Apple listeners on macOS 27.2, with commands to check them.
+3. [What Is rapportd on Mac and Why Does It Want Network Access](https://mole.fit/blog/what-is-rapportd-mac) (mole.fit, 2026-11-09): Commands to list its ports, watch traffic and check its signature.
+4. [what is rapportd?](https://applehelpwriter.com/2017/12/08/what-is-rapportd/) (applehelpwriter.com, 2017-12-08): Early history, and how to tell it from the IBM Trusteer process of the same name.
+5. [Protocols](https://pyatv.dev/documentation/protocols/) (pyatv.dev): Outside research on the Companion protocol's discovery records, message types and sessions, with speculation marked.
 
 ## Not known yet
 

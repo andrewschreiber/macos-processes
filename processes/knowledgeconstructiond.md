@@ -36,11 +36,13 @@ Apple's man page says it does some of the heavy processing for intelligenceplatf
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.knowledgeconstructiond`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/knowledgeconstructiond && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.knowledgeconstructiond"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/IntelligencePlatformCore.framework/Versions/A/knowledgeconstructiond`.
 
 ## What it costs
 
@@ -100,11 +102,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Anatomy of Apple's Personal Knowledge Graph](https://8rank.ai/game/apple-intelligence-personal-knowledge-graph) (Eighth Rank, 2026-10-28, 8/10): Original research on the graph's databases, data sources and family scoring.
-2. [Turning Off Apple Intelligence Won't Stop Your Mac Guessing Who's Family](https://dev.to/alanwest/turning-off-apple-intelligence-wont-stop-your-mac-guessing-whos-family-adb) (DEV Community, 2026-11-09, 7/10): Compares ways people try to stop or limit the process, and their limits.
-3. [Mac Knowledge Graph Has No Off Switch](https://www.hitechedge.com/mac-knowledge-graph-no-off-switch/) (HiTechEdge, 2026-11-08, 5/10): Explains which privacy settings limit the graph's exposure and what Apple does not document.
+1. [Anatomy of Apple's Personal Knowledge Graph](https://8rank.ai/game/apple-intelligence-personal-knowledge-graph) (Eighth Rank, 2026-10-28): Original research on the graph's databases, data sources and family scoring.
+2. [Turning Off Apple Intelligence Won't Stop Your Mac Guessing Who's Family](https://dev.to/alanwest/turning-off-apple-intelligence-wont-stop-your-mac-guessing-whos-family-adb) (DEV Community, 2026-11-09): Compares ways people try to stop or limit the process, and their limits.
+3. [Mac Knowledge Graph Has No Off Switch](https://www.hitechedge.com/mac-knowledge-graph-no-off-switch/) (HiTechEdge, 2026-11-08): Explains which privacy settings limit the graph's exposure and what Apple does not document.
 
 ## Not known yet
 

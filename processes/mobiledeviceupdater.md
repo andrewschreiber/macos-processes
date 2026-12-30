@@ -36,17 +36,19 @@ It is an app inside Apple's private MobileDevice framework, not a launchd job, s
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.MobileDeviceUpdater`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MobileDevice.framework/Resources/MobileDeviceUpdater.app/Contents/MacOS/MobileDeviceUpdater && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.MobileDeviceUpdater"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MobileDevice.framework/Resources/MobileDeviceUpdater.app/Contents/MacOS/MobileDeviceUpdater`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -91,13 +93,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [If your Mac says that a software update is required to connect to iPhone or iPad](https://support.apple.com/102671) (Apple Support, 2026-05-12, 7/10): Apple's explanation of the alert and what to do if the install fails.
-2. [Unable to Install macOS 15.0 Sequioa Developer Preview 1 - Error "A software update is required to install macOS"](https://github.com/utmapp/UTM/issues/6418) (GitHub (utmapp/UTM), 2024-06-11, 7/10): Workarounds for failed macOS guest installs, confirmed by several users on macOS 13 to 15 hosts.
-3. [A Fix for MobileDeviceUpdater's "Installation Failed"](https://tidbits.com/2023/01/04/a-fix-for-mobiledeviceupdaters-installation-failed/) (TidBITS, 2023-01-04, 5/10): Full steps and test notes for Installation Failed, seen on macOS 12.
-4. [A Fix for MobileDeviceUpdater's "Installation Failed"](https://talk.tidbits.com/t/a-fix-for-mobiledeviceupdater-s-installation-failed/20933) (TidBITS Talk, 2023-01-04, 5/10): Reader debate on whether Content Caching causes the failures.
-5. [Device Software Updates Now Appear in Software Update Too](https://tidbits.com/?p=54460) (TidBITS, 2021-10-20, 4/10): Shows that Device Support Update and the prompt install the same thing.
+1. [If your Mac says that a software update is required to connect to iPhone or iPad](https://support.apple.com/102671) (Apple Support, 2026-05-12): Apple's explanation of the alert and what to do if the install fails.
+2. [Unable to Install macOS 15.0 Sequioa Developer Preview 1 - Error "A software update is required to install macOS"](https://github.com/utmapp/UTM/issues/6418) (GitHub (utmapp/UTM), 2024-06-11): Workarounds for failed macOS guest installs, confirmed by several users on macOS 13 to 15 hosts.
+3. [A Fix for MobileDeviceUpdater's "Installation Failed"](https://tidbits.com/2023/01/04/a-fix-for-mobiledeviceupdaters-installation-failed/) (TidBITS, 2023-01-04): Full steps and test notes for Installation Failed, seen on macOS 12.
+4. [A Fix for MobileDeviceUpdater's "Installation Failed"](https://talk.tidbits.com/t/a-fix-for-mobiledeviceupdater-s-installation-failed/20933) (TidBITS Talk, 2023-01-04): Reader debate on whether Content Caching causes the failures.
+5. [Device Software Updates Now Appear in Software Update Too](https://tidbits.com/?p=54460) (TidBITS, 2021-10-20): Shows that Device Support Update and the prompt install the same thing.
 
 ## Not known yet
 

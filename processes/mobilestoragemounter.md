@@ -35,17 +35,19 @@ This launchd daemon runs as root, takes requests over the Mach service com.apple
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.MobileStorageMounter`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/MobileStorageMounter && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.MobileStorageMounter"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/MobileStorageMounter`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -83,9 +85,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [SUMMARY: macOS Ventura Beta 22A5266r](https://github.com/xsscx/srd/issues/38) (GitHub (xsscx/srd), 2022-06-10, 5/10): Shows its log messages during a cryptex mount on Apple security research iPhones, and a related sandbox denial.
+1. [SUMMARY: macOS Ventura Beta 22A5266r](https://github.com/xsscx/srd/issues/38) (GitHub (xsscx/srd), 2022-06-10): Shows its log messages during a cryptex mount on Apple security research iPhones, and a related sandbox denial.
 
 ## Not known yet
 

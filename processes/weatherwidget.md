@@ -34,11 +34,13 @@ It is a sandboxed WidgetKit extension inside Weather.app, not a launchd job, and
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.weather.widget`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Weather.app/Contents/PlugIns/WeatherWidget.appex/Contents/MacOS/WeatherWidget && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.weather.widget"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Weather.app/Contents/PlugIns/WeatherWidget.appex/Contents/MacOS/WeatherWidget`.
 
 ## What it costs
 
@@ -94,9 +96,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Fix WeatherWidget Using Heavy CPU & Slowing a Mac](https://osxdaily.com/2024/03/10/fix-weatherwidget-using-heavy-cpu-slowing-a-mac/) (OS X Daily, 2024-03-10, 5/10): A first-hand report of high CPU use, with the Activity Monitor steps that ended it.
+1. [Fix WeatherWidget Using Heavy CPU & Slowing a Mac](https://osxdaily.com/2024/03/10/fix-weatherwidget-using-heavy-cpu-slowing-a-mac/) (OS X Daily, 2024-03-10): A first-hand report of high CPU use, with the Activity Monitor steps that ended it.
 
 ## Not known yet
 

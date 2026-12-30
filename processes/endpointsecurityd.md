@@ -36,17 +36,19 @@ The extensions receive system events and can allow or deny some of them. The dae
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.endpointsecurityd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/endpointsecurityd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.endpointsecurityd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/endpointsecurityd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -100,11 +102,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Stuck threads in Endpoint Security extension](https://developer.apple.com/forums/thread/773820) (Apple Developer Forums, 2025-02, 8/10): An Apple engineer explains how an extension can deadlock itself at boot and be killed, without naming the daemon.
-2. [My EndpointSecurity Client process is kicked by OS on Mac sleep/wake cycle](https://developer.apple.com/forums/thread/816553) (Apple Developer Forums, 2026-02, 6/10): An Apple engineer explains deadline terminations of security clients around sleep and wake, without naming the daemon.
-3. [Endpoint Security](https://newosxbook.com/articles/eps.html) (newosxbook.com, 5/10): Shows how the daemon, kernel extension and client library communicate in macOS 10.15.
+1. [Stuck threads in Endpoint Security extension](https://developer.apple.com/forums/thread/773820) (Apple Developer Forums, 2025-02): An Apple engineer explains how an extension can deadlock itself at boot and be killed, without naming the daemon.
+2. [My EndpointSecurity Client process is kicked by OS on Mac sleep/wake cycle](https://developer.apple.com/forums/thread/816553) (Apple Developer Forums, 2026-02): An Apple engineer explains deadline terminations of security clients around sleep and wake, without naming the daemon.
+3. [Endpoint Security](https://newosxbook.com/articles/eps.html) (newosxbook.com): Shows how the daemon, kernel extension and client library communicate in macOS 10.15.
 
 ## Not known yet
 

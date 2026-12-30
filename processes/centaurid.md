@@ -34,17 +34,19 @@ Independent researchers logged an M6 Mac mini on macOS 27.0.1 and saw the chip g
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.centaurid`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/centaurid && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.centaurid"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/centaurid`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -88,10 +90,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Meet N1: Apple's wireless chip](https://almamatertech.com/notes/n1-1-meet-n1/) (Almamater Technologies, 2026-10-21, 7/10): Shows the N1 startup log, firmware package layout and how macOS talks to the chip.
-2. [How bluetoothd boots and owns the N1, and what a transport override does to it](https://github.com/themmm/geekbridge-phone/issues/3) (GitHub, 2026-11-27, 5/10): Separates the jobs of centaurid and bluetoothd, from a static reading of the binaries.
+1. [Meet N1: Apple's wireless chip](https://almamatertech.com/notes/n1-1-meet-n1/) (Almamater Technologies, 2026-10-21): Shows the N1 startup log, firmware package layout and how macOS talks to the chip.
+2. [How bluetoothd boots and owns the N1, and what a transport override does to it](https://github.com/themmm/geekbridge-phone/issues/3) (GitHub, 2026-11-27): Separates the jobs of centaurid and bluetoothd, from a static reading of the binaries.
 
 ## Not known yet
 

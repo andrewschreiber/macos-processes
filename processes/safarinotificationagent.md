@@ -36,17 +36,19 @@ This launch agent runs as the logged-in user; its man page says it has no config
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.SafariNotificationAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Cryptexes/App/usr/libexec/SafariNotificationAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.SafariNotificationAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Cryptexes/App/usr/libexec/SafariNotificationAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -86,10 +88,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Configuring Safari Push Notifications](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/NotificationProgrammingGuideForWebsites/PushNotifications/PushNotifications.html) (developer.apple.com, 7/10): Explains push packages, signatures, server requests and error messages for developers.
-2. [Getting crash while integration safari push notification using APNS](https://developer.apple.com/forums/thread/101936) (developer.apple.com, 2018-05, 6/10): Full OS X 10.11.6 crash log of the agent, in its verification queue. No replies.
+1. [Configuring Safari Push Notifications](https://developer.apple.com/library/archive/documentation/NetworkingInternet/Conceptual/NotificationProgrammingGuideForWebsites/PushNotifications/PushNotifications.html) (developer.apple.com): Explains push packages, signatures, server requests and error messages for developers.
+2. [Getting crash while integration safari push notification using APNS](https://developer.apple.com/forums/thread/101936) (developer.apple.com, 2018-05): Full OS X 10.11.6 crash log of the agent, in its verification queue. No replies.
 
 ## Not known yet
 

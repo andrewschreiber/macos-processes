@@ -36,11 +36,13 @@ This launchd daemon runs as \_avphidbridge and, per its man page, works when the
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Virtualization.AppleVirtualPlatformHIDBridge`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/AppleVirtualPlatformHIDBridge && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Virtualization.AppleVirtualPlatformHIDBridge"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/AppleVirtualPlatformHIDBridge`.
 
 ## What it costs
 
@@ -84,9 +86,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [AppleVirtualPlatformHIDBridge(8) man page](https://keith.github.io/xcode-man-pages/AppleVirtualPlatformHIDBridge.8.html) (keith.github.io, 5/10): Web copy of Apple's man page, the only direct description found.
+1. [AppleVirtualPlatformHIDBridge(8) man page](https://keith.github.io/xcode-man-pages/AppleVirtualPlatformHIDBridge.8.html) (keith.github.io): Web copy of Apple's man page, the only direct description found.
 
 ## Not known yet
 

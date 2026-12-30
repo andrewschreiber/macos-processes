@@ -36,17 +36,19 @@ Apple's man page calls it the centralized text-to-speech process. On macOS 27.3 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.speech`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/ApplicationServices.framework/Frameworks/SpeechSynthesis.framework/Resources/com.apple.speech.speechsynthesisd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.speech"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/ApplicationServices.framework/Frameworks/SpeechSynthesis.framework/Resources/com.apple.speech.speechsynthesisd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -96,10 +98,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [(Pwn2Own) Apple macOS speechsynthesisd Unsigned Dylib Loading Privilege Escalation Vulnerability](https://zerodayinitiative.com/advisories/ZDI-17-347) (Zero Day Initiative, 2017-05-15, 6/10): Explains this service's 2017 library loading flaw, with disclosure timeline and credits.
-2. [Working with audio from special and hidden sources](https://rogueamoeba.com/support/knowledgebase/?showArticle=LB2HiddenSources) (Rogue Amoeba Support, 4/10): Lists which processes play spoken audio on each macOS version up to 15, for audio capture.
+1. [(Pwn2Own) Apple macOS speechsynthesisd Unsigned Dylib Loading Privilege Escalation Vulnerability](https://zerodayinitiative.com/advisories/ZDI-17-347) (Zero Day Initiative, 2017-05-15): Explains this service's 2017 library loading flaw, with disclosure timeline and credits.
+2. [Working with audio from special and hidden sources](https://rogueamoeba.com/support/knowledgebase/?showArticle=LB2HiddenSources) (Rogue Amoeba Support): Lists which processes play spoken audio on each macOS version up to 15, for audio capture.
 
 ## Not known yet
 

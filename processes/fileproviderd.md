@@ -36,11 +36,13 @@ Apple's man page says this per-user launchd agent controls the interaction betwe
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.fileproviderd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.fileproviderd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/FileProvider.framework/Support/fileproviderd`.
 
 ## What it costs
 
@@ -124,11 +126,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 26.1 – Severe lag in Open/Save panels when iCloud Drive root contains any items (FileProvider v3 regression)](https://developer.apple.com/forums/thread/806709) (Apple Developer Forums, 2025-11, 9/10): Apple engineer confirms the bug, explains the repeated work behind it, and names the beta that fixes it.
-2. [iCloud Drive, File Provider and FPCK](https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/) (The Eclectic Light Company, 2026-12-04, 7/10): Tests fileproviderctl check and repair on a real iCloud Drive and shows their limits.
-3. [Xcode hangs on Loading and iCloud Drive Desktop never finishes syncing (Possible slow statement / FileProvider)](https://developer.apple.com/forums/thread/837682) (Apple Developer Forums, 2026-07, 7/10): Logs from a never-ending sync on macOS 26.5.2; no replies when checked.
+1. [macOS 26.1 – Severe lag in Open/Save panels when iCloud Drive root contains any items (FileProvider v3 regression)](https://developer.apple.com/forums/thread/806709) (Apple Developer Forums, 2025-11): Apple engineer confirms the bug, explains the repeated work behind it, and names the beta that fixes it.
+2. [iCloud Drive, File Provider and FPCK](https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/) (The Eclectic Light Company, 2026-12-04): Tests fileproviderctl check and repair on a real iCloud Drive and shows their limits.
+3. [Xcode hangs on Loading and iCloud Drive Desktop never finishes syncing (Possible slow statement / FileProvider)](https://developer.apple.com/forums/thread/837682) (Apple Developer Forums, 2026-07): Logs from a never-ending sync on macOS 26.5.2; no replies when checked.
 
 ## Not known yet
 

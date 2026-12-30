@@ -36,17 +36,19 @@ Apple's man page says the separate processes make sysdiagnose more stable and re
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sysdiagnose_helper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/sysdiagnose_helper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sysdiagnose_helper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/sysdiagnose_helper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -100,11 +102,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Explainer: sysdiagnose and logarchives](https://eclecticlight.co/2026/06/27/explainer-sysdiagnose-and-logarchives/) (eclecticlight.co, 2026-06-27, 6/10): Explains how to create a sysdiagnose, what the archive holds, and how to open its log archive. Does not name the helper.
-2. [sysdiagnose(1) General Commands Manual](https://keith.github.io/xcode-man-pages/sysdiagnose.1.html) (keith.github.io, 5/10): Lists what sysdiagnose collects and every option, including those that skip parts.
-3. [sysdiagnose\_helper(8) mojave man page](https://www.unix.com/man-page/mojave/8/sysdiagnose_helper/) (unix.com, 2016-11-10, 4/10): Online copy of Apple's short man page for this helper.
+1. [Explainer: sysdiagnose and logarchives](https://eclecticlight.co/2026/06/27/explainer-sysdiagnose-and-logarchives/) (eclecticlight.co, 2026-06-27): Explains how to create a sysdiagnose, what the archive holds, and how to open its log archive. Does not name the helper.
+2. [sysdiagnose(1) General Commands Manual](https://keith.github.io/xcode-man-pages/sysdiagnose.1.html) (keith.github.io): Lists what sysdiagnose collects and every option, including those that skip parts.
+3. [sysdiagnose\_helper(8) mojave man page](https://www.unix.com/man-page/mojave/8/sysdiagnose_helper/) (unix.com, 2016-11-10): Online copy of Apple's short man page for this helper.
 
 ## Not known yet
 

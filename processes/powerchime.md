@@ -36,17 +36,19 @@ launchd runs this CoreServices app, which has no man page, as an agent for the l
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.PowerChime`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/PowerChime.app/Contents/MacOS/PowerChime && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.PowerChime"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/PowerChime.app/Contents/MacOS/PowerChime`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -92,13 +94,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [PowerChime.app Leaking 100+ ESTABLISHED IPv6 TCP Connections to Remote Link-Local Address](https://web.archive.org/web/20261114045322/https://discussions.apple.com/thread/256213471) (Apple Community, 2025, archived copy, 6/10): Detailed report of unexpected connections on macOS 14.8. Useful if you saw this process in network telemetry.
-2. [MacBook Keeps Making Charging Sound? Fix or Turn Off Chime](https://lidshutter.com/blog/macbook-charging-sound) (LidShutter, 2026-12-30, 5/10): A Mac app vendor compares the two preference keys and lists causes of a repeating chime.
-3. [How to Play a Power Charging Sound Effect in Mac OS X When a MacBook is Plugged in (Like iOS)](https://osxdaily.com/2015/04/15/play-chime-sound-effect-when-macbook-power-connects) (OS X Daily, 2015-04-15, 5/10): Shows how to turn on and test the chime; comments cover repeated chimes and settings lost at reboot.
-4. [com.apple.PowerChime error repeats every 10 seconds](https://web.archive.org/web/20261118030910/https://discussions.apple.com/thread/250099511) (Apple Community, archived copy, 5/10): launchd log messages about the High Sierra respawning, tied to the disconnected power cord.
-5. [powerchime: The missing macOS' PowerChime switcher](https://github.com/artginzburg/powerchime) (GitHub, 5/10): Explains chime volume before and after Big Sur. Read the script before you run it.
+1. [PowerChime.app Leaking 100+ ESTABLISHED IPv6 TCP Connections to Remote Link-Local Address](https://web.archive.org/web/20261114045322/https://discussions.apple.com/thread/256213471) (Apple Community, 2025, archived copy): Detailed report of unexpected connections on macOS 14.8. Useful if you saw this process in network telemetry.
+2. [MacBook Keeps Making Charging Sound? Fix or Turn Off Chime](https://lidshutter.com/blog/macbook-charging-sound) (LidShutter, 2026-12-30): A Mac app vendor compares the two preference keys and lists causes of a repeating chime.
+3. [How to Play a Power Charging Sound Effect in Mac OS X When a MacBook is Plugged in (Like iOS)](https://osxdaily.com/2015/04/15/play-chime-sound-effect-when-macbook-power-connects) (OS X Daily, 2015-04-15): Shows how to turn on and test the chime; comments cover repeated chimes and settings lost at reboot.
+4. [com.apple.PowerChime error repeats every 10 seconds](https://web.archive.org/web/20261118030910/https://discussions.apple.com/thread/250099511) (Apple Community, archived copy): launchd log messages about the High Sierra respawning, tied to the disconnected power cord.
+5. [powerchime: The missing macOS' PowerChime switcher](https://github.com/artginzburg/powerchime) (GitHub): Explains chime volume before and after Big Sur. Read the script before you run it.
 
 ## Not known yet
 

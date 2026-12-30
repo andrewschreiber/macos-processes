@@ -36,17 +36,19 @@ launchd runs it as root under the job com.apple.screensharing, and its man page 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.screensharing.daemon`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/RemoteManagement/screensharingd.bundle/Contents/MacOS/screensharingd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.screensharing.daemon"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/RemoteManagement/screensharingd.bundle/Contents/MacOS/screensharingd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -114,13 +116,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Inside the screensharingd bugs: how macOS Screen Sharing went from root file access to pre-auth compromise](https://www.iru.com/blog/inside-the-screensharingd-bugs-how-macos-screen-sharing-went-from-root-file-access-to-pre-auth-compromise) (Iru, 2026-09-02, 10/10): Separates the related 2026 bugs, with a timeline and the macOS versions that fixed each.
-2. [Latest macOS Update Patches Pre-Auth Remote Code Execution Screen Sharing Vulnerability](https://www.huntress.com/blog/macos-screen-sharing-rce-patched) (Huntress, 2026-08-07, 10/10): Explains the 2026 flaw and lists Endpoint Security events and fields for alerts.
-3. [No Country for Old Passwords](https://blog.calif.io/p/no-country-for-old-passwords) (Calif, 2026-08-10, 8/10): Researchers describe two separate sign-in flaws. They explain the first and withhold details of the second, CVE-2026-65400.
-4. [Apple macOS Screen Sharing flaw](https://thehackernews.com/2026/08/apple-macos-screen-sharing-flaw.html) (The Hacker News, 2026-08, 8/10): Describes attacks on compromised Macs, including SSH persistence and a hidden crypto miner.
-5. [Troubleshooting Screen Sharing (Advanced)](https://help.edovia.com/en/screens-5/troubleshooting/troubleshooting-screen-sharing-advanced) (Edovia, 5/10): Terminal steps for a stuck service, plus a log command for failures.
+1. [Inside the screensharingd bugs: how macOS Screen Sharing went from root file access to pre-auth compromise](https://www.iru.com/blog/inside-the-screensharingd-bugs-how-macos-screen-sharing-went-from-root-file-access-to-pre-auth-compromise) (Iru, 2026-09-02): Separates the related 2026 bugs, with a timeline and the macOS versions that fixed each.
+2. [Latest macOS Update Patches Pre-Auth Remote Code Execution Screen Sharing Vulnerability](https://www.huntress.com/blog/macos-screen-sharing-rce-patched) (Huntress, 2026-08-07): Explains the 2026 flaw and lists Endpoint Security events and fields for alerts.
+3. [No Country for Old Passwords](https://blog.calif.io/p/no-country-for-old-passwords) (Calif, 2026-08-10): Researchers describe two separate sign-in flaws. They explain the first and withhold details of the second, CVE-2026-65400.
+4. [Apple macOS Screen Sharing flaw](https://thehackernews.com/2026/08/apple-macos-screen-sharing-flaw.html) (The Hacker News, 2026-08): Describes attacks on compromised Macs, including SSH persistence and a hidden crypto miner.
+5. [Troubleshooting Screen Sharing (Advanced)](https://help.edovia.com/en/screens-5/troubleshooting/troubleshooting-screen-sharing-advanced) (Edovia): Terminal steps for a stuck service, plus a log command for failures.
 
 ## Not known yet
 

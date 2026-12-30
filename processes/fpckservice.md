@@ -36,17 +36,19 @@ It is an XPC service inside Apple's private FileProviderDaemon framework, and a 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.FileProviderDaemon.FPCKService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/FileProviderDaemon.framework/XPCServices/FPCKService.xpc/Contents/MacOS/FPCKService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.FileProviderDaemon.FPCKService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/FileProviderDaemon.framework/XPCServices/FPCKService.xpc/Contents/MacOS/FPCKService`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -89,13 +91,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[Bug\] Cleanup appears to corrupt iCloud Drive File Provider metadata and causes severe Finder copy delays](https://github.com/momenbasel/PureMac/issues/142) (GitHub, 2026-07-27, 9/10): Bug report with FPCK results before and after a repair; it suspects a cleanup app of corrupting File Provider metadata.
-2. [iCloud Drive, File Provider and FPCK](https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/) (The Eclectic Light Company, 2026-12-04, 8/10): Tests check and repair on a working iCloud Drive and reads the log during FPCK.
-3. [Fixing fileproviderd on macOS Tahoe](https://flohgro.com/blog/fixing-fileproviderd-on-macos-tahoe/) (FlohGro, 2026-02-11, 7/10): One user's path from failed checks to a working fix, with side effects.
-4. [What Is fileproviderd on Mac? The Cloud Storage Daemon](https://www.ribbonmac.com/guides/fileproviderd-mac) (Ribbon, 2026-11-15, 6/10): Shows the scheduled job's interval and power condition.
-5. [fileproviderctl Changes in macOS 14.4](https://ivahorn.dev/fileproviderctl-changes-macos-14.4/) (ivahorn.dev, 2024-03-11, 5/10): Compares fileproviderctl help text before and after macOS 14.4, including FPCK options.
+1. [\[Bug\] Cleanup appears to corrupt iCloud Drive File Provider metadata and causes severe Finder copy delays](https://github.com/momenbasel/PureMac/issues/142) (GitHub, 2026-07-27): Bug report with FPCK results before and after a repair; it suspects a cleanup app of corrupting File Provider metadata.
+2. [iCloud Drive, File Provider and FPCK](https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/) (The Eclectic Light Company, 2026-12-04): Tests check and repair on a working iCloud Drive and reads the log during FPCK.
+3. [Fixing fileproviderd on macOS Tahoe](https://flohgro.com/blog/fixing-fileproviderd-on-macos-tahoe/) (FlohGro, 2026-02-11): One user's path from failed checks to a working fix, with side effects.
+4. [What Is fileproviderd on Mac? The Cloud Storage Daemon](https://www.ribbonmac.com/guides/fileproviderd-mac) (Ribbon, 2026-11-15): Shows the scheduled job's interval and power condition.
+5. [fileproviderctl Changes in macOS 14.4](https://ivahorn.dev/fileproviderctl-changes-macos-14.4/) (ivahorn.dev, 2024-03-11): Compares fileproviderctl help text before and after macOS 14.4, including FPCK options.
 
 ## Not known yet
 

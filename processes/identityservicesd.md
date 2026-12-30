@@ -34,11 +34,13 @@ A 2021 NowSecure analysis gives the iMessage send path as Messages.app, imagent,
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.identityservicesd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/Contents/MacOS/identityservicesd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.identityservicesd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/IDS.framework/identityservicesd.app/Contents/MacOS/identityservicesd`.
 
 ## What it costs
 
@@ -109,11 +111,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [identityservicesd high cpu + Messages stops syncing until I kill identityservicesd](https://web.archive.org/web/20261116212406/https://discussions.apple.com/thread/255880975) (Apple Community, archived copy, 6/10): A year of the problem on several Macs, the growing ids.db file and a scripted workaround.
-2. [Identity Services](https://theapplewiki.com/wiki/Identity_Services) (The Apple Wiki, 4/10): Technical notes on the IDS protocol, including registration request fields.
-3. [identityservicesd connecting to chinese servers](https://forums.macrumors.com/threads/identityservicesd-connecting-to-chinese-servers.2409199) (MacRumors Forums, 4/10): Asks why a network monitor places init.ess.apple.com in China.
+1. [identityservicesd high cpu + Messages stops syncing until I kill identityservicesd](https://web.archive.org/web/20261116212406/https://discussions.apple.com/thread/255880975) (Apple Community, archived copy): A year of the problem on several Macs, the growing ids.db file and a scripted workaround.
+2. [Identity Services](https://theapplewiki.com/wiki/Identity_Services) (The Apple Wiki): Technical notes on the IDS protocol, including registration request fields.
+3. [identityservicesd connecting to chinese servers](https://forums.macrumors.com/threads/identityservicesd-connecting-to-chinese-servers.2409199) (MacRumors Forums): Asks why a network monitor places init.ess.apple.com in China.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ Apple has no man page for it, so this description comes from outside developers 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.BlueTool`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/BlueTool && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.BlueTool"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/BlueTool`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -85,12 +87,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Add BlueToolFixup by dhinakg, Pull Request \#12, acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM/pull/12) (GitHub, 2021-06-12, 8/10): Logs of how bluetoothd and BlueTool interact in Monterey, and why unsupported chips fail.
-2. [fix(tools,docs): support macOS builds for bluetool/absentd and document post-install setup](https://github.com/sqlsec/Snapdragon-Hackintosh/pull/35) (GitHub, 2026-12-20, 6/10): The stock daemon failing on a non-Apple PC with macOS 27.3. In Chinese.
-3. [starlte Bluetooth in iOS: BlueTool and bluetoothd on the kernel's com.apple.uart.bluetooth](https://github.com/Scion-Project/hakios-starlte/pull/44) (GitHub, 2026-11-03, 6/10): How the iOS 16.5 version selects its scripts and reaches the chip.
-4. [Analysis of the iOS Bluetooth Stack: BlueTool](https://www.lightbulbone.com/posts/2015/12/bluetool/) (lightbulbone.com, 2015-12-27, 6/10): Study of the iOS 8.4 version's commands, service messages and hardware access.
+1. [Add BlueToolFixup by dhinakg, Pull Request \#12, acidanthera/BrcmPatchRAM](https://github.com/acidanthera/BrcmPatchRAM/pull/12) (GitHub, 2021-06-12): Logs of how bluetoothd and BlueTool interact in Monterey, and why unsupported chips fail.
+2. [fix(tools,docs): support macOS builds for bluetool/absentd and document post-install setup](https://github.com/sqlsec/Snapdragon-Hackintosh/pull/35) (GitHub, 2026-12-20): The stock daemon failing on a non-Apple PC with macOS 27.3. In Chinese.
+3. [starlte Bluetooth in iOS: BlueTool and bluetoothd on the kernel's com.apple.uart.bluetooth](https://github.com/Scion-Project/hakios-starlte/pull/44) (GitHub, 2026-11-03): How the iOS 16.5 version selects its scripts and reaches the chip.
+4. [Analysis of the iOS Bluetooth Stack: BlueTool](https://www.lightbulbone.com/posts/2015/12/bluetool/) (lightbulbone.com, 2015-12-27): Study of the iOS 8.4 version's commands, service messages and hardware access.
 
 ## Not known yet
 

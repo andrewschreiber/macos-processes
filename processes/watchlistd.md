@@ -36,17 +36,19 @@ The tldr pages project says it manages the app's watch list and should not be st
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.watchlistd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/WatchListKit.framework/Support/watchlistd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.watchlistd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/WatchListKit.framework/Support/watchlistd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -80,9 +82,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [watchlistd(8) man page](https://keith.github.io/xcode-man-pages/watchlistd.8.html) (keith.github.io, 2020-12-01, 4/10): Web copy of Apple's man page.
+1. [watchlistd(8) man page](https://keith.github.io/xcode-man-pages/watchlistd.8.html) (keith.github.io, 2020-12-01): Web copy of Apple's man page.
 
 ## Not known yet
 

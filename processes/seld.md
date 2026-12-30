@@ -36,11 +36,13 @@ launchd runs seld as a system daemon under the \_applepay account, with entitlem
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.seld`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/seld && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.seld"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/seld`.
 
 ## What it costs
 
@@ -86,9 +88,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Apple Pay component security](https://support.apple.com/guide/security/sec2561eb018/web) (support.apple.com, 2022-05-13, 5/10): Explains the Secure Element, NFC controller and Apple Pay servers, but does not name seld.
+1. [Apple Pay component security](https://support.apple.com/guide/security/sec2561eb018/web) (support.apple.com, 2022-05-13): Explains the Secure Element, NFC controller and Apple Pay servers, but does not name seld.
 
 ## Not known yet
 

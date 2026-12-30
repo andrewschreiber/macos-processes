@@ -36,11 +36,13 @@ It is an XPC service inside Apple's Metal framework. On macOS 27.3 it carries Ap
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.MTLCompilerService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.MTLCompilerService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/Metal.framework/Versions/A/XPCServices/MTLCompilerService.xpc/Contents/MacOS/MTLCompilerService`.
 
 ## What it costs
 
@@ -86,12 +88,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [RhinoCycles kernel compiler keeps running after closing -\> high CPU usage](https://discourse.mcneel.com/t/rhinocycles-kernel-compiler-keeps-running-after-closing-high-cpu-usage/214212) (McNeel Forum, 2026-01-05, 6/10): A Rhino developer explains what starts and stops the compile.
-2. [Shader compiler crash on MacOS Sequoia+Radeon](https://developer.apple.com/forums/thread/772346) (Apple Developer Forums, 2025, 5/10): An Apple engineer lists what to attach to a shader compiler crash report.
-3. [Runtime shader compiler crash & compiler connection failed error](https://developer.apple.com/forums/thread/8450) (Apple Developer Forums, 2015-07, 5/10): Has an iOS 8.4 crash log of the service, with parent process and stack.
-4. [Emulator Issues \#11502](https://bugs.dolphin-emu.org/issues/11502) (Dolphin Emulator Issue Tracker, 2018-12-27, 4/10): Shows how a game looks when the service crashes on macOS 10.13.
+1. [RhinoCycles kernel compiler keeps running after closing -\> high CPU usage](https://discourse.mcneel.com/t/rhinocycles-kernel-compiler-keeps-running-after-closing-high-cpu-usage/214212) (McNeel Forum, 2026-01-05): A Rhino developer explains what starts and stops the compile.
+2. [Shader compiler crash on MacOS Sequoia+Radeon](https://developer.apple.com/forums/thread/772346) (Apple Developer Forums, 2025): An Apple engineer lists what to attach to a shader compiler crash report.
+3. [Runtime shader compiler crash & compiler connection failed error](https://developer.apple.com/forums/thread/8450) (Apple Developer Forums, 2015-07): Has an iOS 8.4 crash log of the service, with parent process and stack.
+4. [Emulator Issues \#11502](https://bugs.dolphin-emu.org/issues/11502) (Dolphin Emulator Issue Tracker, 2018-12-27): Shows how a game looks when the service crashes on macOS 10.13.
 
 ## Not known yet
 

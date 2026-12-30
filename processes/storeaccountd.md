@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user, offers the Mach service com.apple
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.storeaccountd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/storeaccountd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.storeaccountd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/storeaccountd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -85,9 +87,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [iBooks runs "storeaccountd" process that runs CPU at 100% and drain battery](https://web.archive.org/web/20261116234542/https://discussions.apple.com/thread/6648299) (Apple Community, archived copy, 5/10): Old user reports of high CPU use and battery drain with iBooks open. No confirmed cause.
+1. [iBooks runs "storeaccountd" process that runs CPU at 100% and drain battery](https://web.archive.org/web/20261116234542/https://discussions.apple.com/thread/6648299) (Apple Community, archived copy): Old user reports of high CPU use and battery drain with iBooks open. No confirmed cause.
 
 ## Not known yet
 

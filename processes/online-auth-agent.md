@@ -34,11 +34,13 @@ On macOS 27.3 it is a root launchd daemon with one Mach service, com.apple.onlin
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.online-auth-agent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/online-auth-agent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.online-auth-agent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/online-auth-agent`.
 
 ## What it costs
 
@@ -98,9 +100,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [0xe8008024 / 0xe8008018: not certificate revocation, and enforced locally on the device](https://github.com/nab138/iloader/issues/653) (GitHub, 2026-09-04, 8/10): iPhone logs show the server's reply and the rejected profile. Users discuss where the device keeps the rejection.
+1. [0xe8008024 / 0xe8008018: not certificate revocation, and enforced locally on the device](https://github.com/nab138/iloader/issues/653) (GitHub, 2026-09-04): iPhone logs show the server's reply and the rejected profile. Users discuss where the device keeps the rejection.
 
 ## Not known yet
 

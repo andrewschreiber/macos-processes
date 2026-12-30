@@ -34,11 +34,13 @@ This launchd agent runs as the logged-in user and offers services named agentSes
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.GenerativeFunctions.agentstored`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AgentSessionKitRuntime.framework/Versions/A/agentstored && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.GenerativeFunctions.agentstored"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AgentSessionKitRuntime.framework/Versions/A/agentstored`.
 
 ## What it costs
 
@@ -95,10 +97,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Siri app conversations](http://www.swiftforensics.com/2026/11/siri-app-conversations.html) (swiftforensics.com, 2026-11-15, 7/10): Explains the conversation database's tables, attachment references, and how removed entries are marked.
-2. [macOS 27 Battery Drain Overnight? Find What Wakes Your Mac](https://macos-tahoe.com/blog/macos-27-battery-drain-overnight-sleep-idle-wake-reasons-fix-2026/) (macos-tahoe.com, 2026, 5/10): Summarizes a MacRumors report of constant CPU use and two attempted fixes that did not help.
+1. [Siri app conversations](http://www.swiftforensics.com/2026/11/siri-app-conversations.html) (swiftforensics.com, 2026-11-15): Explains the conversation database's tables, attachment references, and how removed entries are marked.
+2. [macOS 27 Battery Drain Overnight? Find What Wakes Your Mac](https://macos-tahoe.com/blog/macos-27-battery-drain-overnight-sleep-idle-wake-reasons-fix-2026/) (macos-tahoe.com, 2026): Summarizes a MacRumors report of constant CPU use and two attempted fixes that did not help.
 
 ## Not known yet
 

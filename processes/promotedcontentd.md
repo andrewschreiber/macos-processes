@@ -36,11 +36,13 @@ This Apple launch agent runs as the logged-in user and links the AdServices, AdC
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ap.promotedcontentd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/promotedcontentd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ap.promotedcontentd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/promotedcontentd`.
 
 ## What it costs
 
@@ -101,10 +103,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [promotedcontentd continuously crashes when iadsdk.apple.com is DNS blocked](https://developer.apple.com/forums/thread/732711) (Apple Developer Forums, 2023-06, 7/10): Shows the crash type, the Simulator copy's path, and one developer's DNS workaround.
-2. [Apple Advertising & Privacy](https://www.apple.com/legal/privacy/data/en/apple-advertising/) (Apple, 5/10): Apple explains which apps show ads, what data it receives, and which settings apply, without naming the process.
+1. [promotedcontentd continuously crashes when iadsdk.apple.com is DNS blocked](https://developer.apple.com/forums/thread/732711) (Apple Developer Forums, 2023-06): Shows the crash type, the Simulator copy's path, and one developer's DNS workaround.
+2. [Apple Advertising & Privacy](https://www.apple.com/legal/privacy/data/en/apple-advertising/) (Apple): Apple explains which apps show ads, what data it receives, and which settings apply, without naming the process.
 
 ## Not known yet
 

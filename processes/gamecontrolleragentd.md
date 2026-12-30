@@ -34,11 +34,13 @@ This launchd agent may look up com.apple.GameController.gamecontrollerd.agent, w
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.GameController.gamecontrolleragentd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/gamecontrolleragentd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.GameController.gamecontrolleragentd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/gamecontrolleragentd`.
 
 ## What it costs
 
@@ -75,9 +77,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [J's Entitlement DataBase](https://newosxbook.com/ent.php?osVer=MacOS18&exec=%252Fusr%252Flibexec%252Fgamecontrolleragentd) (newosxbook.com, 5/10): Lists the entitlement values, including the Desktop folder permission and the gamecontrollerd service it may look up.
+1. [J's Entitlement DataBase](https://newosxbook.com/ent.php?osVer=MacOS18&exec=%252Fusr%252Flibexec%252Fgamecontrolleragentd) (newosxbook.com): Lists the entitlement values, including the Desktop folder permission and the gamecontrollerd service it may look up.
 
 ## Not known yet
 

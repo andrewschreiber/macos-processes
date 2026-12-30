@@ -36,11 +36,13 @@ Apple's man page says not to run it directly; launchd runs it as root. Developer
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sysmond`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/sysmond && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sysmond"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/sysmond`.
 
 ## What it costs
 
@@ -93,11 +95,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Activity Monitor Anatomy](https://www.bazhenov.me/posts/activity-monitor-anatomy/) (bazhenov.me, 2025-07-20, 5/10): How Activity Monitor gets memory figures and why other programs cannot query sysmond.
-2. [sysmond on Mac Using High CPU? Here's the Likely Reason & How to Fix It](https://osxdaily.com/2024/06/01/sysmond-high-cpu-use-mac-reason-fix/) (OSXDaily, 2024-06-01, 5/10): The CPU spike linked to the Memory tab and how to reduce it.
-3. [Obtaining CPU usage by process](https://developer.apple.com/forums/thread/655349) (Apple Developer Forums, 2020-07, 5/10): Developers discuss Activity Monitor's private library and other ways to read CPU use per process.
+1. [Activity Monitor Anatomy](https://www.bazhenov.me/posts/activity-monitor-anatomy/) (bazhenov.me, 2025-07-20): How Activity Monitor gets memory figures and why other programs cannot query sysmond.
+2. [sysmond on Mac Using High CPU? Here's the Likely Reason & How to Fix It](https://osxdaily.com/2024/06/01/sysmond-high-cpu-use-mac-reason-fix/) (OSXDaily, 2024-06-01): The CPU spike linked to the Memory tab and how to reduce it.
+3. [Obtaining CPU usage by process](https://developer.apple.com/forums/thread/655349) (Apple Developer Forums, 2020-07): Developers discuss Activity Monitor's private library and other ways to read CPU use per process.
 
 ## Not known yet
 

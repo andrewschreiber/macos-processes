@@ -36,17 +36,19 @@ It looks in a font's internal tables for damaged data, missing tables, and forma
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.FontValidator`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Support/FontValidator && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.FontValidator"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Support/FontValidator`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -88,10 +90,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [TN3214: Validating the fonts you ship in your app](https://developer.apple.com/documentation/technotes/tn3214-validating-the-fonts-you-ship-in-your-app.md) (developer.apple.com, 2026-10-01, 10/10): Apple's guide to the command options, JSON report, result codes, and fixes for each kind of font failure.
-2. [Mac Font Book validation error after upgrading to 10.11.5](https://forum.glyphsapp.com/t/mac-font-book-validation-error-after-upgrading-to-10-11-5/4655) (forum.glyphsapp.com, 2016-06-24, 5/10): Font makers trace false Font Book errors to sandbox denials, with Console logs and a workaround.
+1. [TN3214: Validating the fonts you ship in your app](https://developer.apple.com/documentation/technotes/tn3214-validating-the-fonts-you-ship-in-your-app.md) (developer.apple.com, 2026-10-01): Apple's guide to the command options, JSON report, result codes, and fixes for each kind of font failure.
+2. [Mac Font Book validation error after upgrading to 10.11.5](https://forum.glyphsapp.com/t/mac-font-book-validation-error-after-upgrading-to-10-11-5/4655) (forum.glyphsapp.com, 2016-06-24): Font makers trace false Font Book errors to sandbox denials, with Console logs and a workaround.
 
 ## Not known yet
 

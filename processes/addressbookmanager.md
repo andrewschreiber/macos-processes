@@ -36,11 +36,13 @@ This launchd agent runs as the logged-in user and offers one Mach service, com.a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AddressBook.abd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/AddressBook.framework/Versions/A/Helpers/AddressBookManager.app/Contents/MacOS/AddressBookManager && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AddressBook.abd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/AddressBook.framework/Versions/A/Helpers/AddressBookManager.app/Contents/MacOS/AddressBookManager`.
 
 ## What it costs
 
@@ -94,10 +96,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [contactsd self-sustaining change-history loop on CardDAV collection-groups: ~143% CPU bursts, 840k log lines / 4h, no third-party app involved](https://github.com/jizhi0v0/macos27-beta-issues/issues/18) (GitHub, 2026-07-16, 8/10): Log analysis of the contactsd loop, with affected builds and a partial workaround.
-2. [Contacts Framework CPU Loop (M1 Max / Exchange)](https://developer.apple.com/forums/thread/809986) (Apple Developer Forums, 5/10): CPU loop with an Exchange account on macOS 26.1, even with an empty contacts folder.
+1. [contactsd self-sustaining change-history loop on CardDAV collection-groups: ~143% CPU bursts, 840k log lines / 4h, no third-party app involved](https://github.com/jizhi0v0/macos27-beta-issues/issues/18) (GitHub, 2026-07-16): Log analysis of the contactsd loop, with affected builds and a partial workaround.
+2. [Contacts Framework CPU Loop (M1 Max / Exchange)](https://developer.apple.com/forums/thread/809986) (Apple Developer Forums): CPU loop with an Exchange account on macOS 26.1, even with an empty contacts folder.
 
 ## Not known yet
 

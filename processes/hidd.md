@@ -36,11 +36,13 @@ It does HID work better done outside the kernel, per Apple's man page, and can h
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.hidd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/hidd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.hidd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/hidd`.
 
 ## What it costs
 
@@ -99,10 +101,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [hidd.mm, IOHIDFamily source code](https://raw.githubusercontent.com/apple-oss-distributions/IOHIDFamily/main/hidd/hidd.mm) (Apple open source on GitHub, 6/10): Apple's code shows what hidd starts, when it exits, and what it logs.
-2. [com.apple.hidd.plist, launchd job](https://raw.githubusercontent.com/apple-oss-distributions/IOHIDFamily/main/hidd/com.apple.hidd.plist) (Apple open source on GitHub, 5/10): Shows the published launchd job: user, Mach service, arguments and memory pressure exit.
+1. [hidd.mm, IOHIDFamily source code](https://raw.githubusercontent.com/apple-oss-distributions/IOHIDFamily/main/hidd/hidd.mm) (Apple open source on GitHub): Apple's code shows what hidd starts, when it exits, and what it logs.
+2. [com.apple.hidd.plist, launchd job](https://raw.githubusercontent.com/apple-oss-distributions/IOHIDFamily/main/hidd/com.apple.hidd.plist) (Apple open source on GitHub): Shows the published launchd job: user, Mach service, arguments and memory pressure exit.
 
 ## Not known yet
 

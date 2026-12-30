@@ -36,11 +36,13 @@ Apple's man page calls it the system daemon behind NSUbiquitousKeyValueStore, wi
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.syncdefaultsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.syncdefaultsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SyncedDefaults.framework/Support/syncdefaultsd`.
 
 ## What it costs
 
@@ -109,12 +111,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Key-value storage will not sync data past a certain size](https://developer.apple.com/forums/thread/785350) (Apple Developer Forums, 2025, 5/10): Apple's support engineer explains how much data belongs in the store.
-2. [syncdefaultsd constantly uploading -an iCloud problem in Big Sur](https://web.archive.org/web/20261118101047/https://discussions.apple.com/thread/252753566) (Apple Community, archived copy, 5/10): User reports of repeated large uploads, and what signing out of iCloud did.
-3. [syncdefaultsd running at 100% CPU on MacOS Ventura](https://web.archive.org/web/20261116233456/https://discussions.apple.com/thread/254898707) (Apple Community, archived copy, 4/10): Long-running high CPU use on an Intel iMac with Ventura 13.3.1.
-4. [syncdefaults eating 100% of system processor in Ventura](https://web.archive.org/web/20261116101128/https://discussions.apple.com/thread/254439611) (Apple Community, archived copy, 4/10): Links high CPU use to turning off iCloud Drive sync.
+1. [Key-value storage will not sync data past a certain size](https://developer.apple.com/forums/thread/785350) (Apple Developer Forums, 2025): Apple's support engineer explains how much data belongs in the store.
+2. [syncdefaultsd constantly uploading -an iCloud problem in Big Sur](https://web.archive.org/web/20261118101047/https://discussions.apple.com/thread/252753566) (Apple Community, archived copy): User reports of repeated large uploads, and what signing out of iCloud did.
+3. [syncdefaultsd running at 100% CPU on MacOS Ventura](https://web.archive.org/web/20261116233456/https://discussions.apple.com/thread/254898707) (Apple Community, archived copy): Long-running high CPU use on an Intel iMac with Ventura 13.3.1.
+4. [syncdefaults eating 100% of system processor in Ventura](https://web.archive.org/web/20261116101128/https://discussions.apple.com/thread/254439611) (Apple Community, archived copy): Links high CPU use to turning off iCloud Drive sync.
 
 ## Not known yet
 

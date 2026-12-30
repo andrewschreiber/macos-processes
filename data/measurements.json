@@ -7421,7 +7421,8 @@
     "cpuSecondsSinceBoot": 98.74,
     "idleCpuSeconds": 94.25,
     "idleWakeups": 701,
-    "spawns": 0
+    "spawns": 0,
+    "note": "Spotlight was probably still indexing the new disk, so this is more than normal idle use"
    },
    "removal": {
     "result": "removed_in_group_pass",
@@ -7464,7 +7465,8 @@
     "cpuSecondsSinceBoot": 138.14,
     "idleCpuSeconds": 126.85,
     "idleWakeups": 206,
-    "spawns": 1
+    "spawns": 1,
+    "note": "Spotlight was probably still indexing the new disk, so this is more than normal idle use"
    },
    "removal": {
     "result": "removed_in_group_partly",
@@ -7527,7 +7529,8 @@
     "cpuSecondsSinceBoot": 0.85,
     "idleCpuSeconds": 0.82,
     "idleWakeups": 3,
-    "spawns": 1
+    "spawns": 1,
+    "note": "Spotlight was probably still indexing the new disk, so this is more than normal idle use"
    },
    "removal": {
     "result": "removed_in_group_partly",

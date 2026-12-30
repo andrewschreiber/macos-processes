@@ -36,11 +36,13 @@ The daemon runs as root and answers requests on the Mach service com.apple.xpc.s
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.xpc.smd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/smd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.xpc.smd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/smd`.
 
 ## What it costs
 
@@ -96,12 +98,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [SMAppService: How to recover from broken LaunchDaemon registration in Login Items](https://developer.apple.com/forums/thread/707482) (Apple Developer Forums, 2022-06, 8/10): An Apple engineer gives the full smd log command and explains why login item entries persist.
-2. [My system daemons are not getting launched in MacOS 15x post reboot](https://developer.apple.com/forums/thread/774603) (Apple Developer Forums, 2025-02, 6/10): The smd log line for a launch daemon blocked after a reboot on macOS 15.
-3. [SMAppService fails to register agent with MDM](https://developer.apple.com/forums/thread/765267) (Apple Developer Forums, 2024-10, 5/10): Detailed smd log of a failed registration when the app is installed through MDM; no confirmed cause.
-4. [Don't Talk All at Once! Elevating Privileges on macOS by Audit Token Spoofing](https://infocondb.org/con/objective-by-the-sea/objective-by-the-sea-version-60/dont-talk-all-at-once-elevating-privileges-on-macos-by-audit-token-spoofing) (InfoconDB, 2023-10, 4/10): Conference talk abstract that ties CVE-2023-32405 to smd.
+1. [SMAppService: How to recover from broken LaunchDaemon registration in Login Items](https://developer.apple.com/forums/thread/707482) (Apple Developer Forums, 2022-06): An Apple engineer gives the full smd log command and explains why login item entries persist.
+2. [My system daemons are not getting launched in MacOS 15x post reboot](https://developer.apple.com/forums/thread/774603) (Apple Developer Forums, 2025-02): The smd log line for a launch daemon blocked after a reboot on macOS 15.
+3. [SMAppService fails to register agent with MDM](https://developer.apple.com/forums/thread/765267) (Apple Developer Forums, 2024-10): Detailed smd log of a failed registration when the app is installed through MDM; no confirmed cause.
+4. [Don't Talk All at Once! Elevating Privileges on macOS by Audit Token Spoofing](https://infocondb.org/con/objective-by-the-sea/objective-by-the-sea-version-60/dont-talk-all-at-once-elevating-privileges-on-macos-by-audit-token-spoofing) (InfoconDB, 2023-10): Conference talk abstract that ties CVE-2023-32405 to smd.
 
 ## Not known yet
 

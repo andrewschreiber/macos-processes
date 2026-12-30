@@ -36,11 +36,13 @@ In iOS logs posted by developers, it asks the system to open the app when an act
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.liveactivitiesd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SessionCore.framework/Support/liveactivitiesd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.liveactivitiesd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SessionCore.framework/Support/liveactivitiesd`.
 
 ## What it costs
 
@@ -99,13 +101,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fix(sims): keep liveactivitiesd running on slim simulators](https://github.com/laeijebor/commando/pull/117) (GitHub, 2026-10-20, 8/10): Before and after tests of disabling the daemon in iOS simulators, with crash details and memory cost.
-2. [iOS: push-to-start Live Activities are dropped because the start push has no alert](https://github.com/nuphos/nuphos/issues/5502) (GitHub, 2026-11-30, 7/10): Traces a log message on iOS 27.3 to a missing alert in the push payload.
-3. [Starting and updating Live Activities with ActivityKit push notifications](https://developer.apple.com/documentation/activitykit/starting-and-updating-live-activities-with-activitykit-push-notifications.md) (Apple Developer, 6/10): Apple's reference for push payloads, update budgets and process logs to check.
-4. [App launched in the background by liveactivitiesd when a Live Activity reaches its scheduled end](https://developer.apple.com/forums/thread/856831) (Apple Developer Forums, 6/10): iOS 26.6 logs of the daemon asking to open an app when its activity ends.
-5. [Live Activities render blank after a TestFlight update; chronod reports zero widget extensions until reboot](https://developer.apple.com/forums/thread/852064) (Apple Developer Forums, 2026-10, 5/10): iOS logs where an activity starts normally but the display stays blank.
+1. [fix(sims): keep liveactivitiesd running on slim simulators](https://github.com/laeijebor/commando/pull/117) (GitHub, 2026-10-20): Before and after tests of disabling the daemon in iOS simulators, with crash details and memory cost.
+2. [iOS: push-to-start Live Activities are dropped because the start push has no alert](https://github.com/nuphos/nuphos/issues/5502) (GitHub, 2026-11-30): Traces a log message on iOS 27.3 to a missing alert in the push payload.
+3. [Starting and updating Live Activities with ActivityKit push notifications](https://developer.apple.com/documentation/activitykit/starting-and-updating-live-activities-with-activitykit-push-notifications.md) (Apple Developer): Apple's reference for push payloads, update budgets and process logs to check.
+4. [App launched in the background by liveactivitiesd when a Live Activity reaches its scheduled end](https://developer.apple.com/forums/thread/856831) (Apple Developer Forums): iOS 26.6 logs of the daemon asking to open an app when its activity ends.
+5. [Live Activities render blank after a TestFlight update; chronod reports zero widget extensions until reboot](https://developer.apple.com/forums/thread/852064) (Apple Developer Forums, 2026-10): iOS logs where an activity starts normally but the display stays blank.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ This launchd daemon runs as root, is kept alive, offers the Mach service com.app
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.tracd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/tracd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.tracd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/tracd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -75,9 +77,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Magic Keyboard with Touch ID: Touch ID channel on USB, trusted-accessory client and pairing relay](https://github.com/aurora-silicon/linux/pull/1810) (github.com, 2026-11-13, 7/10): Describes how macOS 27 connects and pairs with the keyboard, without naming tracd.
+1. [Magic Keyboard with Touch ID: Touch ID channel on USB, trusted-accessory client and pairing relay](https://github.com/aurora-silicon/linux/pull/1810) (github.com, 2026-11-13): Describes how macOS 27 connects and pairs with the keyboard, without naming tracd.
 
 ## Not known yet
 

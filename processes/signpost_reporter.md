@@ -35,11 +35,13 @@ launchd runs it as root, with no Mach services listed in its job; its man page s
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.signpost_reporter`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/signpost_reporter && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.signpost_reporter"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/signpost_reporter`.
 
 ## What it costs
 
@@ -79,9 +81,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [signpost\_reporter CPU usage report (iPhone OS 12.3.1)](https://gist.github.com/VenkateshPS/301aae7bbf330c435b6e3d9ceeb0253d) (gist.github.com, 2019-06-28, 5/10): Stack samples from an iPhone, not a Mac, show it reading log events and processing signposts.
+1. [signpost\_reporter CPU usage report (iPhone OS 12.3.1)](https://gist.github.com/VenkateshPS/301aae7bbf330c435b6e3d9ceeb0253d) (gist.github.com, 2019-06-28): Stack samples from an iPhone, not a Mac, show it reading log events and processing signposts.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ Its violation reports may include a backtrace of the code that tried the denied 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sandboxd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/sandboxd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sandboxd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/sandboxd`.
 
 ## What it costs
 
@@ -100,13 +102,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Discovering and diagnosing App Sandbox violations](https://developer.apple.com/tutorials/data/documentation/security/discovering-and-diagnosing-app-sandbox-violations.md) (Apple Developer, 7/10): Apple's steps for finding and reading violation reports, with a sample.
-2. [Privacy: How locations are protected](https://eclecticlight.co/2026/04/20/privacy-how-locations-are-protected/) (The Eclectic Light Company, 2026-04-20, 6/10): Follows a protected folder request through sandboxd and TCC, with the order of checks.
-3. [Matlab and 'sandbox' process Peak CPU Usage in macOS Big Sur](https://au.mathworks.com/matlabcentral/answers/863575-matlab-and-sandbox-process-peak-cpu-usage-in-macos-big-sur) (MATLAB Answers, 2021-06-23, 6/10): Many MATLAB users compare workarounds with mixed results. Avoid the script that stores a sudo password.
-4. [Privacy: protected folders](https://eclecticlight.co/2026/04/07/privacy-protected-folders/) (The Eclectic Light Company, 2026-04-07, 5/10): Describes folder privacy in macOS Tahoe 26.4 and where sandboxd fits.
-5. [TCC and the platform sandbox policy](https://bdash.net.nz/posts/tcc-and-the-platform-sandbox-policy/) (bdash.net.nz, 2024-12-01, 5/10): Explains how the kernel extension triggers privacy prompts via sandboxd and tccd.
+1. [Discovering and diagnosing App Sandbox violations](https://developer.apple.com/tutorials/data/documentation/security/discovering-and-diagnosing-app-sandbox-violations.md) (Apple Developer): Apple's steps for finding and reading violation reports, with a sample.
+2. [Privacy: How locations are protected](https://eclecticlight.co/2026/04/20/privacy-how-locations-are-protected/) (The Eclectic Light Company, 2026-04-20): Follows a protected folder request through sandboxd and TCC, with the order of checks.
+3. [Matlab and 'sandbox' process Peak CPU Usage in macOS Big Sur](https://au.mathworks.com/matlabcentral/answers/863575-matlab-and-sandbox-process-peak-cpu-usage-in-macos-big-sur) (MATLAB Answers, 2021-06-23): Many MATLAB users compare workarounds with mixed results. Avoid the script that stores a sudo password.
+4. [Privacy: protected folders](https://eclecticlight.co/2026/04/07/privacy-protected-folders/) (The Eclectic Light Company, 2026-04-07): Describes folder privacy in macOS Tahoe 26.4 and where sandboxd fits.
+5. [TCC and the platform sandbox policy](https://bdash.net.nz/posts/tcc-and-the-platform-sandbox-policy/) (bdash.net.nz, 2024-12-01): Explains how the kernel extension triggers privacy prompts via sandboxd and tccd.
 
 ## Not known yet
 

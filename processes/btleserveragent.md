@@ -36,17 +36,19 @@ This launchd agent offers two Mach services, one named com.apple.BTLEAudioContro
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.BTLEServerAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/BTLEServerAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.BTLEServerAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/BTLEServerAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -88,9 +90,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [SiriSpy - iOS bug allowed apps to eavesdrop on your conversations with Siri](https://www.rambo.codes/posts/2022-10-25-sirispy-ios-bug-allowed-apps-to-eavesdrop) (rambo.codes, 2022-10-25, 7/10): The researcher's own account of the process, the flaw and Apple's fix.
+1. [SiriSpy - iOS bug allowed apps to eavesdrop on your conversations with Siri](https://www.rambo.codes/posts/2022-10-25-sirispy-ios-bug-allowed-apps-to-eavesdrop) (rambo.codes, 2022-10-25): The researcher's own account of the process, the flaw and Apple's fix.
 
 ## Not known yet
 

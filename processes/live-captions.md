@@ -36,17 +36,19 @@ It is an app inside a private accessibility framework, started by a launchd agen
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.accessibility.LiveTranscriptionAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/PrivateFrameworks/AccessibilitySharedSupport.framework/Versions/A/Resources/Live Captions.app/Contents/MacOS/Live Captions' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.accessibility.LiveTranscriptionAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AccessibilitySharedSupport.framework/Versions/A/Resources/Live Captions.app/Contents/MacOS/Live Captions`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -95,13 +97,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Get captions of spoken and computer audio on Mac](https://support.apple.com/guide/mac-help/mchldd11f4fd) (Apple Support, 7/10): Apple's steps, with hardware and language limits.
-2. [Change Live Captions settings for accessibility on Mac](https://support.apple.com/guide/mac-help/mchla0b36db8) (Apple Support, 7/10): Lists every setting, including font, colors, language and the FaceTime-only option.
-3. [MacOS Sonoma: live captions grayed](https://www.displaylink.org/forum/showthread.php?p=97917) (DisplayLink Forum, 2023-10-24, 6/10): Two users report a gray captions box, one with a docking station and one with DisplayLink Manager, on macOS 14.0 and 15.3.1.
-4. [Use Live Captions with VoiceOver on Mac](https://support.apple.com/guide/voiceover/vo5edb752de5/mac) (Apple Support, 5/10): Reading captions on a braille display and switching the audio source.
-5. [Apple previews innovative accessibility features](https://www.apple.com/sg/newsroom/2022/05/apple-previews-innovative-accessibility-features/) (Apple Newsroom, 2022-05, 4/10): The original announcement, with first languages and supported hardware.
+1. [Get captions of spoken and computer audio on Mac](https://support.apple.com/guide/mac-help/mchldd11f4fd) (Apple Support): Apple's steps, with hardware and language limits.
+2. [Change Live Captions settings for accessibility on Mac](https://support.apple.com/guide/mac-help/mchla0b36db8) (Apple Support): Lists every setting, including font, colors, language and the FaceTime-only option.
+3. [MacOS Sonoma: live captions grayed](https://www.displaylink.org/forum/showthread.php?p=97917) (DisplayLink Forum, 2023-10-24): Two users report a gray captions box, one with a docking station and one with DisplayLink Manager, on macOS 14.0 and 15.3.1.
+4. [Use Live Captions with VoiceOver on Mac](https://support.apple.com/guide/voiceover/vo5edb752de5/mac) (Apple Support): Reading captions on a braille display and switching the audio source.
+5. [Apple previews innovative accessibility features](https://www.apple.com/sg/newsroom/2022/05/apple-previews-innovative-accessibility-features/) (Apple Newsroom, 2022-05): The original announcement, with first languages and supported hardware.
 
 ## Not known yet
 

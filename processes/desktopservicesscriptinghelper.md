@@ -33,17 +33,19 @@ This launchd daemon in Apple's private DesktopServicesPriv framework offers one 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.desktopservices.desktopservicesscriptinghelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/DesktopServicesPriv.framework/Resources/DesktopServicesScriptingHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.desktopservices.desktopservicesscriptinghelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/DesktopServicesPriv.framework/Resources/DesktopServicesScriptingHelper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -70,9 +72,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[BUG\] Uninstalling an app moves a protected system QuickLook container into Trash, making it permanently undeletable](https://github.com/alienator88/Pearcleaner/issues/616) (GitHub, 2026-10-26, 6/10): Log lines show the helper denied when deleting a protected Quick Look cache in the Trash.
+1. [\[BUG\] Uninstalling an app moves a protected system QuickLook container into Trash, making it permanently undeletable](https://github.com/alienator88/Pearcleaner/issues/616) (GitHub, 2026-10-26): Log lines show the helper denied when deleting a protected Quick Look cache in the Trash.
 
 ## Not known yet
 

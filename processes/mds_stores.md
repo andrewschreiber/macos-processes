@@ -21,7 +21,7 @@ Part of Spotlight. Compresses text extracted from files and adds it to each volu
 | | |
 |---|---|
 | Kind | daemon |
-| Runs as | \[object Object\], root |
+| Runs as | \_mds\_stores (behind a feature flag), root |
 | Starts | On demand |
 | Connected with | Spotlight search, System Settings \> Spotlight, Search Privacy list |
 | macOS versions | 13, 14, 15, 26, 27 |
@@ -34,11 +34,13 @@ It works alongside the mds daemon, on text that mdworker processes extract. laun
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mds_stores`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mds_stores"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mds_stores`.
 
 ## What it costs
 
@@ -46,6 +48,7 @@ codesign -v -R='anchor apple' /System/Library/Frameworks/CoreServices.framework/
 |---|---|
 | Memory, idle desktop | 24 MB |
 | CPU time, idle desktop | 126.85 s in 30 minutes, 138.14 s in the first hour after startup |
+| Note | Spotlight was probably still indexing the new disk, so this is more than normal idle use |
 | Wakeups, idle desktop | 206 in 30 minutes |
 | Started by launchd | 1 time in the first hour |
 | Memory, login screen | 7.9 to 8.1 MB (4 runs) |
@@ -114,13 +117,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Spotlight problems: mds\_stores and mdworker in trouble](https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/) (The Eclectic Light Company, 2022-12-08, 9/10): Ordered steps for high CPU, with log examples of text compression and index creation.
-2. [How Spotlight indexes in Golden Gate](https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/) (The Eclectic Light Company, 2026-10-20, 7/10): Log timeline of indexing on macOS 27.0.1, from file creation to final compression.
-3. [Fix mds\_stores on Mac Using Excess Memory & CPU](https://osxdaily.com/2026/05/29/fix-mds_stores-on-mac-using-excess-memory-cpu/) (OSXDaily, 2026-05-29, 5/10): One case of very high memory use, with simple workarounds without Terminal.
-4. [In the background: Spotlight indexing](https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/) (The Eclectic Light Company, 2026-02-10, 5/10): When indexing and maintenance run, including after login.
-5. [When and how to rebuild Spotlight indexes](https://eclecticlight.co/2024/11/19/when-and-how-to-rebuild-spotlight-indexes/) (The Eclectic Light Company, 2024-11-19, 5/10): When a rebuild helps, and why forcing one often lengthens the wait.
+1. [Spotlight problems: mds\_stores and mdworker in trouble](https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/) (The Eclectic Light Company, 2022-12-08): Ordered steps for high CPU, with log examples of text compression and index creation.
+2. [How Spotlight indexes in Golden Gate](https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/) (The Eclectic Light Company, 2026-10-20): Log timeline of indexing on macOS 27.0.1, from file creation to final compression.
+3. [Fix mds\_stores on Mac Using Excess Memory & CPU](https://osxdaily.com/2026/05/29/fix-mds_stores-on-mac-using-excess-memory-cpu/) (OSXDaily, 2026-05-29): One case of very high memory use, with simple workarounds without Terminal.
+4. [In the background: Spotlight indexing](https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/) (The Eclectic Light Company, 2026-02-10): When indexing and maintenance run, including after login.
+5. [When and how to rebuild Spotlight indexes](https://eclecticlight.co/2024/11/19/when-and-how-to-rebuild-spotlight-indexes/) (The Eclectic Light Company, 2024-11-19): When a rebuild helps, and why forcing one often lengthens the wait.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ It is an XPC service inside Apple's PackageKit framework. Security researcher Mi
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.package-script-service`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/XPCServices/package_script_service.xpc/Contents/MacOS/package_script_service && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.package-script-service"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/PackageKit.framework/Versions/A/XPCServices/package_script_service.xpc/Contents/MacOS/package_script_service`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -91,12 +93,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Installer package is terminated after 600 seconds](https://developer.apple.com/forums/thread/791461) (Apple Developer Forums, 2025, 8/10): Shows the log line for a script ended at 600 seconds and debates whether package-level scripts can change the limit.
-2. [Diving into an Old Exploit Chain and Discovering 3 new SIP-Bypass Vulnerabilities](https://www.trendmicro.com/en_gb/research/22/l/diving-into-an-old-exploit-chain-and-discovering-3-new-sip-bypas.html) (Trend Micro, 2022-12-20, 7/10): Explains why Apple added the service and when scripts are sent to it, with technical vulnerability detail.
-3. [\[MacPorts\] \#70809: Installer stuck on Running Package Scripts on macOS Sonoma 14.7](https://lists.macports.org/pipermail/macports-tickets/2024-September/345401.html) (MacPorts mailing list, 2024-09-19, 5/10): Install log from a stuck installer report, ending while the postinstall script syncs the ports tree.
-4. [Another Simple Package: Policy Banner](https://scriptingosx.com/2025/09/another-simple-package-policy-banner/) (Scripting OS X, 2025-09-06, 4/10): Walks through a postinstall script and finding its lines in the Installer log.
+1. [Installer package is terminated after 600 seconds](https://developer.apple.com/forums/thread/791461) (Apple Developer Forums, 2025): Shows the log line for a script ended at 600 seconds and debates whether package-level scripts can change the limit.
+2. [Diving into an Old Exploit Chain and Discovering 3 new SIP-Bypass Vulnerabilities](https://www.trendmicro.com/en_gb/research/22/l/diving-into-an-old-exploit-chain-and-discovering-3-new-sip-bypas.html) (Trend Micro, 2022-12-20): Explains why Apple added the service and when scripts are sent to it, with technical vulnerability detail.
+3. [\[MacPorts\] \#70809: Installer stuck on Running Package Scripts on macOS Sonoma 14.7](https://lists.macports.org/pipermail/macports-tickets/2024-September/345401.html) (MacPorts mailing list, 2024-09-19): Install log from a stuck installer report, ending while the postinstall script syncs the ports tree.
+4. [Another Simple Package: Policy Banner](https://scriptingosx.com/2025/09/another-simple-package-policy-banner/) (Scripting OS X, 2025-09-06): Walks through a postinstall script and finding its lines in the Installer log.
 
 ## Not known yet
 

@@ -34,11 +34,13 @@ It is an XPC service in Apple's private RemoteManagement framework, with entitle
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.remotemanagement.MigrationSubscriber`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/MigrationSubscriber.xpc/Contents/MacOS/MigrationSubscriber && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.remotemanagement.MigrationSubscriber"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/MigrationSubscriber.xpc/Contents/MacOS/MigrationSubscriber`.
 
 ## What it costs
 
@@ -75,11 +77,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Managed Migration Assistant for macOS](https://support.apple.com/guide/deployment/dep4f861792f/web) (Apple Platform Deployment, 2026-03-24, 7/10): Lists requirements, connection options and reporting for managed migration. Does not name this process.
-2. [MigrationAssistantSettings](https://developer.apple.com/documentation/devicemanagement/migrationassistantsettings.md) (Apple Developer, 2026, 7/10): Shows an example declaration and reported status items, but does not name this process.
-3. [Managed Migration Assistant: Mac-to-Mac migration with Fleet](https://fleetdm.com/guides/managed-migration-assistant-mac-to-mac-migration-with-fleet) (Fleet, 7/10): Explains the unknown declaration type error on older Macs and other limits. Does not name this process.
+1. [Managed Migration Assistant for macOS](https://support.apple.com/guide/deployment/dep4f861792f/web) (Apple Platform Deployment, 2026-03-24): Lists requirements, connection options and reporting for managed migration. Does not name this process.
+2. [MigrationAssistantSettings](https://developer.apple.com/documentation/devicemanagement/migrationassistantsettings.md) (Apple Developer, 2026): Shows an example declaration and reported status items, but does not name this process.
+3. [Managed Migration Assistant: Mac-to-Mac migration with Fleet](https://fleetdm.com/guides/managed-migration-assistant-mac-to-mac-migration-with-fleet) (Fleet): Explains the unknown declaration type error on older Macs and other limits. Does not name this process.
 
 ## Not known yet
 

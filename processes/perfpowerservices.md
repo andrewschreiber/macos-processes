@@ -36,11 +36,13 @@ launchd starts this daemon as root and keeps it alive; its Mach services carry t
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.PerfPowerServices`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/PerfPowerServices && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.PerfPowerServices"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/PerfPowerServices`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.PerfPowerServices`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -113,12 +115,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[VirtualSMC.kext\] Missing SMC keys make PerfPowerServices takes 70% CPU on Sequoia 15.4](https://github.com/acidanthera/bugtracker/issues/2480) (GitHub, 2025-04-02, 9/10): Profiles the process and explains the SMC key loop. For VMs and non-Apple hardware only.
-2. [How a 34 GB log filled my Mac's disk, and how I found it](https://dev.to/azaek/how-a-34-gb-log-filled-my-macs-disk-and-how-i-found-it-1d4j) (DEV Community, 2026-10-16, 8/10): How to find which background tasks fill the database, with row counts and write rates.
-3. [PerfPowerServices spikes to 77% CPU due to PowerLog database bloat — triggered by AlDente polling](https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/issues/1727) (GitHub, 2026-03-12, 8/10): Archive sizes by day, before and after tests, and the developer's failed attempt to reproduce it.
-4. [Sequoia 15.4 high CPU usage](https://www.insanelymac.com/forum/topic/360820-sequoia-154-high-cpu-usage/) (InsanelyMac, 2025-03-24, 6/10): Forum thread where several users of non-Apple hardware compared logs before the VirtualSMC fix.
+1. [\[VirtualSMC.kext\] Missing SMC keys make PerfPowerServices takes 70% CPU on Sequoia 15.4](https://github.com/acidanthera/bugtracker/issues/2480) (GitHub, 2025-04-02): Profiles the process and explains the SMC key loop. For VMs and non-Apple hardware only.
+2. [How a 34 GB log filled my Mac's disk, and how I found it](https://dev.to/azaek/how-a-34-gb-log-filled-my-macs-disk-and-how-i-found-it-1d4j) (DEV Community, 2026-10-16): How to find which background tasks fill the database, with row counts and write rates.
+3. [PerfPowerServices spikes to 77% CPU due to PowerLog database bloat — triggered by AlDente polling](https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/issues/1727) (GitHub, 2026-03-12): Archive sizes by day, before and after tests, and the developer's failed attempt to reproduce it.
+4. [Sequoia 15.4 high CPU usage](https://www.insanelymac.com/forum/topic/360820-sequoia-154-high-cpu-usage/) (InsanelyMac, 2025-03-24): Forum thread where several users of non-Apple hardware compared logs before the VirtualSMC fix.
 
 ## Not known yet
 

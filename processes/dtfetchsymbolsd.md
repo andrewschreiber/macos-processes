@@ -36,17 +36,19 @@ This DT Remote Services daemon is started by launchd as root from the job com.ap
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.dtfetchsymbolsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/dtfetchsymbolsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.dtfetchsymbolsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/dtfetchsymbolsd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -83,9 +85,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [pymobiledevice3/services/dtfetchsymbols.py](https://github.com/doronz88/pymobiledevice3/blob/master/pymobiledevice3/services/dtfetchsymbols.py) (GitHub, 5/10): Open source client for the related device service. Shows how files are listed and sent.
+1. [pymobiledevice3/services/dtfetchsymbols.py](https://github.com/doronz88/pymobiledevice3/blob/master/pymobiledevice3/services/dtfetchsymbols.py) (GitHub): Open source client for the related device service. Shows how files are listed and sent.
 
 ## Not known yet
 

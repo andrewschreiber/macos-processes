@@ -34,11 +34,13 @@ This XPC service in Apple's private MobileAccessoryUpdater framework runs on req
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.UARPUpdaterServiceLegacyAudio`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/XPCServices/UARPUpdaterServiceLegacyAudio.xpc/Contents/MacOS/UARPUpdaterServiceLegacyAudio && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.UARPUpdaterServiceLegacyAudio"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/XPCServices/UARPUpdaterServiceLegacyAudio.xpc/Contents/MacOS/UARPUpdaterServiceLegacyAudio`.
 
 ## What it costs
 
@@ -79,9 +81,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [airpods-fw: macOS CLI to inspect AirPods firmware and request Apple's accessory-update scan](https://github.com/mooons/airpods-fw) (GitHub, 2026, 5/10): Shows which processes to watch in the unified log during an AirPods firmware check, with clear limits.
+1. [airpods-fw: macOS CLI to inspect AirPods firmware and request Apple's accessory-update scan](https://github.com/mooons/airpods-fw) (GitHub, 2026): Shows which processes to watch in the unified log during an AirPods firmware check, with clear limits.
 
 ## Not known yet
 

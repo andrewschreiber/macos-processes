@@ -36,17 +36,19 @@ launchd starts it, and it makes sure that rpc.statd, which monitors the hosts th
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.rpc`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/rpc.lockd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.rpc"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/rpc.lockd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -100,11 +102,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [NFS volume, lockd not responding](https://web.archive.org/web/20261119114635/https://discussions.apple.com/thread/1885518) (Apple Community, 2009, archived copy, 5/10): How to tell a firewall problem from a fault in the server's lock daemon.
-2. [lockd not responding](https://web.archive.org/web/20261118071245/https://discussions.apple.com/thread/251670551) (Apple Community, archived copy, 5/10): A Catalina user's NFS mount worked only with the Mac firewall off, even with the daemons allowed.
-3. [OSX and Linux NFS shares](https://mauserrifle.nl/linux/osx-and-linux-nfs-shares/) (Mauserrifle.nl, 2010-06-03, 4/10): The kernel log message on a Leopard client of a Debian server, and the nolocks workaround.
+1. [NFS volume, lockd not responding](https://web.archive.org/web/20261119114635/https://discussions.apple.com/thread/1885518) (Apple Community, 2009, archived copy): How to tell a firewall problem from a fault in the server's lock daemon.
+2. [lockd not responding](https://web.archive.org/web/20261118071245/https://discussions.apple.com/thread/251670551) (Apple Community, archived copy): A Catalina user's NFS mount worked only with the Mac firewall off, even with the daemons allowed.
+3. [OSX and Linux NFS shares](https://mauserrifle.nl/linux/osx-and-linux-nfs-shares/) (Mauserrifle.nl, 2010-06-03): The kernel log message on a Leopard client of a Debian server, and the nolocks workaround.
 
 ## Not known yet
 

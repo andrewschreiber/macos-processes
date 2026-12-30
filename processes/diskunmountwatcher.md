@@ -36,17 +36,19 @@ Part of Apple's private KerberosHelper framework, it runs in the logged-in user'
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.DiskUnmountWatcher`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/KerberosHelper/Helpers/DiskUnmountWatcher && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.DiskUnmountWatcher"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/KerberosHelper/Helpers/DiskUnmountWatcher`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -74,11 +76,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [DiskUnmountWatcher.c](https://raw.githubusercontent.com/apple-oss-distributions/KerberosHelper/main/Source/DiskUnmountWatcher.c) (Apple open source on GitHub, 6/10): Apple's source code for releasing a credential entry after an unmount.
-2. [com.apple.security.DiskUnmountWatcher.plist](https://github.com/apple-oss-distributions/KerberosHelper/blob/main/com.apple.security.DiskUnmountWatcher.plist) (Apple open source on GitHub, 5/10): The launchd job: disk event trigger, background spawn type and session limit.
-3. [Apple helpers started while no job runs stop the service until a person ends them](https://github.com/jerryfane/macserve/issues/340) (GitHub, 2026-12-26, 4/10): Shows it starting in a job account's session on a host during a macOS VM install.
+1. [DiskUnmountWatcher.c](https://raw.githubusercontent.com/apple-oss-distributions/KerberosHelper/main/Source/DiskUnmountWatcher.c) (Apple open source on GitHub): Apple's source code for releasing a credential entry after an unmount.
+2. [com.apple.security.DiskUnmountWatcher.plist](https://github.com/apple-oss-distributions/KerberosHelper/blob/main/com.apple.security.DiskUnmountWatcher.plist) (Apple open source on GitHub): The launchd job: disk event trigger, background spawn type and session limit.
+3. [Apple helpers started while no job runs stop the service until a person ends them](https://github.com/jerryfane/macserve/issues/340) (GitHub, 2026-12-26): Shows it starting in a job account's session on a host during a macOS VM install.
 
 ## Not known yet
 

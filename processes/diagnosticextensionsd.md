@@ -34,11 +34,13 @@ launchd runs it as a user agent, not a root daemon; its man page lists no config
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.diagnosticextensionsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/diagnosticextensionsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.diagnosticextensionsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/diagnosticextensionsd`.
 
 ## What it costs
 
@@ -91,9 +93,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [diagnosticextensionsd(8)](https://keith.github.io/xcode-man-pages/diagnosticextensionsd.8.html) (keith.github.io, 2023-01-09, 4/10): Online copy of Apple's man page, for citing or reading away from a Mac.
+1. [diagnosticextensionsd(8)](https://keith.github.io/xcode-man-pages/diagnosticextensionsd.8.html) (keith.github.io, 2023-01-09): Online copy of Apple's man page, for citing or reading away from a Mac.
 
 ## Not known yet
 

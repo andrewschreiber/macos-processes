@@ -36,17 +36,19 @@ launchd keeps it running as the agent com.apple.Siri.agent for the logged-in use
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Siri`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/Siri.app/Contents/MacOS/Siri && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Siri"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Siri.app/Contents/MacOS/Siri`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -105,11 +107,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Ask HN: Is it impossible to disable Siri on macOS 27?](https://news.ycombinator.com/item?id=49786609) (Hacker News, 2026, 8/10): Users compare turning Siri off, blocking it in Screen Time, and killing it.
-2. [I turned off Siri in macOS 27 — so why is it still running? Here’s what’s happening](https://www.tomsguide.com/ai/i-turned-off-siri-in-macos-27-so-why-is-it-still-running-heres-whats-happening) (Tom's Guide, 6/10): Explains in plain language why the process stays after Siri is turned off.
-3. ["Siri" Processes - Voice Command Interpreter](https://herongyang.com/Mac/Process-Siri-Voice-Command-Interpreter.html) (herongyang.com, 2026, 4/10): Lists Siri helper executables, such as SiriNCService, without stating a macOS version.
+1. [Ask HN: Is it impossible to disable Siri on macOS 27?](https://news.ycombinator.com/item?id=49786609) (Hacker News, 2026): Users compare turning Siri off, blocking it in Screen Time, and killing it.
+2. [I turned off Siri in macOS 27 — so why is it still running? Here’s what’s happening](https://www.tomsguide.com/ai/i-turned-off-siri-in-macos-27-so-why-is-it-still-running-heres-whats-happening) (Tom's Guide): Explains in plain language why the process stays after Siri is turned off.
+3. ["Siri" Processes - Voice Command Interpreter](https://herongyang.com/Mac/Process-Siri-Voice-Command-Interpreter.html) (herongyang.com, 2026): Lists Siri helper executables, such as SiriNCService, without stating a macOS version.
 
 ## Not known yet
 

@@ -34,11 +34,13 @@ launchd starts it for each logged-in user as the agent com.apple.remindd, with M
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.remindd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/remindd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.remindd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/remindd`.
 
 ## What it costs
 
@@ -110,9 +112,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 10.15 Catalina sync with Reminders app is broken](https://github.com/sabre-io/Baikal/issues/920) (GitHub, 2020-05-02, 6/10): Client and server logs for a failed CalDAV sync, plus the server setting that fixed it.
+1. [macOS 10.15 Catalina sync with Reminders app is broken](https://github.com/sabre-io/Baikal/issues/920) (GitHub, 2020-05-02): Client and server logs for a failed CalDAV sync, plus the server setting that fixed it.
 
 ## Not known yet
 

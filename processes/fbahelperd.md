@@ -36,17 +36,19 @@ The launchd daemon is stored inside the Feedback Assistant app; a 2019 security 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.appleseed.fbahelperd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/Applications/Feedback Assistant.app/Contents/Library/LaunchServices/fbahelperd' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.appleseed.fbahelperd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Applications/Feedback Assistant.app/Contents/Library/LaunchServices/fbahelperd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -81,7 +83,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

@@ -34,11 +34,13 @@ The addresses do not have to be in your contacts. The process is a sandboxed lau
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.corerecents.recentsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreRecents.framework/Versions/A/Support/recentsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.corerecents.recentsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreRecents.framework/Versions/A/Support/recentsd`.
 
 ## What it costs
 
@@ -94,11 +96,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Mail User Guide: Previous Recipients](https://support.apple.com/en-eg/guide/mail/mlhlp1113) (support.apple.com, 8/10): Apple's steps for removing addresses, and when the list is shared between devices.
-2. [Why does Mail app contact iCloud when sending a non-iCloud email?](https://lapcatsoftware.com/articles/2026/8/2.html) (lapcatsoftware.com, 2026-08-03, 6/10): Traces iCloud connections after sending mail to the Previous Recipients list, with captured requests and logs.
-3. [Previous recipients in mail](https://www.mac-forums.com/threads/previous-recipients-in-mail.380243/) (mac-forums.com, 2026-03-24, 4/10): Shows how two people sharing one iCloud account get one list, with no confirmed way to stop only that sync.
+1. [Mail User Guide: Previous Recipients](https://support.apple.com/en-eg/guide/mail/mlhlp1113) (support.apple.com): Apple's steps for removing addresses, and when the list is shared between devices.
+2. [Why does Mail app contact iCloud when sending a non-iCloud email?](https://lapcatsoftware.com/articles/2026/8/2.html) (lapcatsoftware.com, 2026-08-03): Traces iCloud connections after sending mail to the Previous Recipients list, with captured requests and logs.
+3. [Previous recipients in mail](https://www.mac-forums.com/threads/previous-recipients-in-mail.380243/) (mac-forums.com, 2026-03-24): Shows how two people sharing one iCloud account get one list, with no confirmed way to stop only that sync.
 
 ## Not known yet
 

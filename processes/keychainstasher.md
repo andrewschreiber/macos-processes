@@ -36,17 +36,19 @@ Per Apple's published Security source, which may differ from macOS 27, this per-
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.KeychainStasher`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/KeychainStasher && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.KeychainStasher"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/KeychainStasher`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -83,11 +85,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [KeychainStasher.m](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/KeychainStasher/KeychainStasher.m) (Apple open source (GitHub), 5/10): The agent's code: how it stores, returns and deletes the key, and which failures it logs.
-2. [kcdatabase.cpp](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/securityd/src/kcdatabase.cpp) (Apple open source (GitHub), 5/10): When securityd calls the agent, and the exact log messages for stash failures.
-3. [com.apple.security.KeychainStasher.sb](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/KeychainStasher/com.apple.security.KeychainStasher.sb) (Apple open source (GitHub), 5/10): The agent's sandbox profile, showing defenders what it may touch.
+1. [KeychainStasher.m](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/KeychainStasher/KeychainStasher.m) (Apple open source (GitHub)): The agent's code: how it stores, returns and deletes the key, and which failures it logs.
+2. [kcdatabase.cpp](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/securityd/src/kcdatabase.cpp) (Apple open source (GitHub)): When securityd calls the agent, and the exact log messages for stash failures.
+3. [com.apple.security.KeychainStasher.sb](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/KeychainStasher/com.apple.security.KeychainStasher.sb) (Apple open source (GitHub)): The agent's sandbox profile, showing defenders what it may touch.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ Researchers at TU Darmstadt describe it as the main daemon for offline finding, 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.icloud.searchpartyd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/searchpartyd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.icloud.searchpartyd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/searchpartyd`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.icloud.searchpartyd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -122,13 +124,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Add Find My searchpartyd beacon artifacts, Pull Request \#2908](https://github.com/abrignoni/iLEAPP/pull/2908) (GitHub, 2026-11-26, 5/10): Lists this daemon's record types for forensic examiners, tested on iOS images, not macOS.
-2. [High CPU time for searchpartyd w/ associated sandbox restriction errors for contactsd.persistence](https://developer.apple.com/forums/thread/740491) (Apple Developer Forums, 2023-10, 5/10): Links high CPU time to sandbox denials where Find My had never been opened.
-3. [Private keys of regular devices, Issue \#37](https://github.com/seemoo-lab/openhaystack/issues/37) (GitHub, 2021-04-06, 5/10): Discusses where the encrypted beacon records and their key are kept, including a reported macOS 15 change.
-4. [Security and privacy analysis of Apple's offline finding system (TU Darmstadt)](https://ar5iv.labs.arxiv.org/html/2103.02282) (arXiv (ar5iv), 2021, 5/10): Explains the protocol, keys, servers, daemons and the flaw fixed in macOS 10.15.7.
-5. [searchpartyd on Mac: What It Is and Why It Goes Online](https://www.netmute.com/blog/what-is-searchpartyd-mac) (NetMute, 2026-12-06, 4/10): Measures its traffic on a test Mac. The author sells a firewall app.
+1. [Add Find My searchpartyd beacon artifacts, Pull Request \#2908](https://github.com/abrignoni/iLEAPP/pull/2908) (GitHub, 2026-11-26): Lists this daemon's record types for forensic examiners, tested on iOS images, not macOS.
+2. [High CPU time for searchpartyd w/ associated sandbox restriction errors for contactsd.persistence](https://developer.apple.com/forums/thread/740491) (Apple Developer Forums, 2023-10): Links high CPU time to sandbox denials where Find My had never been opened.
+3. [Private keys of regular devices, Issue \#37](https://github.com/seemoo-lab/openhaystack/issues/37) (GitHub, 2021-04-06): Discusses where the encrypted beacon records and their key are kept, including a reported macOS 15 change.
+4. [Security and privacy analysis of Apple's offline finding system (TU Darmstadt)](https://ar5iv.labs.arxiv.org/html/2103.02282) (arXiv (ar5iv), 2021): Explains the protocol, keys, servers, daemons and the flaw fixed in macOS 10.15.7.
+5. [searchpartyd on Mac: What It Is and Why It Goes Online](https://www.netmute.com/blog/what-is-searchpartyd-mac) (NetMute, 2026-12-06): Measures its traffic on a test Mac. The author sells a firewall app.
 
 ## Discuss searchpartyd
 

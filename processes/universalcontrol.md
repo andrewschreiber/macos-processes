@@ -36,17 +36,19 @@ A per-user agent, started by the launchd job com.apple.ensemble. Apple's man pag
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.universalcontrol`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/UniversalControl.app/Contents/MacOS/UniversalControl && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.universalcontrol"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/UniversalControl.app/Contents/MacOS/UniversalControl`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -99,13 +101,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [universal-control-fix](https://github.com/MaoYo42/universal-control-fix) (GitHub, 9/10): In Chinese. README of a repair tool that checks Wi-Fi, Bluetooth, awdl0 and this process, and covers rapportd errors.
-2. [Inside Universal Control](https://eclecticlight.co/2022/06/06/inside-universal-control/) (The Eclectic Light Company, 2022-06-06, 6/10): Explains a connection's log entries and how to compare logs from both devices.
-3. [Apple Support article on Universal Control](https://support.apple.com/en-us/102459) (Apple Support, 6/10): Apple's full requirements, setup, disconnect shortcut and troubleshooting.
-4. [uc-status](https://github.com/nvsd/uc-status) (GitHub, 6/10): Staged repair steps, from restarting this process to resetting the wireless link. Tested only on macOS 27.
-5. [2.8.1 Audit Universal Control Settings](https://www.tenable.com/audits/items/CIS_Apple_macOS_14.0_Sonoma_v3.1.0_L1.audit:48663a409e68fcd7fe554157050610cc) (Tenable, 4/10): CIS benchmark view for admins, with a separate com.apple.universalcontrol payload.
+1. [universal-control-fix](https://github.com/MaoYo42/universal-control-fix) (GitHub): In Chinese. README of a repair tool that checks Wi-Fi, Bluetooth, awdl0 and this process, and covers rapportd errors.
+2. [Inside Universal Control](https://eclecticlight.co/2022/06/06/inside-universal-control/) (The Eclectic Light Company, 2022-06-06): Explains a connection's log entries and how to compare logs from both devices.
+3. [Apple Support article on Universal Control](https://support.apple.com/en-us/102459) (Apple Support): Apple's full requirements, setup, disconnect shortcut and troubleshooting.
+4. [uc-status](https://github.com/nvsd/uc-status) (GitHub): Staged repair steps, from restarting this process to resetting the wireless link. Tested only on macOS 27.
+5. [2.8.1 Audit Universal Control Settings](https://www.tenable.com/audits/items/CIS_Apple_macOS_14.0_Sonoma_v3.1.0_L1.audit:48663a409e68fcd7fe554157050610cc) (Tenable): CIS benchmark view for admins, with a separate com.apple.universalcontrol payload.
 
 ## Not known yet
 

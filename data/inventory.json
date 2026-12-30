@@ -3467,7 +3467,7 @@
       "com.apple.analyticsd.messagetracer"
      ],
      "sessionTypes": [
-      "[object Object]"
+      "System (behind a feature flag)"
      ],
      "plist": "/System/Library/LaunchDaemons/com.apple.analyticsd.plist",
      "waitsFor": [
@@ -21538,7 +21538,7 @@
       "com.apple.coresymbolicationd"
      ],
      "sessionTypes": [
-      "[object Object]"
+      "System (behind a feature flag)"
      ],
      "plist": "/System/Library/LaunchDaemons/com.apple.coresymbolicationd.plist",
      "waitsFor": [],
@@ -25203,7 +25203,7 @@
       "com.apple.distributed_notifications@1v3"
      ],
      "sessionTypes": [
-      "[object Object]"
+      "System (behind a feature flag)"
      ],
      "plist": "/System/Library/LaunchDaemons/com.apple.distnoted.xpc.daemon.plist",
      "waitsFor": [],
@@ -43268,10 +43268,7 @@
     {
      "label": "com.apple.metadata.mds.index",
      "kind": "daemon",
-     "user": {
-      "#Then": "_mds_stores",
-      "#IfFeatureFlagEnabled": "Spotlight/RoleUserIndexDaemon"
-     },
+     "user": "_mds_stores (behind a feature flag)",
      "runAtLoad": false,
      "keepAlive": false,
      "sockets": [],
@@ -46137,7 +46134,7 @@
       "com.apple.mobilegestalt.xpc"
      ],
      "sessionTypes": [
-      "[object Object]"
+      "System (behind a feature flag)"
      ],
      "plist": "/System/Library/LaunchDaemons/com.apple.mobilegestalt.xpc.plist",
      "waitsFor": [],
@@ -49927,7 +49924,7 @@
       "com.apple.osanalytics.osanalyticshelper"
      ],
      "sessionTypes": [
-      "[object Object]"
+      "System (behind a feature flag)"
      ],
      "plist": "/System/Library/LaunchDaemons/com.apple.osanalytics.osanalyticshelper.plist",
      "waitsFor": [],

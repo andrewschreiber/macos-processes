@@ -36,11 +36,13 @@ Apple's man page says users should not run it manually; launchd starts it for ea
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.MenuBarAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/MenuBarAgent.app/Contents/MacOS/MenuBarAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.MenuBarAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/MenuBarAgent.app/Contents/MacOS/MenuBarAgent`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - The menu bar and its icons, until launchd restarts the process. (inferred)
 - Apps that add a menu bar icon can block at launch while it hangs, as seen on a 27.0 beta. ([reported](https://github.com/steipete/CodexBar/issues/2306))
@@ -102,13 +104,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Support the macOS 27 menu bar hosted by MenuBarAgent (\#40)](https://github.com/pnikolaidis/icemelt/pull/46) (GitHub, 2026-09-16, 10/10): For developers: the menu bar window change and how a tool can list items through accessibility.
-2. [Keep the menu bar readout one width at every rate](https://github.com/DaveyHert/Dishylink/pull/131) (GitHub, 2026-12-26, 9/10): Compares CPU time and memory growth on 27.2.1 and 27.3.1, and shows how an app can avoid the cost.
-3. [\[Bug\]: \[macOS 27\] Hiding any menu bar item also hides Fast User Switching (username)](https://github.com/teddychan/ice-2-macos/issues/136) (GitHub, 2026-11-03, 9/10): Why some system controls vanish when the Ice app hides items on macOS 27.
-4. [apple-menubaragent-idle-cpu.md](https://github.com/jizhi0v0/macos27-beta-issues/blob/main/issues/apple-menubaragent-idle-cpu.md) (GitHub, 2026-08-19, 9/10): CPU measurements for 27.0 betas 2 to 6. Betas 2 and 4 were also tested after quitting menu bar apps.
-5. [CodexBar's status item updates trigger a MenuBarAgent hang/spin on macOS 27 (Golden Gate) beta](https://github.com/steipete/CodexBar/issues/2306) (GitHub, 2026-07-18, 9/10): Process samples, hang reports and an Apple feedback number for a hang tied to one app.
+1. [Support the macOS 27 menu bar hosted by MenuBarAgent (\#40)](https://github.com/pnikolaidis/icemelt/pull/46) (GitHub, 2026-09-16): For developers: the menu bar window change and how a tool can list items through accessibility.
+2. [Keep the menu bar readout one width at every rate](https://github.com/DaveyHert/Dishylink/pull/131) (GitHub, 2026-12-26): Compares CPU time and memory growth on 27.2.1 and 27.3.1, and shows how an app can avoid the cost.
+3. [\[Bug\]: \[macOS 27\] Hiding any menu bar item also hides Fast User Switching (username)](https://github.com/teddychan/ice-2-macos/issues/136) (GitHub, 2026-11-03): Why some system controls vanish when the Ice app hides items on macOS 27.
+4. [apple-menubaragent-idle-cpu.md](https://github.com/jizhi0v0/macos27-beta-issues/blob/main/issues/apple-menubaragent-idle-cpu.md) (GitHub, 2026-08-19): CPU measurements for 27.0 betas 2 to 6. Betas 2 and 4 were also tested after quitting menu bar apps.
+5. [CodexBar's status item updates trigger a MenuBarAgent hang/spin on macOS 27 (Golden Gate) beta](https://github.com/steipete/CodexBar/issues/2306) (GitHub, 2026-07-18): Process samples, hang reports and an Apple feedback number for a hang tied to one app.
 
 ## Not known yet
 

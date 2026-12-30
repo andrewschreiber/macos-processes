@@ -34,11 +34,13 @@ Part of Apple's private PackageKit framework, it has two launchd jobs: a root da
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.installd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/PackageKit.framework/Resources/installd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.installd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/PackageKit.framework/Resources/installd`.
 
 ## What it costs
 
@@ -103,10 +105,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How Apple Mitigates Vulnerabilities in Installer Scripts](https://www.iru.com/blog/apple-mitigates-vulnerabilities-installer-scripts) (Iru, 2024-03-15, 8/10): How installd differs from system\_installd, and how PackageKit restricts or rewrites risky installer scripts.
-2. [\[installd/PackageKit\] Known issue with trashed sandbox?](https://developer.apple.com/forums/thread/724202) (Apple Developer Forums, 7/10): Package installs that fail when the installer sandbox disappears, and Ventura's Full Disk Access requirement.
+1. [How Apple Mitigates Vulnerabilities in Installer Scripts](https://www.iru.com/blog/apple-mitigates-vulnerabilities-installer-scripts) (Iru, 2024-03-15): How installd differs from system\_installd, and how PackageKit restricts or rewrites risky installer scripts.
+2. [\[installd/PackageKit\] Known issue with trashed sandbox?](https://developer.apple.com/forums/thread/724202) (Apple Developer Forums): Package installs that fail when the installer sandbox disappears, and Ventura's Full Disk Access requirement.
 
 ## Not known yet
 

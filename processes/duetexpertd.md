@@ -34,11 +34,13 @@ Apple's man page says only that it "powers personalized system experiences" and 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.duetexpertd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/duetexpertd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.duetexpertd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/duetexpertd`.
 
 ## What it costs
 
@@ -111,12 +113,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What Is duetexpertd on Mac? 91 Wake-Up Triggers, 0.06% CPU](https://www.picklog.cc/blog/what-is-duetexpertd-mac) (picklog.cc, 2026-10-20, 9/10): Lists launchd triggers and measures CPU time over 22 days and log output over 23 hours on a Mac mini.
-2. [duetexpertd on Mac Using High CPU & Draining Battery? Here's How to Fix It](https://osxdaily.com/2026/12/02/duetexpertd-mac-high-cpu-battery-drain-hot-troubleshooting/) (OS X Daily, 2026-12-02, 7/10): Shows how to quit it in Activity Monitor. A reader comment describes the problem on macOS 27.3.
-3. [duetexpertd on Mac: What It Is and Why CPU Is High](https://trythrum.app/processes/duetexpertd/) (Thrum, 2026-11-19, 7/10): Explains the launchd job and how to ask launchd why it started. The site sells a Mac monitoring app.
-4. [Hacker News comments on duetexpertd CPU use](https://news.ycombinator.com/item?id=50122133) (Hacker News, 2026, 5/10): Users describe heavy CPU use and discuss what priority such work should have.
+1. [What Is duetexpertd on Mac? 91 Wake-Up Triggers, 0.06% CPU](https://www.picklog.cc/blog/what-is-duetexpertd-mac) (picklog.cc, 2026-10-20): Lists launchd triggers and measures CPU time over 22 days and log output over 23 hours on a Mac mini.
+2. [duetexpertd on Mac Using High CPU & Draining Battery? Here's How to Fix It](https://osxdaily.com/2026/12/02/duetexpertd-mac-high-cpu-battery-drain-hot-troubleshooting/) (OS X Daily, 2026-12-02): Shows how to quit it in Activity Monitor. A reader comment describes the problem on macOS 27.3.
+3. [duetexpertd on Mac: What It Is and Why CPU Is High](https://trythrum.app/processes/duetexpertd/) (Thrum, 2026-11-19): Explains the launchd job and how to ask launchd why it started. The site sells a Mac monitoring app.
+4. [Hacker News comments on duetexpertd CPU use](https://news.ycombinator.com/item?id=50122133) (Hacker News, 2026): Users describe heavy CPU use and discuss what priority such work should have.
 
 ## Not known yet
 

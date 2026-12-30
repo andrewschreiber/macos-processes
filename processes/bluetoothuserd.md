@@ -36,17 +36,19 @@ This launchd agent takes no arguments and should not be launched by hand, accord
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.bluetoothuserd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/bluetoothuserd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.bluetoothuserd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/bluetoothuserd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -85,9 +87,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [bluetoothuserd(8)](https://manp.gs/mac/8/bluetoothuserd) (manp.gs, 2021-10-12, 5/10): Copy of Apple's short man page, which macOS 27.3 does not include locally.
+1. [bluetoothuserd(8)](https://manp.gs/mac/8/bluetoothuserd) (manp.gs, 2021-10-12): Copy of Apple's short man page, which macOS 27.3 does not include locally.
 
 ## Not known yet
 

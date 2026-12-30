@@ -36,11 +36,13 @@ Apple says BlastDoor isolates, parses, transcodes and validates untrusted data, 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.IDSBlastDoorService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/IDSBlastDoorSupport.framework/Versions/A/XPCServices/IDSBlastDoorService.xpc/Contents/MacOS/IDSBlastDoorService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.IDSBlastDoorService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/IDSBlastDoorSupport.framework/Versions/A/XPCServices/IDSBlastDoorService.xpc/Contents/MacOS/IDSBlastDoorService`.
 
 ## What it costs
 
@@ -69,9 +71,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [BlastDoor for Messages and IDS](https://support.apple.com/guide/security/secd3c881cee/web) (Apple Platform Security, 2024-05-07, 4/10): Apple's short description, including how BlastDoor separates known and unknown senders in Messages.
+1. [BlastDoor for Messages and IDS](https://support.apple.com/guide/security/secd3c881cee/web) (Apple Platform Security, 2024-05-07): Apple's short description, including how BlastDoor separates known and unknown senders in Messages.
 
 ## Not known yet
 

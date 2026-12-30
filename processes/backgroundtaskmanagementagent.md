@@ -36,11 +36,13 @@ Its man page says it covers Login Items in System Settings, items installed with
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.backgroundtaskmanagement.agent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Support/BackgroundTaskManagementAgent.app/Contents/MacOS/BackgroundTaskManagementAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.backgroundtaskmanagement.agent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/BackgroundTaskManagement.framework/Support/BackgroundTaskManagementAgent.app/Contents/MacOS/BackgroundTaskManagementAgent`.
 
 ## What it costs
 
@@ -104,13 +106,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Manage login items and background tasks on Mac](https://support.apple.com/guide/deployment/depdca572563) (Apple Platform Deployment, 9/10): Apple's admin reference: managed rules, notification timing, sfltool commands and log filters.
-2. [Verify that the app starts after a logout and login](https://github.com/ma-chisuke/nyaawn/issues/13) (GitHub, 2026-12-20, 7/10): For developers: log lines showing why an upgraded launch agent triggers the notice again.
-3. [Manage login and background items](https://eclecticlight.co/2025/12/03/manage-login-and-background-items/) (The Eclectic Light Company, 2025-12-03, 7/10): How to read a dumpbtm listing, including whether the user was notified, and what a reset leaves behind.
-4. [Login Items Added in Ventura](https://community.jamf.com/general-discussions-2/login-items-added-in-ventura-28019/index4.html) (Jamf Nation, 2022, 6/10): Admins compare profiles that silence notices during enrollment, and what still gets through.
-5. [Background Login Items Notification Suppression (macOS Ventura+)](https://kb.filewave.com/books/profiles-apple/page/background-login-items-notification-suppression-macos-ventura) (FileWave Knowledge Base, 5/10): Example profile that silences the notices, with clear limits on what it does.
+1. [Manage login items and background tasks on Mac](https://support.apple.com/guide/deployment/depdca572563) (Apple Platform Deployment): Apple's admin reference: managed rules, notification timing, sfltool commands and log filters.
+2. [Verify that the app starts after a logout and login](https://github.com/ma-chisuke/nyaawn/issues/13) (GitHub, 2026-12-20): For developers: log lines showing why an upgraded launch agent triggers the notice again.
+3. [Manage login and background items](https://eclecticlight.co/2025/12/03/manage-login-and-background-items/) (The Eclectic Light Company, 2025-12-03): How to read a dumpbtm listing, including whether the user was notified, and what a reset leaves behind.
+4. [Login Items Added in Ventura](https://community.jamf.com/general-discussions-2/login-items-added-in-ventura-28019/index4.html) (Jamf Nation, 2022): Admins compare profiles that silence notices during enrollment, and what still gets through.
+5. [Background Login Items Notification Suppression (macOS Ventura+)](https://kb.filewave.com/books/profiles-apple/page/background-login-items-notification-suppression-macos-ventura) (FileWave Knowledge Base): Example profile that silences the notices, with clear limits on what it does.
 
 ## Not known yet
 

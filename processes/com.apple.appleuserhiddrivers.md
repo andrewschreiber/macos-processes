@@ -36,11 +36,13 @@ This DriverKit extension runs as a user process, not in the kernel, and one copy
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AppleUserHIDDrivers`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/DriverExtensions/com.apple.AppleUserHIDDrivers.dext/com.apple.AppleUserHIDDrivers && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AppleUserHIDDrivers"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/DriverExtensions/com.apple.AppleUserHIDDrivers.dext/com.apple.AppleUserHIDDrivers`.
 
 ## What it costs
 
@@ -90,13 +92,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[Bug\]: macOS 27.3: CustomShortcut dropped by virtual HID keyboard's zero-delay tap() (HoldShortcut works reliably)](https://github.com/AprilNEA/OpenLogi/issues/2842) (GitHub, 2026-12-15, 7/10): Shows this driver attached to a virtual keyboard on macOS 27.3, with a theory about dropped key presses.
-2. [macOS IOUserServer/AppleUserHIDDrivers panic](https://github.com/ankitects/anki/issues/4285) (GitHub, 2025-08-23, 7/10): Panic reports from several Macs on macOS 15, with triggers and panic strings. No confirmed cause.
-3. [Anki Interfering with Mac HID. Restart & Crashing](https://forums.ankiweb.net/t/anki-interfering-with-mac-hid-restart-crashing/65447) (Anki Forums, 2025-08-09, 6/10): First-hand account of the USB-C game controller panic and the Bluetooth workaround.
-4. [\`com.apple.AppleUserHIDDrivers\` using ~10% CPU on macOS Monterey](https://github.com/UltimateHackingKeyboard/firmware/issues/414) (GitHub, 2021-10-27, 6/10): Reports the load on an Intel and an M1 Mac, and compares firmware builds to find where it begins.
-5. [Ultimate Hacking Keyboard firmware issue \#390](https://github.com/UltimateHackingKeyboard/firmware/issues/390) (GitHub, 2021, 6/10): Mainly a KVM switch problem, traced to a keyboard firmware change. Two users report lower CPU use with test builds.
+1. [\[Bug\]: macOS 27.3: CustomShortcut dropped by virtual HID keyboard's zero-delay tap() (HoldShortcut works reliably)](https://github.com/AprilNEA/OpenLogi/issues/2842) (GitHub, 2026-12-15): Shows this driver attached to a virtual keyboard on macOS 27.3, with a theory about dropped key presses.
+2. [macOS IOUserServer/AppleUserHIDDrivers panic](https://github.com/ankitects/anki/issues/4285) (GitHub, 2025-08-23): Panic reports from several Macs on macOS 15, with triggers and panic strings. No confirmed cause.
+3. [Anki Interfering with Mac HID. Restart & Crashing](https://forums.ankiweb.net/t/anki-interfering-with-mac-hid-restart-crashing/65447) (Anki Forums, 2025-08-09): First-hand account of the USB-C game controller panic and the Bluetooth workaround.
+4. [\`com.apple.AppleUserHIDDrivers\` using ~10% CPU on macOS Monterey](https://github.com/UltimateHackingKeyboard/firmware/issues/414) (GitHub, 2021-10-27): Reports the load on an Intel and an M1 Mac, and compares firmware builds to find where it begins.
+5. [Ultimate Hacking Keyboard firmware issue \#390](https://github.com/UltimateHackingKeyboard/firmware/issues/390) (GitHub, 2021): Mainly a KVM switch problem, traced to a keyboard firmware change. Two users report lower CPU use with test builds.
 
 ## Not known yet
 

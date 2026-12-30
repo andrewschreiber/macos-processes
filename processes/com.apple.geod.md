@@ -36,11 +36,13 @@ This sandboxed XPC service in Apple's private GeoServices framework ties it to n
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.geod`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.geod"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/GeoServices.framework/Versions/A/XPCServices/com.apple.geod.xpc/Contents/MacOS/com.apple.geod`.
 
 ## What it costs
 
@@ -101,12 +103,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [com.apple.geod: Apple Maps Network Activity](https://bytetally.app/en/process/geod/) (ByteTally, 2026-08-08, 5/10): Explains which map actions cause traffic, by the maker of a network monitoring app.
-2. [Reversing Apple's 3D satellite mode](https://github.com/retroplasma/flyover-reverse-engineering) (GitHub, 5/10): Technical notes on GeoServices, its macOS files and map data addressing.
-3. [com.apple.geod has second highest bandwidth usage in Activity Monitor, but Location Services are OFF](https://web.archive.org/web/20261116200448/https://discussions.apple.com/thread/253100720) (Apple Community, archived copy, 4/10): User report of several GB of traffic on macOS 10.15 with Location Services off.
-4. [com.apple.geod process is not responding](https://web.archive.org/web/20261116233216/https://discussions.apple.com/thread/6603411) (Apple Community, archived copy, 4/10): Long thread of users who saw it marked as not responding.
+1. [com.apple.geod: Apple Maps Network Activity](https://bytetally.app/en/process/geod/) (ByteTally, 2026-08-08): Explains which map actions cause traffic, by the maker of a network monitoring app.
+2. [Reversing Apple's 3D satellite mode](https://github.com/retroplasma/flyover-reverse-engineering) (GitHub): Technical notes on GeoServices, its macOS files and map data addressing.
+3. [com.apple.geod has second highest bandwidth usage in Activity Monitor, but Location Services are OFF](https://web.archive.org/web/20261116200448/https://discussions.apple.com/thread/253100720) (Apple Community, archived copy): User report of several GB of traffic on macOS 10.15 with Location Services off.
+4. [com.apple.geod process is not responding](https://web.archive.org/web/20261116233216/https://discussions.apple.com/thread/6603411) (Apple Community, archived copy): Long thread of users who saw it marked as not responding.
 
 ## Not known yet
 

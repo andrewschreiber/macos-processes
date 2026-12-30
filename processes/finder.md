@@ -34,11 +34,13 @@ Apple says it is always open; it runs as the logged-in user, and its launchd job
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.finder`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/Finder.app/Contents/MacOS/Finder && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.finder"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Finder.app/Contents/MacOS/Finder`.
 
 ## What it costs
 
@@ -117,13 +119,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [The Finder doesn't leak memory, but fills it with cached thumbnails](https://eclecticlight.co/2023/12/20/the-finder-doesnt-leak-memory-but-fills-it-with-cached-thumbnails/) (The Eclectic Light Company, 2023-12-20, 8/10): Tests on macOS 14.2 and Apple's reply explain why Finder memory grows and when it is released.
-2. [Another Finder memory leak in Sonoma](https://eclecticlight.co/2023/11/23/another-finder-memory-leak-in-sonoma/) (The Eclectic Light Company, 2023-11-23, 7/10): Reproduces the growth in Icon view, also on macOS 13.6 and 12.6.1. The author later called it caching.
-3. [Finder memory leak in macOS Sonoma 14.1.1](https://eclecticlight.co/2023/11/20/finder-memory-leak-in-macos-sonoma-14-1-1/) (The Eclectic Light Company, 2023-11-20, 7/10): First report, measuring memory growth in Gallery view. Read it with the December follow-up.
-4. [Adjust SMB browsing behavior in macOS](https://support.apple.com/102064) (Apple Support, 6/10): Apple explains how the Finder loads SMB folders and how to change it.
-5. [Ghosts in the machine: .DS\_Store files](https://eclecticlight.co/2023/05/31/ghosts-in-the-machine-ds_store-files/) (The Eclectic Light Company, 2023-05-31, 4/10): Explains what .DS\_Store files hold, when they are written, and why they come back.
+1. [The Finder doesn't leak memory, but fills it with cached thumbnails](https://eclecticlight.co/2023/12/20/the-finder-doesnt-leak-memory-but-fills-it-with-cached-thumbnails/) (The Eclectic Light Company, 2023-12-20): Tests on macOS 14.2 and Apple's reply explain why Finder memory grows and when it is released.
+2. [Another Finder memory leak in Sonoma](https://eclecticlight.co/2023/11/23/another-finder-memory-leak-in-sonoma/) (The Eclectic Light Company, 2023-11-23): Reproduces the growth in Icon view, also on macOS 13.6 and 12.6.1. The author later called it caching.
+3. [Finder memory leak in macOS Sonoma 14.1.1](https://eclecticlight.co/2023/11/20/finder-memory-leak-in-macos-sonoma-14-1-1/) (The Eclectic Light Company, 2023-11-20): First report, measuring memory growth in Gallery view. Read it with the December follow-up.
+4. [Adjust SMB browsing behavior in macOS](https://support.apple.com/102064) (Apple Support): Apple explains how the Finder loads SMB folders and how to change it.
+5. [Ghosts in the machine: .DS\_Store files](https://eclecticlight.co/2023/05/31/ghosts-in-the-machine-ds_store-files/) (The Eclectic Light Company, 2023-05-31): Explains what .DS\_Store files hold, when they are written, and why they come back.
 
 ## Not known yet
 

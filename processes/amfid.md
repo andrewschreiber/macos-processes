@@ -36,11 +36,13 @@ AMFI also has a kernel extension; launchd starts amfid when the system loads its
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.amfid`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/amfid && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.amfid"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/amfid`.
 
 ## What it costs
 
@@ -110,11 +112,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [OBS Studio issue 13995: camera extension fails validation](https://github.com/obsproject/obs-studio/issues/13995) (GitHub, 2026-10-05, 8/10): Shows the log of a system extension rejected on macOS 26.7 and the reporter's unconfirmed diagnosis.
-2. [Last Week on My Mac: Checking code can take longer now](https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/) (The Eclectic Light Company, 2025-05-04, 7/10): Compares launch checks in Ventura and Sequoia step by step, with log times.
-3. [AMFI: checking file integrity on your Mac](https://eclecticlight.co/2018/12/29/amfi-checking-file-integrity-on-your-mac/) (The Eclectic Light Company, 2018-12-29, 6/10): Explains both parts of AMFI, with log entries from passed and failed checks.
+1. [OBS Studio issue 13995: camera extension fails validation](https://github.com/obsproject/obs-studio/issues/13995) (GitHub, 2026-10-05): Shows the log of a system extension rejected on macOS 26.7 and the reporter's unconfirmed diagnosis.
+2. [Last Week on My Mac: Checking code can take longer now](https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/) (The Eclectic Light Company, 2025-05-04): Compares launch checks in Ventura and Sequoia step by step, with log times.
+3. [AMFI: checking file integrity on your Mac](https://eclecticlight.co/2018/12/29/amfi-checking-file-integrity-on-your-mac/) (The Eclectic Light Company, 2018-12-29): Explains both parts of AMFI, with log entries from passed and failed checks.
 
 ## Not known yet
 

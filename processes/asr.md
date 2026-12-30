@@ -36,17 +36,19 @@ This command-line tool must run as root and is also registered as a root launchd
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.asr`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/asr && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.asr"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/asr`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -102,13 +104,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 15.2 Breaks Bootable Backups](https://mjtsai.com/blog/2024/12/16/macos-15-2-breaks-bootable-backups/) (mjtsai.com, 2024-12-16, 8/10): Follows the bug from first report to 15.3 fix, with backup app developers' statements.
-2. [ASR(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/asr.8.html) (keith.github.io, 7/10): Apple's man page on the web, with all options, multicast settings and error notes.
-3. [Why you shouldn't try cloning your Apple silicon Mac's startup disk](https://eclecticlight.co/2024/06/03/why-you-shouldnt-try-cloning-your-apple-silicon-macs-startup-disk/) (eclecticlight.co, 2024-06-03, 6/10): Explains why installing macOS is more reliable than asr cloning on Apple silicon.
-4. [Cannot replicate a bootable Big Sur using asr.](https://developer.apple.com/forums/thread/659120) (developer.apple.com, 2020-09, 6/10): Collects exact asr errors and broken seal results from the Big Sur betas.
-5. [Creating legacy bootable copies of macOS (Big Sur and later)](https://bombich.com/kb/ccc6/creating-and-restoring-data-only-backups) (bombich.com, 6/10): Lists known asr failures by macOS version, including kernel panics and unbootable USB devices.
+1. [macOS 15.2 Breaks Bootable Backups](https://mjtsai.com/blog/2024/12/16/macos-15-2-breaks-bootable-backups/) (mjtsai.com, 2024-12-16): Follows the bug from first report to 15.3 fix, with backup app developers' statements.
+2. [ASR(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/asr.8.html) (keith.github.io): Apple's man page on the web, with all options, multicast settings and error notes.
+3. [Why you shouldn't try cloning your Apple silicon Mac's startup disk](https://eclecticlight.co/2024/06/03/why-you-shouldnt-try-cloning-your-apple-silicon-macs-startup-disk/) (eclecticlight.co, 2024-06-03): Explains why installing macOS is more reliable than asr cloning on Apple silicon.
+4. [Cannot replicate a bootable Big Sur using asr.](https://developer.apple.com/forums/thread/659120) (developer.apple.com, 2020-09): Collects exact asr errors and broken seal results from the Big Sur betas.
+5. [Creating legacy bootable copies of macOS (Big Sur and later)](https://bombich.com/kb/ccc6/creating-and-restoring-data-only-backups) (bombich.com): Lists known asr failures by macOS version, including kernel panics and unbootable USB devices.
 
 ## Not known yet
 

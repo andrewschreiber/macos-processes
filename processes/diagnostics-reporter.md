@@ -34,17 +34,19 @@ launchd starts this app in the user's session when a log is waiting in one of tw
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.DiagnosticsReporter`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/Diagnostics Reporter.app/Contents/MacOS/Diagnostics Reporter' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.DiagnosticsReporter"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Diagnostics Reporter.app/Contents/MacOS/Diagnostics Reporter`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -92,10 +94,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Quiesce](https://dreness.com/blog/archives/602700) (dreness.com, 2023-10-09, 8/10): Traces the 10-second restart loop, with commands, log errors and the launchd job contents.
-2. [Diagnostics Reporter(8)](https://keith.github.io/xcode-man-pages/DiagnosticsReporter.8.html) (keith.github.io, 2021-02-06, 4/10): Copy of Apple's manual page, with launch conditions and the prompt limit.
+1. [Quiesce](https://dreness.com/blog/archives/602700) (dreness.com, 2023-10-09): Traces the 10-second restart loop, with commands, log errors and the launchd job contents.
+2. [Diagnostics Reporter(8)](https://keith.github.io/xcode-man-pages/DiagnosticsReporter.8.html) (keith.github.io, 2021-02-06): Copy of Apple's manual page, with launch conditions and the prompt limit.
 
 ## Not known yet
 

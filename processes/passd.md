@@ -34,11 +34,13 @@ It runs as a launchd agent for the logged-in user, and its man page says users c
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.passd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/PassKitCore.framework/passd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.passd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/PassKitCore.framework/passd`.
 
 ## What it costs
 
@@ -111,11 +113,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Apple Pay disabled after 26.6 beta update](https://developer.apple.com/forums/thread/828090) (Apple Developer Forums, 2026, 7/10): An Apple engineer lists security checks and the log command for a disabled Apple Pay.
-2. [Privacy. That's iPhone. Not your Mac.](https://cmdresearch.org/posts/privacy-thats-iphone-not-your-mac/) (cmdresearch, 2026-11-05, 5/10): Researchers report that Wallet data on a Mac can be read without access checks. Apple identified no vulnerability.
-3. [Log of a failed Apple Pay payment in Safari on a Mac](https://developer.apple.com/forums/content/attachment/774ba4af-484e-4495-ba5a-4532e0437c77) (Apple Developer Forums, 2025, 4/10): Raw log of passd before, during and after a failed payment.
+1. [Apple Pay disabled after 26.6 beta update](https://developer.apple.com/forums/thread/828090) (Apple Developer Forums, 2026): An Apple engineer lists security checks and the log command for a disabled Apple Pay.
+2. [Privacy. That's iPhone. Not your Mac.](https://cmdresearch.org/posts/privacy-thats-iphone-not-your-mac/) (cmdresearch, 2026-11-05): Researchers report that Wallet data on a Mac can be read without access checks. Apple identified no vulnerability.
+3. [Log of a failed Apple Pay payment in Safari on a Mac](https://developer.apple.com/forums/content/attachment/774ba4af-484e-4495-ba5a-4532e0437c77) (Apple Developer Forums, 2025): Raw log of passd before, during and after a failed payment.
 
 ## Not known yet
 

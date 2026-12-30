@@ -42,7 +42,7 @@ const TCC: Record<string, string> = { kTCCServiceSystemPolicyAllFiles: 'all file
   kTCCServiceListenEvent: 'keyboard and mouse events', kTCCServicePostEvent: 'sending keyboard and mouse events', kTCCServiceUbiquity: 'iCloud files', kTCCServiceMediaLibrary: 'media library' }
 
 const REMOVAL: Record<string, string> = {
-  removed_in_group_pass: `We removed it together with the rest of a group of ${measured.about.removalGroupSize} launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.`,
+  removed_in_group_pass: `We removed it together with the rest of a group of ${measured.about.removalGroupSize} launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.`,
   removed_in_group_partly: `We removed only some of its launchd jobs, in a group of ${measured.about.removalGroupSize}. The image, a VM without a display, booted, stayed up and passed our checks. We did not test removing it alone or in full.`,
 }
 
@@ -107,15 +107,17 @@ for (const p of processes as Any[]) {
   const users = [...new Set(p.jobs.map((j: Any) => j.user ?? 'the logged-in user'))]
   const services = [...new Set(p.jobs.flatMap((j: Any) => j.machServices))] as string[]
   const sockets = [...new Set(p.jobs.flatMap((j: Any) => j.sockets))] as string[]
-  const d = m.desktop
+  // The kernel is not in a process list, so the desktop test says nothing about it.
+  const d = p.name === 'kernel_task' ? null : m.desktop
   const removed = m.removal && m.removal.result !== 'not_tested'
   const cost: [string, string][] = []
   if (!measured.desktopMeasured || !d) unknown.push('Cost on a logged-in desktop')
-  else if (!d.running) cost.push(['Idle desktop', d.spawns || d.seenAtStart ? 'Ran for a short time, gone when we measured' : 'Not running in our idle test'])
+  else if (!d.running) cost.push(['Idle desktop', d.spawns || d.seenAtStart ? 'Ran for a short time, gone when we measured' : 'Not running in our test VM'])
   else {
     if (d.memoryMb === null) unknown.push('Memory on a desktop')
     else cost.push(['Memory, idle desktop', `${d.memoryMb} MB${d.copies > 1 ? ` in ${d.copies} copies` : ''}`])
     cost.push(['CPU time, idle desktop', `${d.idleCpuSeconds === null ? '' : `${d.idleCpuSeconds} s in 30 minutes, `}${d.cpuSecondsSinceBoot} s in the first hour after startup`])
+    if (d.note) cost.push(['Note', d.note])
     if (d.idleWakeups !== null) cost.push(['Wakeups, idle desktop', `${d.idleWakeups} in 30 minutes`])
   }
   if (d?.spawns) cost.push(['Started by launchd', `${many(d.spawns, 'time')} in the first hour`])
@@ -157,11 +159,13 @@ ${r?.features?.length ? `| Connected with | ${r.features.map(t).join(', ')} |\n`
 
 ${section('What it does', r?.role === '' ? '' : text('What it does in detail', r?.role), lead('History.', r?.history ? t(r.history) : ''))}## Is this the real one?
 
-${p.name === 'kernel_task' ? 'It is the kernel itself, so there is no program file to check.' : `The genuine one is at this path, signed by Apple${p.codeId ? ` as ${code(p.codeId)}` : ''}:
+${p.name === 'kernel_task' ? 'It is the kernel itself, so there is no program file to check.' : `The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of \`PID\`:
 
 \`\`\`sh
-codesign -v -R='anchor apple' ${/[^\w./-]/.test(p.path) ? `'${p.path}'` : p.path} && echo "signed by Apple"
-\`\`\``}
+codesign -v -R='anchor apple${p.codeId ? ` and identifier "${p.codeId}"` : ''}' PID && echo "signed by Apple"
+\`\`\`
+
+Apple's file is at ${code(p.path)}.`}
 
 ${cost.length ? section('What it costs', `| Measurement | Result |\n|---|---|\n${cost.map(([a, b]) => `| ${a} | ${b} |`).join('\n')}`, 'From test VMs, not limits for your Mac. [How we measured](../METHOD.md).') : ''}${section('What happens without it',
     lead('Our test.', removed ? (m.removal.note ? t(m.removal.note) : REMOVAL[m.removal.result]!) : (unknown.push('Result of removing it'), '')),
@@ -192,7 +196,7 @@ ${cves.length ? cves.map((c: Any) => `- [${c.id}](${href(c.apple_url)}), fixed i
 ${attack.length ? `\n${attack.map((a: Any) => `- MITRE ATT&CK [${a.id}](${href(a.url)}) (${a.relation}): ${t(a.sentence)}`).join('\n')}\n` : ''}
 ## Discussion elsewhere
 
-${links.length ? `Best first, scored on focus, evidence, resolution, recency and what it adds.\n\n${links.map((l: Any, i: number) => `${i + 1}. [${t(l.title)}](${href(l.url)}) (${[t(l.site), l.date ? t(l.date) : null, archived(l.url) ? 'archived copy' : null, `${l.score}/10`].filter(Boolean).join(', ')}): ${t(l.adds)}`).join('\n')}` : r ? 'We found none worth your time.' : UNKNOWN}
+${links.length ? `Most useful first, by focus, evidence, resolution and how recent it is.\n\n${links.map((l: Any, i: number) => `${i + 1}. [${t(l.title)}](${href(l.url)}) (${[t(l.site), l.date ? t(l.date) : null, archived(l.url) ? 'archived copy' : null].filter(Boolean).join(', ')}): ${t(l.adds)}`).join('\n')}` : r ? 'We found no useful discussion yet.' : UNKNOWN}
 
 ${section('Not known yet', unknown.map(u => `- ${u}`).join('\n'))}## Discuss ${t(p.name)}
 

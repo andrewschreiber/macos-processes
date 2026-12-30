@@ -36,11 +36,13 @@ This sandboxed app extension inside Safari.app links WidgetKit and SwiftUI, and 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Safari.SafariWidgetExtension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/Contents/Extensions/SafariWidgetExtension.appex/Contents/MacOS/SafariWidgetExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Safari.SafariWidgetExtension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Volumes/Preboot/Cryptexes/App/System/Applications/Safari.app/Contents/Extensions/SafariWidgetExtension.appex/Contents/MacOS/SafariWidgetExtension`.
 
 ## What it costs
 
@@ -75,7 +77,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

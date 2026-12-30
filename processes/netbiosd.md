@@ -36,11 +36,13 @@ The names it uses depend on the services that are configured. It runs as a launc
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.netbiosd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/netbiosd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.netbiosd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/netbiosd`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.netbiosd`). With System Integrity Protection on, it stayed off after two restarts. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -103,11 +105,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [netbiosd cpu usage \> 100% after appproxy sys extension restarted](https://developer.apple.com/forums/thread/700870) (Apple Developer Forums, 2022-02, 7/10): Steps to reproduce the high CPU bug, with Apple engineers' replies.
-2. [netbiosd (process) starts using a lot of CPU when pausing AdGuard](https://github.com/AdguardTeam/AdguardForMac/issues/937) (GitHub, 2021-09-16, 7/10): Reports across several macOS versions, with developer comments and workarounds that did or did not help.
-3. [How to disable SMB 1 or NetBIOS in macOS](https://support.apple.com/en-asia/102050) (Apple Support, 2025-03-21, 6/10): Apple's steps to turn off netbiosd, verify that and undo it, plus separate SMB client and server settings.
+1. [netbiosd cpu usage \> 100% after appproxy sys extension restarted](https://developer.apple.com/forums/thread/700870) (Apple Developer Forums, 2022-02): Steps to reproduce the high CPU bug, with Apple engineers' replies.
+2. [netbiosd (process) starts using a lot of CPU when pausing AdGuard](https://github.com/AdguardTeam/AdguardForMac/issues/937) (GitHub, 2021-09-16): Reports across several macOS versions, with developer comments and workarounds that did or did not help.
+3. [How to disable SMB 1 or NetBIOS in macOS](https://support.apple.com/en-asia/102050) (Apple Support, 2025-03-21): Apple's steps to turn off netbiosd, verify that and undo it, plus separate SMB client and server settings.
 
 ## Not known yet
 

@@ -34,11 +34,13 @@ launchd starts this daemon, part of Apple's private MobileAccessoryUpdater frame
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.accessoryupdaterd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/Support/accessoryupdaterd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.accessoryupdaterd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/Support/accessoryupdaterd`.
 
 ## What it costs
 
@@ -53,7 +55,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.accessoryupdaterd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -102,10 +104,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS Process Mobileassetupdaterd Hogging CPU](https://forums.appleinsider.com/discussion/comment/3448209) (AppleInsider Forums, 5/10): User report of high CPU on macOS 14.5, with replies on narrowing down the cause.
-2. [accessoryupdaterd on macOS: Network Use and Safety](https://bytetally.app/en/process/accessoryupdaterd/) (Bytetally, 2026-08-08, 4/10): Lists accessory types found in its updater plugins; also promotes the vendor's network monitoring app.
+1. [macOS Process Mobileassetupdaterd Hogging CPU](https://forums.appleinsider.com/discussion/comment/3448209) (AppleInsider Forums): User report of high CPU on macOS 14.5, with replies on narrowing down the cause.
+2. [accessoryupdaterd on macOS: Network Use and Safety](https://bytetally.app/en/process/accessoryupdaterd/) (Bytetally, 2026-08-08): Lists accessory types found in its updater plugins; also promotes the vendor's network monitoring app.
 
 ## Not known yet
 

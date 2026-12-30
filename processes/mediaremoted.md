@@ -36,11 +36,13 @@ Part of Apple's private MediaRemote framework, it reportedly receives commands f
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mediaremoted`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoted && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mediaremoted"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoted`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.mediaremoted`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -102,10 +104,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [mediaremoted on Mac: MediaRemote Explained, Is It Safe?](https://www.netmute.com/blog/what-is-mediaremoted-mac) (NetMute, 2026-12-06, 6/10): Signature, launchd, memory and network checks on one macOS 26.6 Mac, by a firewall app seller.
-2. [Beware upgrading to MacOS 15.4 if you need "now playing" data?](https://forum.keyboardmaestro.com/t/beware-upgrading-to-macos-15-4-if-you-need-now-playing-data/40285) (Keyboard Maestro Forum, 2025-03-31, 4/10): Automation developers discuss which tools the macOS 15.4 change affects, without naming the daemon.
+1. [mediaremoted on Mac: MediaRemote Explained, Is It Safe?](https://www.netmute.com/blog/what-is-mediaremoted-mac) (NetMute, 2026-12-06): Signature, launchd, memory and network checks on one macOS 26.6 Mac, by a firewall app seller.
+2. [Beware upgrading to MacOS 15.4 if you need "now playing" data?](https://forum.keyboardmaestro.com/t/beware-upgrading-to-macos-15-4-if-you-need-now-playing-data/40285) (Keyboard Maestro Forum, 2025-03-31): Automation developers discuss which tools the macOS 15.4 change affects, without naming the daemon.
 
 ## Not known yet
 

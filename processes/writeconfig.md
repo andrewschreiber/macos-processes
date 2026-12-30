@@ -36,11 +36,13 @@ This XPC service in Apple's private SystemAdministration framework starts when a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.systemadministration.writeconfig`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SystemAdministration.framework/XPCServices/writeconfig.xpc/Contents/MacOS/writeconfig && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.systemadministration.writeconfig"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SystemAdministration.framework/XPCServices/writeconfig.xpc/Contents/MacOS/writeconfig`.
 
 ## What it costs
 
@@ -87,11 +89,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Abusing the Admin Framework for fun and profit](https://rdowd.com/abusing-system-administration-for-fun-and-profit-part-1-of-3/) (rdowd.com, 2026-03-27, 8/10): Recent look at sysadminctl's use of writeconfig, its entitlements, and file events during account deletion.
-2. [Stick that in your (root) Pipe and Smoke it!](https://speakerdeck.com/patrickwardle/stick-that-in-your-root-pipe-and-smoke-it) (Speaker Deck, 2015-08-09, 8/10): Patrick Wardle's slides on rootpipe and how Apple tightened client checks across two updates.
-3. [How to fix rootpipe in Mavericks and call Apple's bullshit bluff about rootpipe fixes](https://reverse.put.as/2015/04/13/how-to-fix-rootpipe-in-mavericks-and-call-apples-bullshit-bluff-about-rootpipe-fixes/) (reverse.put.as, 2015-04-13, 8/10): Explains the helper's design, clients, and OS X 10.10.3 entitlement check.
+1. [Abusing the Admin Framework for fun and profit](https://rdowd.com/abusing-system-administration-for-fun-and-profit-part-1-of-3/) (rdowd.com, 2026-03-27): Recent look at sysadminctl's use of writeconfig, its entitlements, and file events during account deletion.
+2. [Stick that in your (root) Pipe and Smoke it!](https://speakerdeck.com/patrickwardle/stick-that-in-your-root-pipe-and-smoke-it) (Speaker Deck, 2015-08-09): Patrick Wardle's slides on rootpipe and how Apple tightened client checks across two updates.
+3. [How to fix rootpipe in Mavericks and call Apple's bullshit bluff about rootpipe fixes](https://reverse.put.as/2015/04/13/how-to-fix-rootpipe-in-mavericks-and-call-apples-bullshit-bluff-about-rootpipe-fixes/) (reverse.put.as, 2015-04-13): Explains the helper's design, clients, and OS X 10.10.3 entitlement check.
 
 ## Not known yet
 

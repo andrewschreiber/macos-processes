@@ -36,11 +36,13 @@ This root launchd daemon answers on the Mach service com.apple.modelcatalog.cata
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.modelcatalogd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/modelcatalogd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.modelcatalogd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/modelcatalogd`.
 
 ## What it costs
 
@@ -94,13 +96,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 27.2.1: Foundation Models stuck at modelNotReady and PCC requests hang (com.apple.modelcatalog asset set never activated](https://developer.apple.com/forums/thread/859067) (Apple Developer Forums, 2026-11, 7/10): Symptoms and logs for a model asset set that never activates. No replies when checked.
-2. [Foundation model sandbox restriction error](https://developer.apple.com/forums/thread/789688) (Apple Developer Forums, 2025-06, 7/10): Apple staff say the error is a known beta issue and needs no extra entitlements.
-3. [macOS beta 2 -SwiftTranscriptionSampleApp not work](https://developer.apple.com/forums/thread/789756) (Apple Developer Forums, 2025-06, 7/10): The same error on a Mac, with an Apple engineer's test and a user report that beta 3 worked.
-4. [Apple-Intelligence-Asset-Removal](https://github.com/beatlemike/Apple-Intelligence-Asset-Removal) (GitHub, 7/10): Maps the asset set to the foundation models. The script removes models using undocumented Apple interfaces.
-5. [IQ check: on-device vs PCC, reading the signals hidden on your Mac](https://community.jamf.com/tech-thoughts-180/iq-check-on-device-vs-pcc-reading-the-signals-hidden-on-your-mac-57167) (Jamf Nation Community, 2025-12-11, 6/10): Shows admins how to read the catalog dump.
+1. [macOS 27.2.1: Foundation Models stuck at modelNotReady and PCC requests hang (com.apple.modelcatalog asset set never activated](https://developer.apple.com/forums/thread/859067) (Apple Developer Forums, 2026-11): Symptoms and logs for a model asset set that never activates. No replies when checked.
+2. [Foundation model sandbox restriction error](https://developer.apple.com/forums/thread/789688) (Apple Developer Forums, 2025-06): Apple staff say the error is a known beta issue and needs no extra entitlements.
+3. [macOS beta 2 -SwiftTranscriptionSampleApp not work](https://developer.apple.com/forums/thread/789756) (Apple Developer Forums, 2025-06): The same error on a Mac, with an Apple engineer's test and a user report that beta 3 worked.
+4. [Apple-Intelligence-Asset-Removal](https://github.com/beatlemike/Apple-Intelligence-Asset-Removal) (GitHub): Maps the asset set to the foundation models. The script removes models using undocumented Apple interfaces.
+5. [IQ check: on-device vs PCC, reading the signals hidden on your Mac](https://community.jamf.com/tech-thoughts-180/iq-check-on-device-vs-pcc-reading-the-signals-hidden-on-your-mac-57167) (Jamf Nation Community, 2025-12-11): Shows admins how to read the catalog dump.
 
 ## Not known yet
 

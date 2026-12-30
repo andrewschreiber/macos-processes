@@ -34,17 +34,19 @@ This launchd agent ships in Apple's private BookDataStore framework and offers t
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.bookdatastored`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/BookDataStore.framework/Support/bookdatastored && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.bookdatastored"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/BookDataStore.framework/Support/bookdatastored`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -95,11 +97,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [bookdatastored is crashing endless macOS Ventura](https://developer.apple.com/forums/thread/718732) (Apple Developer Forums, 2022, 6/10): Ventura crash loop report with a backtrace, also seen in the first 13.1 beta.
-2. [I used AI to cheat my way to a 156-day reading streak](https://dev.to/kaleman15/i-used-ai-to-cheat-my-way-to-a-156-day-reading-streak-1mh4) (DEV Community, 2026-10-13, 5/10): Shows where Books keeps reading history and how the running helper affects that file.
-3. [bookdatastored crashes when closing simulator](https://developer.apple.com/forums/thread/679369) (Apple Developer Forums, 2021-05, 5/10): Crash report for the watchOS Simulator's copy, not the macOS one, with no fix.
+1. [bookdatastored is crashing endless macOS Ventura](https://developer.apple.com/forums/thread/718732) (Apple Developer Forums, 2022): Ventura crash loop report with a backtrace, also seen in the first 13.1 beta.
+2. [I used AI to cheat my way to a 156-day reading streak](https://dev.to/kaleman15/i-used-ai-to-cheat-my-way-to-a-156-day-reading-streak-1mh4) (DEV Community, 2026-10-13): Shows where Books keeps reading history and how the running helper affects that file.
+3. [bookdatastored crashes when closing simulator](https://developer.apple.com/forums/thread/679369) (Apple Developer Forums, 2021-05): Crash report for the watchOS Simulator's copy, not the macOS one, with no fix.
 
 ## Not known yet
 

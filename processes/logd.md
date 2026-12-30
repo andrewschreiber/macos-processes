@@ -36,11 +36,13 @@ Processes that use os\_log share memory pages with logd, and logging policy deci
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.logd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/logd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.logd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/logd`.
 
 ## What it costs
 
@@ -113,13 +115,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [The active log is getting briefer](https://eclecticlight.co/2026/12/11/the-active-log-is-getting-briefer/) (The Eclectic Light Company, 2026-12-11, 8/10): Measures log coverage and write rates from 2017 to macOS 27.
-2. [Any (developer) option to override log quarantine?](https://developer.apple.com/forums/thread/814022) (Apple Developer Forums, 2026-01, 7/10): An Apple engineer explains why entries from a process that logs too much get dropped. Does not name logd.
-3. [How does macOS keep its log?](https://eclecticlight.co/2026/02/23/how-does-macos-keep-its-log/) (The Eclectic Light Company, 2026-02-23, 5/10): Covers logd\_helper, coprocessor logs, and temporary storage on the Preboot volume before login.
-4. [Inside the Unified Log 3: Log storage and attrition](https://eclecticlight.co/2025/09/29/inside-the-unified-log-3-log-storage-and-attrition/) (The Eclectic Light Company, 2025-09-29, 5/10): Shows the stages of entry removal and how to read the statistics files.
-5. [Inside the macOS log: logd and the files that it manages](https://eclecticlight.co/2017/10/10/inside-the-macos-log-logd-and-the-files-that-it-manages/) (The Eclectic Light Company, 2017-10-10, 5/10): An early look at logd's files and purge records, with outdated retention figures.
+1. [The active log is getting briefer](https://eclecticlight.co/2026/12/11/the-active-log-is-getting-briefer/) (The Eclectic Light Company, 2026-12-11): Measures log coverage and write rates from 2017 to macOS 27.
+2. [Any (developer) option to override log quarantine?](https://developer.apple.com/forums/thread/814022) (Apple Developer Forums, 2026-01): An Apple engineer explains why entries from a process that logs too much get dropped. Does not name logd.
+3. [How does macOS keep its log?](https://eclecticlight.co/2026/02/23/how-does-macos-keep-its-log/) (The Eclectic Light Company, 2026-02-23): Covers logd\_helper, coprocessor logs, and temporary storage on the Preboot volume before login.
+4. [Inside the Unified Log 3: Log storage and attrition](https://eclecticlight.co/2025/09/29/inside-the-unified-log-3-log-storage-and-attrition/) (The Eclectic Light Company, 2025-09-29): Shows the stages of entry removal and how to read the statistics files.
+5. [Inside the macOS log: logd and the files that it manages](https://eclecticlight.co/2017/10/10/inside-the-macos-log-logd-and-the-files-that-it-manages/) (The Eclectic Light Company, 2017-10-10): An early look at logd's files and purge records, with outdated retention figures.
 
 ## Not known yet
 

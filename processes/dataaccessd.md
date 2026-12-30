@@ -34,11 +34,13 @@ This launchd agent runs as the logged-in user; Apple's man page says it has no c
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.dataaccess.dataaccessd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/DataAccess.framework/Support/dataaccessd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.dataaccess.dataaccessd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/DataAccess.framework/Support/dataaccessd`.
 
 ## What it costs
 
@@ -106,10 +108,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [CalDAV: Apple Calendar (iOS/macOS) sends N× PROPFIND /dav/pal/ and N× REPORT sync-collection per refresh due to principal/ctag responses](https://support.stalw.art/t/caldav-apple-calendar-ios-macos-sends-nx-propfind-dav-pal-and-nx-report-sync-collection-per-refresh-due-to-principal-ctag-responses/2892) (Stalwart Support, 2026-12-15, 9/10): Request captures explaining the repeated CalDAV traffic, with a server fix confirmed on macOS 27.3.
-2. [Ask macOS to sync calendars every minute](https://github.com/stut/donotmissit/pull/15) (GitHub, 2026-11-10, 6/10): Shows per-account throttling of refresh requests, with a log command to watch it. The change was not merged.
+1. [CalDAV: Apple Calendar (iOS/macOS) sends N× PROPFIND /dav/pal/ and N× REPORT sync-collection per refresh due to principal/ctag responses](https://support.stalw.art/t/caldav-apple-calendar-ios-macos-sends-nx-propfind-dav-pal-and-nx-report-sync-collection-per-refresh-due-to-principal-ctag-responses/2892) (Stalwart Support, 2026-12-15): Request captures explaining the repeated CalDAV traffic, with a server fix confirmed on macOS 27.3.
+2. [Ask macOS to sync calendars every minute](https://github.com/stut/donotmissit/pull/15) (GitHub, 2026-11-10): Shows per-account throttling of refresh requests, with a log command to watch it. The change was not merged.
 
 ## Not known yet
 

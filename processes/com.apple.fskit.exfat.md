@@ -36,17 +36,19 @@ This sandboxed app extension has Apple's FSKit file system module entitlement an
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.fskit.exfat`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/ExtensionKit/Extensions/com.apple.fskit.exfat.appex/Contents/MacOS/com.apple.fskit.exfat && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.fskit.exfat"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/ExtensionKit/Extensions/com.apple.fskit.exfat.appex/Contents/MacOS/com.apple.fskit.exfat`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -80,13 +82,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fix: take FSKit out of balanced: exFAT/FAT drives don't mount without it (0.14.3)](https://github.com/OleksandrKrupko/mac-os-debloat/pull/37) (GitHub, 2026-12-15, 8/10): Reproduces the macOS 27 mount failure with FSKit services disabled, and shows the recovery.
-2. [How file systems can change in Sequoia with FSKit](https://eclecticlight.co/2024/06/26/how-file-systems-can-change-in-sequoia-with-fskit/) (The Eclectic Light Company, 2024-06-26, 5/10): Describes the move of secondary file systems to user space and quotes the Sonoma release note.
-3. [macOS 14 Sonoma vs. exFAT](https://mjtsai.com/blog/2024/04/17/macos-14-sonoma-vs-exfat/) (Michael Tsai, 2024-04-17, 5/10): Collects reports of exFAT drives that failed to mount after the Sonoma change, with reader comments.
-4. [FSKit](https://developer.apple.com/documentation/fskit.md) (Apple Developer, 5/10): Apple's description of how file system modules work and connect to the mount command.
-5. [Which local file systems does macOS 26 support?](https://eclecticlight.co/2025/11/18/which-local-file-systems-does-macos-26-support/) (The Eclectic Light Company, 2025-11-18, 4/10): Compares exFAT with other local file systems, including its lack of Trim support in macOS.
+1. [fix: take FSKit out of balanced: exFAT/FAT drives don't mount without it (0.14.3)](https://github.com/OleksandrKrupko/mac-os-debloat/pull/37) (GitHub, 2026-12-15): Reproduces the macOS 27 mount failure with FSKit services disabled, and shows the recovery.
+2. [How file systems can change in Sequoia with FSKit](https://eclecticlight.co/2024/06/26/how-file-systems-can-change-in-sequoia-with-fskit/) (The Eclectic Light Company, 2024-06-26): Describes the move of secondary file systems to user space and quotes the Sonoma release note.
+3. [macOS 14 Sonoma vs. exFAT](https://mjtsai.com/blog/2024/04/17/macos-14-sonoma-vs-exfat/) (Michael Tsai, 2024-04-17): Collects reports of exFAT drives that failed to mount after the Sonoma change, with reader comments.
+4. [FSKit](https://developer.apple.com/documentation/fskit.md) (Apple Developer): Apple's description of how file system modules work and connect to the mount command.
+5. [Which local file systems does macOS 26 support?](https://eclecticlight.co/2025/11/18/which-local-file-systems-does-macos-26-support/) (The Eclectic Light Company, 2025-11-18): Compares exFAT with other local file systems, including its lack of Trim support in macOS.
 
 ## Not known yet
 

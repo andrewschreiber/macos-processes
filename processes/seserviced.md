@@ -36,11 +36,13 @@ Apple's man page says this launchd agent of the logged-in user must not be invok
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.secureelementservice`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/seserviced && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.secureelementservice"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/seserviced`.
 
 ## What it costs
 
@@ -91,9 +93,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [J's Entitlement DataBase](https://newosxbook.com/ent.php?exec=seserviced&osVer=iOS18) (newosxbook.com, 6/10): Lists iOS 18 entitlements with values, including storage paths and key sharing topics; macOS values may differ.
+1. [J's Entitlement DataBase](https://newosxbook.com/ent.php?exec=seserviced&osVer=iOS18) (newosxbook.com): Lists iOS 18 entitlements with values, including storage paths and key sharing topics; macOS values may differ.
 
 ## Not known yet
 

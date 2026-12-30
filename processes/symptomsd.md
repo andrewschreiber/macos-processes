@@ -36,11 +36,13 @@ launchd starts it as a daemon under the \_networkd account; its man page says it
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.symptomsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/symptomsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.symptomsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/symptomsd`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.symptomsd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -98,12 +100,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [AirportItlwm (Tahoe): populate RSSI and noise in LqmBeaconUpdate and fix struct layout](https://github.com/laobamac/itlwm/pull/55) (GitHub, 2026-11-09, 8/10): Shows repeated RSSI errors logged when a third-party Wi-Fi driver supplies zeroed link metrics.
-2. [What does the defuseTicker log mean](https://developer.apple.com/forums/thread/664288) (Apple Developer Forums, 2020-10, 7/10): An Apple engineer explains a symptomsd log line about network flows.
-3. [ZDI-18-1344](https://www.zerodayinitiative.com/advisories/ZDI-18-1344/) (Zero Day Initiative, 2018-11-05, 6/10): Ties CVE-2018-4203 to usymptomsd and gives the disclosure timeline.
-4. [netusage(1) mojave man page](https://www.unix.com/man-page/mojave/1/netusage/) (unix.com, 4/10): Documents the command that reads traffic statistics through symptomsd.
+1. [AirportItlwm (Tahoe): populate RSSI and noise in LqmBeaconUpdate and fix struct layout](https://github.com/laobamac/itlwm/pull/55) (GitHub, 2026-11-09): Shows repeated RSSI errors logged when a third-party Wi-Fi driver supplies zeroed link metrics.
+2. [What does the defuseTicker log mean](https://developer.apple.com/forums/thread/664288) (Apple Developer Forums, 2020-10): An Apple engineer explains a symptomsd log line about network flows.
+3. [ZDI-18-1344](https://www.zerodayinitiative.com/advisories/ZDI-18-1344/) (Zero Day Initiative, 2018-11-05): Ties CVE-2018-4203 to usymptomsd and gives the disclosure timeline.
+4. [netusage(1) mojave man page](https://www.unix.com/man-page/mojave/1/netusage/) (unix.com): Documents the command that reads traffic statistics through symptomsd.
 
 ## Not known yet
 

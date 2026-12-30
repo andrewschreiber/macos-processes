@@ -36,11 +36,13 @@ It adds up how much registered services can give up, then tells selected ones to
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.deleted`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CacheDelete.framework/deleted && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.deleted"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CacheDelete.framework/deleted`.
 
 ## What it costs
 
@@ -105,13 +107,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Caches and purging in macOS Tahoe](https://eclecticlight.co/2026/09/02/caches-and-purging-in-macos-tahoe/) (The Eclectic Light Company, 2026-09-02, 9/10): Walks through a purge's log entries, with urgency levels and each service's figures.
-2. [Why can purging snapshots fail?](https://eclecticlight.co/2026/08/27/why-can-purging-snapshots-fail/) (The Eclectic Light Company, 2026-08-27, 9/10): Reproduces a failed copy on macOS 26 and shows why snapshot space was not freed.
-3. [Unexpected Termination on macOS under Low Disk Space (CacheDeleteAppContainerCaches)](https://developer.apple.com/forums/thread/780456) (Apple Developer Forums, 2025-04, 8/10): An Apple engineer discusses background apps ended during cache purging and suggests having the system relaunch them.
-4. [Ventura space management: what gets purged and how?](https://eclecticlight.co/2023/04/19/ventura-space-management-what-gets-purged-and-how/) (The Eclectic Light Company, 2023-04-19, 8/10): Shows the purge order in the log, from volume caches to snapshots.
-5. [What space is purgeable, and how to purge it?](https://eclecticlight.co/2026/11/25/what-space-is-purgeable-and-how-to-purge-it/) (The Eclectic Light Company, 2026-11-25, 7/10): Explains what counts as purgeable and how rounds work; the author found no direct way to start purging.
+1. [Caches and purging in macOS Tahoe](https://eclecticlight.co/2026/09/02/caches-and-purging-in-macos-tahoe/) (The Eclectic Light Company, 2026-09-02): Walks through a purge's log entries, with urgency levels and each service's figures.
+2. [Why can purging snapshots fail?](https://eclecticlight.co/2026/08/27/why-can-purging-snapshots-fail/) (The Eclectic Light Company, 2026-08-27): Reproduces a failed copy on macOS 26 and shows why snapshot space was not freed.
+3. [Unexpected Termination on macOS under Low Disk Space (CacheDeleteAppContainerCaches)](https://developer.apple.com/forums/thread/780456) (Apple Developer Forums, 2025-04): An Apple engineer discusses background apps ended during cache purging and suggests having the system relaunch them.
+4. [Ventura space management: what gets purged and how?](https://eclecticlight.co/2023/04/19/ventura-space-management-what-gets-purged-and-how/) (The Eclectic Light Company, 2023-04-19): Shows the purge order in the log, from volume caches to snapshots.
+5. [What space is purgeable, and how to purge it?](https://eclecticlight.co/2026/11/25/what-space-is-purgeable-and-how-to-purge-it/) (The Eclectic Light Company, 2026-11-25): Explains what counts as purgeable and how rounds work; the author found no direct way to start purging.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ This launchd agent runs as the logged-in user, uses frameworks including CoreMed
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.cmio.ContinuityCaptureAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/ContinuityCaptureAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.cmio.ContinuityCaptureAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/ContinuityCaptureAgent`.
 
 ## What it costs
 
@@ -101,13 +103,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Continuity Camera disappears when USB webcam is disconnected on Mac mini M4 (macOS 27)](https://developer.apple.com/forums/thread/850263) (Apple Developer Forums, 2026-10, 9/10): Shows the agent's log lines and the launchctl commands tried. No replies yet.
-2. [macos-continuity-camera-fix](https://github.com/quantumaks/macos-continuity-camera-fix) (GitHub, 8/10): Logs for a Mac with the feature disabled on the host side. Its unofficial tools use private Apple APIs.
-3. [Continuity Camera: Use iPhone as a webcam for Mac](https://support.apple.com/102546) (Apple Support, 6/10): Apple's full requirements and steps, without naming the process.
-4. [Add ContinuityCaptureAgent to media blocklist](https://github.com/acidanthera/RestrictEvents/pull/11) (GitHub, 2022-12-06, 5/10): Developers debate whether the agent wastes CPU on Macs with unsupported GPUs. The change was not merged.
-5. [ContinuityCaptureAgent consumes a lot of CPU resources?](https://ihowto.tips/en/macos/continuitycaptureagent-consuma-multe-resurse-cpu.html) (iHowTo.Tips, 2025-02-24, 4/10): One author's account of a CPU spike, without logs or measurements.
+1. [Continuity Camera disappears when USB webcam is disconnected on Mac mini M4 (macOS 27)](https://developer.apple.com/forums/thread/850263) (Apple Developer Forums, 2026-10): Shows the agent's log lines and the launchctl commands tried. No replies yet.
+2. [macos-continuity-camera-fix](https://github.com/quantumaks/macos-continuity-camera-fix) (GitHub): Logs for a Mac with the feature disabled on the host side. Its unofficial tools use private Apple APIs.
+3. [Continuity Camera: Use iPhone as a webcam for Mac](https://support.apple.com/102546) (Apple Support): Apple's full requirements and steps, without naming the process.
+4. [Add ContinuityCaptureAgent to media blocklist](https://github.com/acidanthera/RestrictEvents/pull/11) (GitHub, 2022-12-06): Developers debate whether the agent wastes CPU on Macs with unsupported GPUs. The change was not merged.
+5. [ContinuityCaptureAgent consumes a lot of CPU resources?](https://ihowto.tips/en/macos/continuitycaptureagent-consuma-multe-resurse-cpu.html) (iHowTo.Tips, 2025-02-24): One author's account of a CPU spike, without logs or measurements.
 
 ## Not known yet
 

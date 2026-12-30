@@ -36,11 +36,13 @@ The mds\_stores process compresses the data that workers extract. Microsoft desc
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mdworker_shared`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mdworker_shared"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker_shared`.
 
 ## What it costs
 
@@ -108,13 +110,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [In the background: Spotlight indexing](https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/) (eclecticlight.co, 2026-02-10, 8/10): Measurements showing why long indexing after login or an upgrade may well be normal.
-2. [Sploitlight: Analyzing a Spotlight-based macOS TCC vulnerability](https://www.microsoft.com/en-us/security/blog/2025/07/28/sploitlight-analyzing-a-spotlight-based-macos-tcc-vulnerability) (microsoft.com, 2025-07-28, 8/10): Background on CVE-2025-31199 and how the worker sandbox and importers relate to privacy controls.
-3. [How Spotlight indexes in Golden Gate](https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/) (eclecticlight.co, 2026-10-20, 7/10): Log-based timeline of workers, PDF text extraction and image analysis on macOS 27.0.1.
-4. [Spotlight problems: mds\_stores and mdworker in trouble](https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/) (eclecticlight.co, 2022-12-08, 7/10): How malformed files crash mdworker, how to list importers, and how to tackle busy mds\_stores, including external disks.
-5. [Sploitlight: Hunting Beyond the Patch](https://techcommunity.microsoft.com/blog/microsoftsecurityexperts/sploitlight-hunting-beyond-the-patch/4463549) (techcommunity.microsoft.com, 2025-11-13, 5/10): Hunting queries for defenders and advice on a baseline for Spotlight activity.
+1. [In the background: Spotlight indexing](https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/) (eclecticlight.co, 2026-02-10): Measurements showing why long indexing after login or an upgrade may well be normal.
+2. [Sploitlight: Analyzing a Spotlight-based macOS TCC vulnerability](https://www.microsoft.com/en-us/security/blog/2025/07/28/sploitlight-analyzing-a-spotlight-based-macos-tcc-vulnerability) (microsoft.com, 2025-07-28): Background on CVE-2025-31199 and how the worker sandbox and importers relate to privacy controls.
+3. [How Spotlight indexes in Golden Gate](https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/) (eclecticlight.co, 2026-10-20): Log-based timeline of workers, PDF text extraction and image analysis on macOS 27.0.1.
+4. [Spotlight problems: mds\_stores and mdworker in trouble](https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/) (eclecticlight.co, 2022-12-08): How malformed files crash mdworker, how to list importers, and how to tackle busy mds\_stores, including external disks.
+5. [Sploitlight: Hunting Beyond the Patch](https://techcommunity.microsoft.com/blog/microsoftsecurityexperts/sploitlight-hunting-beyond-the-patch/4463549) (techcommunity.microsoft.com, 2025-11-13): Hunting queries for defenders and advice on a baseline for Spotlight activity.
 
 ## Not known yet
 

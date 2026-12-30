@@ -36,11 +36,13 @@ The launchd job com.apple.SecureBackupDaemon starts it as an agent for the logge
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sbd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CloudServices.framework/Helpers/com.apple.sbd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sbd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CloudServices.framework/Helpers/com.apple.sbd`.
 
 ## What it costs
 
@@ -98,10 +100,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [iCloud Secure Backup comes to macOS](https://eclecticlight.co/2021/03/10/icloud-secure-backup-comes-to-macos/) (The Eclectic Light Company, 2021-03-10, 6/10): Lists its log task names, shows error messages, and debates in the comments what it backs up.
-2. [com.apple.sbd-Memory leak](https://forums.macrumors.com/threads/com-apple-sbd-memory-leak.1895535/) (MacRumors Forums, 5/10): An old user report of heavy memory use, naming iCloud Keychain as the trigger.
+1. [iCloud Secure Backup comes to macOS](https://eclecticlight.co/2021/03/10/icloud-secure-backup-comes-to-macos/) (The Eclectic Light Company, 2021-03-10): Lists its log task names, shows error messages, and debates in the comments what it backs up.
+2. [com.apple.sbd-Memory leak](https://forums.macrumors.com/threads/com-apple-sbd-memory-leak.1895535/) (MacRumors Forums): An old user report of heavy memory use, naming iCloud Keychain as the trigger.
 
 ## Not known yet
 

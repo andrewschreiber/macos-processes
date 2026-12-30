@@ -40,7 +40,6 @@ It is the kernel itself, so there is no program file to check.
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
 | CPU time, minimal VM image | 263.12 ms in 15 minutes |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
@@ -81,16 +80,17 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [kernel\_task and WindowServer High CPU on Mac: Diagnose and Fix](https://computingforgeeks.com/?p=195547) (ComputingForGeeks, 2026-11-26, 8/10): Commands and measurements that separate heat from network or virtual machine load on macOS 27.
-2. [If kernel\_task is using a large percentage of your Mac CPU](https://support.apple.com/en-nz/102172) (Apple Support, 2025-03-18, 6/10): Apple's short explanation of why kernel\_task uses CPU.
-3. [Why is kernel\_task taking so much CPU?](https://eclecticlight.co/2024/07/11/why-is-kernel_task-taking-so-much-cpu/) (The Eclectic Light Company, 2024-07-11, 6/10): Causes of overheating, including rare sensor faults.
-4. [Why is kernel\_task eating my CPU?](https://eclecticlight.co/2020/04/25/why-is-kernel_task-eating-my-cpu/) (The Eclectic Light Company, 2020-04-25, 6/10): The thermal sensor near the left USB-C ports of many MacBook Pro models.
-5. [kernel\_task and summer heat](https://eclecticlight.co/2025/07/22/kernel_task-and-summer-heat/) (The Eclectic Light Company, 2025-07-22, 5/10): Ways to cool a Mac in hot weather, with useful reader comments.
+1. [kernel\_task and WindowServer High CPU on Mac: Diagnose and Fix](https://computingforgeeks.com/?p=195547) (ComputingForGeeks, 2026-11-26): Commands and measurements that separate heat from network or virtual machine load on macOS 27.
+2. [If kernel\_task is using a large percentage of your Mac CPU](https://support.apple.com/en-nz/102172) (Apple Support, 2025-03-18): Apple's short explanation of why kernel\_task uses CPU.
+3. [Why is kernel\_task taking so much CPU?](https://eclecticlight.co/2024/07/11/why-is-kernel_task-taking-so-much-cpu/) (The Eclectic Light Company, 2024-07-11): Causes of overheating, including rare sensor faults.
+4. [Why is kernel\_task eating my CPU?](https://eclecticlight.co/2020/04/25/why-is-kernel_task-eating-my-cpu/) (The Eclectic Light Company, 2020-04-25): The thermal sensor near the left USB-C ports of many MacBook Pro models.
+5. [kernel\_task and summer heat](https://eclecticlight.co/2025/07/22/kernel_task-and-summer-heat/) (The Eclectic Light Company, 2025-07-22): Ways to cool a Mac in hot weather, with useful reader comments.
 
 ## Not known yet
 
+- Cost on a logged-in desktop
 - Result of removing it
 - A supported way to turn it off
 - What it connects to

@@ -35,11 +35,13 @@ It runs as root, and its launchd job registers OSIntelligence services named bat
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ospredictiond`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/ospredictiond && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ospredictiond"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/ospredictiond`.
 
 ## What it costs
 
@@ -79,9 +81,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [apply: drop two names from ospredictiond's job that it never opens](https://github.com/summythq/anathema/pull/537) (GitHub, 2026-12-24, 9/10): Tests on a non-Apple PC of how dasd waits for a charging prediction; edits a system job, so not general advice.
+1. [apply: drop two names from ospredictiond's job that it never opens](https://github.com/summythq/anathema/pull/537) (GitHub, 2026-12-24): Tests on a non-Apple PC of how dasd waits for a charging prediction; edits a system job, so not general advice.
 
 ## Not known yet
 

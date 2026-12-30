@@ -36,11 +36,13 @@ This is the client side of Content Caching: it looks for caches and does not sto
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AssetCacheLocatorService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AssetCacheServices.framework/Versions/A/XPCServices/AssetCacheLocatorService.xpc/Contents/MacOS/AssetCacheLocatorService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AssetCacheLocatorService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AssetCacheServices.framework/Versions/A/XPCServices/AssetCacheLocatorService.xpc/Contents/MacOS/AssetCacheLocatorService`.
 
 ## What it costs
 
@@ -93,12 +95,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [AssetCacheLocatorService does not support HTTPS URL schemes for PAC](https://developer.apple.com/forums/thread/738764) (Apple Developer Forums, 2023-10, 7/10): Detailed logs of failed discovery behind a proxy on iPadOS 17, with a workaround. No reply from Apple.
-2. [What are "nsurlsessiond" and "AssetCacheLocatorService"?](https://web.archive.org/web/20261116233721/https://discussions.apple.com/thread/6727455) (Apple Community, archived copy, 5/10): Users ask about its hourly connections. One tests how blocking it affects App Store updates.
-3. [Intro to content caching](https://support.apple.com/en-ca/guide/deployment/depde72e125f) (Apple Platform Deployment, 2026-09-17, 4/10): Apple's full description of how clients find, rank and test caches, and how to restrict it.
-4. [AssetCacheLocatorUtil(8)](https://keith.github.io/xcode-man-pages/AssetCacheLocatorUtil.8.html) (keith.github.io, 4/10): Man page for the diagnostic tool that shows found caches and their health.
+1. [AssetCacheLocatorService does not support HTTPS URL schemes for PAC](https://developer.apple.com/forums/thread/738764) (Apple Developer Forums, 2023-10): Detailed logs of failed discovery behind a proxy on iPadOS 17, with a workaround. No reply from Apple.
+2. [What are "nsurlsessiond" and "AssetCacheLocatorService"?](https://web.archive.org/web/20261116233721/https://discussions.apple.com/thread/6727455) (Apple Community, archived copy): Users ask about its hourly connections. One tests how blocking it affects App Store updates.
+3. [Intro to content caching](https://support.apple.com/en-ca/guide/deployment/depde72e125f) (Apple Platform Deployment, 2026-09-17): Apple's full description of how clients find, rank and test caches, and how to restrict it.
+4. [AssetCacheLocatorUtil(8)](https://keith.github.io/xcode-man-pages/AssetCacheLocatorUtil.8.html) (keith.github.io): Man page for the diagnostic tool that shows found caches and their health.
 
 ## Not known yet
 

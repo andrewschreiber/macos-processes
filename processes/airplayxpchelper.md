@@ -36,11 +36,13 @@ This launchd daemon runs as root and offers other processes Core Media services 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AirPlayXPCHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/AirPlayXPCHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AirPlayXPCHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/AirPlayXPCHelper`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.AirPlayXPCHelper`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -111,12 +113,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Mac screen mirroring drops: 64 s timeout with audio advertising off, and "Allow new connections" drops the session on Bluetooth LE discovery probes](https://github.com/jqssun/android-airplay-server/issues/54) (GitHub, 2026-10-05, 9/10): Timestamped macOS 26 logs of this process and audiomxd sharing a mirroring session, with a reusable log command.
-2. [AirPlay screen mirroring: about 6 new frames per second, the XeGfx encoder is not registered in VTEncoderXPCService](https://github.com/rodgod-rr/XeGfx-intel-drivers/issues/35) (GitHub, 2026-12-27, 8/10): Uses this process's logs to study slow mirroring with third-party Intel graphics drivers, not Apple hardware.
-3. [Resolving AirPlayXPCHelper Perr NULL kCanceledErr with Apple TV and MacOS](https://fy.blackhats.net.au/blog/2020-05-03-resolving-airplayxpchelper-perr-null-kcancelederr-with-apple-tv-and-macos/) (fy.blackhats.net.au, 2020-05-03, 8/10): Traces a logged error to a firewall between VLANs, using Mac and Apple TV logs.
-4. [AirPlay 2 Is Not Always AWDL](https://charlesgillham.me.uk/blog/airplay-2-is-not-always-awdl/) (charlesgillham.me.uk, 2026-04-30, 5/10): Packet capture of AirPlay audio sent to a Mac, with ports used and this process's log output.
+1. [Mac screen mirroring drops: 64 s timeout with audio advertising off, and "Allow new connections" drops the session on Bluetooth LE discovery probes](https://github.com/jqssun/android-airplay-server/issues/54) (GitHub, 2026-10-05): Timestamped macOS 26 logs of this process and audiomxd sharing a mirroring session, with a reusable log command.
+2. [AirPlay screen mirroring: about 6 new frames per second, the XeGfx encoder is not registered in VTEncoderXPCService](https://github.com/rodgod-rr/XeGfx-intel-drivers/issues/35) (GitHub, 2026-12-27): Uses this process's logs to study slow mirroring with third-party Intel graphics drivers, not Apple hardware.
+3. [Resolving AirPlayXPCHelper Perr NULL kCanceledErr with Apple TV and MacOS](https://fy.blackhats.net.au/blog/2020-05-03-resolving-airplayxpchelper-perr-null-kcancelederr-with-apple-tv-and-macos/) (fy.blackhats.net.au, 2020-05-03): Traces a logged error to a firewall between VLANs, using Mac and Apple TV logs.
+4. [AirPlay 2 Is Not Always AWDL](https://charlesgillham.me.uk/blog/airplay-2-is-not-always-awdl/) (charlesgillham.me.uk, 2026-04-30): Packet capture of AirPlay audio sent to a Mac, with ports used and this process's log output.
 
 ## Not known yet
 

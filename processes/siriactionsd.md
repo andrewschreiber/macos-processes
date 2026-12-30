@@ -36,11 +36,13 @@ launchd runs it as an agent for the logged-in user, not as root. Its job registe
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.siriactionsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/VoiceShortcuts.framework/Versions/A/Support/siriactionsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.siriactionsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/VoiceShortcuts.framework/Versions/A/Support/siriactionsd`.
 
 ## What it costs
 
@@ -115,12 +117,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macos27-beta-issues: feedback/shortcuts.md](https://github.com/jizhi0v0/macos27-beta-issues/blob/main/feedback/shortcuts.md) (github.com, 2026-06-26, 8/10): Log counts, build number and a failed retest for heavy logging after startup on a macOS 27 beta.
-2. [macOS Files & Folders System Settings Confusing UI](http://w.lapcatsoftware.com/articles/2026/7/12.html) (lapcatsoftware.com, 2026-07-27, 6/10): Screenshots show Files & Folders listing Full Disk Access for siriactionsd while the Full Disk Access pane shows it off.
-3. [what is siriactiond and why is it using so many resources](https://forums.macrumors.com/threads/what-is-siriactiond-and-why-is-it-using-so-many-resources.2424622) (forums.macrumors.com, 5/10): A user traces constant activity to a launcher running a shortcut every 15 seconds.
-4. [How to prevent "com.apple.siriactionsd" folder storing millions of spurious items?](https://web.archive.org/web/20261118130412/https://discussions.apple.com/thread/255458298) (discussions.apple.com, archived copy, 4/10): A report of the temporary folder refilling after it was cleared.
+1. [macos27-beta-issues: feedback/shortcuts.md](https://github.com/jizhi0v0/macos27-beta-issues/blob/main/feedback/shortcuts.md) (github.com, 2026-06-26): Log counts, build number and a failed retest for heavy logging after startup on a macOS 27 beta.
+2. [macOS Files & Folders System Settings Confusing UI](http://w.lapcatsoftware.com/articles/2026/7/12.html) (lapcatsoftware.com, 2026-07-27): Screenshots show Files & Folders listing Full Disk Access for siriactionsd while the Full Disk Access pane shows it off.
+3. [what is siriactiond and why is it using so many resources](https://forums.macrumors.com/threads/what-is-siriactiond-and-why-is-it-using-so-many-resources.2424622) (forums.macrumors.com): A user traces constant activity to a launcher running a shortcut every 15 seconds.
+4. [How to prevent "com.apple.siriactionsd" folder storing millions of spurious items?](https://web.archive.org/web/20261118130412/https://discussions.apple.com/thread/255458298) (discussions.apple.com, archived copy): A report of the temporary folder refilling after it was cleared.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ This sandboxed XPC service in Apple's private AmbientDisplay framework is starte
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AmbientDisplayAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AmbientDisplay.framework/Versions/A/XPCServices/com.apple.AmbientDisplayAgent.xpc/Contents/MacOS/com.apple.AmbientDisplayAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AmbientDisplayAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AmbientDisplay.framework/Versions/A/XPCServices/com.apple.AmbientDisplayAgent.xpc/Contents/MacOS/com.apple.AmbientDisplayAgent`.
 
 ## What it costs
 
@@ -88,11 +90,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [External monitor connected to closed M1 MacBook Air (Ventura) goes dark on brightness adjustment. Appears to be conflict with AmbientDisplayAgent.](https://github.com/MonitorControl/MonitorControl/issues/1233) (GitHub (MonitorControl), 2022-11-20, 7/10): Detailed report with a Console error and stack trace, closed without a confirmed cause.
-2. [when auto switch triggered, the AmbientDisplayAgent process use cpu a lot.](https://github.com/ApolloZhu/Dynamic-Dark-Mode/issues/61) (GitHub (Dynamic Dark Mode), 2019-04-29, 4/10): The app's developer calls the CPU problem a known macOS bug and refers the user to Apple.
-3. [Ambient Light Compensation in macOS — Still a Problem](https://infinitediaries.net/ambient-light-compensation-still-not-a-separate-function-still-a-problem/) (Infinite Diaries, 2017-06-02, 4/10): Describes the visible effect and cites a workaround that needs SIP turned off, which its source does not recommend.
+1. [External monitor connected to closed M1 MacBook Air (Ventura) goes dark on brightness adjustment. Appears to be conflict with AmbientDisplayAgent.](https://github.com/MonitorControl/MonitorControl/issues/1233) (GitHub (MonitorControl), 2022-11-20): Detailed report with a Console error and stack trace, closed without a confirmed cause.
+2. [when auto switch triggered, the AmbientDisplayAgent process use cpu a lot.](https://github.com/ApolloZhu/Dynamic-Dark-Mode/issues/61) (GitHub (Dynamic Dark Mode), 2019-04-29): The app's developer calls the CPU problem a known macOS bug and refers the user to Apple.
+3. [Ambient Light Compensation in macOS — Still a Problem](https://infinitediaries.net/ambient-light-compensation-still-not-a-separate-function-still-a-problem/) (Infinite Diaries, 2017-06-02): Describes the visible effect and cites a workaround that needs SIP turned off, which its source does not recommend.
 
 ## Not known yet
 

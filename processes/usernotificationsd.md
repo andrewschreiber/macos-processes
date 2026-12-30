@@ -34,11 +34,13 @@ This launchd agent is part of Apple's private UserNotificationsCore framework an
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.usernotificationsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.usernotificationsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/UserNotificationsCore.framework/Support/usernotificationsd`.
 
 ## What it costs
 
@@ -98,11 +100,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Claude Desktop 18.21953.0 (macOS 27.2): main thread still deadlocks on synchronous UNUserNotificationCenter XPC](https://github.com/anthropics/claude-code/issues/113437) (GitHub, 2026-12-02, 8/10): Samples and logs of usernoted, usernotificationsd and contactsd when notifications hang.
-2. [Apple: @exact/notifications calls UNUserNotificationCenter on the main thread, so a stalled usernotificationsd freezes the app](https://github.com/expo/exact/issues/2525) (GitHub, 2026-12-01, 5/10): For developers: why blocking notification calls freeze an app, reproduced on an iOS 27.0 simulator.
-3. [ci(e2e): stop the simulator delivering notifications during captures](https://github.com/water-rs/apple-backend/pull/251) (GitHub, 2026-09-18, 4/10): Shows the effect of unloading the job in a test simulator.
+1. [Claude Desktop 18.21953.0 (macOS 27.2): main thread still deadlocks on synchronous UNUserNotificationCenter XPC](https://github.com/anthropics/claude-code/issues/113437) (GitHub, 2026-12-02): Samples and logs of usernoted, usernotificationsd and contactsd when notifications hang.
+2. [Apple: @exact/notifications calls UNUserNotificationCenter on the main thread, so a stalled usernotificationsd freezes the app](https://github.com/expo/exact/issues/2525) (GitHub, 2026-12-01): For developers: why blocking notification calls freeze an app, reproduced on an iOS 27.0 simulator.
+3. [ci(e2e): stop the simulator delivering notifications during captures](https://github.com/water-rs/apple-backend/pull/251) (GitHub, 2026-09-18): Shows the effect of unloading the job in a test simulator.
 
 ## Not known yet
 

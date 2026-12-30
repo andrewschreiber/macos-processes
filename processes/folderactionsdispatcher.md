@@ -36,17 +36,19 @@ This per-user launchd agent starts at load and is kept alive, so it can be prese
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.FolderActionsDispatcher`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/FolderActionsDispatcher.app/Contents/MacOS/FolderActionsDispatcher && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.FolderActionsDispatcher"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/FolderActionsDispatcher.app/Contents/MacOS/FolderActionsDispatcher`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -99,13 +101,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Folder Actions for Persistence on macOS](https://specterops.io/blog/2019/04/08/folder-actions-for-persistence-on-macos/) (SpecterOps, 2019-04-08, 5/10): Shows defenders the process tree, settings file and permission prompts seen in Folder Actions abuse.
-2. [Deploying folder actions via Casper](https://community.jamf.com/general-discussions-2/deploying-folder-actions-via-casper-15191) (Jamf Nation, 2016-06-02, 5/10): For admins: an accepted System Events script for attaching Folder Actions across managed Macs.
-3. [Salesforce Files and Folder Actions Dispatcher memory use](https://trailhead.salesforce.com/trailblazer-community/feed/0D53000001lXqAZCA0) (Salesforce Trailblazer Community, 2015-01-08, 4/10): First-hand report of the runaway memory linked to the Trash.
-4. [Automator: Folder Action](https://www.macosxautomation.com/automator/folder-action/) (macosxautomation.com, 4/10): Walks through building a workflow and explains the one-time approval prompt.
-5. [Mac Automation Scripting Guide: Watching Folders](https://developer.apple.com/library/mac/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html) (Apple Developer Documentation Archive, 4/10): Apple's archived guide to writing, attaching and removing scripts.
+1. [Folder Actions for Persistence on macOS](https://specterops.io/blog/2019/04/08/folder-actions-for-persistence-on-macos/) (SpecterOps, 2019-04-08): Shows defenders the process tree, settings file and permission prompts seen in Folder Actions abuse.
+2. [Deploying folder actions via Casper](https://community.jamf.com/general-discussions-2/deploying-folder-actions-via-casper-15191) (Jamf Nation, 2016-06-02): For admins: an accepted System Events script for attaching Folder Actions across managed Macs.
+3. [Salesforce Files and Folder Actions Dispatcher memory use](https://trailhead.salesforce.com/trailblazer-community/feed/0D53000001lXqAZCA0) (Salesforce Trailblazer Community, 2015-01-08): First-hand report of the runaway memory linked to the Trash.
+4. [Automator: Folder Action](https://www.macosxautomation.com/automator/folder-action/) (macosxautomation.com): Walks through building a workflow and explains the one-time approval prompt.
+5. [Mac Automation Scripting Guide: Watching Folders](https://developer.apple.com/library/mac/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/WatchFolders.html) (Apple Developer Documentation Archive): Apple's archived guide to writing, attaching and removing scripts.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ Part of Managed Client (MCX), it runs as a root daemon, started at boot by a sep
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mdmclient`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/mdmclient && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mdmclient"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/mdmclient`.
 
 ## What it costs
 
@@ -115,13 +117,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Identifying MDM-managed user accounts on macOS Sequoia](https://derflounder.wordpress.com/2025/04/04/identifying-mdm-managed-user-accounts-on-macos-sequoia/) (Der Flounder, 2025-04-04, 7/10): Shows how to find which local account receives user-level profiles, with macOS 15.4 example output.
-2. [Macs running out of memory since Sonoma 14.1.2](https://community.jamf.com/t5/jamf-pro/macs-running-out-of-memory-since-sonoma-14-1-2/m-p/306615) (Jamf Nation, 2023-12-12, 6/10): Traces runaway memory use to a Jamf Pro known issue with duplicate profiles and gives a workaround.
-3. [macOS 14.4 and the Addigy MDM Watchdog](https://addigy.com/?p=41521) (Addigy, 2024-03-07, 5/10): Explains why scripts that restart the daemon with launchctl kickstart fail from macOS 14.4.
-4. [mdmclient - Configuration Profiles documentation](https://mosen.github.io/profiledocs/troubleshooting/mdmclient.html) (MacAdmins Community, 2016, 5/10): An old list of troubleshooting subcommands; Apple says the arguments can change.
-5. [SecurityAgent taking focus for plugin in macOS 26.1](https://developer.apple.com/forums/thread/807112) (Apple Developer Forums, 5/10): A developer links periodic mdmclient checks to SecurityAgent taking window focus. Apple has not confirmed the cause there.
+1. [Identifying MDM-managed user accounts on macOS Sequoia](https://derflounder.wordpress.com/2025/04/04/identifying-mdm-managed-user-accounts-on-macos-sequoia/) (Der Flounder, 2025-04-04): Shows how to find which local account receives user-level profiles, with macOS 15.4 example output.
+2. [Macs running out of memory since Sonoma 14.1.2](https://community.jamf.com/t5/jamf-pro/macs-running-out-of-memory-since-sonoma-14-1-2/m-p/306615) (Jamf Nation, 2023-12-12): Traces runaway memory use to a Jamf Pro known issue with duplicate profiles and gives a workaround.
+3. [macOS 14.4 and the Addigy MDM Watchdog](https://addigy.com/?p=41521) (Addigy, 2024-03-07): Explains why scripts that restart the daemon with launchctl kickstart fail from macOS 14.4.
+4. [mdmclient - Configuration Profiles documentation](https://mosen.github.io/profiledocs/troubleshooting/mdmclient.html) (MacAdmins Community, 2016): An old list of troubleshooting subcommands; Apple says the arguments can change.
+5. [SecurityAgent taking focus for plugin in macOS 26.1](https://developer.apple.com/forums/thread/807112) (Apple Developer Forums): A developer links periodic mdmclient checks to SecurityAgent taking window focus. Apple has not confirmed the cause there.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ This root daemon in the private SystemStatusServer framework has no Apple man pa
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.systemstatusd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SystemStatusServer.framework/Support/systemstatusd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.systemstatusd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SystemStatusServer.framework/Support/systemstatusd`.
 
 ## What it costs
 
@@ -97,11 +99,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS: per-screenshot ScreenCaptureKit streams drive ControlCenter/opendirectoryd/systemstatusd CPU via privacy-indicator churn](https://github.com/screenpipe/screenpipe/issues/7955) (GitHub, 2026-11-15, 9/10): Traces capture streams to Control Center and opendirectoryd, and tests several settings.
-2. [Codex Desktop Chronicle screen-capture helper repeatedly triggers macOS systemstatusd high CPU](https://github.com/openai/codex/issues/24367) (GitHub, 2026-05-24, 7/10): Logs, CPU and power readings tying high CPU to short-lived capture helpers.
-3. [Very high CPU usage after upgrading to 15.4 when idle](https://github.com/cormiertyshawn895/RecordingIndicatorUtility/issues/24) (GitHub, 2025, 6/10): Side effects of hiding the indicator, and the developer's command to reload the daemon.
+1. [macOS: per-screenshot ScreenCaptureKit streams drive ControlCenter/opendirectoryd/systemstatusd CPU via privacy-indicator churn](https://github.com/screenpipe/screenpipe/issues/7955) (GitHub, 2026-11-15): Traces capture streams to Control Center and opendirectoryd, and tests several settings.
+2. [Codex Desktop Chronicle screen-capture helper repeatedly triggers macOS systemstatusd high CPU](https://github.com/openai/codex/issues/24367) (GitHub, 2026-05-24): Logs, CPU and power readings tying high CPU to short-lived capture helpers.
+3. [Very high CPU usage after upgrading to 15.4 when idle](https://github.com/cormiertyshawn895/RecordingIndicatorUtility/issues/24) (GitHub, 2025): Side effects of hiding the indicator, and the developer's command to reload the daemon.
 
 ## Not known yet
 

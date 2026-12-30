@@ -36,17 +36,19 @@ This sandboxed agent in Apple's private SkyLight framework runs as the logged-in
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AquaAppearanceHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SkyLight.framework//Versions/A/Resources/AquaAppearanceHelper.app/Contents/MacOS/AquaAppearanceHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AquaAppearanceHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SkyLight.framework//Versions/A/Resources/AquaAppearanceHelper.app/Contents/MacOS/AquaAppearanceHelper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -83,13 +85,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [AquaAppearanceHelper recording screen on your Mac? Here's what's happening](https://techissuestoday.com/aquaappearancehelper-recording-screen-on-your-mac/) (TechIssuesToday, 2024-12-03, 6/10): Collects user reports, the answer attributed to Apple Support, and a macOS 15.2 check.
-2. [AquaAppearanceHelper is recording the screen?](https://web.archive.org/web/20261116210128/https://discussions.apple.com/thread/255827606) (Apple Community, archived copy, 5/10): The user thread that other articles cite.
-3. ["AquaAppearanceHelper" is recording my screen?!](https://forums.macrumors.com/threads/aquaappearancehelper-is-recording-my-screen.2443598/) (MacRumors Forums, 5/10): A second user discussion of the notice.
-4. [AquaApperanceHelper showing up on iMac control panel when logging in](https://web.archive.org/web/20261118142431/https://discussions.apple.com/thread/255867264) (Apple Community, archived copy, 5/10): Reports the process appearing at login, not during video playback.
-5. [AquaAppearanceHelper is Recording the Screen, What Does It Mean?](https://macreports.com/aquaappearancehelper-is-recording-the-screen-what-does-it-mean/) (macReports, 2024-11-17, 4/10): Shows where to review screen recording permissions.
+1. [AquaAppearanceHelper recording screen on your Mac? Here's what's happening](https://techissuestoday.com/aquaappearancehelper-recording-screen-on-your-mac/) (TechIssuesToday, 2024-12-03): Collects user reports, the answer attributed to Apple Support, and a macOS 15.2 check.
+2. [AquaAppearanceHelper is recording the screen?](https://web.archive.org/web/20261116210128/https://discussions.apple.com/thread/255827606) (Apple Community, archived copy): The user thread that other articles cite.
+3. ["AquaAppearanceHelper" is recording my screen?!](https://forums.macrumors.com/threads/aquaappearancehelper-is-recording-my-screen.2443598/) (MacRumors Forums): A second user discussion of the notice.
+4. [AquaApperanceHelper showing up on iMac control panel when logging in](https://web.archive.org/web/20261118142431/https://discussions.apple.com/thread/255867264) (Apple Community, archived copy): Reports the process appearing at login, not during video playback.
+5. [AquaAppearanceHelper is Recording the Screen, What Does It Mean?](https://macreports.com/aquaappearancehelper-is-recording-the-screen-what-does-it-mean/) (macReports, 2024-11-17): Shows where to review screen recording permissions.
 
 ## Not known yet
 

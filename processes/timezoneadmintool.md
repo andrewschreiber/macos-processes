@@ -36,17 +36,19 @@ launchd runs it from the TimeZone preference pane bundle as com.apple.preference
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.TimeZoneAdminTool`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PreferencePanes/DateAndTime.prefPane/Contents/Resources/TimeZone.prefPane/Contents/Resources/TimeZoneAdminTool && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.TimeZoneAdminTool"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PreferencePanes/DateAndTime.prefPane/Contents/Resources/TimeZone.prefPane/Contents/Resources/TimeZoneAdminTool`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -77,7 +79,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

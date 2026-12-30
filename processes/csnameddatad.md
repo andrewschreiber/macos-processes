@@ -35,11 +35,13 @@ Apple's man page for the csnameddata command, which can also list keys and value
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.carboncore.csnameddata`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/XPCServices/csnameddatad.xpc/Contents/MacOS/csnameddatad && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.carboncore.csnameddata"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/CarbonCore.framework/Versions/A/XPCServices/csnameddatad.xpc/Contents/MacOS/csnameddatad`.
 
 ## What it costs
 
@@ -62,9 +64,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [csnameddata(8) man page](https://keith.github.io/xcode-man-pages/csnameddata.8.html) (keith.github.io, 2020-08-01, 5/10): Copy of Apple's man page for the csnameddata command, which shows, sets and flushes CSNamedData data.
+1. [csnameddata(8) man page](https://keith.github.io/xcode-man-pages/csnameddata.8.html) (keith.github.io, 2020-08-01): Copy of Apple's man page for the csnameddata command, which shows, sets and flushes CSNamedData data.
 
 ## Not known yet
 

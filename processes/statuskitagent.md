@@ -36,11 +36,13 @@ It runs as the logged-in user, with separate launchd services for publishing sta
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.StatusKitAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/StatusKit.framework/StatusKitAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.StatusKitAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/StatusKit.framework/StatusKitAgent`.
 
 ## What it costs
 
@@ -95,9 +97,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [StatusKit: Focus status sharing invitations, invited users and statuses](https://github.com/abrignoni/iLEAPP/pull/3017) (GitHub (iLEAPP), 2026-12-03, 5/10): Shows which records the StatusKit databases keep on an iPhone, and what they cannot prove.
+1. [StatusKit: Focus status sharing invitations, invited users and statuses](https://github.com/abrignoni/iLEAPP/pull/3017) (GitHub (iLEAPP), 2026-12-03): Shows which records the StatusKit databases keep on an iPhone, and what they cannot prove.
 
 ## Not known yet
 

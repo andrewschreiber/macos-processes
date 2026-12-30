@@ -34,11 +34,13 @@ It is a sandboxed app extension inside Podcasts.app, not a launchd job, and link
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.podcasts.widget`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Podcasts.app/Contents/PlugIns/PodcastsWidget.appex/Contents/MacOS/PodcastsWidget && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.podcasts.widget"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Podcasts.app/Contents/PlugIns/PodcastsWidget.appex/Contents/MacOS/PodcastsWidget`.
 
 ## What it costs
 
@@ -85,9 +87,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Use the Podcasts widget on Mac](https://support.apple.com/guide/podcasts/podd2d9d8f5c/1.1.0/mac/15.0) (Apple Support, 5/10): Apple's Podcasts widget guide, which does not name the process.
+1. [Use the Podcasts widget on Mac](https://support.apple.com/guide/podcasts/podd2d9d8f5c/1.1.0/mac/15.0) (Apple Support): Apple's Podcasts widget guide, which does not name the process.
 
 ## Not known yet
 

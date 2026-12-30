@@ -36,11 +36,13 @@ This launch agent's launchd job registers a push service, so it can probably be 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.SafariBookmarksSyncAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Cryptexes/App/usr/libexec/SafariBookmarksSyncAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.SafariBookmarksSyncAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Cryptexes/App/usr/libexec/SafariBookmarksSyncAgent`.
 
 ## What it costs
 
@@ -113,13 +115,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [MacOS High Sierra – SafariBookmarksSyncAgent CPU problem (updated 20180321)](https://ausfestivus.wordpress.com/2018/03/20/macos-high-sierra-safaribookmarkssyncagent-cpu-problem/) (Ausfestivus's Blog, 2018-03-20, 8/10): Shows the Console errors and a full bookmark sync reset, with mixed reader results.
-2. [SafariBookmarksSyncAgent high CPU, RAM, Disk usage on Mac and iPhone](https://web.archive.org/web/20261118134011/https://discussions.apple.com/thread/255269359) (Apple Community, 2023-11, archived copy, 6/10): Links the load on macOS 14.1 to a growing SafariTabs.db, and shows it returning after sync is re-enabled.
-3. [If your iCloud or Safari bookmarks aren't syncing](https://support.apple.com/en-gb/111761) (Apple Support, 2026-06-16, 5/10): Apple's own steps for the sync feature, without naming this process.
-4. [SafariBookmarksSyncAgent write too much to SSD](https://developer.apple.com/forums/thread/709111) (Apple Developer Forums, 5/10): Users report heavy disk writes on macOS 12.4. One first blames CloudTabs.db, then SafariTabs.db.
-5. [SafariBookmarksSyncAgent quits unexpectedly](https://developer.apple.com/forums/thread/769771) (Apple Developer Forums, 5/10): Reports repeated crashes on macOS 14.7.1 while Xcode is open.
+1. [MacOS High Sierra – SafariBookmarksSyncAgent CPU problem (updated 20180321)](https://ausfestivus.wordpress.com/2018/03/20/macos-high-sierra-safaribookmarkssyncagent-cpu-problem/) (Ausfestivus's Blog, 2018-03-20): Shows the Console errors and a full bookmark sync reset, with mixed reader results.
+2. [SafariBookmarksSyncAgent high CPU, RAM, Disk usage on Mac and iPhone](https://web.archive.org/web/20261118134011/https://discussions.apple.com/thread/255269359) (Apple Community, 2023-11, archived copy): Links the load on macOS 14.1 to a growing SafariTabs.db, and shows it returning after sync is re-enabled.
+3. [If your iCloud or Safari bookmarks aren't syncing](https://support.apple.com/en-gb/111761) (Apple Support, 2026-06-16): Apple's own steps for the sync feature, without naming this process.
+4. [SafariBookmarksSyncAgent write too much to SSD](https://developer.apple.com/forums/thread/709111) (Apple Developer Forums): Users report heavy disk writes on macOS 12.4. One first blames CloudTabs.db, then SafariTabs.db.
+5. [SafariBookmarksSyncAgent quits unexpectedly](https://developer.apple.com/forums/thread/769771) (Apple Developer Forums): Reports repeated crashes on macOS 14.7.1 while Xcode is open.
 
 ## Not known yet
 

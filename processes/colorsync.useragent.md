@@ -36,17 +36,19 @@ Apple's man page says only that it provides services for the ColorSync framework
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.colorsync`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/ColorSync.framework/Support/colorsync.useragent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.colorsync"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/ColorSync.framework/Support/colorsync.useragent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -89,12 +91,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [ColorSync hang in MacOS Tahoe 26.3.1 - solved by disabling colorsyncd and colorsync.useragent](https://github.com/waydabber/BetterDisplay/discussions/5357) (GitHub, 2026-04-27, 9/10): Setup details, reproduction steps, developer replies and other user reports.
-2. [docs: a switched-off monitor can trap ColorSync in a loop that slows sessions](https://github.com/clintcan/macrdp/pull/362) (GitHub, 2026-12-08, 7/10): How the ColorSync processes can keep triggering each other, and how to spot it.
-3. [App menu can freeze while waiting for ColorSync profile updates](https://github.com/waydabber/BetterDisplay/issues/6044) (GitHub, 2026-11-11, 7/10): Spindump analysis of apps blocked while they wait for this agent on macOS 26.7.1.
-4. [The Mac got slower, and quitting the app didn't fix it](https://dev.to/vishwas3000/the-mac-got-slower-and-quitting-the-app-didnt-fix-it-1jod) (DEV Community, 2026-09-01, 7/10): A developer traces ColorSync CPU load to changing virtual display identities, with measurements and a code fix.
+1. [ColorSync hang in MacOS Tahoe 26.3.1 - solved by disabling colorsyncd and colorsync.useragent](https://github.com/waydabber/BetterDisplay/discussions/5357) (GitHub, 2026-04-27): Setup details, reproduction steps, developer replies and other user reports.
+2. [docs: a switched-off monitor can trap ColorSync in a loop that slows sessions](https://github.com/clintcan/macrdp/pull/362) (GitHub, 2026-12-08): How the ColorSync processes can keep triggering each other, and how to spot it.
+3. [App menu can freeze while waiting for ColorSync profile updates](https://github.com/waydabber/BetterDisplay/issues/6044) (GitHub, 2026-11-11): Spindump analysis of apps blocked while they wait for this agent on macOS 26.7.1.
+4. [The Mac got slower, and quitting the app didn't fix it](https://dev.to/vishwas3000/the-mac-got-slower-and-quitting-the-app-didnt-fix-it-1jod) (DEV Community, 2026-09-01): A developer traces ColorSync CPU load to changing virtual display identities, with measurements and a code fix.
 
 ## Not known yet
 

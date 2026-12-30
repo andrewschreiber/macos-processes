@@ -36,11 +36,13 @@ Apps exchange XPC messages with it, and can promise data in a format and supply 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.pboard`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/pboard && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.pboard"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/pboard`.
 
 ## What it costs
 
@@ -95,12 +97,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Cut-Copy-Paste: Inside the Pasteboard/Clipboard](https://eclecticlight.co/2020/05/12/cut-copy-paste-inside-the-pasteboard-clipboard/) (The Eclectic Light Company, 2020-05-12, 6/10): Follows a copy and a paste through the log and lists the requests pboard supports.
-2. [Copy Paste Not Working on Mac? Here’s How to Fix a Stuck Clipboard](https://osxdaily.com/?p=71249) (OSXDaily, 2018-02-02, 4/10): Steps for restarting pboard, with years of reader comments on whether it helped.
-3. [pboard taking all CPU on Beta 2](https://developer.apple.com/forums/thread/51870) (Apple Developer Forums, 2016-07, 4/10): Two users link the CPU spike to copying on an iOS 10 device. No reply from Apple.
-4. [Pasteboard Concepts](https://developer.apple.com/library/ios/DOCUMENTATION/Cocoa/Conceptual/PasteboardGuide106/Articles/pbConcepts.html) (Apple Developer Documentation Archive, 4/10): Apple's old guide to named pasteboards, promised data and memory, which calls the server process pbs.
+1. [Cut-Copy-Paste: Inside the Pasteboard/Clipboard](https://eclecticlight.co/2020/05/12/cut-copy-paste-inside-the-pasteboard-clipboard/) (The Eclectic Light Company, 2020-05-12): Follows a copy and a paste through the log and lists the requests pboard supports.
+2. [Copy Paste Not Working on Mac? Here’s How to Fix a Stuck Clipboard](https://osxdaily.com/?p=71249) (OSXDaily, 2018-02-02): Steps for restarting pboard, with years of reader comments on whether it helped.
+3. [pboard taking all CPU on Beta 2](https://developer.apple.com/forums/thread/51870) (Apple Developer Forums, 2016-07): Two users link the CPU spike to copying on an iOS 10 device. No reply from Apple.
+4. [Pasteboard Concepts](https://developer.apple.com/library/ios/DOCUMENTATION/Cocoa/Conceptual/PasteboardGuide106/Articles/pbConcepts.html) (Apple Developer Documentation Archive): Apple's old guide to named pasteboards, promised data and memory, which calls the server process pbs.
 
 ## Not known yet
 

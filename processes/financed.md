@@ -36,11 +36,13 @@ It runs as a launchd agent for the logged-in user, who cannot use it directly, a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.financed`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/FinanceKit.framework/financed && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.financed"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/FinanceKit.framework/financed`.
 
 ## What it costs
 
@@ -96,10 +98,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Wallet Orders updates arrive hours late even though the push reaches the device](https://developer.apple.com/forums/topics/app-and-system-services/app-and-system-services-apple-pay?page=2) (Apple Developer Forums, 2026, 6/10): Forum list with the post (thread 854555). Timed iPhone logs show financed receiving an order push without fetching the order.
-2. [financed(8) - macOS 13.6.5 Manual Pages](https://man.freebsd.org/cgi/man.cgi?query=financed&sektion=8&manpath=macOS+13.6.5) (FreeBSD Manual Pages, 5/10): Apple's man page online, showing the process was already in macOS 13.
+1. [Wallet Orders updates arrive hours late even though the push reaches the device](https://developer.apple.com/forums/topics/app-and-system-services/app-and-system-services-apple-pay?page=2) (Apple Developer Forums, 2026): Forum list with the post (thread 854555). Timed iPhone logs show financed receiving an order push without fetching the order.
+2. [financed(8) - macOS 13.6.5 Manual Pages](https://man.freebsd.org/cgi/man.cgi?query=financed&sektion=8&manpath=macOS+13.6.5) (FreeBSD Manual Pages): Apple's man page online, showing the process was already in macOS 13.
 
 ## Not known yet
 

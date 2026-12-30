@@ -36,11 +36,13 @@ launchd runs it as root, and it serves the Mach services com.apple.nehelper and 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.nehelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/nehelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.nehelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/nehelper`.
 
 ## What it costs
 
@@ -103,7 +105,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

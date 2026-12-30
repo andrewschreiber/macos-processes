@@ -36,11 +36,13 @@ The man page says not to invoke it directly; launchd runs it as the \_applepay u
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.nfcd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/nfcd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.nfcd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/nfcd`.
 
 ## What it costs
 
@@ -86,10 +88,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Strong Customer Authentication for Apple Pay on Mac mini with M4 running macOS Sequoia 15.4](https://cdsassets.apple.com/live/3M91W9GR/psd2_2024os/ANSSI202536ST.pdf) (Apple, 2025-08-11, 6/10): Apple's security document on how the parts of Apple Pay on a Mac fit together.
-2. [Do macbook pros have built in NFC readers, given they all have applepay?](https://forums.macrumors.com/threads/do-macbook-pros-have-built-in-nfc-readers-given-they-all-have-applepay.2339065/) (MacRumors Forums, 4/10): Users discuss nfcd traffic and whether a MacBook Pro has NFC hardware.
+1. [Strong Customer Authentication for Apple Pay on Mac mini with M4 running macOS Sequoia 15.4](https://cdsassets.apple.com/live/3M91W9GR/psd2_2024os/ANSSI202536ST.pdf) (Apple, 2025-08-11): Apple's security document on how the parts of Apple Pay on a Mac fit together.
+2. [Do macbook pros have built in NFC readers, given they all have applepay?](https://forums.macrumors.com/threads/do-macbook-pros-have-built-in-nfc-readers-given-they-all-have-applepay.2339065/) (MacRumors Forums): Users discuss nfcd traffic and whether a MacBook Pro has NFC hardware.
 
 ## Not known yet
 

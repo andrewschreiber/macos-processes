@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user; its man page says it has no confi
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.SafariLaunchAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Cryptexes/App/usr/libexec/SafariLaunchAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.SafariLaunchAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Cryptexes/App/usr/libexec/SafariLaunchAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -80,9 +82,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What is SafariLaunchAgent on macOS?](https://macosbin.com/bin/safarilaunchagent) (macosbin.com, 4/10): Quotes the man page description and lists a different file path, inside SafariSupport.bundle.
+1. [What is SafariLaunchAgent on macOS?](https://macosbin.com/bin/safarilaunchagent) (macosbin.com): Quotes the man page description and lists a different file path, inside SafariSupport.bundle.
 
 ## Not known yet
 

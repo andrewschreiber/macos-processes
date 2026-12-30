@@ -34,17 +34,19 @@ Apple's man page says only that it provides support for StoreKit. It is a launch
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.storekitagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/StoreKit.framework/Support/storekitagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.storekitagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/StoreKit.framework/Support/storekitagent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -91,12 +93,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [iOS-on-macOS app receipt not saved in recent macOS versions](https://developer.apple.com/forums/thread/730374) (Apple Developer Forums, 6/10): A developer traces broken purchases in an iOS app on Mac to a sandbox denial when writing the receipt.
-2. [Runtime error when using StoreKit 2](https://developer.apple.com/forums/thread/724084) (Apple Developer Forums, 2023, 5/10): Two developers show error logs from Mac customers whose purchases stopped working. No confirmed cause.
-3. [macOS TestFlight app using Xcode environment for IAP](https://developer.apple.com/forums/thread/731028) (Apple Developer Forums, 2023, 5/10): A TestFlight app seems stuck in the Xcode purchase environment. Others report similar localhost errors. Restarting or killing the agent helped some.
-4. [NSCocoaErrorDomain 4097: connection to service named com.apple.storekitagent](https://developer.apple.com/forums/thread/743789) (Apple Developer Forums, 5/10): Users try several workarounds for the 4097 connection error.
+1. [iOS-on-macOS app receipt not saved in recent macOS versions](https://developer.apple.com/forums/thread/730374) (Apple Developer Forums): A developer traces broken purchases in an iOS app on Mac to a sandbox denial when writing the receipt.
+2. [Runtime error when using StoreKit 2](https://developer.apple.com/forums/thread/724084) (Apple Developer Forums, 2023): Two developers show error logs from Mac customers whose purchases stopped working. No confirmed cause.
+3. [macOS TestFlight app using Xcode environment for IAP](https://developer.apple.com/forums/thread/731028) (Apple Developer Forums, 2023): A TestFlight app seems stuck in the Xcode purchase environment. Others report similar localhost errors. Restarting or killing the agent helped some.
+4. [NSCocoaErrorDomain 4097: connection to service named com.apple.storekitagent](https://developer.apple.com/forums/thread/743789) (Apple Developer Forums): Users try several workarounds for the 4097 connection error.
 
 ## Not known yet
 

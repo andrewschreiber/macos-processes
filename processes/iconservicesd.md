@@ -34,11 +34,13 @@ This launchd daemon starts at load, runs as the \_iconservices user, not root, a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.iconservicesd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/iconservicesd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.iconservicesd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/iconservicesd`.
 
 ## What it costs
 
@@ -54,7 +56,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.iconservices.iconservicesd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -88,11 +90,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Clearing the Icon Services Cache in Mojave](https://mjtsai.com/blog/2019/02/01/clearing-the-icon-services-cache-in-mojave/) (Michael Tsai, 2019-02-01, 6/10): Reader results from Mojave to Monterey, including failed cache clearing.
-2. [Why doesn't that document's icon display properly? Beyond QuickLook](https://eclecticlight.co/2019/01/30/why-doesnt-that-documents-icon-display-properly-beyond-quicklook/) (The Eclectic Light Company, 2019-01-30, 5/10): Traces how a document gets its icon and how to clear the caches, with warnings.
-3. [How QuickLook provides thumbnails and previews](https://eclecticlight.co/2026/05/18/how-quicklook-provides-thumbnails-and-previews/) (The Eclectic Light Company, 2026-05-18, 4/10): Explains step by step how Icon Services, the thumbnail cache and QuickLook interact.
+1. [Clearing the Icon Services Cache in Mojave](https://mjtsai.com/blog/2019/02/01/clearing-the-icon-services-cache-in-mojave/) (Michael Tsai, 2019-02-01): Reader results from Mojave to Monterey, including failed cache clearing.
+2. [Why doesn't that document's icon display properly? Beyond QuickLook](https://eclecticlight.co/2019/01/30/why-doesnt-that-documents-icon-display-properly-beyond-quicklook/) (The Eclectic Light Company, 2019-01-30): Traces how a document gets its icon and how to clear the caches, with warnings.
+3. [How QuickLook provides thumbnails and previews](https://eclecticlight.co/2026/05/18/how-quicklook-provides-thumbnails-and-previews/) (The Eclectic Light Company, 2026-05-18): Explains step by step how Icon Services, the thumbnail cache and QuickLook interact.
 
 ## Not known yet
 

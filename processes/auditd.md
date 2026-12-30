@@ -36,17 +36,19 @@ It answers requests from the audit command and notifications from the kernel, an
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.auditd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/auditd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.auditd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/auditd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -101,12 +103,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [WWDC22 session 110345 on Endpoint Security](https://developer.apple.com/videos/play/wwdc2022/110345) (developer.apple.com, 2022, 8/10): Apple explains which Endpoint Security events replace the audit trail, including login and authentication events.
-2. [AUDIT\_CONTROL(5) File Formats Manual](https://keith.github.io/xcode-man-pages/audit_control.5.html) (keith.github.io, 8/10): Copy of Apple's manual page with every configuration line, policy flag and default.
-3. [APPL-15-001003 - The macOS system must enable security auditing.](https://www.tenable.com/audits/items/DISA_STIG_Apple_macOS_15_Sequoia_v1r4.audit:22872428b060baadbfde52fdf0127817) (tenable.com, 5/10): Gives the DISA STIG commands that turn on auditing in macOS 15.
-4. [3.1 Ensure Security Auditing Is Enabled](https://www.tenable.com/audits/items/CIS_Apple_macOS_14.0_Sonoma_v2.0.0_L1.audit:249c7df808f94171458e6b803fbb2a77) (tenable.com, 5/10): Shows why the CIS benchmark for macOS 14 still asks for this service.
+1. [WWDC22 session 110345 on Endpoint Security](https://developer.apple.com/videos/play/wwdc2022/110345) (developer.apple.com, 2022): Apple explains which Endpoint Security events replace the audit trail, including login and authentication events.
+2. [AUDIT\_CONTROL(5) File Formats Manual](https://keith.github.io/xcode-man-pages/audit_control.5.html) (keith.github.io): Copy of Apple's manual page with every configuration line, policy flag and default.
+3. [APPL-15-001003 - The macOS system must enable security auditing.](https://www.tenable.com/audits/items/DISA_STIG_Apple_macOS_15_Sequoia_v1r4.audit:22872428b060baadbfde52fdf0127817) (tenable.com): Gives the DISA STIG commands that turn on auditing in macOS 15.
+4. [3.1 Ensure Security Auditing Is Enabled](https://www.tenable.com/audits/items/CIS_Apple_macOS_14.0_Sonoma_v2.0.0_L1.audit:249c7df808f94171458e6b803fbb2a77) (tenable.com): Shows why the CIS benchmark for macOS 14 still asks for this service.
 
 ## Not known yet
 

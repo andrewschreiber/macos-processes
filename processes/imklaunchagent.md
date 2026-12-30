@@ -34,11 +34,13 @@ Part of InputMethodKit, the macOS framework for input methods. Its man page says
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.imklaunchagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/InputMethodKit.framework/Resources/imklaunchagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.imklaunchagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/InputMethodKit.framework/Resources/imklaunchagent`.
 
 ## What it costs
 
@@ -80,11 +82,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fix(macos): 输入法进程一律以 SIGKILL 收尾，避免被系统封禁后变灰](https://github.com/metasequoiaime/msime/pull/11231) (GitHub, 2026-11-10, 9/10): Developer notes in Chinese on the crash limit: 11 deaths in 30 minutes, tested on macOS 27.2.
-2. [\[macOS\] Korean IME composition breaks after long sessions; last Hangul syllable not committed until Enter/Space (IMKCFRunLoopWakeUpReliable mach port error)](https://github.com/sublimehq/sublime_text/issues/7049) (GitHub, 2026-12-18, 7/10): Korean typing fault in Sublime Text. Restarting this agent did not help; the workaround force-quits it, against Apple's man page.
-3. [fix(mac): stop spending the input-method restart budget on idle churn](https://github.com/chiakich/ChiaKey/pull/28) (GitHub, 2026-10-15, 4/10): Another developer describes the restart limit and grayed-out input method, without naming this agent.
+1. [fix(macos): 输入法进程一律以 SIGKILL 收尾，避免被系统封禁后变灰](https://github.com/metasequoiaime/msime/pull/11231) (GitHub, 2026-11-10): Developer notes in Chinese on the crash limit: 11 deaths in 30 minutes, tested on macOS 27.2.
+2. [\[macOS\] Korean IME composition breaks after long sessions; last Hangul syllable not committed until Enter/Space (IMKCFRunLoopWakeUpReliable mach port error)](https://github.com/sublimehq/sublime_text/issues/7049) (GitHub, 2026-12-18): Korean typing fault in Sublime Text. Restarting this agent did not help; the workaround force-quits it, against Apple's man page.
+3. [fix(mac): stop spending the input-method restart budget on idle churn](https://github.com/chiakich/ChiaKey/pull/28) (GitHub, 2026-10-15): Another developer describes the restart limit and grayed-out input method, without naming this agent.
 
 ## Not known yet
 

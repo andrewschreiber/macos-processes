@@ -36,17 +36,19 @@ A launchd agent for the logged-in user, it queues download requests and passes t
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.speech.SpeechDataInstallerd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SpeechObjects.framework/Versions/A/SpeechDataInstallerd.app/Contents/MacOS/SpeechDataInstallerd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.speech.SpeechDataInstallerd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SpeechObjects.framework/Versions/A/SpeechDataInstallerd.app/Contents/MacOS/SpeechDataInstallerd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -89,10 +91,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [As of 9.30.25 Speech Downloader popups continue](https://web.archive.org/web/20261119082202/https://discussions.apple.com/thread/256152635) (Apple Community, 2025, archived copy, 5/10): Shows the prompt still being reported on macOS Tahoe 26.0.1.
-2. [Speech downloader is trying to modify your system settings](https://web.archive.org/web/20261118031823/https://discussions.apple.com/thread/250057484) (Apple Community, archived copy, 5/10): Users trace the repeated prompt to this process and share the voice setting that stopped it for some.
+1. [As of 9.30.25 Speech Downloader popups continue](https://web.archive.org/web/20261119082202/https://discussions.apple.com/thread/256152635) (Apple Community, 2025, archived copy): Shows the prompt still being reported on macOS Tahoe 26.0.1.
+2. [Speech downloader is trying to modify your system settings](https://web.archive.org/web/20261118031823/https://discussions.apple.com/thread/250057484) (Apple Community, archived copy): Users trace the repeated prompt to this process and share the voice setting that stopped it for some.
 
 ## Not known yet
 

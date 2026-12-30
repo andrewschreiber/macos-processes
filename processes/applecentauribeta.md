@@ -34,17 +34,19 @@ Independent researchers describe three DriverKit extensions for the N1, each run
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.driver.AppleCentauriBeta`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/DriverExtensions/AppleCentauriBeta.dext/AppleCentauriBeta && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.driver.AppleCentauriBeta"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/DriverExtensions/AppleCentauriBeta.dext/AppleCentauriBeta`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -79,10 +81,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [N1 (M5/M6 Macs): which PCIe function carries Thread (802.15.4)?](https://github.com/aurora-silicon/linux/issues/2390) (GitHub, 2026-11-19, 7/10): Device listings from several Macs, including which services connect when Thread is active.
-2. [Meet N1: Apple's wireless chip](https://almamatertech.com/notes/n1-1-meet-n1/) (Almamater Technologies, 2026-10-21, 7/10): Explains the three N1 drivers, their client services, and the chip's firmware, from a Mac's own files and logs.
+1. [N1 (M5/M6 Macs): which PCIe function carries Thread (802.15.4)?](https://github.com/aurora-silicon/linux/issues/2390) (GitHub, 2026-11-19): Device listings from several Macs, including which services connect when Thread is active.
+2. [Meet N1: Apple's wireless chip](https://almamatertech.com/notes/n1-1-meet-n1/) (Almamater Technologies, 2026-10-21): Explains the three N1 drivers, their client services, and the chip's firmware, from a Mac's own files and logs.
 
 ## Not known yet
 

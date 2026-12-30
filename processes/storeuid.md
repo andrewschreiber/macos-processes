@@ -36,17 +36,19 @@ It runs as a launchd agent for the logged-in user. Its entitlements cover App St
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.storeuid`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/storeuid.app/Contents/MacOS/storeuid && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.storeuid"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/storeuid.app/Contents/MacOS/storeuid`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -87,11 +89,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How to prevent background Mac App Store rating windows](https://furnacecreek.org/blog/2024-04-14-how-to-prevent-background-mac-app-store-rating-windows) (Furnace Creek Software, 2024-04-14, 6/10): Explains why rating windows can open in the background since macOS Sonoma, with a code fix.
-2. [storeuid Process Incorrectly Appearing as Frontmost Window](https://developer.apple.com/forums/thread/795825) (Apple Developer Forums, 2025-08, 5/10): Useful if a window manager or script picks up storeuid. Apple staff only requested a bug report.
-3. [In-app purchase fail to get receipts and macos says application damaged](https://developer.apple.com/forums/thread/707259) (Apple Developer Forums, 4/10): Console output from a failed receipt request, where macOS then reports the app as damaged.
+1. [How to prevent background Mac App Store rating windows](https://furnacecreek.org/blog/2024-04-14-how-to-prevent-background-mac-app-store-rating-windows) (Furnace Creek Software, 2024-04-14): Explains why rating windows can open in the background since macOS Sonoma, with a code fix.
+2. [storeuid Process Incorrectly Appearing as Frontmost Window](https://developer.apple.com/forums/thread/795825) (Apple Developer Forums, 2025-08): Useful if a window manager or script picks up storeuid. Apple staff only requested a bug report.
+3. [In-app purchase fail to get receipts and macos says application damaged](https://developer.apple.com/forums/thread/707259) (Apple Developer Forums): Console output from a failed receipt request, where macOS then reports the app as damaged.
 
 ## Not known yet
 

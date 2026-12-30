@@ -34,11 +34,13 @@ The sandboxed extension sits inside Photos.app, links WidgetKit, SwiftUI and the
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Photos.PhotosReliveWidget`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Photos.app/Contents/PlugIns/PhotosReliveWidget.appex/Contents/MacOS/PhotosReliveWidget && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Photos.PhotosReliveWidget"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Photos.app/Contents/PlugIns/PhotosReliveWidget.appex/Contents/MacOS/PhotosReliveWidget`.
 
 ## What it costs
 
@@ -84,9 +86,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Use Photos widgets on Mac](https://support.apple.com/guide/photos/pht97b7621fa/10.0/mac/15.0) (support.apple.com, 5/10): Apple's short guide to the Photos widgets. It does not name the process.
+1. [Use Photos widgets on Mac](https://support.apple.com/guide/photos/pht97b7621fa/10.0/mac/15.0) (support.apple.com): Apple's short guide to the Photos widgets. It does not name the process.
 
 ## Not known yet
 

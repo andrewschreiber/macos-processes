@@ -36,11 +36,13 @@ A launchd agent for the logged-in user; its man page says users should not start
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.MTLAssetUpgraderD`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/MTLAssetUpgraderD && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.MTLAssetUpgraderD"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/MTLAssetUpgraderD`.
 
 ## What it costs
 
@@ -83,11 +85,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Target and optimize GPU binaries with Metal 3](https://developer.apple.com/videos/play/wwdc2022/10102/) (developer.apple.com, 2022, 5/10): Apple explains how developers build Metal binary archives and when the system upgrades them, without naming the process.
-2. [Photoshop 23 mit OCLP startet nicht MTLAssetUpgraderD crashes](https://www.hackintosh-forum.de/forum/thread/58831-photoshop-23-mit-oclp-startet-nicht-mtlassetupgraderd-crashes/) (hackintosh-forum.de, 5/10): German thread: crash message and Photoshop launch failure on an unsupported Mac running Ventura via OpenCore Legacy Patcher.
-3. [MTLAssetUpgraderD quit unexpectedly](https://forums.macrumors.com/threads/mtlassetupgraderd-quit-unexpectedly.2390389/) (forums.macrumors.com, 4/10): User thread about this process's crash message.
+1. [Target and optimize GPU binaries with Metal 3](https://developer.apple.com/videos/play/wwdc2022/10102/) (developer.apple.com, 2022): Apple explains how developers build Metal binary archives and when the system upgrades them, without naming the process.
+2. [Photoshop 23 mit OCLP startet nicht MTLAssetUpgraderD crashes](https://www.hackintosh-forum.de/forum/thread/58831-photoshop-23-mit-oclp-startet-nicht-mtlassetupgraderd-crashes/) (hackintosh-forum.de): German thread: crash message and Photoshop launch failure on an unsupported Mac running Ventura via OpenCore Legacy Patcher.
+3. [MTLAssetUpgraderD quit unexpectedly](https://forums.macrumors.com/threads/mtlassetupgraderd-quit-unexpectedly.2390389/) (forums.macrumors.com): User thread about this process's crash message.
 
 ## Not known yet
 

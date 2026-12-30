@@ -36,17 +36,19 @@ The man page says configd's PowerManagement plugin launches it and that most HID
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ioupsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/ioupsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ioupsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/ioupsd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -94,10 +96,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [IOUPSD(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/ioupsd.8.html) (keith.github.io, 2005-10-25, 4/10): Web copy of Apple's man page, with related links.
-2. [ioupsd crashing + UPS shutdown not working](https://forums.macrumors.com/threads/ioupsd-crashing-ups-shutdown-not-working.2240720/) (MacRumors Forums, 4/10): A Mac Pro owner reports repeated ioupsd crashes with a CyberPower UPS on USB.
+1. [IOUPSD(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/ioupsd.8.html) (keith.github.io, 2005-10-25): Web copy of Apple's man page, with related links.
+2. [ioupsd crashing + UPS shutdown not working](https://forums.macrumors.com/threads/ioupsd-crashing-ups-shutdown-not-working.2240720/) (MacRumors Forums): A Mac Pro owner reports repeated ioupsd crashes with a CyberPower UPS on USB.
 
 ## Not known yet
 

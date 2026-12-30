@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user and offers the Mach services com.a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.webinspectord`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Cryptexes/App/usr/libexec/webinspectord && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.webinspectord"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Cryptexes/App/usr/libexec/webinspectord`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -86,10 +88,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[macOS\] Deny mach lookup of 'com.apple.webinspector' in the WebContent process](https://bugs.webkit.org/show_bug.cgi?id=219386) (WebKit Bugzilla, 2020-11-30, 6/10): WebKit removed WebContent's direct access to the daemon's Mach service on macOS.
-2. [\[OS X\] Web Inspector: Allow Apps using JavaScriptCore to access "com.apple.webinspector" mach port](https://bugs.webkit.org/show_bug.cgi?id=129852) (WebKit Bugzilla, 2014-03-06, 6/10): Why sandboxed apps that use JavaScriptCore need access to the daemon's Mach service.
+1. [\[macOS\] Deny mach lookup of 'com.apple.webinspector' in the WebContent process](https://bugs.webkit.org/show_bug.cgi?id=219386) (WebKit Bugzilla, 2020-11-30): WebKit removed WebContent's direct access to the daemon's Mach service on macOS.
+2. [\[OS X\] Web Inspector: Allow Apps using JavaScriptCore to access "com.apple.webinspector" mach port](https://bugs.webkit.org/show_bug.cgi?id=129852) (WebKit Bugzilla, 2014-03-06): Why sandboxed apps that use JavaScriptCore need access to the daemon's Mach service.
 
 ## Not known yet
 

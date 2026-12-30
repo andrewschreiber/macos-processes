@@ -36,11 +36,13 @@ This per-user launchd agent uses Apple's CipherML framework, and its man page sa
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ciphermld`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/ciphermld && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ciphermld"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/ciphermld`.
 
 ## What it costs
 
@@ -96,10 +98,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Live Caller ID Lookup: privacy proxy not provisioned for production bundle id, Issue \#162](https://github.com/apple/pir-service-example/issues/162) (GitHub, 2026-08-25, 7/10): For developers: why ciphermld logs an offline error on iOS until Apple finishes onboarding the app.
-2. [Any user error if I'm getting a \`serverSetupIncomplete\` result? Issue \#186](https://github.com/apple/pir-service-example/issues/186) (GitHub, 2026-10-20, 6/10): Mac user reports a URL filter that will not turn on in macOS 27, with ciphermld logs; no fix given.
+1. [Live Caller ID Lookup: privacy proxy not provisioned for production bundle id, Issue \#162](https://github.com/apple/pir-service-example/issues/162) (GitHub, 2026-08-25): For developers: why ciphermld logs an offline error on iOS until Apple finishes onboarding the app.
+2. [Any user error if I'm getting a \`serverSetupIncomplete\` result? Issue \#186](https://github.com/apple/pir-service-example/issues/186) (GitHub, 2026-10-20): Mac user reports a URL filter that will not turn on in macOS 27, with ciphermld logs; no fix given.
 
 ## Not known yet
 

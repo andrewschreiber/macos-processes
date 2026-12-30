@@ -34,17 +34,19 @@ Apple says VideoToolbox decoders run in a sandboxed server with limited privileg
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.coremedia.videodecoder`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.coremedia.videodecoder"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTDecoderXPCService.xpc/Contents/MacOS/VTDecoderXPCService`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -83,13 +85,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Apple macOS VideoToolbox Out-Of-Bounds Write Remote Code Execution Vulnerability](https://zerodayinitiative.com/advisories/ZDI-24-965) (Zero Day Initiative, 2024-07-26, 6/10): Ties CVE-2024-27829 to this process, which Apple's release notes do not do.
-2. [ZDI-24-207: Apple macOS VideoToolbox HEIC flaw (CVE-2023-42902)](https://zerodayinitiative.com/advisories/ZDI-24-207) (Zero Day Initiative, 2024-02-26, 6/10): Shows that this process also handles HEIC images.
-3. [Is VTDecoderXPCService supposed to be this high while editing](https://community.adobe.com/bug-reports-728/is-vtdecoderxpcservice-supposed-to-be-this-high-while-editing-1330843) (Adobe Community, 2024-02-16, 5/10): Premiere Pro users compare high memory use, with Adobe staff replies. No fix was confirmed.
-4. [videotoolbox h264 decoder regression in iOS 15 / Apple Silicon](https://developer.apple.com/forums/thread/705674) (Apple Developer Forums, 2022-05, 5/10): Log lines from this process when H.264 decoding fails on iOS 15 and macOS 12.3.
-5. [WWDC20 session 10090 (VideoToolbox decoding)](https://developer.apple.com/videos/play/wwdc2020/10090/) (developer.apple.com, 2020, 5/10): Apple on why decoders run in a separate process and how apps control hardware decoding.
+1. [Apple macOS VideoToolbox Out-Of-Bounds Write Remote Code Execution Vulnerability](https://zerodayinitiative.com/advisories/ZDI-24-965) (Zero Day Initiative, 2024-07-26): Ties CVE-2024-27829 to this process, which Apple's release notes do not do.
+2. [ZDI-24-207: Apple macOS VideoToolbox HEIC flaw (CVE-2023-42902)](https://zerodayinitiative.com/advisories/ZDI-24-207) (Zero Day Initiative, 2024-02-26): Shows that this process also handles HEIC images.
+3. [Is VTDecoderXPCService supposed to be this high while editing](https://community.adobe.com/bug-reports-728/is-vtdecoderxpcservice-supposed-to-be-this-high-while-editing-1330843) (Adobe Community, 2024-02-16): Premiere Pro users compare high memory use, with Adobe staff replies. No fix was confirmed.
+4. [videotoolbox h264 decoder regression in iOS 15 / Apple Silicon](https://developer.apple.com/forums/thread/705674) (Apple Developer Forums, 2022-05): Log lines from this process when H.264 decoding fails on iOS 15 and macOS 12.3.
+5. [WWDC20 session 10090 (VideoToolbox decoding)](https://developer.apple.com/videos/play/wwdc2020/10090/) (developer.apple.com, 2020): Apple on why decoders run in a separate process and how apps control hardware decoding.
 
 ## Not known yet
 

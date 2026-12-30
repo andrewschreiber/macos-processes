@@ -36,11 +36,13 @@ This launchd agent runs for the logged-in user, listens for IOKit notifications 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.APFSUserAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/APFSUserAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.APFSUserAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/APFSUserAgent`.
 
 ## What it costs
 
@@ -98,10 +100,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Volume Hash Mismatch](https://developer.apple.com/forums/thread/684276) (Apple Developer Forums, 2021-07, 7/10): Long thread on Volume Hash Mismatch, with cases traced to faulty RAM and reinstalls that did not help.
-2. [Potential fix for persistent "Nix Store" password prompt on macOS boot](https://github.com/DeterminateSystems/nix-installer/issues/1732) (GitHub, 2025-12-11, 5/10): Per-volume DontUnlockVolume command for Nix users, with an AI-assisted explanation. A reply disputes that it is a real fix.
+1. [Volume Hash Mismatch](https://developer.apple.com/forums/thread/684276) (Apple Developer Forums, 2021-07): Long thread on Volume Hash Mismatch, with cases traced to faulty RAM and reinstalls that did not help.
+2. [Potential fix for persistent "Nix Store" password prompt on macOS boot](https://github.com/DeterminateSystems/nix-installer/issues/1732) (GitHub, 2025-12-11): Per-volume DontUnlockVolume command for Nix users, with an AI-assisted explanation. A reply disputes that it is a real fix.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ launchd starts it as an agent for the logged-in user and keeps it alive, even wh
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Spotlight`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/Spotlight.app/Contents/MacOS/Spotlight && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Spotlight"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Spotlight.app/Contents/MacOS/Spotlight`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -108,10 +110,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Last Week on My Mac: Spotlight's eternal quest](https://eclecticlight.co/2026/07/12/last-week-on-my-mac-spotlights-eternal-quest/) (The Eclectic Light Company, 2026-07-12, 7/10): Explains result ranking, with sample scores, and why Finder searches differ.
-2. [Do More With Spotlight in macOS Tahoe](https://www.macrumors.com/how-to/do-more-with-spotlight-in-macos-tahoe/) (MacRumors, 2025-12-03, 6/10): Shows browse modes, actions, quick keys and clipboard retention choices.
+1. [Last Week on My Mac: Spotlight's eternal quest](https://eclecticlight.co/2026/07/12/last-week-on-my-mac-spotlights-eternal-quest/) (The Eclectic Light Company, 2026-07-12): Explains result ranking, with sample scores, and why Finder searches differ.
+2. [Do More With Spotlight in macOS Tahoe](https://www.macrumors.com/how-to/do-more-with-spotlight-in-macos-tahoe/) (MacRumors, 2025-12-03): Shows browse modes, actions, quick keys and clipboard retention choices.
 
 ## Not known yet
 

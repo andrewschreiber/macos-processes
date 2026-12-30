@@ -36,11 +36,13 @@ Apple's manual page says not to run it directly; launchd keeps it running as roo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.airport.airportd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/airportd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.airport.airportd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/airportd`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Probably Wi-Fi scanning, joining and network changes. (inferred)
 - Probably Wi-Fi details in apps that use CoreWLAN. (inferred)
@@ -115,12 +117,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[Network\] Stats drives airportd into a ~13,700/s XPC rejection loop on macOS 27 (Network module disabled)](https://github.com/exelban/stats/issues/3629) (GitHub, 2026-09-20, 9/10): Log lines, affected macOS and Stats versions, and several users testing the cause.
-2. [\`network\_bridge=true\` creates macOS bridge interfaces that trigger sustained \`airportd\` high CPU via Apple SystemConfiguration/IOKit](https://github.com/orbstack/orbstack/issues/2461) (GitHub, 2026-05-12, 9/10): Process samples showing where airportd spends its time, plus a workaround and its cost.
-3. [\[Bug\] system\_profiler SPAirPortDataType fallback triggers 7.6s 97-channel active Wi-Fi scans (causing WebRTC packet loss & 5s timeouts) and always returns \<redacted\>](https://github.com/pokowaka/stats/issues/1) (GitHub, 2026-09-29, 8/10): How one command triggers a full live scan, with timings per band.
-4. [\[Network\] Stats polls airportd 3x per sec for GET TX RATE in background](https://github.com/exelban/stats/issues/3536) (GitHub, 2026-08-14, 6/10): The reporter first blamed Stats, then a wg-quick DNS option.
+1. [\[Network\] Stats drives airportd into a ~13,700/s XPC rejection loop on macOS 27 (Network module disabled)](https://github.com/exelban/stats/issues/3629) (GitHub, 2026-09-20): Log lines, affected macOS and Stats versions, and several users testing the cause.
+2. [\`network\_bridge=true\` creates macOS bridge interfaces that trigger sustained \`airportd\` high CPU via Apple SystemConfiguration/IOKit](https://github.com/orbstack/orbstack/issues/2461) (GitHub, 2026-05-12): Process samples showing where airportd spends its time, plus a workaround and its cost.
+3. [\[Bug\] system\_profiler SPAirPortDataType fallback triggers 7.6s 97-channel active Wi-Fi scans (causing WebRTC packet loss & 5s timeouts) and always returns \<redacted\>](https://github.com/pokowaka/stats/issues/1) (GitHub, 2026-09-29): How one command triggers a full live scan, with timings per band.
+4. [\[Network\] Stats polls airportd 3x per sec for GET TX RATE in background](https://github.com/exelban/stats/issues/3536) (GitHub, 2026-08-14): The reporter first blamed Stats, then a wg-quick DNS option.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ It is an XPC service inside Apple's private RemotePairing framework, and its sig
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CoreDevice.remotepairingd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /Library/Apple/System/Library/PrivateFrameworks/RemotePairing.framework/Versions/A/XPCServices/remotepairingd.xpc/Contents/MacOS/remotepairingd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CoreDevice.remotepairingd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/Library/Apple/System/Library/PrivateFrameworks/RemotePairing.framework/Versions/A/XPCServices/remotepairingd.xpc/Contents/MacOS/remotepairingd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -91,12 +93,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fix(scripts): warm wireless RemotePairing tunnel before xctrace record](https://github.com/adityuhkapoor/t3-phone-bridge/pull/21) (GitHub, 2026-12-29, 8/10): Shows why an idle wireless tunnel closes after about 10 seconds, and one xctrace workaround.
-2. [iOS debugging with CoreDevice](https://docs.hex-rays.com/core/debugger/tutorials/ios_debugging_coredevice.md) (Hex-Rays Docs, 7/10): Gives a log command for finding tunnel details, tested on macOS 15.0 with Xcode 16.0.
-3. [Apple watch Xcode pairing & connection issues](https://developer.apple.com/forums/thread/813066?page=2) (Apple Developer Forums, 6/10): Long thread on Watch pairing failures. One user's force-quit command worked after macOS and Xcode updates.
-4. [RemoteXPC notes, pymobiledevice3](https://github.com/doronz88/pymobiledevice3/blob/master/misc/RemoteXPC.md) (GitHub, 5/10): Explains the pairing and tunnel protocol step by step, with log samples and message contents.
+1. [fix(scripts): warm wireless RemotePairing tunnel before xctrace record](https://github.com/adityuhkapoor/t3-phone-bridge/pull/21) (GitHub, 2026-12-29): Shows why an idle wireless tunnel closes after about 10 seconds, and one xctrace workaround.
+2. [iOS debugging with CoreDevice](https://docs.hex-rays.com/core/debugger/tutorials/ios_debugging_coredevice.md) (Hex-Rays Docs): Gives a log command for finding tunnel details, tested on macOS 15.0 with Xcode 16.0.
+3. [Apple watch Xcode pairing & connection issues](https://developer.apple.com/forums/thread/813066?page=2) (Apple Developer Forums): Long thread on Watch pairing failures. One user's force-quit command worked after macOS and Xcode updates.
+4. [RemoteXPC notes, pymobiledevice3](https://github.com/doronz88/pymobiledevice3/blob/master/misc/RemoteXPC.md) (GitHub): Explains the pairing and tunnel protocol step by step, with log samples and message contents.
 
 ## Not known yet
 

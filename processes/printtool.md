@@ -36,17 +36,19 @@ Part of the PrintCore framework, it has two launchd jobs: an agent that runs as 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.print.daemon.printtool`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/ApplicationServices.framework/Frameworks/PrintCore.framework/Versions/A/printtool && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.print.daemon.printtool"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/ApplicationServices.framework/Frameworks/PrintCore.framework/Versions/A/printtool`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -87,12 +89,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Programmatically "reset printing system" via command line](https://community.jamf.com/general-discussions-2/programmatically-reset-printing-system-via-command-line-37995/index2.html) (Jamf Nation, 2013-10-18, 8/10): Covers scripting the reset, a killed process with exit code 137, and a macOS 13.1 failure that 13.2 resolved.
-2. [Apple macOS printtool Daemon Improper Input Validation Privilege Escalation Vulnerability](https://www.zerodayinitiative.com/advisories/ZDI-20-587/) (Zero Day Initiative, 2020-05-06, 6/10): Ties CVE-2020-3915 to the daemon, with the cause and disclosure timeline.
-3. [Mac e10s printing needs refactoring, causes sandbox violations to be logged](https://bugzilla.mozilla.org/show_bug.cgi?id=1328975) (Mozilla Bugzilla, 6/10): Shows, with a stack trace, why a sandboxed browser process logs a denied lookup of the agent.
-4. [Printtool is Trying to Modify the Printer Settings](https://macreports.com/printtool-is-trying-to-modify-the-printer-settings/) (macReports, 2022-04-06, 4/10): Covers the recurring password prompt, including a user-permission cause not detailed here.
+1. [Programmatically "reset printing system" via command line](https://community.jamf.com/general-discussions-2/programmatically-reset-printing-system-via-command-line-37995/index2.html) (Jamf Nation, 2013-10-18): Covers scripting the reset, a killed process with exit code 137, and a macOS 13.1 failure that 13.2 resolved.
+2. [Apple macOS printtool Daemon Improper Input Validation Privilege Escalation Vulnerability](https://www.zerodayinitiative.com/advisories/ZDI-20-587/) (Zero Day Initiative, 2020-05-06): Ties CVE-2020-3915 to the daemon, with the cause and disclosure timeline.
+3. [Mac e10s printing needs refactoring, causes sandbox violations to be logged](https://bugzilla.mozilla.org/show_bug.cgi?id=1328975) (Mozilla Bugzilla): Shows, with a stack trace, why a sandboxed browser process logs a denied lookup of the agent.
+4. [Printtool is Trying to Modify the Printer Settings](https://macreports.com/printtool-is-trying-to-modify-the-printer-settings/) (macReports, 2022-04-06): Covers the recurring password prompt, including a user-permission cause not detailed here.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ This per-user launchd agent offers two Mach services, for the catalog and for su
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ModelCatalogAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/ModelCatalogAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ModelCatalogAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/ModelCatalogRuntime.framework/Versions/A/ModelCatalogAgent`.
 
 ## What it costs
 
@@ -84,9 +86,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [IQ Check: On-Device vs PCC — Reading the Signals Hidden on Your Mac](https://community.jamf.com/tech-thoughts-180/iq-check-on-device-vs-pcc-reading-the-signals-hidden-on-your-mac-57167) (Jamf Community, 2025-12-11, 6/10): Shows admins how to find and read the catalog dump in a sysdiagnose.
+1. [IQ Check: On-Device vs PCC — Reading the Signals Hidden on Your Mac](https://community.jamf.com/tech-thoughts-180/iq-check-on-device-vs-pcc-reading-the-signals-hidden-on-your-mac-57167) (Jamf Community, 2025-12-11): Shows admins how to find and read the catalog dump in a sysdiagnose.
 
 ## Not known yet
 

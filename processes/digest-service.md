@@ -34,11 +34,13 @@ launchd runs it as root and offers it as the Mach service org.h5l.ntlm-service. 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.digest-service`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/Heimdal.framework/Helpers/digest-service && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.digest-service"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/Heimdal.framework/Helpers/digest-service`.
 
 ## What it costs
 
@@ -52,7 +54,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Services on this Mac that use it would probably reject NTLM logins. Kerberos logins use a different path. (inferred)
 
@@ -88,10 +90,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [digest-service.c in Apple's Heimdal source](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/kdc/digest-service.c) (GitHub (apple-oss-distributions), 6/10): Apple's source code, with the order of login checks and the meaning of each log message.
-2. [digest-service spamming console with digest-request errors](https://web.archive.org/web/20261119065357/https://discussions.apple.com/thread/6016250) (Apple Community, 2014, archived copy, 4/10): Logs from an OS X 10.9 server with Windows clients. No confirmed fix found.
+1. [digest-service.c in Apple's Heimdal source](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/kdc/digest-service.c) (GitHub (apple-oss-distributions)): Apple's source code, with the order of login checks and the meaning of each log message.
+2. [digest-service spamming console with digest-request errors](https://web.archive.org/web/20261119065357/https://discussions.apple.com/thread/6016250) (Apple Community, 2014, archived copy): Logs from an OS X 10.9 server with Windows clients. No confirmed fix found.
 
 ## Not known yet
 

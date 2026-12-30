@@ -36,17 +36,19 @@ This launchd daemon runs as root; in macOS Ventura, UVFSService loaded "livefile
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.userfsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/UserFS.framework/userfsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.userfsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/UserFS.framework/userfsd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -84,11 +86,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Quick look at user mode file systems on macOS Ventura](https://threedots.ovh/blog/2022/06/quick-look-at-user-mode-file-systems-on-macos-ventura/) (threedots.ovh, 2022-06-09, 6/10): Shows how userfsd, UVFSService and the plug-ins fit together, with command output and entitlements.
-2. [Mac issues with ExFAT external hard drive](https://forum.restic.net/t/mac-issues-with-exfat-external-hard-drive/8673) (forum.restic.net, 2024-11-05, 5/10): Ties exFAT hangs during backups to UVFSService.
-3. [macOS 14 Sonoma vs. exFAT](https://mjtsai.com/blog/2024/04/17/macos-14-sonoma-vs-exfat/) (mjtsai.com, 2024-04-17, 5/10): Quotes Apple's release note and collects reports of exFAT mounting trouble in Sonoma.
+1. [Quick look at user mode file systems on macOS Ventura](https://threedots.ovh/blog/2022/06/quick-look-at-user-mode-file-systems-on-macos-ventura/) (threedots.ovh, 2022-06-09): Shows how userfsd, UVFSService and the plug-ins fit together, with command output and entitlements.
+2. [Mac issues with ExFAT external hard drive](https://forum.restic.net/t/mac-issues-with-exfat-external-hard-drive/8673) (forum.restic.net, 2024-11-05): Ties exFAT hangs during backups to UVFSService.
+3. [macOS 14 Sonoma vs. exFAT](https://mjtsai.com/blog/2024/04/17/macos-14-sonoma-vs-exfat/) (mjtsai.com, 2024-04-17): Quotes Apple's release note and collects reports of exFAT mounting trouble in Sonoma.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ launchd runs it as an agent for the logged-in user, with the Mach services com.a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.fontworker`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Support/fontworker && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.fontworker"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/ATS.framework/Versions/A/Support/fontworker`.
 
 ## What it costs
 
@@ -80,9 +82,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What is 'fontworker' doing?](https://groups.google.com/g/comp.sys.mac.system/c/GbK5eJxkAjM) (Google Groups (comp.sys.mac.system), 2014-02-24, 4/10): An old report of high CPU use that survived a kill and a reboot, with no confirmed cause.
+1. [What is 'fontworker' doing?](https://groups.google.com/g/comp.sys.mac.system/c/GbK5eJxkAjM) (Google Groups (comp.sys.mac.system), 2014-02-24): An old report of high CPU use that survived a kill and a reboot, with no confirmed cause.
 
 ## Not known yet
 

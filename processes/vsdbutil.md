@@ -36,17 +36,19 @@ macOS also starts this command-line tool as root through its own launchd job, pr
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.vsdbutil`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/vsdbutil && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.vsdbutil"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/vsdbutil`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -78,10 +80,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Stop ghosting me! When 'Ignore ownership' is ignored](https://sixcolors.com/post/2026/03/stop-ghosting-me-when-ignore-ownership-is-ignored/) (Six Colors, 2026-03-16, 5/10): Traces why Ignore ownership kept switching off on a backup drive, with database values and a script.
-2. [Slowly going insane while waiting for a fix](https://shirt-pocket.com/blog/slowly_going_insane_while_waiting_for_a_fix) (Shirt Pocket Watch, 2005-10-26, 5/10): A backup developer explains the database format and an old Tiger corruption bug.
+1. [Stop ghosting me! When 'Ignore ownership' is ignored](https://sixcolors.com/post/2026/03/stop-ghosting-me-when-ignore-ownership-is-ignored/) (Six Colors, 2026-03-16): Traces why Ignore ownership kept switching off on a backup drive, with database values and a script.
+2. [Slowly going insane while waiting for a fix](https://shirt-pocket.com/blog/slowly_going_insane_while_waiting_for_a_fix) (Shirt Pocket Watch, 2005-10-26): A backup developer explains the database format and an old Tiger corruption bug.
 
 ## Not known yet
 

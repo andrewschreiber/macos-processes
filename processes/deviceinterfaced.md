@@ -34,11 +34,13 @@ Developers of open source restore tools say its private entitlement com.apple.pr
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.deviceinterfaced`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /Library/Apple/System/Library/PrivateFrameworks/DeviceInterface.framework/Support/deviceinterfaced && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.deviceinterfaced"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/Library/Apple/System/Library/PrivateFrameworks/DeviceInterface.framework/Support/deviceinterfaced`.
 
 ## What it costs
 
@@ -89,12 +91,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Retry brief KIS identity read failures on macOS](https://github.com/fcjr/restorekit/pull/108) (GitHub, 2026-12-15, 10/10): How a failed read through the daemon can hide an attached Mac, with measured results.
-2. [macOS: let one process at a time talk to a Debug USB device](https://github.com/fcjr/restorekit/pull/104) (GitHub, 2026-12-07, 10/10): Why parallel restores fail and how one tool takes turns, tested on macOS 27.3.
-3. [irecv: Restore A16-or-later devices from DFU mode (KIS), and an easier DFU guide](https://github.com/doronz88/pymobiledevice3/pull/2144) (GitHub, 2026-10-29, 5/10): The daemon's place in the restore path and a completed iPhone restore through it.
-4. [iPhone/iPad DFU and Apple deviceinterfaced process](https://developer.apple.com/forums/thread/805284) (Apple Developer Forums, 4/10): A developer reports that the daemon claims an iPhone 15 in DFU mode. Apple's reply offers no support.
+1. [Retry brief KIS identity read failures on macOS](https://github.com/fcjr/restorekit/pull/108) (GitHub, 2026-12-15): How a failed read through the daemon can hide an attached Mac, with measured results.
+2. [macOS: let one process at a time talk to a Debug USB device](https://github.com/fcjr/restorekit/pull/104) (GitHub, 2026-12-07): Why parallel restores fail and how one tool takes turns, tested on macOS 27.3.
+3. [irecv: Restore A16-or-later devices from DFU mode (KIS), and an easier DFU guide](https://github.com/doronz88/pymobiledevice3/pull/2144) (GitHub, 2026-10-29): The daemon's place in the restore path and a completed iPhone restore through it.
+4. [iPhone/iPad DFU and Apple deviceinterfaced process](https://developer.apple.com/forums/thread/805284) (Apple Developer Forums): A developer reports that the daemon claims an iPhone 15 in DFU mode. Apple's reply offers no support.
 
 ## Not known yet
 

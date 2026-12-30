@@ -36,11 +36,13 @@ Per its man page, it performs automatic verification for key transparency, which
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.transparencyd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/transparencyd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.transparencyd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/transparencyd`.
 
 ## What it costs
 
@@ -102,10 +104,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [If you get an alert from iMessage Contact Key Verification](https://support.apple.com/118247) (Apple Support, 7/10): Explains each alert and what to do when verification codes differ. It does not name the daemon.
-2. [Advancing iMessage security: iMessage Contact Key Verification](https://security.apple.com/blog/imessage-contact-key-verification/) (Apple Security Research, 2023-10-27, 6/10): Apple's full design of the key log, device checks and CloudKit records. It does not name the daemon.
+1. [If you get an alert from iMessage Contact Key Verification](https://support.apple.com/118247) (Apple Support): Explains each alert and what to do when verification codes differ. It does not name the daemon.
+2. [Advancing iMessage security: iMessage Contact Key Verification](https://security.apple.com/blog/imessage-contact-key-verification/) (Apple Security Research, 2023-10-27): Apple's full design of the key log, device checks and CloudKit records. It does not name the daemon.
 
 ## Not known yet
 

@@ -34,11 +34,13 @@ The man page calls dmd both a system daemon and a user agent; on macOS 27.3 the 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.dmd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/dmd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.dmd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/dmd`.
 
 ## What it costs
 
@@ -78,9 +80,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [WHAT IS DMD and how did it get on my Mac?](https://forum.dlang.org/post/acygedsyvbhgaztxhhky@forum.dlang.org) (D Programming Language Forum, 2021-11-24, 5/10): Distinguishes it from the D compiler, also called dmd. Its device enrollment remark is a guess.
+1. [WHAT IS DMD and how did it get on my Mac?](https://forum.dlang.org/post/acygedsyvbhgaztxhhky@forum.dlang.org) (D Programming Language Forum, 2021-11-24): Distinguishes it from the D compiler, also called dmd. Its device enrollment remark is a guess.
 
 ## Not known yet
 

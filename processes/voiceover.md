@@ -36,17 +36,19 @@ It runs as a launchd agent for the logged-in user, not as root, and can also des
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.VoiceOver`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/VoiceOver.app/Contents/MacOS/VoiceOver && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.VoiceOver"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/VoiceOver.app/Contents/MacOS/VoiceOver`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -110,11 +112,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [AX: VoiceOver does not announce text preceding some phrasing elements](https://bugs.webkit.org/show_bug.cgi?id=286267) (WebKit Bugzilla, 2025-01-20, 9/10): Shows which web markup made VoiceOver skip text, and that macOS 26, not Safari, brought the fix.
-2. [MacOS Sequoia support for VoiceOver AppleScript automation](https://developer.apple.com/forums/thread/790283) (Apple Developer Forums, 6/10): For people who automate VoiceOver testing: the settings file's location change in macOS 15.
-3. [Safari and WebKit Applications Can Become Unresponsive When Using VoiceOver](https://www.applevis.com/bugs/mac/safari-webkit-applications-can-become-unresponsive-when-using-voiceover) (AppleVis, 5/10): Community bug tracker page on the long-running Safari freezes, with user reports and workarounds.
+1. [AX: VoiceOver does not announce text preceding some phrasing elements](https://bugs.webkit.org/show_bug.cgi?id=286267) (WebKit Bugzilla, 2025-01-20): Shows which web markup made VoiceOver skip text, and that macOS 26, not Safari, brought the fix.
+2. [MacOS Sequoia support for VoiceOver AppleScript automation](https://developer.apple.com/forums/thread/790283) (Apple Developer Forums): For people who automate VoiceOver testing: the settings file's location change in macOS 15.
+3. [Safari and WebKit Applications Can Become Unresponsive When Using VoiceOver](https://www.applevis.com/bugs/mac/safari-webkit-applications-can-become-unresponsive-when-using-voiceover) (AppleVis): Community bug tracker page on the long-running Safari freezes, with user reports and workarounds.
 
 ## Not known yet
 

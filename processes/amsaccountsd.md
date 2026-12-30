@@ -34,11 +34,13 @@ This launchd agent in Apple's private AppleMediaServices framework runs as the l
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.amsaccountsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AppleMediaServices.framework/Resources/amsaccountsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.amsaccountsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AppleMediaServices.framework/Resources/amsaccountsd`.
 
 ## What it costs
 
@@ -94,9 +96,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Crash report for amsaccountsd in a simulator (forum attachment)](https://developer.apple.com/forums/content/attachment/1ff4a256-5429-43ba-8ae2-3955d284fa48) (Apple Developer Forums, 2025-10-02, 6/10): Raw report from macOS 15.7.1. The Simulator's copy was killed after it did not exit in time.
+1. [Crash report for amsaccountsd in a simulator (forum attachment)](https://developer.apple.com/forums/content/attachment/1ff4a256-5429-43ba-8ae2-3955d284fa48) (Apple Developer Forums, 2025-10-02): Raw report from macOS 15.7.1. The Simulator's copy was killed after it did not exit in time.
 
 ## Not known yet
 

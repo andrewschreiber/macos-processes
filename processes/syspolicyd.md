@@ -34,11 +34,13 @@ Log studies show this root daemon checking the notarization ticket and recording
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.syspolicyd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/syspolicyd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.syspolicyd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/syspolicyd`.
 
 ## What it costs
 
@@ -118,13 +120,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Codex Desktop for macOS repeatedly triggers syspolicyd / trustd CPU and memory runaway](https://github.com/openai/codex/issues/25719) (GitHub, 2026-06-01, 9/10): Long thread with measurements on several macOS versions, competing explanations, and workarounds that did and did not help.
-2. [Resolving Trusted Execution Problems](https://developer.apple.com/forums/thread/706442) (Apple Developer Forums, 2025-08-06, 8/10): Steps to diagnose blocked apps, with the full log command.
-3. [Last Week on My Mac: Checking code can take longer now](https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/) (The Eclectic Light Company, 2025-05-04, 7/10): Ventura and Sequoia timings, and a debate about slow app launches.
-4. [Codex Desktop 26.609.71450 on macOS triggers syspolicyd FD/CPU runaway](https://community.openai.com/t/codex-desktop-26-609-71450-on-macos-triggers-syspolicyd-fd-cpu-runaway/1383849) (OpenAI Developer Community, 2026-06-16, 6/10): Shows the file descriptor pattern in lsof and lists failed fixes.
-5. [How does Ventura check an app's security?](https://eclecticlight.co/2023/03/09/how-does-ventura-check-an-apps-security/) (The Eclectic Light Company, 2023-03-09, 6/10): Follows the checks through the log, from Gatekeeper assessment to XProtect result.
+1. [Codex Desktop for macOS repeatedly triggers syspolicyd / trustd CPU and memory runaway](https://github.com/openai/codex/issues/25719) (GitHub, 2026-06-01): Long thread with measurements on several macOS versions, competing explanations, and workarounds that did and did not help.
+2. [Resolving Trusted Execution Problems](https://developer.apple.com/forums/thread/706442) (Apple Developer Forums, 2025-08-06): Steps to diagnose blocked apps, with the full log command.
+3. [Last Week on My Mac: Checking code can take longer now](https://eclecticlight.co/2025/05/04/last-week-on-my-mac-checking-code-can-take-longer-now/) (The Eclectic Light Company, 2025-05-04): Ventura and Sequoia timings, and a debate about slow app launches.
+4. [Codex Desktop 26.609.71450 on macOS triggers syspolicyd FD/CPU runaway](https://community.openai.com/t/codex-desktop-26-609-71450-on-macos-triggers-syspolicyd-fd-cpu-runaway/1383849) (OpenAI Developer Community, 2026-06-16): Shows the file descriptor pattern in lsof and lists failed fixes.
+5. [How does Ventura check an app's security?](https://eclecticlight.co/2023/03/09/how-does-ventura-check-an-apps-security/) (The Eclectic Light Company, 2023-03-09): Follows the checks through the log, from Gatekeeper assessment to XProtect result.
 
 ## Not known yet
 

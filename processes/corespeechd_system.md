@@ -34,11 +34,13 @@ It runs as the \_corespeechd account; a developer who inspected macOS 27.2.1 des
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.corespeechd_system`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd_system && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.corespeechd_system"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd_system`.
 
 ## What it costs
 
@@ -54,7 +56,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.corespeechd_system`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -108,10 +110,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fix(desktop-gpui): never treat Apple's speech daemons as meetings](https://github.com/fastrepl/anarlog/pull/8811) (GitHub, 2026-12-13, 7/10): Names both CoreSpeech daemons and shows why meeting detectors mistake their microphone use for a call.
-2. [Ignore Apple daemons with empty bundle IDs in mic detection; detect Safari calls](https://github.com/donethatai/donethat-electron/pull/18) (GitHub, 2026-11-03, 6/10): After corespeechd crashed and relaunched, CoreAudio reported an empty bundle ID for it.
+1. [fix(desktop-gpui): never treat Apple's speech daemons as meetings](https://github.com/fastrepl/anarlog/pull/8811) (GitHub, 2026-12-13): Names both CoreSpeech daemons and shows why meeting detectors mistake their microphone use for a call.
+2. [Ignore Apple daemons with empty bundle IDs in mic detection; detect Safari calls](https://github.com/donethatai/donethat-electron/pull/18) (GitHub, 2026-11-03): After corespeechd crashed and relaunched, CoreAudio reported an empty bundle ID for it.
 
 ## Not known yet
 

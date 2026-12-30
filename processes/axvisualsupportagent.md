@@ -36,11 +36,13 @@ It runs as the logged-in user from Apple's private UniversalAccess framework. Th
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.accessibility.AXVisualSupportAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/UniversalAccess.framework/Versions/A/Resources/AXVisualSupportAgent.app/Contents/MacOS/AXVisualSupportAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.accessibility.AXVisualSupportAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/UniversalAccess.framework/Versions/A/Resources/AXVisualSupportAgent.app/Contents/MacOS/AXVisualSupportAgent`.
 
 ## What it costs
 
@@ -97,9 +99,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[Bug\]: macOS main-process crash in accessibility line-range handling (SIGTRAP)](https://github.com/pingdotgg/t3code/issues/17476) (GitHub, 2026-10-09, 6/10): Logs show the agent querying text in an Electron app as it crashed; the root cause was not established.
+1. [\[Bug\]: macOS main-process crash in accessibility line-range handling (SIGTRAP)](https://github.com/pingdotgg/t3code/issues/17476) (GitHub, 2026-10-09): Logs show the agent querying text in an Electron app as it crashed; the root cause was not established.
 
 ## Not known yet
 

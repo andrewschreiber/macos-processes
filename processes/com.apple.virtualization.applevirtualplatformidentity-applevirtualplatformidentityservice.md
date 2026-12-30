@@ -36,11 +36,13 @@ This XPC service in Apple's private AppleVirtualPlatform framework has entitleme
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AppleVirtualPlatform.IdentityService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices/AppleVirtualPlatformIdentityService.xpc/Contents/MacOS/com.apple.Virtualization.AppleVirtualPlatformIdentity && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AppleVirtualPlatform.IdentityService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/XPCServices/AppleVirtualPlatformIdentityService.xpc/Contents/MacOS/com.apple.Virtualization.AppleVirtualPlatformIdentity`.
 
 ## What it costs
 
@@ -90,11 +92,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[macOS VM\] Codex messages blocked after updating to 26.1002.52244](https://github.com/openai/codex/issues/51667) (GitHub, 2026-10-07, 9/10): Many users compare VM identity errors, keychain error -25308 and the app versions that ended the problem.
-2. [Xcode / Apple Account sign-in fails in macOS 27.2 guest: apsd disabled in image, and apsd can't get a BAA identity (errSecInteractionNotAllowed)](https://github.com/openai/tart/issues/1420) (GitHub, 2026-11-08, 8/10): Guest logs of failed VM attestation, and a test of 27.2.1 against 27.3 beta 2.
-3. [\[macOS VM\] Fixed 1-second DeviceCheck timeout is too tight for virtualization overhead, preventing dot loading](https://github.com/openai/codex/issues/49556) (GitHub, 2026-09-30, 8/10): Timeline of guest and host logs showing when this process asks for a certificate.
+1. [\[macOS VM\] Codex messages blocked after updating to 26.1002.52244](https://github.com/openai/codex/issues/51667) (GitHub, 2026-10-07): Many users compare VM identity errors, keychain error -25308 and the app versions that ended the problem.
+2. [Xcode / Apple Account sign-in fails in macOS 27.2 guest: apsd disabled in image, and apsd can't get a BAA identity (errSecInteractionNotAllowed)](https://github.com/openai/tart/issues/1420) (GitHub, 2026-11-08): Guest logs of failed VM attestation, and a test of 27.2.1 against 27.3 beta 2.
+3. [\[macOS VM\] Fixed 1-second DeviceCheck timeout is too tight for virtualization overhead, preventing dot loading](https://github.com/openai/codex/issues/49556) (GitHub, 2026-09-30): Timeline of guest and host logs showing when this process asks for a certificate.
 
 ## Not known yet
 

@@ -35,11 +35,13 @@ This XPC service in Apple's private AppleNeuralEngine framework has entitlements
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.private.ANEStorageMaintainer`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AppleNeuralEngine.framework/XPCServices/ANEStorageMaintainer.xpc/Contents/MacOS/ANEStorageMaintainer && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.private.ANEStorageMaintainer"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AppleNeuralEngine.framework/XPCServices/ANEStorageMaintainer.xpc/Contents/MacOS/ANEStorageMaintainer`.
 
 ## What it costs
 
@@ -74,9 +76,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [J's Entitlement DataBase](https://newosxbook.com/ent.php?exec=ANEStorageMaintainer&osVer=iOS18) (newosxbook.com, 4/10): Lists the iOS 18 executable's entitlements for comparison with macOS.
+1. [J's Entitlement DataBase](https://newosxbook.com/ent.php?exec=ANEStorageMaintainer&osVer=iOS18) (newosxbook.com): Lists the iOS 18 executable's entitlements for comparison with macOS.
 
 ## Not known yet
 

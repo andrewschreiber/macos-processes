@@ -36,17 +36,19 @@ NetAuthSysAgent, in the same app bundle, mounts the shares and calls NetAuthAgen
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.NetAuthAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/NetAuthAgent.app/Contents/MacOS/NetAuthAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.NetAuthAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/NetAuthAgent.app/Contents/MacOS/NetAuthAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -94,10 +96,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [SMB traffic not received for App Proxy on macOS](https://developer.apple.com/forums/thread/724560) (Apple Developer Forums, 2023-02, 6/10): An Apple engineer explains why per-app VPN and proxy rules for this process miss SMB traffic.
-2. [NetAuthSysAgent wants to use the "login" keychain](https://developer.apple.com/forums/thread/61951) (Apple Developer Forums, 2016-09, 4/10): Several macOS Sierra users describe repeated keychain prompts from NetAuthSysAgent with scripted NAS mounts.
+1. [SMB traffic not received for App Proxy on macOS](https://developer.apple.com/forums/thread/724560) (Apple Developer Forums, 2023-02): An Apple engineer explains why per-app VPN and proxy rules for this process miss SMB traffic.
+2. [NetAuthSysAgent wants to use the "login" keychain](https://developer.apple.com/forums/thread/61951) (Apple Developer Forums, 2016-09): Several macOS Sierra users describe repeated keychain prompts from NetAuthSysAgent with scripted NAS mounts.
 
 ## Not known yet
 

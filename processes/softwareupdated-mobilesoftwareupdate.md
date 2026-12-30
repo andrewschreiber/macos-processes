@@ -36,11 +36,13 @@ The other softwareupdated is inside Software Update.app in CoreServices, and mos
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mobile.softwareupdated`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Support/softwareupdated && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mobile.softwareupdated"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Support/softwareupdated`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Update checks can fail. A user who blocked network access for both softwareupdated copies, mobileassetd and other update processes saw "Unable to check for updates" in Software Update. ([reported](https://lapcatsoftware.com/articles/2026/1/6.html))
 - macOS updates would probably fail to prepare and install, so the Mac would miss security fixes. (inferred)
@@ -116,13 +118,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Why the macOS 26.4 update appears to freeze](https://eclecticlight.co/2026/03/30/why-the-macos-26-4-update-appears-to-freeze/) (The Eclectic Light Company, 2026-03-30, 9/10): Explains why the progress bar stalls during preparation and why to wait.
-2. [How macOS 26 Tahoe updates: 4 Download, preparation and installation](https://eclecticlight.co/2026/03/18/how-macos-26-tahoe-updates-4-download-preparation-and-installation/) (The Eclectic Light Company, 2026-03-18, 7/10): Log-based timeline of a full update, with the space needed and the role of UpdateBrainService.
-3. [How macOS 26 Tahoe updates: 3 Catalogues and preparing to download](https://eclecticlight.co/2026/03/09/how-macos-26-tahoe-updates-3-catalogues-and-preparing-to-download/) (The Eclectic Light Company, 2026-03-09, 7/10): Covers the update catalog, mobileassetd's role and the stages behind the progress bar.
-4. [How macOS 26 Tahoe updates: 2 Finite state machines](https://eclecticlight.co/2026/03/04/how-macos-26-tahoe-updates-2-finite-state-machines/) (The Eclectic Light Company, 2026-03-04, 7/10): Shows how to read softwareupdated's state machine entries in the unified log.
-5. [My way to prevent the macOS Tahoe update with Little Snitch](https://lapcatsoftware.com/articles/2026/1/6.html) (lapcatsoftware.com, 2026-01, 5/10): Names both softwareupdated copies among processes blocked in Little Snitch and shows the resulting error.
+1. [Why the macOS 26.4 update appears to freeze](https://eclecticlight.co/2026/03/30/why-the-macos-26-4-update-appears-to-freeze/) (The Eclectic Light Company, 2026-03-30): Explains why the progress bar stalls during preparation and why to wait.
+2. [How macOS 26 Tahoe updates: 4 Download, preparation and installation](https://eclecticlight.co/2026/03/18/how-macos-26-tahoe-updates-4-download-preparation-and-installation/) (The Eclectic Light Company, 2026-03-18): Log-based timeline of a full update, with the space needed and the role of UpdateBrainService.
+3. [How macOS 26 Tahoe updates: 3 Catalogues and preparing to download](https://eclecticlight.co/2026/03/09/how-macos-26-tahoe-updates-3-catalogues-and-preparing-to-download/) (The Eclectic Light Company, 2026-03-09): Covers the update catalog, mobileassetd's role and the stages behind the progress bar.
+4. [How macOS 26 Tahoe updates: 2 Finite state machines](https://eclecticlight.co/2026/03/04/how-macos-26-tahoe-updates-2-finite-state-machines/) (The Eclectic Light Company, 2026-03-04): Shows how to read softwareupdated's state machine entries in the unified log.
+5. [My way to prevent the macOS Tahoe update with Little Snitch](https://lapcatsoftware.com/articles/2026/1/6.html) (lapcatsoftware.com, 2026-01): Names both softwareupdated copies among processes blocked in Little Snitch and shows the resulting error.
 
 ## Discuss softwareupdated
 

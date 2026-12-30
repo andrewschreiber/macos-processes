@@ -36,17 +36,19 @@ It is a launchd agent that runs as the logged-in user and offers the Mach servic
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.gamesaved`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/gamesaved && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.gamesaved"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/gamesaved`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -86,11 +88,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [New GameSave API unexpected behavior](https://developer.apple.com/forums/thread/826621) (Apple Developer Forums, 2026-05, 6/10): Steps that reproduce a GameSave conflict with no versions to resolve, on iOS 26.5. No replies when checked.
-2. [New GameSave API fails, "Couldn't communicate with a helper application."](https://developer.apple.com/forums/thread/796549) (Apple Developer Forums, 2025-08, 6/10): A GameSave helper error on iPhone during the iOS 26 beta. The poster did not see it on Mac.
-3. [GameSaveSyncedDirectory](https://developer.apple.com/documentation/gamesave/gamesavesynceddirectory.md) (Apple Developer Documentation, 6/10): Explains when a game's save folder syncs, pauses and resumes, without naming the process.
+1. [New GameSave API unexpected behavior](https://developer.apple.com/forums/thread/826621) (Apple Developer Forums, 2026-05): Steps that reproduce a GameSave conflict with no versions to resolve, on iOS 26.5. No replies when checked.
+2. [New GameSave API fails, "Couldn't communicate with a helper application."](https://developer.apple.com/forums/thread/796549) (Apple Developer Forums, 2025-08): A GameSave helper error on iPhone during the iOS 26 beta. The poster did not see it on Mac.
+3. [GameSaveSyncedDirectory](https://developer.apple.com/documentation/gamesave/gamesavesynceddirectory.md) (Apple Developer Documentation): Explains when a game's save folder syncs, pauses and resumes, without naming the process.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ It is a launchd agent for the logged-in user and offers the Mach service com.app
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.scrod`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/ScreenReader.framework/Frameworks/ScreenReaderOutput.framework/Resources/scrod && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.scrod"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/ScreenReader.framework/Frameworks/ScreenReaderOutput.framework/Resources/scrod`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -92,10 +94,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [New macOS TCC Bypass Vulnerability Allow Attackers to Access Sensitive User Data](https://cybersecuritynews.com/macos-tcc-attack-bypass-vulnerability/) (cybersecuritynews.com, 2026-01-06, 6/10): Explains the privacy bypass through scrod and the macOS 26.2 fix.
-2. [Bypassing TCC Protection in macOS: User Data at Risk](https://uzcert.uz/en/bypassing-tcc-protection-in-macos-user-data-at-risk/) (uzcert.uz, 6/10): Security advisory on the same flaw and the change to entitlement and audit token checks.
+1. [New macOS TCC Bypass Vulnerability Allow Attackers to Access Sensitive User Data](https://cybersecuritynews.com/macos-tcc-attack-bypass-vulnerability/) (cybersecuritynews.com, 2026-01-06): Explains the privacy bypass through scrod and the macOS 26.2 fix.
+2. [Bypassing TCC Protection in macOS: User Data at Risk](https://uzcert.uz/en/bypassing-tcc-protection-in-macos-user-data-at-risk/) (uzcert.uz): Security advisory on the same flaw and the change to entitlement and audit token checks.
 
 ## Not known yet
 

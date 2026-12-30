@@ -36,11 +36,13 @@ Apple's man page calls it the defaults server. launchd defines two jobs: an agen
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.cfprefsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/cfprefsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.cfprefsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/cfprefsd`.
 
 ## What it costs
 
@@ -105,13 +107,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Settings, preferences and defaults](https://eclecticlight.co/2026/05/19/settings-preferences-and-defaults/) (The Eclectic Light Company, 2026-05-19, 6/10): Recent guide to changing settings safely, with defaults commands and reader comments.
-2. [How Preferences do and don't work](https://eclecticlight.co/2023/07/28/how-preferences-do-and-dont-work/) (The Eclectic Light Company, 2023-07-28, 6/10): Explains why edited or deleted preference files come back.
-3. [macOS & NSUserDefaults](https://developer.apple.com/forums/thread/116297) (Apple Developer Forums, 2019-05, 6/10): Shows the sandbox log error that mentions cfprefsd, and what cleared it for different developers.
-4. [Sticky preferences: why trashing or editing them may not change anything](https://eclecticlight.co/2017/07/06/sticky-preferences-why-trashing-or-editing-them-may-not-change-anything/) (The Eclectic Light Company, 2017-07-06, 5/10): Describes how Mavericks changed preference handling.
-5. [User Defaults Caching](https://developer.apple.com/forums/thread/20595) (Apple Developer Forums, 2015-09, 5/10): Apple staff reply: defaults delete should work unless preference files were already deleted by hand.
+1. [Settings, preferences and defaults](https://eclecticlight.co/2026/05/19/settings-preferences-and-defaults/) (The Eclectic Light Company, 2026-05-19): Recent guide to changing settings safely, with defaults commands and reader comments.
+2. [How Preferences do and don't work](https://eclecticlight.co/2023/07/28/how-preferences-do-and-dont-work/) (The Eclectic Light Company, 2023-07-28): Explains why edited or deleted preference files come back.
+3. [macOS & NSUserDefaults](https://developer.apple.com/forums/thread/116297) (Apple Developer Forums, 2019-05): Shows the sandbox log error that mentions cfprefsd, and what cleared it for different developers.
+4. [Sticky preferences: why trashing or editing them may not change anything](https://eclecticlight.co/2017/07/06/sticky-preferences-why-trashing-or-editing-them-may-not-change-anything/) (The Eclectic Light Company, 2017-07-06): Describes how Mavericks changed preference handling.
+5. [User Defaults Caching](https://developer.apple.com/forums/thread/20595) (Apple Developer Forums, 2015-09): Apple staff reply: defaults delete should work unless preference files were already deleted by hand.
 
 ## Not known yet
 

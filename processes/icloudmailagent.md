@@ -36,17 +36,19 @@ This launchd agent has no man page or public description from Apple, so its link
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.icloudmailagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/icloudmailagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.icloudmailagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/icloudmailagent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -95,11 +97,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Seit MacOS 15.4 hohe Prozessorlast von icloudmailagent](https://www.mactechnews.de/forum/discussion/Seit-MacOS-15-4-hohe-Prozessorlast-von-icloudmailagent-352720.html) (MacTechNews, 2025-04-03, 6/10): German thread with tests on several Macs: Safe Mode, no network, categories off, and load duration.
-2. [CPU ausgelastet durch icloudmailagent unter Sequoia 15.7.2](https://communities.apple.com/de/thread/256200421) (Apple Community, 6/10): German thread on high CPU use in 15.7.2, reportedly fixed by 15.7.3.
-3. [iCloudmailagent using high CPU usage](https://www.tonymacx86.com/threads/icloudmailagent-using-high-cpu-usage.331948/) (tonymacx86, 6/10): Hackintosh only: one user says updating the VirtualSMC kext ended the load on 15.4.1.
+1. [Seit MacOS 15.4 hohe Prozessorlast von icloudmailagent](https://www.mactechnews.de/forum/discussion/Seit-MacOS-15-4-hohe-Prozessorlast-von-icloudmailagent-352720.html) (MacTechNews, 2025-04-03): German thread with tests on several Macs: Safe Mode, no network, categories off, and load duration.
+2. [CPU ausgelastet durch icloudmailagent unter Sequoia 15.7.2](https://communities.apple.com/de/thread/256200421) (Apple Community): German thread on high CPU use in 15.7.2, reportedly fixed by 15.7.3.
+3. [iCloudmailagent using high CPU usage](https://www.tonymacx86.com/threads/icloudmailagent-using-high-cpu-usage.331948/) (tonymacx86): Hackintosh only: one user says updating the VirtualSMC kext ended the load on 15.4.1.
 
 ## Not known yet
 

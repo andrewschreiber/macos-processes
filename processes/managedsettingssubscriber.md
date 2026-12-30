@@ -34,11 +34,13 @@ This XPC service in Apple's private RemoteManagement framework has private entit
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.remotemanagement.ManagedSettingsSubscriber`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/ManagedSettingsSubscriber.xpc/Contents/MacOS/ManagedSettingsSubscriber && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.remotemanagement.ManagedSettingsSubscriber"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/ManagedSettingsSubscriber.xpc/Contents/MacOS/ManagedSettingsSubscriber`.
 
 ## What it costs
 
@@ -79,9 +81,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Reading DDM logging on macOS Sequoia](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/) (Der Flounder, 2025-08-19, 6/10): Shows how to read device management logs, with sample lines from this process and its sibling subscribers.
+1. [Reading DDM logging on macOS Sequoia](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/) (Der Flounder, 2025-08-19): Shows how to read device management logs, with sample lines from this process and its sibling subscribers.
 
 ## Not known yet
 

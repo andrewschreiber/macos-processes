@@ -36,11 +36,13 @@ Apple's man page says only that lsd provides various services for CoreServices f
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.lsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/lsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.lsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/lsd`.
 
 ## What it costs
 
@@ -113,13 +115,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Fix LaunchServices problems with command tools](https://eclecticlight.co/2026/08/04/fix-launchservices-problems-with-command-tools/) (The Eclectic Light Company, 2026-08-04, 7/10): Which lsregister and lsappinfo commands still work in Sequoia and Tahoe, and their limits.
-2. [TRA-2019-38](https://ar.tenable.com/security/research/tra-2019-38) (Tenable, 2019-08-02, 7/10): An lsd crash caused by oversized database entries, which Apple disputed as a security issue.
-3. [Controlling LaunchServices in macOS Sequoia](https://eclecticlight.co/2025/03/27/controlling-launchservices-in-macos-sequoia/) (The Eclectic Light Company, 2025-03-27, 6/10): How apps get registered, how to dump the database, and why resetting it is risky.
-4. [\[macOS\] Deny mach-lookup access to "com.apple.lsd.mapdb" in sandbox](https://bugs.webkit.org/show_bug.cgi?id=209814) (WebKit Bugzilla, 2020-03-31, 6/10): WebKit blocking its web content process from one lsd service as hardening.
-5. [jjtech0130/launchservices](https://awesome.ecosyste.ms/projects/github.com%252Fjjtech0130%252Flaunchservices) (ecosyste.ms, 2024-11-20, 5/10): Research notes on the database format and its location for each user.
+1. [Fix LaunchServices problems with command tools](https://eclecticlight.co/2026/08/04/fix-launchservices-problems-with-command-tools/) (The Eclectic Light Company, 2026-08-04): Which lsregister and lsappinfo commands still work in Sequoia and Tahoe, and their limits.
+2. [TRA-2019-38](https://ar.tenable.com/security/research/tra-2019-38) (Tenable, 2019-08-02): An lsd crash caused by oversized database entries, which Apple disputed as a security issue.
+3. [Controlling LaunchServices in macOS Sequoia](https://eclecticlight.co/2025/03/27/controlling-launchservices-in-macos-sequoia/) (The Eclectic Light Company, 2025-03-27): How apps get registered, how to dump the database, and why resetting it is risky.
+4. [\[macOS\] Deny mach-lookup access to "com.apple.lsd.mapdb" in sandbox](https://bugs.webkit.org/show_bug.cgi?id=209814) (WebKit Bugzilla, 2020-03-31): WebKit blocking its web content process from one lsd service as hardening.
+5. [jjtech0130/launchservices](https://awesome.ecosyste.ms/projects/github.com%252Fjjtech0130%252Flaunchservices) (ecosyste.ms, 2024-11-20): Research notes on the database format and its location for each user.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ The launchd job com.apple.AssetCache.builtin runs it as root and keeps it alive,
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AssetCache`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/AssetCache/AssetCache && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AssetCache"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/AssetCache/AssetCache`.
 
 ## What it costs
 
@@ -120,11 +122,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Content caching metrics (Apple Platform Deployment)](https://support.apple.com/guide/deployment/dep0504346e1) (support.apple.com, 10/10): Apple's guide to measuring cache load, clients, storage and network use, with thresholds for adding caches.
-2. [Inside the Content Caching server: performance and troubleshooting](https://eclecticlight.co/2021/06/15/inside-the-content-caching-server-performance-and-troubleshooting/) (eclecticlight.co, 2021-06-15, 7/10): Explains the service's log entries, including client requests, registration and periodic status summaries.
-3. [A brief history of content caching services](https://eclecticlight.co/2025/09/27/a-brief-history-of-content-caching-services/) (eclecticlight.co, 2025-09-27, 5/10): Traces content caching from Mac OS X Server onward, including 2022 problems with XProtect updates.
+1. [Content caching metrics (Apple Platform Deployment)](https://support.apple.com/guide/deployment/dep0504346e1) (support.apple.com): Apple's guide to measuring cache load, clients, storage and network use, with thresholds for adding caches.
+2. [Inside the Content Caching server: performance and troubleshooting](https://eclecticlight.co/2021/06/15/inside-the-content-caching-server-performance-and-troubleshooting/) (eclecticlight.co, 2021-06-15): Explains the service's log entries, including client requests, registration and periodic status summaries.
+3. [A brief history of content caching services](https://eclecticlight.co/2025/09/27/a-brief-history-of-content-caching-services/) (eclecticlight.co, 2025-09-27): Traces content caching from Mac OS X Server onward, including 2022 problems with XProtect updates.
 
 ## Not known yet
 

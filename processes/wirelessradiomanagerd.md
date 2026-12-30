@@ -36,11 +36,13 @@ Apple's man page says not to run it directly; launchd runs it as root, with two 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.WirelessRadioManagerd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/WirelessRadioManagerd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.WirelessRadioManagerd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/WirelessRadioManagerd`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 ## What it can reach
 
@@ -83,9 +85,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Was ist WirelessRadioManagerd und warum läuft dieser Prozess auf meinem Mac?](https://www.sir-apfelot.de/was-ist-wirelessradiomanagerd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-59675/) (sir-apfelot.de, 2024-05-28, 5/10): German explainer whose author saw almost no CPU use during an AirDrop transfer on macOS Sonoma.
+1. [Was ist WirelessRadioManagerd und warum läuft dieser Prozess auf meinem Mac?](https://www.sir-apfelot.de/was-ist-wirelessradiomanagerd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-59675/) (sir-apfelot.de, 2024-05-28): German explainer whose author saw almost no CPU use during an AirDrop transfer on macOS Sonoma.
 
 ## Not known yet
 

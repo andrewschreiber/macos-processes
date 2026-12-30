@@ -36,17 +36,19 @@ The separate timed service handles the Mac's own clock. The man page gives a lau
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sntpd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/sntpd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sntpd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/sntpd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -85,9 +87,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [SNTPD(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/sntpd.8.html) (keith.github.io, 4/10): Web copy of Apple's man page, with both options and file locations.
+1. [SNTPD(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/sntpd.8.html) (keith.github.io): Web copy of Apple's man page, with both options and file locations.
 
 ## Not known yet
 

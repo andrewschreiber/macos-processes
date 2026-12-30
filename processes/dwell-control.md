@@ -36,17 +36,19 @@ Apple documents Dwell for eye- or head-tracking technology, used with the Access
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.DwellControl`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/Dwell Control.app/Contents/MacOS/Dwell Control' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.DwellControl"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Dwell Control.app/Contents/MacOS/Dwell Control`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -87,11 +89,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Use Dwell on Mac](https://support.apple.com/guide/mac-help/mchl437b47b0/mac) (support.apple.com, 6/10): Apple's guide to dwell actions, pausing, and the menu bar and panel options.
-2. [Change Keyboard settings for accessibility on Mac](https://support.apple.com/guide/mac-help/mchlae61a6de/mac) (support.apple.com, 6/10): Lists every Dwell option, including dwell time, movement tolerance and default action.
-3. [How to use Dwell in macOS 26 Tahoe](https://mcmw.abilitynet.org.uk/how-to-use-dwell-in-macos-26-tahoe) (mcmw.abilitynet.org.uk, 2025-11-14, 5/10): Step-by-step Dwell setup guide from an accessibility charity.
+1. [Use Dwell on Mac](https://support.apple.com/guide/mac-help/mchl437b47b0/mac) (support.apple.com): Apple's guide to dwell actions, pausing, and the menu bar and panel options.
+2. [Change Keyboard settings for accessibility on Mac](https://support.apple.com/guide/mac-help/mchlae61a6de/mac) (support.apple.com): Lists every Dwell option, including dwell time, movement tolerance and default action.
+3. [How to use Dwell in macOS 26 Tahoe](https://mcmw.abilitynet.org.uk/how-to-use-dwell-in-macos-26-tahoe) (mcmw.abilitynet.org.uk, 2025-11-14): Step-by-step Dwell setup guide from an accessibility charity.
 
 ## Not known yet
 

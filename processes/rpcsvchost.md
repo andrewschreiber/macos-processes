@@ -36,11 +36,13 @@ launchd has six separate jobs for it, so more than one copy can be present: wkss
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.rpcsvchost`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/rpcsvchost && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.rpcsvchost"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/rpcsvchost`.
 
 ## What it costs
 
@@ -99,12 +101,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Fix rpcsvchost Process Using Excess RAM & CPU on MacOS](https://osxdaily.com/2026/10/10/fix-rpcsvchost-process-using-excess-ram-cpu-on-macos/) (OS X Daily, 2026-10-10, 7/10): Recent report of runaway memory and CPU use on macOS 27.0.1, with a workaround.
-2. [TALOS-2022-1688](https://www.talosintelligence.com/vulnerability_reports/TALOS-2022-1688) (Cisco Talos, 2023-07-13, 6/10): Technical report on CVE-2023-27953, with the disclosure timeline and link to mdssvc.
-3. [Weaknesses in macOS and VMware MSRPC implementations](https://blog.talosintelligence.com/weaknesses-mac-os-vmware-msrpc/) (Cisco Talos, 2023-07-13, 5/10): How macOS hosts RPC services, how they are reached, and which flaws Talos found.
-4. [What is 'rpcsvchost' and Why is it running on my Mac?](https://appuals.com/what-is-rpcsvchost-and-why-is-it-running-on-my-mac/) (Appuals, 2021-07-22, 5/10): Older user reports that tie high CPU use to TeamViewer and Trusteer Rapport.
+1. [Fix rpcsvchost Process Using Excess RAM & CPU on MacOS](https://osxdaily.com/2026/10/10/fix-rpcsvchost-process-using-excess-ram-cpu-on-macos/) (OS X Daily, 2026-10-10): Recent report of runaway memory and CPU use on macOS 27.0.1, with a workaround.
+2. [TALOS-2022-1688](https://www.talosintelligence.com/vulnerability_reports/TALOS-2022-1688) (Cisco Talos, 2023-07-13): Technical report on CVE-2023-27953, with the disclosure timeline and link to mdssvc.
+3. [Weaknesses in macOS and VMware MSRPC implementations](https://blog.talosintelligence.com/weaknesses-mac-os-vmware-msrpc/) (Cisco Talos, 2023-07-13): How macOS hosts RPC services, how they are reached, and which flaws Talos found.
+4. [What is 'rpcsvchost' and Why is it running on my Mac?](https://appuals.com/what-is-rpcsvchost-and-why-is-it-running-on-my-mac/) (Appuals, 2021-07-22): Older user reports that tie high CPU use to TeamViewer and Trusteer Rapport.
 
 ## Not known yet
 

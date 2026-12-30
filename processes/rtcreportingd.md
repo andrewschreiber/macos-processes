@@ -34,11 +34,13 @@ launchd runs this Apple daemon as root. Its man page says it has no configuratio
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.rtcreportingd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/rtcreportingd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.rtcreportingd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/rtcreportingd`.
 
 ## What it costs
 
@@ -54,7 +56,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.rtcreportingd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -106,11 +108,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Huge RTCReporting Logs and Dropbox](https://mjtsai.com/blog/2026/08/21/huge-rtcreporting-logs-and-dropbox/) (Michael Tsai - Blog, 2026-08-21, 6/10): Follows one case from a full disk to the sync app behind it, with reader comments.
-2. [RTCReporting file growing uncontrollably and consuming disk space and CPU](https://web.archive.org/web/20261119130417/https://discussions.apple.com/thread/256060273) (Apple Community, archived copy, 5/10): Reports the same log growth on macOS 15.3.1, with no fix found.
-3. [rtcreportingd connecting to non-apple servers (chinese ip addresses)](https://web.archive.org/web/20261119104519/https://discussions.apple.com/thread/256094145) (Apple Community, archived copy, 4/10): Lists IP addresses one user saw, to compare with your own network logs.
+1. [Huge RTCReporting Logs and Dropbox](https://mjtsai.com/blog/2026/08/21/huge-rtcreporting-logs-and-dropbox/) (Michael Tsai - Blog, 2026-08-21): Follows one case from a full disk to the sync app behind it, with reader comments.
+2. [RTCReporting file growing uncontrollably and consuming disk space and CPU](https://web.archive.org/web/20261119130417/https://discussions.apple.com/thread/256060273) (Apple Community, archived copy): Reports the same log growth on macOS 15.3.1, with no fix found.
+3. [rtcreportingd connecting to non-apple servers (chinese ip addresses)](https://web.archive.org/web/20261119104519/https://discussions.apple.com/thread/256094145) (Apple Community, archived copy): Lists IP addresses one user saw, to compare with your own network logs.
 
 ## Discuss rtcreportingd
 

@@ -36,17 +36,19 @@ Apple's Mojave-era man page says Apple uses the anonymous reports to improve its
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.DumpPanic`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/DumpPanic && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.DumpPanic"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/DumpPanic`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -99,11 +101,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macos-m1: programs of the guest end again and again (mobileactivationd, DumpPanic, audioclocksyncd): find what our machine lacks, and fix it](https://github.com/VMLabDev/vmlab/pull/2696) (GitHub, 2026-12-24, 7/10): Why DumpPanic restarted repeatedly in a macOS virtual machine, with before and after measurements.
-2. [Why did my Mac restart or shut itself down, and where's the cause code?](https://eclecticlight.co/2025/04/17/why-did-my-mac-restart-or-shut-itself-down-and-wheres-the-cause-code/) (The Eclectic Light Company, 2025-04-17, 6/10): How to tell a panic from another restart with DumpPanic log entries and its breadcrumb file.
-3. [dumppanic(8) mojave man page](https://www.unix.com/man_page/mojave/8/dumppanic) (unix.com, 2017-03-06, 4/10): Copy of Apple's man page, which macOS 27.3 lacks.
+1. [macos-m1: programs of the guest end again and again (mobileactivationd, DumpPanic, audioclocksyncd): find what our machine lacks, and fix it](https://github.com/VMLabDev/vmlab/pull/2696) (GitHub, 2026-12-24): Why DumpPanic restarted repeatedly in a macOS virtual machine, with before and after measurements.
+2. [Why did my Mac restart or shut itself down, and where's the cause code?](https://eclecticlight.co/2025/04/17/why-did-my-mac-restart-or-shut-itself-down-and-wheres-the-cause-code/) (The Eclectic Light Company, 2025-04-17): How to tell a panic from another restart with DumpPanic log entries and its breadcrumb file.
+3. [dumppanic(8) mojave man page](https://www.unix.com/man_page/mojave/8/dumppanic) (unix.com, 2017-03-06): Copy of Apple's man page, which macOS 27.3 lacks.
 
 ## Not known yet
 

@@ -36,23 +36,25 @@ This launchd daemon runs as root, takes requests over XPC, and is probably for W
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.wifivelocityd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/wifivelocityd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.wifivelocityd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/wifivelocityd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.wifivelocityd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -94,9 +96,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Suspicious activity? Why is wifivelocityd calling traceroute?](https://web.archive.org/web/20261116110205/https://discussions.apple.com/thread/254693737) (Apple Community, archived copy, 5/10): A user's report of the daemon calling traceroute on macOS Ventura.
+1. [Suspicious activity? Why is wifivelocityd calling traceroute?](https://web.archive.org/web/20261116110205/https://discussions.apple.com/thread/254693737) (Apple Community, archived copy): A user's report of the daemon calling traceroute on macOS Ventura.
 
 ## Not known yet
 

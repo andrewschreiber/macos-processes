@@ -36,11 +36,13 @@ launchd starts this per-user agent at login and keeps it alive; it registers the
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.TextInputMenuAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/TextInputMenuAgent.app/Contents/MacOS/TextInputMenuAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.TextInputMenuAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/TextInputMenuAgent.app/Contents/MacOS/TextInputMenuAgent`.
 
 ## What it costs
 
@@ -93,12 +95,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fix: 显示当前输入法的图标和名称 (Pull Request \#194)](https://github.com/teddychan/ice-2-macos/pull/194) (GitHub, 2026-11-24, 7/10): Shows how a menu bar tool finds the real input source icon. Partly in Chinese.
-2. [Show keyboard viewer](https://forum.keyboardmaestro.com/t/show-keyboard-viewer/32242) (Keyboard Maestro Discourse, 2023-06-08, 5/10): Includes a script that uses this process to work with the Input menu, and explains its two menu bars.
-3. [macOS Catalina 出现 TextInputMenuAgent 和 disnoted 未响应，占用 90% CPU，发烫、疯狂掉电问题](https://laowangblog.com/macos-catalina-textinputmenuagent-disnoted-high-cpu.html) (老王博客, 2019-12-14, 5/10): A Chinese write-up of the Catalina CPU problem, updated after removing the second input source.
-4. [BetterTouchTool freezing up MacBook Pro on lockscreen (page 2)](https://community.folivora.ai/t/bettertouchtool-freezing-up-macbook-pro-on-lockscreen/11354?page=2) (BetterTouchTool Community, 2019-10-19, 4/10): Two Catalina users with Chinese handwriting enabled compare lock screen freezes and runaway processes with the BetterTouchTool developer.
+1. [fix: 显示当前输入法的图标和名称 (Pull Request \#194)](https://github.com/teddychan/ice-2-macos/pull/194) (GitHub, 2026-11-24): Shows how a menu bar tool finds the real input source icon. Partly in Chinese.
+2. [Show keyboard viewer](https://forum.keyboardmaestro.com/t/show-keyboard-viewer/32242) (Keyboard Maestro Discourse, 2023-06-08): Includes a script that uses this process to work with the Input menu, and explains its two menu bars.
+3. [macOS Catalina 出现 TextInputMenuAgent 和 disnoted 未响应，占用 90% CPU，发烫、疯狂掉电问题](https://laowangblog.com/macos-catalina-textinputmenuagent-disnoted-high-cpu.html) (老王博客, 2019-12-14): A Chinese write-up of the Catalina CPU problem, updated after removing the second input source.
+4. [BetterTouchTool freezing up MacBook Pro on lockscreen (page 2)](https://community.folivora.ai/t/bettertouchtool-freezing-up-macbook-pro-on-lockscreen/11354?page=2) (BetterTouchTool Community, 2019-10-19): Two Catalina users with Chinese handwriting enabled compare lock screen freezes and runaway processes with the BetterTouchTool developer.
 
 ## Not known yet
 

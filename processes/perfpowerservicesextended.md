@@ -36,17 +36,19 @@ launchd keeps it alive and restarts it if it exits; its job provides the Mach se
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.PerfPowerServicesExtended`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/PerfPowerServicesExtended && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.PerfPowerServicesExtended"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/PerfPowerServicesExtended`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -84,9 +86,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [perfpowerservicesextended(8) mojave man page](https://www.unix.com/man-page/mojave/8/PerfPowerServicesExtended/) (unix.com, 4/10): Apple's man page from macOS Mojave.
+1. [perfpowerservicesextended(8) mojave man page](https://www.unix.com/man-page/mojave/8/PerfPowerServicesExtended/) (unix.com): Apple's man page from macOS Mojave.
 
 ## Not known yet
 

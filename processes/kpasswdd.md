@@ -34,17 +34,19 @@ It is part of Heimdal, the Kerberos implementation in macOS. A KDC (key distribu
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.kpasswdd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/Heimdal.framework/Helpers/kpasswdd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.kpasswdd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/Heimdal.framework/Helpers/kpasswdd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -81,11 +83,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [kpasswdd.c in Apple's Heimdal source](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/kpasswd/kpasswdd.c) (GitHub (apple-oss-distributions), 6/10): Shows its log messages, such as client addresses and failed changes, and how it checks permission.
-2. [kpasswdd.sb sandbox profile](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/kpasswdd.sb) (GitHub (apple-oss-distributions), 6/10): Lists the files, Mach services and network access the published profile allows, a useful baseline for defenders.
-3. [com.apple.Kerberos.kpasswdd.plist](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/com.apple.Kerberos.kpasswdd.plist) (GitHub (apple-oss-distributions), 5/10): The launchd job as Apple publishes it, with the keep-alive path condition.
+1. [kpasswdd.c in Apple's Heimdal source](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/kpasswd/kpasswdd.c) (GitHub (apple-oss-distributions)): Shows its log messages, such as client addresses and failed changes, and how it checks permission.
+2. [kpasswdd.sb sandbox profile](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/kpasswdd.sb) (GitHub (apple-oss-distributions)): Lists the files, Mach services and network access the published profile allows, a useful baseline for defenders.
+3. [com.apple.Kerberos.kpasswdd.plist](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/com.apple.Kerberos.kpasswdd.plist) (GitHub (apple-oss-distributions)): The launchd job as Apple publishes it, with the keep-alive path condition.
 
 ## Not known yet
 

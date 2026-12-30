@@ -36,17 +36,19 @@ This launchd agent runs for the logged-in user and offers text replacements to o
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.keyboardservicesd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/keyboardservicesd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.keyboardservicesd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/keyboardservicesd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -95,11 +97,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS High Sierra and iOS 11 May Fix Long-Standing Sync Issues With iCloud Text Replacements \[Update: Soon\]](https://www.macrumors.com/2017/09/27/icloud-text-replacements-sync-issue) (MacRumors, 2017-09-27, 5/10): Explains why text replacement sync was unreliable and its move to CloudKit, without naming the process.
-2. [Text Replacement preferences are not exportabe, is there a PLIST file or similar that stores these values?](https://developer.apple.com/forums/thread/765688) (Apple Developer Forums, 2024-10, 4/10): Shows where the text replacement database is and how to read it into a CSV file.
-3. [Keyboardservicesd using memory](https://developer.apple.com/forums/thread/50426) (Apple Developer Forums, 4/10): A Sierra user reports memory growth to about 29 GB. Seen only as a search excerpt; the page did not load.
+1. [macOS High Sierra and iOS 11 May Fix Long-Standing Sync Issues With iCloud Text Replacements \[Update: Soon\]](https://www.macrumors.com/2017/09/27/icloud-text-replacements-sync-issue) (MacRumors, 2017-09-27): Explains why text replacement sync was unreliable and its move to CloudKit, without naming the process.
+2. [Text Replacement preferences are not exportabe, is there a PLIST file or similar that stores these values?](https://developer.apple.com/forums/thread/765688) (Apple Developer Forums, 2024-10): Shows where the text replacement database is and how to read it into a CSV file.
+3. [Keyboardservicesd using memory](https://developer.apple.com/forums/thread/50426) (Apple Developer Forums): A Sierra user reports memory growth to about 29 GB. Seen only as a search excerpt; the page did not load.
 
 ## Not known yet
 

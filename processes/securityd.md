@@ -36,11 +36,13 @@ It offers the Mach service com.apple.SecurityServer and leaves any question to t
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.securityd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/securityd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.securityd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/securityd`.
 
 ## What it costs
 
@@ -110,12 +112,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Repeated login Keychain prompts and securityd crash after app upgrade on macOS 26.6.x](https://developer.apple.com/forums/thread/844097) (Apple Developer Forums, 2026-08, 10/10): Crash details, an Apple engineer's explanation of the concurrency bug, and fix status.
-2. [macOS securityd System keychain master key flaw fixed in 27.3](https://theterminal.space/security/macos-securityd-system-keychain-master-key-no-cve) (theterminal.space, 2026-12-18, 7/10): Compares the researcher's System keychain flaw claims with Apple's release notes.
-3. [macOS vulnerability allowed Keychain and iOS app decryption without a password](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/) (Help Net Security, 2025-09-04, 7/10): How an over-privileged gcore tool exposed securityd memory on macOS 15.0, and the fix in 15.3.
-4. [Credentials from Password Stores: Securityd Memory](https://attack.mitre.org/techniques/T1555/002/) (MITRE ATT&CK, 4/10): A detection strategy for suspicious access to securityd memory.
+1. [Repeated login Keychain prompts and securityd crash after app upgrade on macOS 26.6.x](https://developer.apple.com/forums/thread/844097) (Apple Developer Forums, 2026-08): Crash details, an Apple engineer's explanation of the concurrency bug, and fix status.
+2. [macOS securityd System keychain master key flaw fixed in 27.3](https://theterminal.space/security/macos-securityd-system-keychain-master-key-no-cve) (theterminal.space, 2026-12-18): Compares the researcher's System keychain flaw claims with Apple's release notes.
+3. [macOS vulnerability allowed Keychain and iOS app decryption without a password](https://www.helpnetsecurity.com/2025/09/04/macos-gcore-vulnerability-cve-2025-24204/) (Help Net Security, 2025-09-04): How an over-privileged gcore tool exposed securityd memory on macOS 15.0, and the fix in 15.3.
+4. [Credentials from Password Stores: Securityd Memory](https://attack.mitre.org/techniques/T1555/002/) (MITRE ATT&CK): A detection strategy for suspicious access to securityd memory.
 
 ## Not known yet
 

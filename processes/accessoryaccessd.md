@@ -36,11 +36,13 @@ launchd starts this root daemon on demand, and apps reach it only through the fr
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.accessoryaccessd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/AccessoryAccess.framework/Resources/accessoryaccessd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.accessoryaccessd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/AccessoryAccess.framework/Resources/accessoryaccessd`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Apps using AccessoryAccess would probably be unable to claim USB devices, including for virtual machine passthrough. (inferred)
 
@@ -91,13 +93,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [darwin: open fails with kIOReturnNoDevice after macOS 27 AccessoryAccess grant (stale device interface)](https://github.com/libusb/libusb/issues/1996) (GitHub, 2026-11-23, 8/10): Explains why a USB device fails to open after a grant, with error codes and a proposed patch.
-2. [Expand the capabilities of your Virtualization app](https://developer.apple.com/videos/play/wwdc2026/224/) (Apple Developer, 2026, 7/10): Apple demonstrates the menu and attaching and releasing a USB drive.
-3. [\[Request\]: Support for sharing USB or SDcard from Host to Container](https://github.com/apple/container/issues/640) (GitHub, 2026-09-14, 6/10): A commenter describes why a background runtime outside the app cannot use an assigned device.
-4. [AAUSBAccessoryManager](https://developer.apple.com/documentation/accessoryaccess/aausbaccessorymanager.md) (Apple Developer, 6/10): Apple's reference for the main class, including the entitlement and Dock app requirement.
-5. [Pass USB devices through to VMs on macOS 27](https://github.com/openai/tart/pull/1419) (GitHub, 2026-11-07, 5/10): Covers the menu rows, how macOS remembers one app per device, and entitlement limits.
+1. [darwin: open fails with kIOReturnNoDevice after macOS 27 AccessoryAccess grant (stale device interface)](https://github.com/libusb/libusb/issues/1996) (GitHub, 2026-11-23): Explains why a USB device fails to open after a grant, with error codes and a proposed patch.
+2. [Expand the capabilities of your Virtualization app](https://developer.apple.com/videos/play/wwdc2026/224/) (Apple Developer, 2026): Apple demonstrates the menu and attaching and releasing a USB drive.
+3. [\[Request\]: Support for sharing USB or SDcard from Host to Container](https://github.com/apple/container/issues/640) (GitHub, 2026-09-14): A commenter describes why a background runtime outside the app cannot use an assigned device.
+4. [AAUSBAccessoryManager](https://developer.apple.com/documentation/accessoryaccess/aausbaccessorymanager.md) (Apple Developer): Apple's reference for the main class, including the entitlement and Dock app requirement.
+5. [Pass USB devices through to VMs on macOS 27](https://github.com/openai/tart/pull/1419) (GitHub, 2026-11-07): Covers the menu rows, how macOS remembers one app per device, and entitlement limits.
 
 ## Not known yet
 

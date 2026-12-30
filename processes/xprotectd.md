@@ -36,11 +36,13 @@ Apple's man page calls it a subsystem of XProtect. User-posted logs show it stop
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.xprotectd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/xprotectd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.xprotectd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/xprotectd`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - XProtect's behavior checks, which one developer found missing where the daemon could not start. ([reported](https://github.com/summythq/anathema/pull/519))
 - Paste protection, which also fails with System Integrity Protection off: the daemon reportedly checks this at startup and disables itself. ([reported](https://objective-see.org/blog/blog_0x87.html))
@@ -104,13 +106,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Objective-See's Blog: analysis of Apple's native paste protection](https://objective-see.org/blog/blog_0x87.html) (objective-see.org, 2026-03-31, 10/10): Patrick Wardle's analysis of its event subscriptions, entitlements, and why other security tools cannot use the paste event.
-2. [Terminal and script protections](https://support.apple.com/guide/security/terminal-and-script-protections-sece3b202c4b/web) (support.apple.com, 2026-08-03, 9/10): Apple's conditions for paste warnings, pasted command blocking and script scanning.
-3. [macOS sometimes detect OMP work as malaware...](https://github.com/can1357/oh-my-pi/issues/23179) (github.com, 2026-12-16, 8/10): How a file name that looks like a web domain can trigger a block, and how to find the trigger.
-4. [installers: endpointsecurityd and xprotectd off while there is no EndpointSecurity kext](https://github.com/summythq/anathema/pull/519) (github.com, 2026-12-24, 7/10): For builders of custom macOS installs: why the daemon restarts without the EndpointSecurity driver.
-5. [Fixes the macOS 26 CIS 5.10 XProtect policy failing between scans](https://github.com/fleetdm/fleet/pull/62686) (github.com, 2026-12-23, 7/10): For admins: why compliance checks should not expect XProtectPluginService to run constantly, unlike xprotectd.
+1. [Objective-See's Blog: analysis of Apple's native paste protection](https://objective-see.org/blog/blog_0x87.html) (objective-see.org, 2026-03-31): Patrick Wardle's analysis of its event subscriptions, entitlements, and why other security tools cannot use the paste event.
+2. [Terminal and script protections](https://support.apple.com/guide/security/terminal-and-script-protections-sece3b202c4b/web) (support.apple.com, 2026-08-03): Apple's conditions for paste warnings, pasted command blocking and script scanning.
+3. [macOS sometimes detect OMP work as malaware...](https://github.com/can1357/oh-my-pi/issues/23179) (github.com, 2026-12-16): How a file name that looks like a web domain can trigger a block, and how to find the trigger.
+4. [installers: endpointsecurityd and xprotectd off while there is no EndpointSecurity kext](https://github.com/summythq/anathema/pull/519) (github.com, 2026-12-24): For builders of custom macOS installs: why the daemon restarts without the EndpointSecurity driver.
+5. [Fixes the macOS 26 CIS 5.10 XProtect policy failing between scans](https://github.com/fleetdm/fleet/pull/62686) (github.com, 2026-12-23): For admins: why compliance checks should not expect XProtectPluginService to run constantly, unlike xprotectd.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ launchd normally starts it as root; connecting from this Mac to another server u
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.smbd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/smbd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.smbd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/smbd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -104,9 +106,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Vulnerability Spotlight: A deep dive into macOS SMB server](https://blog.talosintelligence.com/vuln-spotlight-smb-mac-deep-dive/) (Cisco Talos, 2021-06-02, 6/10): Explains how Apple's SMB server is built and lists seven flaws found in it.
+1. [Vulnerability Spotlight: A deep dive into macOS SMB server](https://blog.talosintelligence.com/vuln-spotlight-smb-mac-deep-dive/) (Cisco Talos, 2021-06-02): Explains how Apple's SMB server is built and lists seven flaws found in it.
 
 ## Not known yet
 

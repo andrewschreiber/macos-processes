@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user, with entitlements for the Bluetoo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.bluetoothaudiod`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/bluetoothaudiod && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.bluetoothaudiod"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/bluetoothaudiod`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -94,11 +96,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [bluetoothaudiod spikes to 100% CPU load, MacBook Air gets hot, fan gets super loud](https://web.archive.org/web/20261118074236/https://discussions.apple.com/thread/251566996) (Apple Community, archived copy, 5/10): Reports high CPU on a 2020 MacBook Air and a way to look for the triggering device.
-2. [Enabling AAC and AptX over Bluetooth on MacOS](https://areilly.com/2017/07/29/enabling-aac-and-aptx-over-bluetooth-on-macos/) (areilly.com, 2017-07-29, 4/10): Explains the old codec settings, their location, and why the read command can fail.
-3. [bluetoothaudiod crashes after Macbook updated to Catalina (still crashing on 10.15.3)](https://web.archive.org/web/20261116112233/https://discussions.apple.com/thread/251167121) (Apple Community, archived copy, 4/10): Users discuss the kernel killing the process as idle, with no confirmed fix.
+1. [bluetoothaudiod spikes to 100% CPU load, MacBook Air gets hot, fan gets super loud](https://web.archive.org/web/20261118074236/https://discussions.apple.com/thread/251566996) (Apple Community, archived copy): Reports high CPU on a 2020 MacBook Air and a way to look for the triggering device.
+2. [Enabling AAC and AptX over Bluetooth on MacOS](https://areilly.com/2017/07/29/enabling-aac-and-aptx-over-bluetooth-on-macos/) (areilly.com, 2017-07-29): Explains the old codec settings, their location, and why the read command can fail.
+3. [bluetoothaudiod crashes after Macbook updated to Catalina (still crashing on 10.15.3)](https://web.archive.org/web/20261116112233/https://discussions.apple.com/thread/251167121) (Apple Community, archived copy): Users discuss the kernel killing the process as idle, with no confirmed fix.
 
 ## Not known yet
 

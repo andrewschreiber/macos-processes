@@ -36,17 +36,19 @@ It works with the Watchdog KEXT, and an Apple engineer explains that certain cri
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.watchdogd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/watchdogd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.watchdogd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/watchdogd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -98,13 +100,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Kernel panic related to Watchdog in custom virtual file system](https://developer.apple.com/forums/thread/774722) (Apple Developer Forums, 2025-02, 8/10): An Apple engineer on why the kernel backtrace rarely helps and how to narrow down the cause.
-2. [macOS 27.0/27.0.1: nstat\_idle\_check vs. flow-divert UDP socket close lock-order deadlock causes configd watchdog panic](https://developer.apple.com/forums/thread/853261) (Apple Developer Forums, 2026-10, 7/10): Analysis of a watchdog panic naming configd on macOS 27; cause not confirmed by Apple.
-3. [Custom Boot Objects in Virtualization Framework macOS Guest VMs](https://gist.github.com/steven-michaud/16cff5628850799e428a2f2c56029677) (GitHub Gist, 7/10): For VM builders: log lines showing why watchdogd does not stay loaded in a macOS guest.
-4. [SIGSTOP logd causes panic?](https://developer.apple.com/forums/thread/837820) (Apple Developer Forums, 2026-07, 6/10): Apple confirms that a stalled logd leads to a panic. A developer ties it to heavy APFS clone writes.
-5. [Odd memory usage in user space application causing kernel panics](https://developer.apple.com/forums/thread/774651) (Apple Developer Forums, 2025-02, 6/10): An Apple engineer on why the kernel panics on purpose when WindowServer stops checking in.
+1. [Kernel panic related to Watchdog in custom virtual file system](https://developer.apple.com/forums/thread/774722) (Apple Developer Forums, 2025-02): An Apple engineer on why the kernel backtrace rarely helps and how to narrow down the cause.
+2. [macOS 27.0/27.0.1: nstat\_idle\_check vs. flow-divert UDP socket close lock-order deadlock causes configd watchdog panic](https://developer.apple.com/forums/thread/853261) (Apple Developer Forums, 2026-10): Analysis of a watchdog panic naming configd on macOS 27; cause not confirmed by Apple.
+3. [Custom Boot Objects in Virtualization Framework macOS Guest VMs](https://gist.github.com/steven-michaud/16cff5628850799e428a2f2c56029677) (GitHub Gist): For VM builders: log lines showing why watchdogd does not stay loaded in a macOS guest.
+4. [SIGSTOP logd causes panic?](https://developer.apple.com/forums/thread/837820) (Apple Developer Forums, 2026-07): Apple confirms that a stalled logd leads to a panic. A developer ties it to heavy APFS clone writes.
+5. [Odd memory usage in user space application causing kernel panics](https://developer.apple.com/forums/thread/774651) (Apple Developer Forums, 2025-02): An Apple engineer on why the kernel panics on purpose when WindowServer stops checking in.
 
 ## Not known yet
 

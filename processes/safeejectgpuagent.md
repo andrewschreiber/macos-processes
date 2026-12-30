@@ -36,17 +36,19 @@ This launchd agent sits inside the SafeEjectGPUExtra.menu bundle, and its notifi
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.SafeEjectGPUAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/Menu Extras/SafeEjectGPUExtra.menu/Contents/MacOS/SafeEjectGPUAgent' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.SafeEjectGPUAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Menu Extras/SafeEjectGPUExtra.menu/Contents/MacOS/SafeEjectGPUAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -78,10 +80,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [SafeEjectGPU(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/SafeEjectGPU.8.html) (keith.github.io, 2018-01-22, 6/10): Man page for the command-line tool: eject stages, app policies and listing apps. It does not name the agent.
-2. [Handling external GPU additions and removals](https://developer.apple.com/documentation/metal/handling-external-gpu-additions-and-removals.md) (developer.apple.com, 5/10): Apple's steps for a safe eGPU disconnect and how apps can block it. It does not name the agent.
+1. [SafeEjectGPU(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/SafeEjectGPU.8.html) (keith.github.io, 2018-01-22): Man page for the command-line tool: eject stages, app policies and listing apps. It does not name the agent.
+2. [Handling external GPU additions and removals](https://developer.apple.com/documentation/metal/handling-external-gpu-additions-and-removals.md) (developer.apple.com): Apple's steps for a safe eGPU disconnect and how apps can block it. It does not name the agent.
 
 ## Not known yet
 

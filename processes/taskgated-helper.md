@@ -34,17 +34,19 @@ The man page says only that taskgated uses it for various functions and that it 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.taskgated-helper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/taskgated-helper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.taskgated-helper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/taskgated-helper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -88,13 +90,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Using restricted entitlements in a macOS 26 VM](https://developer.apple.com/forums/thread/787827) (Apple Developer Forums, 2025-06, 8/10): Shows the rejection in a new macOS 26 VM. Upgrading an existing macOS 15 VM kept its profiles working.
-2. ["Provisioning profile does not allow this device" on Sequoia 15.2 VM](https://developer.apple.com/forums/thread/773051) (Apple Developer Forums, 2025-01, 8/10): Follows the VM device ID problem over several months, with Apple replies and workarounds.
-3. [Taskgated-helper ignores embedded.provisionprofile](https://developer.apple.com/forums/thread/743979) (Apple Developer Forums, 2024-01, 7/10): Apple engineer explains why a standalone daemon cannot use restricted entitlements and how to package it.
-4. [Resolving Code Signing Crashes on Launch](https://developer.apple.com/forums/thread/706427) (Apple Developer Forums, 2022-05-20, 7/10): Apple support engineer explains diagnosing apps blocked at launch, with a sample log entry from this process.
-5. [Developer ID + DNS Proxy system extension: profile mismatch for com.apple.developer.networking.networkextension](https://developer.apple.com/forums/thread/815340) (Apple Developer Forums, 2026-02, 6/10): An MDM-installed network extension app is blocked at launch. Apple suggests checking its identifier entitlements.
+1. [Using restricted entitlements in a macOS 26 VM](https://developer.apple.com/forums/thread/787827) (Apple Developer Forums, 2025-06): Shows the rejection in a new macOS 26 VM. Upgrading an existing macOS 15 VM kept its profiles working.
+2. ["Provisioning profile does not allow this device" on Sequoia 15.2 VM](https://developer.apple.com/forums/thread/773051) (Apple Developer Forums, 2025-01): Follows the VM device ID problem over several months, with Apple replies and workarounds.
+3. [Taskgated-helper ignores embedded.provisionprofile](https://developer.apple.com/forums/thread/743979) (Apple Developer Forums, 2024-01): Apple engineer explains why a standalone daemon cannot use restricted entitlements and how to package it.
+4. [Resolving Code Signing Crashes on Launch](https://developer.apple.com/forums/thread/706427) (Apple Developer Forums, 2022-05-20): Apple support engineer explains diagnosing apps blocked at launch, with a sample log entry from this process.
+5. [Developer ID + DNS Proxy system extension: profile mismatch for com.apple.developer.networking.networkextension](https://developer.apple.com/forums/thread/815340) (Apple Developer Forums, 2026-02): An MDM-installed network extension app is blocked at launch. Apple suggests checking its identifier entitlements.
 
 ## Not known yet
 

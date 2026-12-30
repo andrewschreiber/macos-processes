@@ -36,11 +36,13 @@ It runs as root from system start and offers two main services, named knowledge 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.coreduetd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/coreduetd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.coreduetd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/coreduetd`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.coreduetd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -107,11 +109,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Apple iOS and macOS Impacted by New Bugs Bypassing Code Signing](https://cyberinsider.com/apple-ios-and-macos-impacted-by-new-bugs-bypassing-code-signing/) (CyberInsider, 2023-02-23, 6/10): Explains the 2023 bug class first found in this process and the macOS version that fixed it.
-2. [Socially Distant but Still Interacting! New and Improved Updates to macOS/iOS CoreDuet interactionC.db APOLLO Modules](https://www.mac4n6.com/blog/2020/6/21/socially-distant-but-still-interacting-new-and-improved-updates-to-macosios-coreduet-interactioncdb-apollo-modules) (mac4n6, 2020-06-21, 5/10): Shows which contact interactions the people database records, and from which apps.
-3. [KnowledgeC Database Forensics: A Comprehensive Guide](https://belkasoft.com/knowledgec-database-forensics-with-belkasoft) (Belkasoft, 4/10): Covers the knowledge database's contents and the move to Biome. The vendor sells forensic tools.
+1. [Apple iOS and macOS Impacted by New Bugs Bypassing Code Signing](https://cyberinsider.com/apple-ios-and-macos-impacted-by-new-bugs-bypassing-code-signing/) (CyberInsider, 2023-02-23): Explains the 2023 bug class first found in this process and the macOS version that fixed it.
+2. [Socially Distant but Still Interacting! New and Improved Updates to macOS/iOS CoreDuet interactionC.db APOLLO Modules](https://www.mac4n6.com/blog/2020/6/21/socially-distant-but-still-interacting-new-and-improved-updates-to-macosios-coreduet-interactioncdb-apollo-modules) (mac4n6, 2020-06-21): Shows which contact interactions the people database records, and from which apps.
+3. [KnowledgeC Database Forensics: A Comprehensive Guide](https://belkasoft.com/knowledgec-database-forensics-with-belkasoft) (Belkasoft): Covers the knowledge database's contents and the move to Biome. The vendor sells forensic tools.
 
 ## Not known yet
 

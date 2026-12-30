@@ -36,11 +36,13 @@ This per-user launchd agent in Apple's private TextToSpeechVoiceBankingSupport f
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.voicebankingd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/TextToSpeechVoiceBankingSupport.framework/Support/voicebankingd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.voicebankingd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/TextToSpeechVoiceBankingSupport.framework/Support/voicebankingd`.
 
 ## What it costs
 
@@ -93,9 +95,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Personal Voice research article](https://machinelearning.apple.com/research/personal-voice) (Apple Machine Learning Research, 2023-12-18, 5/10): Apple explains the speech models and on-device training, including when it runs, without naming the process.
+1. [Personal Voice research article](https://machinelearning.apple.com/research/personal-voice) (Apple Machine Learning Research, 2023-12-18): Apple explains the speech models and on-device training, including when it runs, without naming the process.
 
 ## Not known yet
 

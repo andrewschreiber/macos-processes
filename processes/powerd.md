@@ -34,11 +34,13 @@ launchd runs it as root and keeps it alive, and its Mach services cover power ma
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.powerd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/powerd.bundle/powerd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.powerd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/powerd.bundle/powerd`.
 
 ## What it costs
 
@@ -108,12 +110,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Apple macOS powerd Uninitialized Memory Information Disclosure Vulnerability](https://zerodayinitiative.com/advisories/ZDI-20-1395) (Zero Day Initiative, 2020-12-04, 7/10): Ties CVE-2020-10007 to powerd, which Apple's advisory lists only as Power Management.
-2. [Big Sur powerd process constant CPU 100%](https://developer.apple.com/forums/thread/659747) (Apple Developer Forums, 2020-09, 7/10): Thread about constant CPU use, with a Console log and user workarounds.
-3. [Why Won't My Mac Go to Sleep](https://batsov.com/articles/2026/12/15/why-wont-my-mac-go-to-sleep/) (batsov.com, 2026-12-15, 6/10): Traces a sleep block naming powerd to a stuck assertion in the Phone app.
-4. [How your Mac may talk in its sleep thanks to HID](https://eclecticlight.co/2020/06/20/how-your-mac-may-talk-in-its-sleep-thanks-to-hid/) (The Eclectic Light Company, 2020-06-20, 5/10): Shows powerd and ioupsd log entries on a sleeping Mac with a UPS.
+1. [Apple macOS powerd Uninitialized Memory Information Disclosure Vulnerability](https://zerodayinitiative.com/advisories/ZDI-20-1395) (Zero Day Initiative, 2020-12-04): Ties CVE-2020-10007 to powerd, which Apple's advisory lists only as Power Management.
+2. [Big Sur powerd process constant CPU 100%](https://developer.apple.com/forums/thread/659747) (Apple Developer Forums, 2020-09): Thread about constant CPU use, with a Console log and user workarounds.
+3. [Why Won't My Mac Go to Sleep](https://batsov.com/articles/2026/12/15/why-wont-my-mac-go-to-sleep/) (batsov.com, 2026-12-15): Traces a sleep block naming powerd to a stuck assertion in the Phone app.
+4. [How your Mac may talk in its sleep thanks to HID](https://eclecticlight.co/2020/06/20/how-your-mac-may-talk-in-its-sleep-thanks-to-hid/) (The Eclectic Light Company, 2020-06-20): Shows powerd and ioupsd log entries on a sleeping Mac with a UPS.
 
 ## Not known yet
 

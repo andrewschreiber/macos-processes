@@ -36,11 +36,13 @@ It runs as an agent for the logged-in user and has no configuration options; App
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.TelephonyUtilities`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/TelephonyUtilities.framework/callservicesd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.TelephonyUtilities"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/TelephonyUtilities.framework/callservicesd`.
 
 ## What it costs
 
@@ -106,9 +108,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [rdar://20449610: Mac OS X 10.10.2: soagent and callservicesd frequenly hang at 100% CPU Usage](https://www.openradar.appspot.com/20449610) (Open Radar, 2015, 4/10): Public copy of a bug report to Apple about high CPU in callservicesd and soagent.
+1. [rdar://20449610: Mac OS X 10.10.2: soagent and callservicesd frequenly hang at 100% CPU Usage](https://www.openradar.appspot.com/20449610) (Open Radar, 2015): Public copy of a bug report to Apple about high CPU in callservicesd and soagent.
 
 ## Not known yet
 

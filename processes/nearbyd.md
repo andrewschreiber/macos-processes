@@ -36,11 +36,13 @@ Its Mach service names refer to Nearby Interaction, Apple's framework that gives
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.nearbyd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/nearbyd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.nearbyd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/nearbyd`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.nearbyd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -98,9 +100,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Wibbly Wobbly, Timey Wimey: What's Really Inside Apple's U1 Chip (talk transcript)](https://media.defcon.org/DEF%20CON%2029/DEF%20CON%2029%20video%20and%20slides/DEF%20CON%2029%20video%20and%20slides%20captions/DEF%20CON%2029%20-%20Jiska%20Alexander%20Heinrich%20-%20Wibbly%20Wobbly,%20Timey%20Wimey%20-%20Whats%20Really%20Inside%20Apples%20U1%20Chip.eng.text) (DEF CON, 2021, 5/10): Researchers explain how it drives the U1 chip and takes part in AirDrop; the transcript does not mention macOS.
+1. [Wibbly Wobbly, Timey Wimey: What's Really Inside Apple's U1 Chip (talk transcript)](https://media.defcon.org/DEF%20CON%2029/DEF%20CON%2029%20video%20and%20slides/DEF%20CON%2029%20video%20and%20slides%20captions/DEF%20CON%2029%20-%20Jiska%20Alexander%20Heinrich%20-%20Wibbly%20Wobbly,%20Timey%20Wimey%20-%20Whats%20Really%20Inside%20Apples%20U1%20Chip.eng.text) (DEF CON, 2021): Researchers explain how it drives the U1 chip and takes part in AirDrop; the transcript does not mention macOS.
 
 ## Not known yet
 

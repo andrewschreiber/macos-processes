@@ -34,17 +34,19 @@ This launchd daemon runs as \_cmiodalassistants, not root, links CoreMediaIO and
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.appleh16camerad`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/appleh16camerad && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.appleh16camerad"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/appleh16camerad`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -94,12 +96,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [J713: enable the camera (T8132 ISP)](https://github.com/aurora-silicon/linux/pull/531) (GitHub, 2026-10-28, 7/10): Locates the M4 MacBook Air sensor tuning in the daemon and compares it with appleh13camerad.
-2. [J715 (M4 Air 15"): IMX958 camera setfile never extracted; all\_firmware.tar.gz has only appleh13camerad](https://github.com/omacom/omarchy-mac-installer/issues/321) (GitHub, 2026-12-18, 6/10): Shows a Linux installer missing camera tuning on a 15-inch M4 Air because it did not collect this daemon.
-3. [M4 Air: collect the M4 camera tuning](https://github.com/omacom/omarchy-mac-installer/pull/251) (GitHub, 2026-11-26, 6/10): Lists the M4 chips and camera sensors that depend on this daemon's tuning data.
-4. [media: apple: isp: J815: load the J815 module tuning (IMX958 2226\_02)](https://github.com/aurora-silicon/linux/pull/2194) (GitHub, 2026-11-18, 4/10): Measures how M5 MacBook Air tunings from the macOS camera daemon change corner brightness.
+1. [J713: enable the camera (T8132 ISP)](https://github.com/aurora-silicon/linux/pull/531) (GitHub, 2026-10-28): Locates the M4 MacBook Air sensor tuning in the daemon and compares it with appleh13camerad.
+2. [J715 (M4 Air 15"): IMX958 camera setfile never extracted; all\_firmware.tar.gz has only appleh13camerad](https://github.com/omacom/omarchy-mac-installer/issues/321) (GitHub, 2026-12-18): Shows a Linux installer missing camera tuning on a 15-inch M4 Air because it did not collect this daemon.
+3. [M4 Air: collect the M4 camera tuning](https://github.com/omacom/omarchy-mac-installer/pull/251) (GitHub, 2026-11-26): Lists the M4 chips and camera sensors that depend on this daemon's tuning data.
+4. [media: apple: isp: J815: load the J815 module tuning (IMX958 2226\_02)](https://github.com/aurora-silicon/linux/pull/2194) (GitHub, 2026-11-18): Measures how M5 MacBook Air tunings from the macOS camera daemon change corner brightness.
 
 ## Not known yet
 

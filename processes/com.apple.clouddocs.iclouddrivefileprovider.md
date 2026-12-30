@@ -36,17 +36,19 @@ The Photos library has a separate file provider. This extension ships inside the
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CloudDocs.iCloudDriveFileProvider`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CloudDocs.framework/PlugIns/com.apple.CloudDocs.iCloudDriveFileProvider.appex/Contents/MacOS/com.apple.CloudDocs.iCloudDriveFileProvider && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CloudDocs.iCloudDriveFileProvider"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CloudDocs.framework/PlugIns/com.apple.CloudDocs.iCloudDriveFileProvider.appex/Contents/MacOS/com.apple.CloudDocs.iCloudDriveFileProvider`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -99,13 +101,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 26.1 – Severe lag in Open/Save panels when iCloud Drive root contains any items (FileProvider v3 regression)](https://developer.apple.com/forums/thread/806709) (Apple Developer Forums, 2025-11, 9/10): An Apple engineer explains the dialog lag and names the build that fixes it.
-2. [iCloud Drive, File Provider and FPCK](https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/) (The Eclectic Light Company, 2026-12-04, 7/10): Names this provider and tests Apple's check and repair commands on a real iCloud Drive.
-3. [Fixing fileproviderd on macOS Tahoe](https://flohgro.com/blog/fixing-fileproviderd-on-macos-tahoe/) (FlohGro, 2026-02-11, 7/10): One user's long hunt for constant fileproviderd load, including failed steps.
-4. [Xcode hangs on Loading and iCloud Drive Desktop never finishes syncing (Possible slow statement / FileProvider)](https://developer.apple.com/forums/thread/837682) (Apple Developer Forums, 2026-07, 6/10): Log messages from a stuck iCloud Drive Desktop sync on macOS 26.5.2; no replies when checked.
-5. [iCloud Drive in Sonoma: Mechanisms, throttling and system limits](https://eclecticlight.co/2024/03/05/icloud-drive-in-sonoma-mechanisms-throttling-and-system-limits/) (The Eclectic Light Company, 2024-03-05, 6/10): Logs show how bird and fileproviderd act during sync, and how brief throttling looks.
+1. [macOS 26.1 – Severe lag in Open/Save panels when iCloud Drive root contains any items (FileProvider v3 regression)](https://developer.apple.com/forums/thread/806709) (Apple Developer Forums, 2025-11): An Apple engineer explains the dialog lag and names the build that fixes it.
+2. [iCloud Drive, File Provider and FPCK](https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/) (The Eclectic Light Company, 2026-12-04): Names this provider and tests Apple's check and repair commands on a real iCloud Drive.
+3. [Fixing fileproviderd on macOS Tahoe](https://flohgro.com/blog/fixing-fileproviderd-on-macos-tahoe/) (FlohGro, 2026-02-11): One user's long hunt for constant fileproviderd load, including failed steps.
+4. [Xcode hangs on Loading and iCloud Drive Desktop never finishes syncing (Possible slow statement / FileProvider)](https://developer.apple.com/forums/thread/837682) (Apple Developer Forums, 2026-07): Log messages from a stuck iCloud Drive Desktop sync on macOS 26.5.2; no replies when checked.
+5. [iCloud Drive in Sonoma: Mechanisms, throttling and system limits](https://eclecticlight.co/2024/03/05/icloud-drive-in-sonoma-mechanisms-throttling-and-system-limits/) (The Eclectic Light Company, 2024-03-05): Logs show how bird and fileproviderd act during sync, and how brief throttling looks.
 
 ## Not known yet
 

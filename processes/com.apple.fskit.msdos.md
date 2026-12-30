@@ -36,17 +36,19 @@ It is a sandboxed app extension with Apple's entitlement for FSKit file system m
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.fskit.msdos`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/ExtensionKit/Extensions/com.apple.fskit.msdos.appex/Contents/MacOS/com.apple.fskit.msdos && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.fskit.msdos"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/ExtensionKit/Extensions/com.apple.fskit.msdos.appex/Contents/MacOS/com.apple.fskit.msdos`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -81,13 +83,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Pruebas: fallo de macOS al leer FAT16 (copy fat16 32 1 8)](https://github.com/dsancalm/xfdefrag/pull/3) (github.com, 2026-12, 9/10): Spanish. Reproduces wrong file contents on FAT12 and FAT16 volumes in macOS 26.7.3 and traces the cause in Apple's source.
-2. [FAT32 short name collisions in macOS FSKit can cause file loss on other devices](https://developer.apple.com/forums/thread/864236) (developer.apple.com, 6/10): Developer report of files copied to FAT32 going missing on other devices, traced to short name allocation, with a proposed fix.
-3. [apple-oss-distributions/msdosfs](https://github.com/apple-oss-distributions/msdosfs) (github.com, 6/10): Apple's msdosfs source, including the extension (msdos\_appex folder), the older kernel extension and the disk tools.
-4. [Which local file systems does macOS 26 support?](https://eclecticlight.co/2025/11/18/which-local-file-systems-does-macos-26-support/) (eclecticlight.co, 2025-11-18, 5/10): Compares FAT with other formats macOS 26 supports, and lists FAT types diskutil can create.
-5. [Apple Developer Forums thread 776322 on FSKit sample code](https://developer.apple.com/forums/thread/776322) (developer.apple.com, 2025-03, 5/10): An Apple engineer relates the published msdos.appex source to the current FSKit API.
+1. [Pruebas: fallo de macOS al leer FAT16 (copy fat16 32 1 8)](https://github.com/dsancalm/xfdefrag/pull/3) (github.com, 2026-12): Spanish. Reproduces wrong file contents on FAT12 and FAT16 volumes in macOS 26.7.3 and traces the cause in Apple's source.
+2. [FAT32 short name collisions in macOS FSKit can cause file loss on other devices](https://developer.apple.com/forums/thread/864236) (developer.apple.com): Developer report of files copied to FAT32 going missing on other devices, traced to short name allocation, with a proposed fix.
+3. [apple-oss-distributions/msdosfs](https://github.com/apple-oss-distributions/msdosfs) (github.com): Apple's msdosfs source, including the extension (msdos\_appex folder), the older kernel extension and the disk tools.
+4. [Which local file systems does macOS 26 support?](https://eclecticlight.co/2025/11/18/which-local-file-systems-does-macos-26-support/) (eclecticlight.co, 2025-11-18): Compares FAT with other formats macOS 26 supports, and lists FAT types diskutil can create.
+5. [Apple Developer Forums thread 776322 on FSKit sample code](https://developer.apple.com/forums/thread/776322) (developer.apple.com, 2025-03): An Apple engineer relates the published msdos.appex source to the current FSKit API.
 
 ## Not known yet
 

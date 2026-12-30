@@ -36,17 +36,19 @@ This XPC service in Apple's Security framework works for Octagon, the trust syst
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.TrustedPeersHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/TrustedPeersHelper.xpc/Contents/MacOS/TrustedPeersHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.TrustedPeersHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/TrustedPeersHelper.xpc/Contents/MacOS/TrustedPeersHelper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -101,12 +103,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Add scripts to repair iCloud Keychain trust after Octagon DB corruption](https://github.com/jsamuel1/dot-files/pull/7) (GitHub, 2026-12-01, 7/10): Log messages and database locations from a recent corruption case. Read the review warning about failed backups first.
-2. [TrustedPeersHelperProtocol.h](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/TrustedPeersHelper/TrustedPeersHelperProtocol.h) (Apple open source (GitHub), 6/10): Apple's own commented list of every operation the service offers.
-3. [This iCloud Keychain feature could be draining the battery on all your devices. Here's how to fix it](https://appletoolbox.com/this-icloud-keychain-feature-could-be-draining-the-battery-on-all-your-devices-heres-how-to-fix-it/) (AppleToolBox, 2020-03-04, 5/10): Full order of steps for several devices. It deletes the database without a backup, so make one first.
-4. [Did I Just Fix my Apple Watch 5 Battery Life Issue?](https://www.waldonell.com/thoughts/articles/did-i-just-fix-my-apple-watch-5-battery-life-issue) (waldonell.com, 2019-12-15, 4/10): CPU and battery measurements before and after a trust reset on Catalina, with later follow-ups.
+1. [Add scripts to repair iCloud Keychain trust after Octagon DB corruption](https://github.com/jsamuel1/dot-files/pull/7) (GitHub, 2026-12-01): Log messages and database locations from a recent corruption case. Read the review warning about failed backups first.
+2. [TrustedPeersHelperProtocol.h](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/keychain/TrustedPeersHelper/TrustedPeersHelperProtocol.h) (Apple open source (GitHub)): Apple's own commented list of every operation the service offers.
+3. [This iCloud Keychain feature could be draining the battery on all your devices. Here's how to fix it](https://appletoolbox.com/this-icloud-keychain-feature-could-be-draining-the-battery-on-all-your-devices-heres-how-to-fix-it/) (AppleToolBox, 2020-03-04): Full order of steps for several devices. It deletes the database without a backup, so make one first.
+4. [Did I Just Fix my Apple Watch 5 Battery Life Issue?](https://www.waldonell.com/thoughts/articles/did-i-just-fix-my-apple-watch-5-battery-life-issue) (waldonell.com, 2019-12-15): CPU and battery measurements before and after a trust reset on Catalina, with later follow-ups.
 
 ## Not known yet
 

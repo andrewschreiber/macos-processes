@@ -36,11 +36,13 @@ Apple's man page says launchd starts it with root privileges and that it should 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.dirhelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/dirhelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.dirhelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/dirhelper`.
 
 ## What it costs
 
@@ -100,12 +102,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What is "/var/folders"?](http://www.magnusviri.com/Mac/what-is-var-folders.html) (Magnusviri, 2014-02-12, 7/10): Explains the /var/folders layout and traces the cleanup to Apple's published source.
-2. [bug: the daemon writes agent images into a temp dir macOS deletes after 3 days](https://github.com/getpaseo/paseo/issues/2592) (GitHub, 2026-07-29, 6/10): Shows the launchd schedule from a real Mac and how one app stopped losing files.
-3. [\[PyInstaller\] Mac OSX's dirhelper deletes files from pyinstaller frozen bins while the app is running](https://pyinstaller.narkive.com/JO1pAoXj/mac-osx-s-dirhelper-deletes-files-from-frozen-bins-while-the-app-is-running) (PyInstaller mailing list, 2015-06-24, 5/10): Discusses why one-file Python apps fail after days idle, with options for developers.
-4. [Files under $TMPDIR/opencode are being deleted (9 repos lost HEAD, config and loose refs)](https://github.com/developing-today/code/issues/1862) (GitHub, 2026-10, 4/10): Reports Git repositories in $TMPDIR damaged by the cleanup. The log showed no dirhelper entries, but a later comment calls the cause confirmed.
+1. [What is "/var/folders"?](http://www.magnusviri.com/Mac/what-is-var-folders.html) (Magnusviri, 2014-02-12): Explains the /var/folders layout and traces the cleanup to Apple's published source.
+2. [bug: the daemon writes agent images into a temp dir macOS deletes after 3 days](https://github.com/getpaseo/paseo/issues/2592) (GitHub, 2026-07-29): Shows the launchd schedule from a real Mac and how one app stopped losing files.
+3. [\[PyInstaller\] Mac OSX's dirhelper deletes files from pyinstaller frozen bins while the app is running](https://pyinstaller.narkive.com/JO1pAoXj/mac-osx-s-dirhelper-deletes-files-from-frozen-bins-while-the-app-is-running) (PyInstaller mailing list, 2015-06-24): Discusses why one-file Python apps fail after days idle, with options for developers.
+4. [Files under $TMPDIR/opencode are being deleted (9 repos lost HEAD, config and loose refs)](https://github.com/developing-today/code/issues/1862) (GitHub, 2026-10): Reports Git repositories in $TMPDIR damaged by the cleanup. The log showed no dirhelper entries, but a later comment calls the cause confirmed.
 
 ## Not known yet
 

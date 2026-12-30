@@ -34,11 +34,13 @@ Sandboxed, it links ActivityKit, WidgetKit and SwiftUI, and its entitlements inc
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.shortcuts.ShortcutLiveActivityWidget`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Shortcuts.app/Contents/PlugIns/ShortcutLiveActivityWidgetExtension.appex/Contents/MacOS/ShortcutLiveActivityWidgetExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.shortcuts.ShortcutLiveActivityWidget"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Shortcuts.app/Contents/PlugIns/ShortcutLiveActivityWidgetExtension.appex/Contents/MacOS/ShortcutLiveActivityWidgetExtension`.
 
 ## What it costs
 
@@ -75,7 +77,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

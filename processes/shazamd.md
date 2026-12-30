@@ -36,17 +36,19 @@ It is a launchd agent inside ShazamKit.framework that runs as the logged-in user
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.shazamd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/ShazamKit.framework/shazamd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.shazamd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/ShazamKit.framework/shazamd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -93,11 +95,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [ShazamKit under the App Sandbox on macOS — sanctioned way to reach com.apple.shazamd? (error 202)](https://developer.apple.com/forums/thread/837008) (Apple Developer Forums, 7/10): Shows the App Sandbox blocking an app from this daemon, with the log denial and a workaround.
-2. [Anyone know if Music Recognition can be permanently disabled in Sequoia?](https://forums.macrumors.com/threads/anyone-know-if-music-recognition-can-be-permanently-disabled-in-sequoia.2441753) (MacRumors Forums, 6/10): A user suggests how to stop the process from running on Sequoia.
-3. [How to Shazam Music From Your Mac's Menu Bar](https://www.macrumors.com/how-to/shazam-music-on-your-mac/) (MacRumors, 2023-12-19, 4/10): Explains the Mac feature, its song history and how deletions sync, without naming the process.
+1. [ShazamKit under the App Sandbox on macOS — sanctioned way to reach com.apple.shazamd? (error 202)](https://developer.apple.com/forums/thread/837008) (Apple Developer Forums): Shows the App Sandbox blocking an app from this daemon, with the log denial and a workaround.
+2. [Anyone know if Music Recognition can be permanently disabled in Sequoia?](https://forums.macrumors.com/threads/anyone-know-if-music-recognition-can-be-permanently-disabled-in-sequoia.2441753) (MacRumors Forums): A user suggests how to stop the process from running on Sequoia.
+3. [How to Shazam Music From Your Mac's Menu Bar](https://www.macrumors.com/how-to/shazam-music-on-your-mac/) (MacRumors, 2023-12-19): Explains the Mac feature, its song history and how deletions sync, without naming the process.
 
 ## Not known yet
 

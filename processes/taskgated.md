@@ -36,17 +36,19 @@ When a program calls task\_for\_pid and the kernel's first checks pass, the kern
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.taskgated`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/taskgated && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.taskgated"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/taskgated`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -93,13 +95,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Using restricted entitlements in a macOS 26 VM](https://developer.apple.com/forums/thread/787827) (Apple Developer Forums, 2025-06, 8/10): For VM builders: helper logs from a rejected profile and a workaround that upgrades a macOS 15 VM.
-2. [Resolving Code Signing Crashes on Launch](https://developer.apple.com/forums/thread/706427) (Apple Developer Forums, 2022-05-20, 7/10): An Apple engineer lists signing and entitlement mistakes that get an app killed at launch, with checks.
-3. [\[BUG\] macOS kills 3rd+ concurrent Claude Code instance with SIGKILL (Taskgated Invalid Signature)](https://github.com/anthropics/claude-code/issues/28903) (GitHub, 2026-02-26, 6/10): macOS 26.3 crash report fields for a program killed although codesign called its signature valid. No confirmed cause.
-4. [Debugging tool entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.cs.debugger.md) (Apple Developer Documentation, 5/10): Apple explains which processes a debugger can access and the 10-hour authorization session for non-root users.
-5. [taskgated(8) man page](https://www.manpagez.com/man/8/taskgated/) (manpagez.com, 5/10): An older man page with history and command options missing from the current one.
+1. [Using restricted entitlements in a macOS 26 VM](https://developer.apple.com/forums/thread/787827) (Apple Developer Forums, 2025-06): For VM builders: helper logs from a rejected profile and a workaround that upgrades a macOS 15 VM.
+2. [Resolving Code Signing Crashes on Launch](https://developer.apple.com/forums/thread/706427) (Apple Developer Forums, 2022-05-20): An Apple engineer lists signing and entitlement mistakes that get an app killed at launch, with checks.
+3. [\[BUG\] macOS kills 3rd+ concurrent Claude Code instance with SIGKILL (Taskgated Invalid Signature)](https://github.com/anthropics/claude-code/issues/28903) (GitHub, 2026-02-26): macOS 26.3 crash report fields for a program killed although codesign called its signature valid. No confirmed cause.
+4. [Debugging tool entitlement](https://developer.apple.com/documentation/bundleresources/entitlements/com.apple.security.cs.debugger.md) (Apple Developer Documentation): Apple explains which processes a debugger can access and the 10-hour authorization session for non-root users.
+5. [taskgated(8) man page](https://www.manpagez.com/man/8/taskgated/) (manpagez.com): An older man page with history and command options missing from the current one.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ This ExtensionKit extension, not a launchd job, links the private TokenGeneratio
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.tgondeviceinferenceproviderservice`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.tgondeviceinferenceproviderservice"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/ExtensionKit/Extensions/TGOnDeviceInferenceProviderService.appex/Contents/MacOS/TGOnDeviceInferenceProviderService`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -92,12 +94,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [FoundationModels guided generation: empty token masks and severe slowdowns on macOS 27 betas 5, 6 and 7](https://developer.apple.com/forums/thread/843310) (Apple Developer Forums, 2026-08, 8/10): Apple staff explain the log lines and suggest workarounds. The reporter tests them up to the release candidate.
-2. [FoundationModels guided generation: empty token masks and slow structured output on macOS 27 betas 5, 6 and 7](https://developer.apple.com/forums/thread/843317) (Apple Developer Forums, 2026-08, 6/10): Duplicate thread with request timings and the log stream command for the com.apple.tokengenerationcore subsystem.
-3. [fm Command for Apple AI](https://mac.install.guide/terminal/fm-command) (Mac Install Guide, 2026, 5/10): Measures idle and answering memory, and explains the fm command.
-4. [TGOnDeviceInferenceProviderService consuming increasing RAM despite Apple Intelligence fully disabled (iOS 27.0)](https://developer.apple.com/forums/thread/848190) (Apple Developer Forums, 4/10): One user reports memory growth over days on iOS 27.0, not macOS, with other processes killed.
+1. [FoundationModels guided generation: empty token masks and severe slowdowns on macOS 27 betas 5, 6 and 7](https://developer.apple.com/forums/thread/843310) (Apple Developer Forums, 2026-08): Apple staff explain the log lines and suggest workarounds. The reporter tests them up to the release candidate.
+2. [FoundationModels guided generation: empty token masks and slow structured output on macOS 27 betas 5, 6 and 7](https://developer.apple.com/forums/thread/843317) (Apple Developer Forums, 2026-08): Duplicate thread with request timings and the log stream command for the com.apple.tokengenerationcore subsystem.
+3. [fm Command for Apple AI](https://mac.install.guide/terminal/fm-command) (Mac Install Guide, 2026): Measures idle and answering memory, and explains the fm command.
+4. [TGOnDeviceInferenceProviderService consuming increasing RAM despite Apple Intelligence fully disabled (iOS 27.0)](https://developer.apple.com/forums/thread/848190) (Apple Developer Forums): One user reports memory growth over days on iOS 27.0, not macOS, with other processes killed.
 
 ## Not known yet
 

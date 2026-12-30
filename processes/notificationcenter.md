@@ -36,11 +36,13 @@ launchd runs it as an agent for the logged-in user and restarts it if it quits; 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.notificationcenterui`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.notificationcenterui"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/NotificationCenter.app/Contents/MacOS/NotificationCenter`.
 
 ## What it costs
 
@@ -115,13 +117,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [WidgetsExtension causes high CPU in NotificationCenter even with no widgets configured](https://github.com/exelban/stats/issues/2901) (GitHub, 2026-01-09, 9/10): Process samples showing a layout loop, and a second user's workaround.
-2. [Fix Broken Notification Center and Widgets on macOS Tahoe 26](https://envibagus.com/blog/fix-notification-center-macos) (envibagus.com, 2026-02-26, 7/10): One user's case of piled-up attachments and a crashing notification daemon. The steps permanently delete notification data and may reset widgets.
-3. [Security Bite: Apple addresses privacy concerns around Notification Center database in macOS Sequoia](https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/) (9to5Mac, 2024-09-01, 6/10): Explains the database contents and macOS 15 protection.
-4. [Objective-See blog: message contents in the notification database](https://objective-see.org/blog/blog_0x2E.html) (Objective-See, 2018-05-08, 5/10): Shows how message text stays in the database and which daemon accesses it.
-5. [What to Do if Notification Center Keeps Freezing or Won't Work on Mac](https://macreports.com/what-to-do-if-notification-center-keeps-freezing-or-wont-work-on-mac/) (macReports, 2021-05-27, 4/10): Names third-party window and menu bar apps users linked to freezes.
+1. [WidgetsExtension causes high CPU in NotificationCenter even with no widgets configured](https://github.com/exelban/stats/issues/2901) (GitHub, 2026-01-09): Process samples showing a layout loop, and a second user's workaround.
+2. [Fix Broken Notification Center and Widgets on macOS Tahoe 26](https://envibagus.com/blog/fix-notification-center-macos) (envibagus.com, 2026-02-26): One user's case of piled-up attachments and a crashing notification daemon. The steps permanently delete notification data and may reset widgets.
+3. [Security Bite: Apple addresses privacy concerns around Notification Center database in macOS Sequoia](https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/) (9to5Mac, 2024-09-01): Explains the database contents and macOS 15 protection.
+4. [Objective-See blog: message contents in the notification database](https://objective-see.org/blog/blog_0x2E.html) (Objective-See, 2018-05-08): Shows how message text stays in the database and which daemon accesses it.
+5. [What to Do if Notification Center Keeps Freezing or Won't Work on Mac](https://macreports.com/what-to-do-if-notification-center-keeps-freezing-or-wont-work-on-mac/) (macReports, 2021-05-27): Names third-party window and menu bar apps users linked to freezes.
 
 ## Not known yet
 

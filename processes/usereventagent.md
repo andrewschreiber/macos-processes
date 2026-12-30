@@ -36,11 +36,13 @@ Separate launchd jobs run it as root for the system and as the logged-in user fo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.UserEventAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/UserEventAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.UserEventAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/UserEventAgent`.
 
 ## What it costs
 
@@ -106,12 +108,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [UserEventAgent not responding?](https://www.macworld.com/article/191221/0627bugsnfixes.html) (Macworld, 2008-06-27, 6/10): Explains a false "not responding" alarm in Leopard triggered by an audio app.
-2. [Month 13 Is Out of Bounds](https://mjtsai.com/blog/2017/12/06/month-13-is-out-of-bounds/) (mjtsai.com, 2017-12-06, 5/10): Reports on the High Sierra date bug, with conflicting accounts of which update fixed it.
-3. [How Time Machine backups are launched in Sierra](https://eclecticlight.co/2017/02/14/how-time-machine-backups-are-launched-in-sierra/) (eclecticlight.co, 2017-02-14, 5/10): Log excerpts of a scheduler request starting a Time Machine backup.
-4. [What Is UserEventAgent, and Why Is It Running on My Mac?](https://www.howtogeek.com/338994/what-is-usereventagent-and-why-is-it-running-on-my-mac/) (How-To Geek, 2018-01-17, 4/10): Explains the plugins and how to narrow down heavy resource use.
+1. [UserEventAgent not responding?](https://www.macworld.com/article/191221/0627bugsnfixes.html) (Macworld, 2008-06-27): Explains a false "not responding" alarm in Leopard triggered by an audio app.
+2. [Month 13 Is Out of Bounds](https://mjtsai.com/blog/2017/12/06/month-13-is-out-of-bounds/) (mjtsai.com, 2017-12-06): Reports on the High Sierra date bug, with conflicting accounts of which update fixed it.
+3. [How Time Machine backups are launched in Sierra](https://eclecticlight.co/2017/02/14/how-time-machine-backups-are-launched-in-sierra/) (eclecticlight.co, 2017-02-14): Log excerpts of a scheduler request starting a Time Machine backup.
+4. [What Is UserEventAgent, and Why Is It Running on My Mac?](https://www.howtogeek.com/338994/what-is-usereventagent-and-why-is-it-running-on-my-mac/) (How-To Geek, 2018-01-17): Explains the plugins and how to narrow down heavy resource use.
 
 ## Not known yet
 

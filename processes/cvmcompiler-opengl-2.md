@@ -36,17 +36,19 @@ Apple's man page lists no configuration options, says users should not run it ma
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CVMCompiler`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/CVMCompiler && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CVMCompiler"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/CVMCompiler`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -79,11 +81,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [CVE-2021-30724: CVMServer Vulnerability in macOS and iOS](https://www.trendmicro.com/en_us/research/21/f/CVE-2021-30724_CVMServer_Vulnerability_in_macOS_and_iOS.html) (Trend Micro, 2021-06-03, 7/10): Explains how CVMServer works and the shared flaw, fixed in 2021.
-2. [Houdini forum thread about slowness and CVMCompiler](https://www.sidefx.com/forum/topic/42966) (SideFX Forums, 2016-01-11, 5/10): A SideFX staff member links it to OpenGL software fallback and suggests how to trace it.
-3. [687810 - CVMCompiler consumes high CPU usage, Nightly freezes.](https://bugzilla.mozilla.org/show_bug.cgi?id=687810) (Mozilla Bugzilla, 2011-09-20, 4/10): An early report of high CPU use tied to a browser, closed as incomplete.
+1. [CVE-2021-30724: CVMServer Vulnerability in macOS and iOS](https://www.trendmicro.com/en_us/research/21/f/CVE-2021-30724_CVMServer_Vulnerability_in_macOS_and_iOS.html) (Trend Micro, 2021-06-03): Explains how CVMServer works and the shared flaw, fixed in 2021.
+2. [Houdini forum thread about slowness and CVMCompiler](https://www.sidefx.com/forum/topic/42966) (SideFX Forums, 2016-01-11): A SideFX staff member links it to OpenGL software fallback and suggests how to trace it.
+3. [687810 - CVMCompiler consumes high CPU usage, Nightly freezes.](https://bugzilla.mozilla.org/show_bug.cgi?id=687810) (Mozilla Bugzilla, 2011-09-20): An early report of high CPU use tied to a browser, closed as incomplete.
 
 ## Not known yet
 

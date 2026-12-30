@@ -36,11 +36,13 @@ It runs as root, on all Macs with macOS Sequoia according to Howard Oakley of Th
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.liquiddetectiond`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/liquiddetectiond.app/liquiddetectiond && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.liquiddetectiond"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/liquiddetectiond.app/liquiddetectiond`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Probably the liquid alert on supported laptops, so a wet port could go unnoticed. (inferred)
 - Collection of liquid detection analytics. (documented)
@@ -94,13 +96,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Last Week on My Mac: The myth of liquid detection](https://eclecticlight.co/2025/03/16/last-week-on-my-mac-the-myth-of-liquid-detection/) (The Eclectic Light Company, 2025-03-16, 9/10): Tests the claim that the daemon reports liquid damage to Apple, using laptop and desktop logs.
-2. [USB ports on Apple Silicon Macs: Accessory Security and liquid detection](https://eclecticlight.co/2025/03/13/usb-ports-on-apple-silicon-macs-accessory-security-and-liquid-detection/) (The Eclectic Light Company, 2025-03-13, 8/10): Shows and explains the log entries of a port check, with timing, alongside accessory security.
-3. [If you see a liquid-detection alert on your MacBook Neo, MacBook Air, or MacBook Pro](https://support.apple.com/en-tm/120854) (Apple Support, 2026-11-05, 7/10): Apple's list of supported laptops and drying steps; it does not name the daemon.
-4. [Macs liquids detected in USB-C ports](https://9to5mac.com/2023/11/03/macs-liquids-detected-in-usb-c-ports/) (9to5Mac, 2023-11-03, 5/10): The early report, and the source of the disputed claim about repair eligibility.
-5. [Mac Liquid Detection](https://mjtsai.com/blog/2024/01/09/mac-liquid-detection/) (Michael Tsai, 2024-01-09, 4/10): Quotes the first report; a reader comment argues for an electrical safety purpose.
+1. [Last Week on My Mac: The myth of liquid detection](https://eclecticlight.co/2025/03/16/last-week-on-my-mac-the-myth-of-liquid-detection/) (The Eclectic Light Company, 2025-03-16): Tests the claim that the daemon reports liquid damage to Apple, using laptop and desktop logs.
+2. [USB ports on Apple Silicon Macs: Accessory Security and liquid detection](https://eclecticlight.co/2025/03/13/usb-ports-on-apple-silicon-macs-accessory-security-and-liquid-detection/) (The Eclectic Light Company, 2025-03-13): Shows and explains the log entries of a port check, with timing, alongside accessory security.
+3. [If you see a liquid-detection alert on your MacBook Neo, MacBook Air, or MacBook Pro](https://support.apple.com/en-tm/120854) (Apple Support, 2026-11-05): Apple's list of supported laptops and drying steps; it does not name the daemon.
+4. [Macs liquids detected in USB-C ports](https://9to5mac.com/2023/11/03/macs-liquids-detected-in-usb-c-ports/) (9to5Mac, 2023-11-03): The early report, and the source of the disputed claim about repair eligibility.
+5. [Mac Liquid Detection](https://mjtsai.com/blog/2024/01/09/mac-liquid-detection/) (Michael Tsai, 2024-01-09): Quotes the first report; a reader comment argues for an electrical safety purpose.
 
 ## Not known yet
 

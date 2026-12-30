@@ -36,17 +36,19 @@ Apple documents the feature and its alert, but the Apple pages checked do not na
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.devicemanagementclient.alertagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/DeviceManagementClient/LaunchPolicyAlertAgent.app/Contents/MacOS/LaunchPolicyAlertAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.devicemanagementclient.alertagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/DeviceManagementClient/LaunchPolicyAlertAgent.app/Contents/MacOS/LaunchPolicyAlertAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -95,11 +97,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [WDAC for macOS? App Control on macOS 27 with Intune](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/) (Intune - In Real Life, 2026-10-01, 9/10): Names this process in real logs and traces a block from decision to alert.
-2. [Allowing and denying apps and binaries](https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md) (Apple Developer, 2026, 8/10): Shows how to write rules and read signing details with codesign, without naming this process.
-3. [Allow and deny apps and binaries on Apple devices](https://support.apple.com/en-mt/guide/deployment/dep001044b08/1/web/1.0) (Apple Support, 8/10): Apple's explanation of the decision steps and built-in core policy, without naming this process.
+1. [WDAC for macOS? App Control on macOS 27 with Intune](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/) (Intune - In Real Life, 2026-10-01): Names this process in real logs and traces a block from decision to alert.
+2. [Allowing and denying apps and binaries](https://developer.apple.com/documentation/devicemanagement/allowing-and-denying-apps-and-binaries.md) (Apple Developer, 2026): Shows how to write rules and read signing details with codesign, without naming this process.
+3. [Allow and deny apps and binaries on Apple devices](https://support.apple.com/en-mt/guide/deployment/dep001044b08/1/web/1.0) (Apple Support): Apple's explanation of the decision steps and built-in core policy, without naming this process.
 
 ## Not known yet
 

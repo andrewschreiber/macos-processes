@@ -36,11 +36,13 @@ launchd runs it as root for a short pass that checks each configured log against
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.newsyslog`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/newsyslog && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.newsyslog"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/newsyslog`.
 
 ## What it costs
 
@@ -88,12 +90,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Using macOS newsyslog to Rotate Service Logs](https://patelhiren.com/blog/macos-newsyslog-openclaw-logs/) (patelhiren.com, 2026-02-25, 6/10): Shows a service losing write access after rotation, and the owner and group fields that fixed it.
-2. [Log Rotation](https://richard-purves.com/2017/11/08/log-rotation-mac-admin-cheats-guide/) (richard-purves.com, 2017-11-08, 6/10): A Mac admin explains one rule file for a whole log folder and the wildcard pitfall.
-3. [Managing the Log File](https://www.cougar.eu.com/useful-guides/weewx-guides/macOS/manage-macos-log-files.html) (cougar.eu.com, 5/10): Daily and weekly rules, with a reason to skip compression while an app is still writing.
-4. [Example newsyslog configuration for rotating Rails log files on Mac OS X](https://gist.github.com/johncarney/fd72402a0c8119eb48f5) (gist.github.com, 4/10): Explains a one-line rule's fields; comments ask about Rails failing to write after rotation.
+1. [Using macOS newsyslog to Rotate Service Logs](https://patelhiren.com/blog/macos-newsyslog-openclaw-logs/) (patelhiren.com, 2026-02-25): Shows a service losing write access after rotation, and the owner and group fields that fixed it.
+2. [Log Rotation](https://richard-purves.com/2017/11/08/log-rotation-mac-admin-cheats-guide/) (richard-purves.com, 2017-11-08): A Mac admin explains one rule file for a whole log folder and the wildcard pitfall.
+3. [Managing the Log File](https://www.cougar.eu.com/useful-guides/weewx-guides/macOS/manage-macos-log-files.html) (cougar.eu.com): Daily and weekly rules, with a reason to skip compression while an app is still writing.
+4. [Example newsyslog configuration for rotating Rails log files on Mac OS X](https://gist.github.com/johncarney/fd72402a0c8119eb48f5) (gist.github.com): Explains a one-line rule's fields; comments ask about Rails failing to write after rotation.
 
 ## Not known yet
 

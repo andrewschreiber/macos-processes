@@ -34,17 +34,19 @@ This launchd agent runs as the logged-in user from the job com.apple.previewshel
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.PreviewShell`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/PreviewShell.app/Contents/MacOS/PreviewShell && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.PreviewShell"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/PreviewShell.app/Contents/MacOS/PreviewShell`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -86,9 +88,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [PreviewShell crashes and breaks the preview canvas](https://developer.apple.com/forums/thread/762993) (Apple Developer Forums, 2024-08, 6/10): An Apple engineer confirms a known Xcode 16 issue, and developers compare workarounds; the macOS version is not stated.
+1. [PreviewShell crashes and breaks the preview canvas](https://developer.apple.com/forums/thread/762993) (Apple Developer Forums, 2024-08): An Apple engineer confirms a known Xcode 16 issue, and developers compare workarounds; the macOS version is not stated.
 
 ## Not known yet
 

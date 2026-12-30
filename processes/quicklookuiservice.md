@@ -34,11 +34,13 @@ It is a sandboxed XPC service inside Apple's QuickLookUI framework and links Mar
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.quicklook.QuickLookUIService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/QuickLookUI.framework/Versions/A/XPCServices/QuickLookUIService.xpc/Contents/MacOS/QuickLookUIService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.quicklook.QuickLookUIService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/QuickLookUI.framework/Versions/A/XPCServices/QuickLookUIService.xpc/Contents/MacOS/QuickLookUIService`.
 
 ## What it costs
 
@@ -95,13 +97,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [FB25479834: QuickLookUIService leaks ~4 GB/min (11.5 GB / 110K Malloc empty regions) & deadlocks previewing 4-ch Ogg Vorbis in macOS 27.3.1 (26C91)](https://developer.apple.com/forums/thread/866973) (Apple Developer Forums, 2026, 8/10): Samples and memory maps of a runaway leak and hang on macOS 27; no Apple reply when read.
-2. [quickLookPin README](https://github.com/kavinluo/quickLookPin/blob/main/README.en.md) (GitHub, 8/10): For developers: how an app's own unclosed preview views can leak while this service is not at fault.
-3. [QuickLookUIService (Finder) constantly crashes since update to 13.3](https://developer.apple.com/forums/thread/727897) (Apple Developer Forums, 2023-04, 5/10): Short report of repeated crashes after the macOS 13.3 update, with no replies.
-4. [Memory problem with InDesign 2023 Quicklook feature](https://community.adobe.com/questions-671/memory-problem-with-indesign-2023-quicklook-feature-879097) (Adobe Community, 2022-11-10, 5/10): Users compare memory growth from InDesign's Quick Look plugin and InDesign PDFs.
-5. [QuickLookUIService prevents me from ejecting disk](https://web.archive.org/web/20261118112707/https://discussions.apple.com/thread/253929857) (Apple Community, archived copy, 5/10): A user's case of it keeping an SD card busy, and what released it.
+1. [FB25479834: QuickLookUIService leaks ~4 GB/min (11.5 GB / 110K Malloc empty regions) & deadlocks previewing 4-ch Ogg Vorbis in macOS 27.3.1 (26C91)](https://developer.apple.com/forums/thread/866973) (Apple Developer Forums, 2026): Samples and memory maps of a runaway leak and hang on macOS 27; no Apple reply when read.
+2. [quickLookPin README](https://github.com/kavinluo/quickLookPin/blob/main/README.en.md) (GitHub): For developers: how an app's own unclosed preview views can leak while this service is not at fault.
+3. [QuickLookUIService (Finder) constantly crashes since update to 13.3](https://developer.apple.com/forums/thread/727897) (Apple Developer Forums, 2023-04): Short report of repeated crashes after the macOS 13.3 update, with no replies.
+4. [Memory problem with InDesign 2023 Quicklook feature](https://community.adobe.com/questions-671/memory-problem-with-indesign-2023-quicklook-feature-879097) (Adobe Community, 2022-11-10): Users compare memory growth from InDesign's Quick Look plugin and InDesign PDFs.
+5. [QuickLookUIService prevents me from ejecting disk](https://web.archive.org/web/20261118112707/https://discussions.apple.com/thread/253929857) (Apple Community, archived copy): A user's case of it keeping an SD card busy, and what released it.
 
 ## Not known yet
 

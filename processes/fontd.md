@@ -36,11 +36,13 @@ launchd starts it from the job com.apple.xtyped as the logged-in user, and it of
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.fontd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Support/fontd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.fontd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/ApplicationServices.framework/Frameworks/ATS.framework/Support/fontd`.
 
 ## What it costs
 
@@ -95,12 +97,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [(Pwn2Own) Apple OS X fontd Sandbox Escape Vulnerability](https://zerodayinitiative.com/advisories/ZDI-16-360) (Zero Day Initiative, 2016-05-27, 7/10): Ties CVE-2016-1797 to fontd and gives the disclosure dates.
-2. [Creative Cloud font loading causes very long hang](https://bugzilla.mozilla.org/show_bug.cgi?id=2000406) (Mozilla Bugzilla, 7/10): Hang and CPU reports from macOS 27.2.1, with a possible cause; the bug is open and unconfirmed.
-3. [fontd application taking excessive CPU usage on macOS when using any Creative Cloud app](https://community.adobe.com/questions-606/fontd-application-taking-excessive-cpu-usage-on-macos-when-using-any-creative-cloud-app-581045) (Adobe Community, 2025-05-04, 5/10): Lists what did not help: cache removal, Font Book resets and a macOS Sequoia reinstall.
-4. [atsutil(8) mojave man page](https://www.unix.com/man-page/mojave/8/atsutil) (unix.com, 4/10): Copy of the manual page for the command that checks fontd and removes its databases, with warnings.
+1. [(Pwn2Own) Apple OS X fontd Sandbox Escape Vulnerability](https://zerodayinitiative.com/advisories/ZDI-16-360) (Zero Day Initiative, 2016-05-27): Ties CVE-2016-1797 to fontd and gives the disclosure dates.
+2. [Creative Cloud font loading causes very long hang](https://bugzilla.mozilla.org/show_bug.cgi?id=2000406) (Mozilla Bugzilla): Hang and CPU reports from macOS 27.2.1, with a possible cause; the bug is open and unconfirmed.
+3. [fontd application taking excessive CPU usage on macOS when using any Creative Cloud app](https://community.adobe.com/questions-606/fontd-application-taking-excessive-cpu-usage-on-macos-when-using-any-creative-cloud-app-581045) (Adobe Community, 2025-05-04): Lists what did not help: cache removal, Font Book resets and a macOS Sequoia reinstall.
+4. [atsutil(8) mojave man page](https://www.unix.com/man-page/mojave/8/atsutil) (unix.com): Copy of the manual page for the command that checks fontd and removes its databases, with warnings.
 
 ## Not known yet
 

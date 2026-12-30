@@ -36,11 +36,13 @@ Apple's man page calls this sandboxed launchd agent the "DataDetectors user sour
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.DataDetectorsLocalSources`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/DataDetectorsLocalSources && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.DataDetectorsLocalSources"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/DataDetectorsLocalSources`.
 
 ## What it costs
 
@@ -78,10 +80,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [DataDetectorsLocalSources(8) man page](https://www.manpagez.com/man/8/DataDetectorsLocalSources/) (manpagez.com, 2016-06-16, 4/10): Apple's man page, from Mac OS X 10.12.3.
-2. [DataDetectorsSourceAccess(8) man page](https://www.manpagez.com/man/8/DataDetectorsSourceAccess/) (manpagez.com, 2016-06-16, 4/10): Man page for the related tool that controls access to dynamic sources, from Mac OS X 10.12.3.
+1. [DataDetectorsLocalSources(8) man page](https://www.manpagez.com/man/8/DataDetectorsLocalSources/) (manpagez.com, 2016-06-16): Apple's man page, from Mac OS X 10.12.3.
+2. [DataDetectorsSourceAccess(8) man page](https://www.manpagez.com/man/8/DataDetectorsSourceAccess/) (manpagez.com, 2016-06-16): Man page for the related tool that controls access to dynamic sources, from Mac OS X 10.12.3.
 
 ## Not known yet
 

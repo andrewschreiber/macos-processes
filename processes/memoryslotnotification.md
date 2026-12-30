@@ -34,17 +34,19 @@ This per-user launchd agent starts at login. Apple describes the notification wi
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.MemorySlotNotification`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/MemorySlotNotification && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.MemorySlotNotification"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/MemorySlotNotification`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -82,13 +84,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Install and replace memory in your Mac Pro (2019)](https://support.apple.com/en-al/101639) (support.apple.com, 7/10): Apple's slot layouts, supported module types, and memory status check.
-2. [RestrictEvents](https://github.com/acidanthera/RestrictEvents) (github.com, 6/10): Gives this file's full path and the preference domain holding the memory badge count.
-3. [osx-proxmox-next](https://github.com/lucid-fabrics/osx-proxmox-next) (github.com, 6/10): The FAQ explains why Proxmox VMs identifying as MacPro7,1 show the warning.
-4. [Memory Modules Misconfigured](https://github.com/DrDonk/OC4VM/discussions/99) (github.com, 2026-07-14, 5/10): A VMware user on Sequoia reports which configuration line stopped the message.
-5. [I Spent 150 Commits Fixing These 5 macOS-on-Proxmox Bugs](https://dev.to/lucidfabrics/5-macos-on-proxmox-bugs-that-no-guide-warns-you-about-56b6) (dev.to, 2026-07-31, 4/10): Explains the warning at every VM boot and why a commonly suggested boot argument does nothing.
+1. [Install and replace memory in your Mac Pro (2019)](https://support.apple.com/en-al/101639) (support.apple.com): Apple's slot layouts, supported module types, and memory status check.
+2. [RestrictEvents](https://github.com/acidanthera/RestrictEvents) (github.com): Gives this file's full path and the preference domain holding the memory badge count.
+3. [osx-proxmox-next](https://github.com/lucid-fabrics/osx-proxmox-next) (github.com): The FAQ explains why Proxmox VMs identifying as MacPro7,1 show the warning.
+4. [Memory Modules Misconfigured](https://github.com/DrDonk/OC4VM/discussions/99) (github.com, 2026-07-14): A VMware user on Sequoia reports which configuration line stopped the message.
+5. [I Spent 150 Commits Fixing These 5 macOS-on-Proxmox Bugs](https://dev.to/lucidfabrics/5-macos-on-proxmox-bugs-that-no-guide-warns-you-about-56b6) (dev.to, 2026-07-31): Explains the warning at every VM boot and why a commonly suggested boot argument does nothing.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ It runs as the logged-in user, offers the Mach service com.apple.ibooks.BLServic
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.bookassetd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/BookLibraryCore.framework/Support/bookassetd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.bookassetd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/BookLibraryCore.framework/Support/bookassetd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -100,9 +102,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fwprep: keep com.apple.bookassetd on demand for Apple Books](https://github.com/tiann/iDroid/pull/2015) (GitHub, 2026-12-14, 6/10): Reports that Books could not open local EPUBs with this service disabled, in iOS 27 run on an Android phone.
+1. [fwprep: keep com.apple.bookassetd on demand for Apple Books](https://github.com/tiann/iDroid/pull/2015) (GitHub, 2026-12-14): Reports that Books could not open local EPUBs with this service disabled, in iOS 27 run on an Android phone.
 
 ## Not known yet
 

@@ -34,23 +34,25 @@ launchd runs uncd as root under the job com.apple.UserNotificationCenter, which 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.uncd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/uncd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.uncd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/uncd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Programs that use CFUserNotification probably cannot show alerts; in Apple's published source, a failed service lookup returns an error and the request is not sent. ([inferred](https://raw.githubusercontent.com/apple-oss-distributions/CF/main/CFUserNotification.c))
 
@@ -69,9 +71,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [CFUserNotification.c](https://raw.githubusercontent.com/apple-oss-distributions/CF/main/CFUserNotification.c) (Apple open source on GitHub, 4/10): Shows how programs send alert requests to uncd's service, without naming uncd.
+1. [CFUserNotification.c](https://raw.githubusercontent.com/apple-oss-distributions/CF/main/CFUserNotification.c) (Apple open source on GitHub): Shows how programs send alert requests to uncd's service, without naming uncd.
 
 ## Not known yet
 

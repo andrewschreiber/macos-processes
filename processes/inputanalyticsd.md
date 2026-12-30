@@ -36,11 +36,13 @@ This launchd agent runs as the logged-in user; its man page lists no configurati
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.inputanalyticsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/inputanalyticsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.inputanalyticsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/inputanalyticsd`.
 
 ## What it costs
 
@@ -84,9 +86,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [inputanalyticsd(8)](https://manp.gs/mac/8/inputanalyticsd) (manp.gs, 2023-11-08, 4/10): Web copy of Apple's man page.
+1. [inputanalyticsd(8)](https://manp.gs/mac/8/inputanalyticsd) (manp.gs, 2023-11-08): Web copy of Apple's man page.
 
 ## Not known yet
 

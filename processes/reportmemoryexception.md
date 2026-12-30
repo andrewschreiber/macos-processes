@@ -35,11 +35,13 @@ Only launchd should start this system daemon, which runs as its own user, \_repo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ReportMemoryException`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/ReportMemoryException && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ReportMemoryException"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/ReportMemoryException`.
 
 ## What it costs
 
@@ -79,7 +81,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

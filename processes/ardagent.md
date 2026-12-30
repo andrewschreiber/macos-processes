@@ -36,17 +36,19 @@ It ships with macOS, while the administrator app is a separate App Store product
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.RemoteDesktopAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/MacOS/ARDAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.RemoteDesktopAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/RemoteManagement/ARDAgent.app/Contents/MacOS/ARDAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -101,13 +103,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Apple Support article HT201710: kickstart commands for Apple Remote Desktop](https://support.apple.com/kb/HT201710) (support.apple.com, 7/10): Apple's sample commands to activate, configure, restart and deactivate the agent.
-2. [Enable remote management for Remote Desktop](https://support.apple.com/guide/remote-desktop/apd8b1c65bd/mac) (support.apple.com, 6/10): Limits of kickstart in macOS 10.14 and 12.1 or later.
-3. [ARD Agent leaks memory](https://forums.macrumors.com/threads/ard-agent-leaks-memory.2223720/) (forums.macrumors.com, 6/10): Users describe memory growth on several macOS versions and compare scheduled restarts as a workaround.
-4. [Leveraging Apple Remote Desktop for Good and Evil](https://cloud.google.com/blog/topics/threat-intelligence/leveraging-apple-remote-desktop-for-good-and-evil/) (cloud.google.com, 2019-10-09, 5/10): For defenders: how attackers used Remote Desktop, and the forensic files it leaves on clients and administrator Macs.
-5. [Enable Remote Desktop](https://developer.apple.com/documentation/devicemanagement/enable-remote-desktop-command.md) (developer.apple.com, 4/10): For IT admins: the device management command, its requirements and an example request.
+1. [Apple Support article HT201710: kickstart commands for Apple Remote Desktop](https://support.apple.com/kb/HT201710) (support.apple.com): Apple's sample commands to activate, configure, restart and deactivate the agent.
+2. [Enable remote management for Remote Desktop](https://support.apple.com/guide/remote-desktop/apd8b1c65bd/mac) (support.apple.com): Limits of kickstart in macOS 10.14 and 12.1 or later.
+3. [ARD Agent leaks memory](https://forums.macrumors.com/threads/ard-agent-leaks-memory.2223720/) (forums.macrumors.com): Users describe memory growth on several macOS versions and compare scheduled restarts as a workaround.
+4. [Leveraging Apple Remote Desktop for Good and Evil](https://cloud.google.com/blog/topics/threat-intelligence/leveraging-apple-remote-desktop-for-good-and-evil/) (cloud.google.com, 2019-10-09): For defenders: how attackers used Remote Desktop, and the forensic files it leaves on clients and administrator Macs.
+5. [Enable Remote Desktop](https://developer.apple.com/documentation/devicemanagement/enable-remote-desktop-command.md) (developer.apple.com): For IT admins: the device management command, its requirements and an example request.
 
 ## Not known yet
 

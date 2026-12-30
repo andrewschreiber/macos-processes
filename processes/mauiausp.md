@@ -36,11 +36,13 @@ A developer who traced this sandboxed extension on macOS 27 reports that each sp
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ax.MauiTTSSupport.MauiAUSP`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/iOSSupport/System/Library/ExtensionKit/Extensions/MauiAUSP.appex/Contents/MacOS/MauiAUSP && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ax.MauiTTSSupport.MauiAUSP"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/iOSSupport/System/Library/ExtensionKit/Extensions/MauiAUSP.appex/Contents/MacOS/MauiAUSP`.
 
 ## What it costs
 
@@ -91,9 +93,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Read Aloud: Work around macOS 27 speech synthesis memory leak (Pull Request \#6071)](https://github.com/zotero/zotero/pull/6071) (GitHub, 2026-10-13, 10/10): Measurements per voice and a reproduction outside Zotero. The proposed fix was closed, not merged.
+1. [Read Aloud: Work around macOS 27 speech synthesis memory leak (Pull Request \#6071)](https://github.com/zotero/zotero/pull/6071) (GitHub, 2026-10-13): Measurements per voice and a reproduction outside Zotero. The proposed fix was closed, not merged.
 
 ## Not known yet
 

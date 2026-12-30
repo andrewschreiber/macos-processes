@@ -36,11 +36,13 @@ A launchd agent running as the logged-in user, with Mach services for user activ
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.coreservices.useractivityd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/UserActivity.framework/Agents/useractivityd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.coreservices.useractivityd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/UserActivity.framework/Agents/useractivityd`.
 
 ## What it costs
 
@@ -110,12 +112,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Universal Clipboard iPhone to Mac stops working until iPhone restart (FB24740548)](https://developer.apple.com/forums/thread/845422) (Apple Developer Forums, 2026-09, 8/10): Compares useractivityd and sharingd logs when Universal Clipboard works and fails.
-2. [A Script to Disable Handoff](https://community.jamf.com/general-discussions-2/a-script-to-disable-handoff-26947) (Jamf Nation Community, 2014-11-11, 5/10): Admins compare scripts and a profile for turning Handoff off, with mixed results across macOS versions.
-3. [Universal Clipboard broken - MacOS beta 13.4](https://developer.apple.com/forums/thread/727894) (Apple Developer Forums, 2023-04, 4/10): Short report that writing the clipboard key and restarting restored Universal Clipboard.
-4. [Handoff Guard](https://github.com/alexdonh/handoff-guard) (GitHub, 4/10): A third-party tool that turns Handoff off for users not at the screen, restarting useractivityd to apply it.
+1. [Universal Clipboard iPhone to Mac stops working until iPhone restart (FB24740548)](https://developer.apple.com/forums/thread/845422) (Apple Developer Forums, 2026-09): Compares useractivityd and sharingd logs when Universal Clipboard works and fails.
+2. [A Script to Disable Handoff](https://community.jamf.com/general-discussions-2/a-script-to-disable-handoff-26947) (Jamf Nation Community, 2014-11-11): Admins compare scripts and a profile for turning Handoff off, with mixed results across macOS versions.
+3. [Universal Clipboard broken - MacOS beta 13.4](https://developer.apple.com/forums/thread/727894) (Apple Developer Forums, 2023-04): Short report that writing the clipboard key and restarting restored Universal Clipboard.
+4. [Handoff Guard](https://github.com/alexdonh/handoff-guard) (GitHub): A third-party tool that turns Handoff off for users not at the screen, restarting useractivityd to apply it.
 
 ## Not known yet
 

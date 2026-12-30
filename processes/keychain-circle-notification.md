@@ -34,11 +34,13 @@ Apple's published source, which may differ from the version in macOS 27.3, shows
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.security.Keychain-Circle-Notification`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/Keychain Circle Notification.app/Contents/MacOS/Keychain Circle Notification' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.security.Keychain-Circle-Notification"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Keychain Circle Notification.app/Contents/MacOS/Keychain Circle Notification`.
 
 ## What it costs
 
@@ -95,10 +97,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [KNAppDelegate.m, main source file of Keychain Circle Notification](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/KNAppDelegate.m) (Apple Open Source on GitHub, 6/10): Exact conditions for each alert, reminder and repair prompt.
-2. [Launch agent of Keychain Circle Notification](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/com.apple.security.keychain-circle-notification.plist) (Apple Open Source on GitHub, 5/10): System events that make launchd start the process.
+1. [KNAppDelegate.m, main source file of Keychain Circle Notification](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/KNAppDelegate.m) (Apple Open Source on GitHub): Exact conditions for each alert, reminder and repair prompt.
+2. [Launch agent of Keychain Circle Notification](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/Keychain%20Circle%20Notification/com.apple.security.keychain-circle-notification.plist) (Apple Open Source on GitHub): System events that make launchd start the process.
 
 ## Not known yet
 

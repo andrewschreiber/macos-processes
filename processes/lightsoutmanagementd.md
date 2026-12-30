@@ -36,17 +36,19 @@ Apple documents Lights Out Management (LOM) but not this daemon, which runs as r
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.lightsoutmanagementd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/lightsoutmanagementd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.lightsoutmanagementd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/lightsoutmanagementd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -94,10 +96,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 12.6 LightsOutManagement; address already in use](https://developer.apple.com/forums/thread/717819) (Apple Developer Forums, 2022-10, 7/10): Logs from failed LOM commands on macOS 12.6 and 15, with port and watchdog details. No Apple reply or fix.
-2. [LOM Device Request](https://developer.apple.com/documentation/devicemanagement/lom-device-request-command.md) (Apple Developer Documentation, 4/10): Apple's power command reference, with a sample request and response and the required access right.
+1. [macOS 12.6 LightsOutManagement; address already in use](https://developer.apple.com/forums/thread/717819) (Apple Developer Forums, 2022-10): Logs from failed LOM commands on macOS 12.6 and 15, with port and watchdog details. No Apple reply or fix.
+2. [LOM Device Request](https://developer.apple.com/documentation/devicemanagement/lom-device-request-command.md) (Apple Developer Documentation): Apple's power command reference, with a sample request and response and the required access right.
 
 ## Not known yet
 

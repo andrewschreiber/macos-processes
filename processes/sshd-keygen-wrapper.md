@@ -36,11 +36,13 @@ Apple's source shows that it replaces itself with sshd and stores encrypted copi
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sshd-keygen-wrapper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/sshd-keygen-wrapper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sshd-keygen-wrapper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/sshd-keygen-wrapper`.
 
 ## What it costs
 
@@ -106,13 +108,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [sshd-keygen-wrapper permissions problem](https://developer.apple.com/forums/thread/806187?page=2) (Apple Developer Forums, 2025-11, 9/10): Full Disk Access failure on macOS 26.1, with a reply from Apple developer support and the reported fix.
-2. [Who put that in my Full Disk Access list? ssh and Mojave's privacy protection](https://eclecticlight.co/2018/11/12/who-put-that-in-my-full-disk-access-list-ssh-and-mojaves-privacy-protection) (The Eclectic Light Company, 2018-11-12, 6/10): Mojave tests of unticking the entry versus removing it.
-3. [OpenSSH/sshd-keygen-wrapper](https://github.com/apple-oss-distributions/OpenSSH/tree/main/sshd-keygen-wrapper) (GitHub (Apple OSS Distributions), 6/10): Apple's Swift source for the wrapper.
-4. [The vulnerability in Remote Login (ssh) persists](https://eclecticlight.co/2020/08/20/the-vulnerability-in-remote-login-ssh-persists/amp/) (The Eclectic Light Company, 2020-08-20, 4/10): Background for defenders on SSH and privacy protection, with two mitigations.
-5. [Jamf PPPC Catalina](https://community.jamf.com/general-discussions-2/jamf-pppc-catalina-4226) (Jamf Nation Community, 2019-10-11, 4/10): A Jamf employee on why remote management sessions depend on this process and its Full Disk Access.
+1. [sshd-keygen-wrapper permissions problem](https://developer.apple.com/forums/thread/806187?page=2) (Apple Developer Forums, 2025-11): Full Disk Access failure on macOS 26.1, with a reply from Apple developer support and the reported fix.
+2. [Who put that in my Full Disk Access list? ssh and Mojave's privacy protection](https://eclecticlight.co/2018/11/12/who-put-that-in-my-full-disk-access-list-ssh-and-mojaves-privacy-protection) (The Eclectic Light Company, 2018-11-12): Mojave tests of unticking the entry versus removing it.
+3. [OpenSSH/sshd-keygen-wrapper](https://github.com/apple-oss-distributions/OpenSSH/tree/main/sshd-keygen-wrapper) (GitHub (Apple OSS Distributions)): Apple's Swift source for the wrapper.
+4. [The vulnerability in Remote Login (ssh) persists](https://eclecticlight.co/2020/08/20/the-vulnerability-in-remote-login-ssh-persists/amp/) (The Eclectic Light Company, 2020-08-20): Background for defenders on SSH and privacy protection, with two mitigations.
+5. [Jamf PPPC Catalina](https://community.jamf.com/general-discussions-2/jamf-pppc-catalina-4226) (Jamf Nation Community, 2019-10-11): A Jamf employee on why remote management sessions depend on this process and its Full Disk Access.
 
 ## Not known yet
 

@@ -34,11 +34,13 @@ It is a sandboxed app extension inside Apple's Contacts framework, not the Conta
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.contacts.ContactsCoreSpotlightExtension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/Contacts.framework/PlugIns/ContactsCoreSpotlightExtension.appex/Contents/MacOS/ContactsCoreSpotlightExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.contacts.ContactsCoreSpotlightExtension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/Contacts.framework/PlugIns/ContactsCoreSpotlightExtension.appex/Contents/MacOS/ContactsCoreSpotlightExtension`.
 
 ## What it costs
 
@@ -78,9 +80,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Regenerating your app’s indexes on demand](https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md) (Apple Developer, 4/10): Apple explains when the system runs a reindexing extension. It covers the general type and does not name this process.
+1. [Regenerating your app’s indexes on demand](https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md) (Apple Developer): Apple explains when the system runs a reindexing extension. It covers the general type and does not name this process.
 
 ## Not known yet
 

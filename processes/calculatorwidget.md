@@ -34,11 +34,13 @@ It is stored inside Calculator.app, has no known launchd job, links WidgetKit, S
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.calculator.CalculatorWidget`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Calculator.app/Contents/PlugIns/CalculatorWidget.appex/Contents/MacOS/CalculatorWidget && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.calculator.CalculatorWidget"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Calculator.app/Contents/PlugIns/CalculatorWidget.appex/Contents/MacOS/CalculatorWidget`.
 
 ## What it costs
 
@@ -71,7 +73,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

@@ -34,17 +34,19 @@ This root launchd daemon offers the Mach service com.apple.misagent and holds pr
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.misagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/misagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.misagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/misagent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -79,10 +81,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [misagent.h File Reference](https://libimobiledevice.org/docs/libimobiledevice/latest/misagent_8h.html) (libimobiledevice.org, 4/10): Lists the operations the iOS service accepts, but does not cover the macOS daemon.
-2. [pymobiledevice3/services/misagent.py](https://github.com/doronz88/pymobiledevice3/blob/master/pymobiledevice3/services/misagent.py) (github.com, 4/10): Client code for the iOS service, with its service names and install, remove and list calls.
+1. [misagent.h File Reference](https://libimobiledevice.org/docs/libimobiledevice/latest/misagent_8h.html) (libimobiledevice.org): Lists the operations the iOS service accepts, but does not cover the macOS daemon.
+2. [pymobiledevice3/services/misagent.py](https://github.com/doronz88/pymobiledevice3/blob/master/pymobiledevice3/services/misagent.py) (github.com): Client code for the iOS service, with its service names and install, remove and list calls.
 
 ## Not known yet
 

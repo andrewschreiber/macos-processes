@@ -36,17 +36,19 @@ Apple's man page says only that the Core Virtual Machine Server handles generic 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CVMServer`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/CVMServer && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CVMServer"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/CVMServer`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -88,11 +90,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[macOS\] Remove access to com.apple.cvmsServ](https://bugs.webkit.org/show_bug.cgi?id=221336) (WebKit Bugzilla, 2021-02-03, 7/10): Dates WebKit's cutoff of web content processes.
-2. [Apple macOS CVMServer Use-After-Free Privilege Escalation Vulnerability](https://zerodayinitiative.com/advisories/ZDI-22-355) (Zero Day Initiative, 2022-02-16, 6/10): Ties CVE-2021-30832 to CVMServer and gives the disclosure dates.
-3. [Apple macOS CVMServer Integer Overflow Privilege Escalation Vulnerability](https://zerodayinitiative.com/advisories/ZDI-21-794) (Zero Day Initiative, 2021-07-13, 6/10): Ties CVE-2021-30724 to CVMServer and explains the flaw type.
+1. [\[macOS\] Remove access to com.apple.cvmsServ](https://bugs.webkit.org/show_bug.cgi?id=221336) (WebKit Bugzilla, 2021-02-03): Dates WebKit's cutoff of web content processes.
+2. [Apple macOS CVMServer Use-After-Free Privilege Escalation Vulnerability](https://zerodayinitiative.com/advisories/ZDI-22-355) (Zero Day Initiative, 2022-02-16): Ties CVE-2021-30832 to CVMServer and gives the disclosure dates.
+3. [Apple macOS CVMServer Integer Overflow Privilege Escalation Vulnerability](https://zerodayinitiative.com/advisories/ZDI-21-794) (Zero Day Initiative, 2021-07-13): Ties CVE-2021-30724 to CVMServer and explains the flaw type.
 
 ## Not known yet
 

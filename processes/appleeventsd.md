@@ -36,11 +36,13 @@ launchd loads it as one system-wide daemon under its own account, \_appleevents,
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.appleeventsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/appleeventsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.appleeventsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/appleeventsd`.
 
 ## What it costs
 
@@ -98,11 +100,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [“Show in Finder” not working in Mountain Lion](https://dae.me/blog/1511/show-in-finder-not-working-in-mountain-lion/) (dae.me, 2012-10-31, 6/10): Symptoms of a stuck daemon on 10.8.2, with comments through 2015.
-2. [Fix Archive Utility When It Stops Working, Crashes, or Freezes in Mac OS X](https://osxdaily.com/2013/02/06/fix-archive-utility-not-working-mac-os-x/) (osxdaily.com, 2013-02-06, 5/10): Reader comments show where restarting the daemon helped, up to Mojave, and where it caused trouble.
-3. [APPLEEVENTSD()](https://manp.gs/mac/8/appleeventsd) (manp.gs, 4/10): Web copy of Apple's man page, with the daemon's two command options.
+1. [“Show in Finder” not working in Mountain Lion](https://dae.me/blog/1511/show-in-finder-not-working-in-mountain-lion/) (dae.me, 2012-10-31): Symptoms of a stuck daemon on 10.8.2, with comments through 2015.
+2. [Fix Archive Utility When It Stops Working, Crashes, or Freezes in Mac OS X](https://osxdaily.com/2013/02/06/fix-archive-utility-not-working-mac-os-x/) (osxdaily.com, 2013-02-06): Reader comments show where restarting the daemon helped, up to Mojave, and where it caused trouble.
+3. [APPLEEVENTSD()](https://manp.gs/mac/8/appleeventsd) (manp.gs): Web copy of Apple's man page, with the daemon's two command options.
 
 ## Not known yet
 

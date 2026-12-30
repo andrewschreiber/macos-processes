@@ -36,11 +36,13 @@ This launchd agent in Apple's private ExchangeSync framework runs as the logged-
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.exchangesyncd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/ExchangeSync.framework/Versions/Current/exchangesyncd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.exchangesyncd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/ExchangeSync.framework/Versions/Current/exchangesyncd`.
 
 ## What it costs
 
@@ -104,12 +106,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS Calendar not syncing with Outlook/Exchange (stuck on old events) — fix for the wedged exchangesyncd daemon](https://gist.github.com/perryraskin/cf85f8d13faef68cbd26e2c6ca305307) (GitHub Gist, 2026-07-17, 7/10): Lists stuck-sync symptoms and steps that did not help. The author's version label is unclear.
-2. [exchangesyncd process RAM leak - sync process with Microsoft 365, Office, Exchange](https://web.archive.org/web/20261114233317/https://discussions.apple.com/thread/255019683) (Apple Community, archived copy, 6/10): A user narrows the macOS 13.4.1 memory growth to calendar sync of one Exchange account.
-3. [Excessive CPU usage by exchangenotesd and exchangesyncd](https://web.archive.org/web/20261116230410/https://discussions.apple.com/thread/255168926) (Apple Community, archived copy, 6/10): Unanswered macOS 14.0 report of high CPU use shared with the Notes helper.
-4. [Microsoft Exchange Calendars Refuse to Sync on MacOS Sequoia](https://notes.max.engineer/microsoft-exchange-calendars-refuse-to-sync-on-macos-sequoia) (Max's Notes, 2025-03-05, 5/10): First-hand account of switching Calendars off and on, including when the calendars vanish.
+1. [macOS Calendar not syncing with Outlook/Exchange (stuck on old events) — fix for the wedged exchangesyncd daemon](https://gist.github.com/perryraskin/cf85f8d13faef68cbd26e2c6ca305307) (GitHub Gist, 2026-07-17): Lists stuck-sync symptoms and steps that did not help. The author's version label is unclear.
+2. [exchangesyncd process RAM leak - sync process with Microsoft 365, Office, Exchange](https://web.archive.org/web/20261114233317/https://discussions.apple.com/thread/255019683) (Apple Community, archived copy): A user narrows the macOS 13.4.1 memory growth to calendar sync of one Exchange account.
+3. [Excessive CPU usage by exchangenotesd and exchangesyncd](https://web.archive.org/web/20261116230410/https://discussions.apple.com/thread/255168926) (Apple Community, archived copy): Unanswered macOS 14.0 report of high CPU use shared with the Notes helper.
+4. [Microsoft Exchange Calendars Refuse to Sync on MacOS Sequoia](https://notes.max.engineer/microsoft-exchange-calendars-refuse-to-sync-on-macos-sequoia) (Max's Notes, 2025-03-05): First-hand account of switching Calendars off and on, including when the calendars vanish.
 
 ## Not known yet
 

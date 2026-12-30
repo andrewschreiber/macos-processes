@@ -36,11 +36,13 @@ launchd starts it at login as a user agent, and its job registers services for a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.usernoted`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/usernoted && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.usernoted"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/usernoted`.
 
 ## What it costs
 
@@ -115,12 +117,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Big problems with the System Process Usernoted](https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998) (MPU Talk, 2025-10-01, 9/10): A July 2026 reply traces constant high CPU on macOS 26 to one app and shows the diagnosis.
-2. [Notification Center](https://kb-macfor-io.pages.dev/docs/user-activity/notification-center) (macOS forensics knowledge base, 5/10): Describes the database tables, fields and timestamp format for forensics.
-3. [Security Bite: Apple addresses privacy concerns around Notification Center database in macOS Sequoia](https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/) (9to5Mac, 2024-09-01, 4/10): Explains why the database moved and what protects it now.
-4. [Objective-See blog post on the macOS notification database](https://objective-see.org/blog/blog_0x2E.html) (Objective-See, 2018-05-08, 4/10): Early research on usernoted opening the database and what notifications leave on disk.
+1. [Big problems with the System Process Usernoted](https://talk.macpowerusers.com/t/big-problems-with-the-system-process-usernoted/42998) (MPU Talk, 2025-10-01): A July 2026 reply traces constant high CPU on macOS 26 to one app and shows the diagnosis.
+2. [Notification Center](https://kb-macfor-io.pages.dev/docs/user-activity/notification-center) (macOS forensics knowledge base): Describes the database tables, fields and timestamp format for forensics.
+3. [Security Bite: Apple addresses privacy concerns around Notification Center database in macOS Sequoia](https://9to5mac.com/2024/09/01/security-bite-apple-addresses-privacy-concerns-around-notification-center-database-in-macos-sequoia/) (9to5Mac, 2024-09-01): Explains why the database moved and what protects it now.
+4. [Objective-See blog post on the macOS notification database](https://objective-see.org/blog/blog_0x2E.html) (Objective-See, 2018-05-08): Early research on usernoted opening the database and what notifications leave on disk.
 
 ## Not known yet
 

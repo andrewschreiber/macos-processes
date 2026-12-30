@@ -34,11 +34,13 @@ One copy runs as an agent for the logged-in user, and another can run as root fo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.cloudd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.cloudd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CloudKitDaemon.framework/Support/cloudd`.
 
 ## What it costs
 
@@ -54,7 +56,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.cloudd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -119,13 +121,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [iCloud Drive silent upload deadlock caused by stale HTTP/3 session in nsurlsessiond (FB22476701)](https://developer.apple.com/forums/thread/822534) (Apple Developer Forums, 2026-04-11, 8/10): Logs, repeated tests and a log check for stuck uploads, with a later macOS 27.2 report.
-2. [CloudKit sync fails in macOS TestFlight build – sandbox denies com.apple.cloudd](https://developer.apple.com/forums/thread/857789) (Apple Developer Forums, 2026-11, 7/10): Exact errors when a sandboxed app cannot reach cloudd, with an Apple engineer's workaround.
-3. [TN3163: Understanding the synchronization of NSPersistentCloudKitContainer](https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer.md) (Apple Developer, 2024-02-20, 7/10): Apple on how cloudd, dasd and apsd work together and how to read the sync logs.
-4. [iCloud Drive in Sonoma: Copying a file](https://eclecticlight.co/2024/02/29/icloud-drive-in-sonoma-copying-a-file/) (The Eclectic Light Company, 2024-02-29, 6/10): Follows one file upload through the log, including use of a local Content Caching server.
-5. [Inside iCloud Drive: Downloading](https://eclecticlight.co/2018/04/04/inside-icloud-drive-downloading/) (The Eclectic Light Company, 2018-04-04, 5/10): cloudd log messages at each stage of an iCloud Drive download, on older macOS.
+1. [iCloud Drive silent upload deadlock caused by stale HTTP/3 session in nsurlsessiond (FB22476701)](https://developer.apple.com/forums/thread/822534) (Apple Developer Forums, 2026-04-11): Logs, repeated tests and a log check for stuck uploads, with a later macOS 27.2 report.
+2. [CloudKit sync fails in macOS TestFlight build – sandbox denies com.apple.cloudd](https://developer.apple.com/forums/thread/857789) (Apple Developer Forums, 2026-11): Exact errors when a sandboxed app cannot reach cloudd, with an Apple engineer's workaround.
+3. [TN3163: Understanding the synchronization of NSPersistentCloudKitContainer](https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer.md) (Apple Developer, 2024-02-20): Apple on how cloudd, dasd and apsd work together and how to read the sync logs.
+4. [iCloud Drive in Sonoma: Copying a file](https://eclecticlight.co/2024/02/29/icloud-drive-in-sonoma-copying-a-file/) (The Eclectic Light Company, 2024-02-29): Follows one file upload through the log, including use of a local Content Caching server.
+5. [Inside iCloud Drive: Downloading](https://eclecticlight.co/2018/04/04/inside-icloud-drive-downloading/) (The Eclectic Light Company, 2018-04-04): cloudd log messages at each stage of an iCloud Drive download, on older macOS.
 
 ## Not known yet
 

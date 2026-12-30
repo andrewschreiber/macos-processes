@@ -34,11 +34,13 @@ launchd starts it for each user as com.apple.AMPLibraryAgent, with separate Mach
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AMPLibraryAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AMPLibrary.framework/Versions/A/Support/AMPLibraryAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AMPLibraryAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AMPLibrary.framework/Versions/A/Support/AMPLibraryAgent`.
 
 ## What it costs
 
@@ -101,10 +103,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [After upgrading, process AMPLibraryAgent is taking up 100% of CPU](https://web.archive.org/web/20261116185946/https://discussions.apple.com/thread/250715244) (Apple Community, archived copy, 5/10): Users compare causes of high CPU after an upgrade, including Media Sharing.
-2. [AMPUnplugged](https://strawberrysw.com/ampunplugged/) (Strawberry Software, 5/10): Vendor page for a tool that stops the agents before ejecting; claims not tested here.
+1. [After upgrading, process AMPLibraryAgent is taking up 100% of CPU](https://web.archive.org/web/20261116185946/https://discussions.apple.com/thread/250715244) (Apple Community, archived copy): Users compare causes of high CPU after an upgrade, including Media Sharing.
+2. [AMPUnplugged](https://strawberrysw.com/ampunplugged/) (Strawberry Software): Vendor page for a tool that stops the agents before ejecting; claims not tested here.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ This per-user launchd agent from the private CoreSuggestions framework also regi
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.suggestd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.suggestd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/suggestd`.
 
 ## What it costs
 
@@ -104,12 +106,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Biome isn't about biometrics, but suggestions](https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/) (The Eclectic Light Company, 2022-06-27, 5/10): Uses log entries to show how suggestd, ProactiveHarvesting and Biome work together.
-2. [Apple to Fix macOS Mail Vulnerability That Leaves Text of Some Encrypted Emails Readable](https://www.macrumors.com/2019/11/08/apple-fixing-macos-mail-vulnerability/) (MacRumors, 2019-11-08, 5/10): Gives Apple's response and the setting that stopped storage of new Mail text.
-3. [Siri Stores Encrypted E-mails in Plain Text](https://mjtsai.com/blog/?p=27225) (Michael Tsai, 2019-11-06, 5/10): Follows the 2019 database problem from discovery to the reported fix in macOS 10.15.3.
-4. [Suggestd process causes high CPU usage - macOS Monterey](https://web.archive.org/web/20261116204640/https://discussions.apple.com/thread/253633835) (Apple Community, archived copy, 5/10): User reports of high CPU use on Monterey and the 12.2 reply.
+1. [Biome isn't about biometrics, but suggestions](https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/) (The Eclectic Light Company, 2022-06-27): Uses log entries to show how suggestd, ProactiveHarvesting and Biome work together.
+2. [Apple to Fix macOS Mail Vulnerability That Leaves Text of Some Encrypted Emails Readable](https://www.macrumors.com/2019/11/08/apple-fixing-macos-mail-vulnerability/) (MacRumors, 2019-11-08): Gives Apple's response and the setting that stopped storage of new Mail text.
+3. [Siri Stores Encrypted E-mails in Plain Text](https://mjtsai.com/blog/?p=27225) (Michael Tsai, 2019-11-06): Follows the 2019 database problem from discovery to the reported fix in macOS 10.15.3.
+4. [Suggestd process causes high CPU usage - macOS Monterey](https://web.archive.org/web/20261116204640/https://discussions.apple.com/thread/253633835) (Apple Community, archived copy): User reports of high CPU use on Monterey and the 12.2 reply.
 
 ## Not known yet
 

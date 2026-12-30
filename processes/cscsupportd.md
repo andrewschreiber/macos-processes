@@ -35,17 +35,19 @@ Apple's manual expands the name as Core System Check Support daemon. launchd sta
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CSCSupportd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/CSCSupportd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CSCSupportd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/CSCSupportd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -71,9 +73,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [cscsupportd(8) mojave man page](https://www.unix.com/man_page/mojave/8/cscsupportd/) (unix.com, 4/10): Archived copy of Apple's manual page from macOS Mojave.
+1. [cscsupportd(8) mojave man page](https://www.unix.com/man_page/mojave/8/cscsupportd/) (unix.com): Archived copy of Apple's manual page from macOS Mojave.
 
 ## Not known yet
 

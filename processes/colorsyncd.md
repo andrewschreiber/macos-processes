@@ -36,11 +36,13 @@ launchd runs it as root for the Mach service com.apple.colorsyncd; its man page 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.colorsyncd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/colorsyncd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.colorsyncd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/colorsyncd`.
 
 ## What it costs
 
@@ -97,13 +99,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [UI test monitors pile up in macOS and slow the Mac down](https://github.com/AmrAbuElyazid/Hop-browser/issues/112) (GitHub, 2026-12-26, 9/10): Before and after figures on macOS 27.3.1, and the root requirement for removing entries.
-2. [docs: a switched-off monitor can trap ColorSync in a loop that slows sessions](https://github.com/clintcan/macrdp/pull/362) (GitHub, 2026-12-08, 8/10): Explains the loop started by a powered-off HDMI monitor, and how deleting the display registry ended it.
-3. [The Mac got slower, and quitting the app didn't fix it](https://dev.to/vishwas3000/the-mac-got-slower-and-quitting-the-app-didnt-fix-it-1jod) (DEV Community, 2026-09-01, 8/10): Measures all three ColorSync processes, samples the hot path, and traces the load to changing serial numbers.
-4. [fix (tools): stop the headless test display from leaving a color profile behind on every run](https://github.com/pluk-inc/markdown-preview/pull/759) (GitHub, 2026-12-02, 7/10): Shows that deleting .icc files leaves the device entries, and how fixed serial slots avoid the buildup.
-5. [ColorSync hang in MacOS Tahoe 26.3.1 - solved by disabling colorsyncd and colorsync.useragent](https://github.com/waydabber/BetterDisplay/discussions/5357) (GitHub, 2026-04-27, 7/10): User reports and maintainer replies on hangs with several virtual screens. The workaround disables ColorSync services.
+1. [UI test monitors pile up in macOS and slow the Mac down](https://github.com/AmrAbuElyazid/Hop-browser/issues/112) (GitHub, 2026-12-26): Before and after figures on macOS 27.3.1, and the root requirement for removing entries.
+2. [docs: a switched-off monitor can trap ColorSync in a loop that slows sessions](https://github.com/clintcan/macrdp/pull/362) (GitHub, 2026-12-08): Explains the loop started by a powered-off HDMI monitor, and how deleting the display registry ended it.
+3. [The Mac got slower, and quitting the app didn't fix it](https://dev.to/vishwas3000/the-mac-got-slower-and-quitting-the-app-didnt-fix-it-1jod) (DEV Community, 2026-09-01): Measures all three ColorSync processes, samples the hot path, and traces the load to changing serial numbers.
+4. [fix (tools): stop the headless test display from leaving a color profile behind on every run](https://github.com/pluk-inc/markdown-preview/pull/759) (GitHub, 2026-12-02): Shows that deleting .icc files leaves the device entries, and how fixed serial slots avoid the buildup.
+5. [ColorSync hang in MacOS Tahoe 26.3.1 - solved by disabling colorsyncd and colorsync.useragent](https://github.com/waydabber/BetterDisplay/discussions/5357) (GitHub, 2026-04-27): User reports and maintainer replies on hangs with several virtual screens. The workaround disables ColorSync services.
 
 ## Not known yet
 

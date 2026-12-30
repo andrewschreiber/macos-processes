@@ -36,17 +36,19 @@ An input method whose man page says it registers the spoken commands that fit th
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.inputmethod.ironwood`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/Input Methods/DictationIM.app/Contents/MacOS/DictationIM' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.inputmethod.ironwood"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Input Methods/DictationIM.app/Contents/MacOS/DictationIM`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -99,10 +101,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [feat(mac): start the dictation built into macOS from Dictate](https://github.com/celestinryf/notes-desktop/pull/210) (github.com, 2026-12-11, 6/10): An app starting DictationIM through the startDictation: action, tested on a macOS 26 virtual machine.
-2. [Fixing Chronic macOS Dictation Failures Structurally: A Practical Runbook](https://pochanglab.com/en/blog/macos-dictation-unresponsive-architecture) (pochanglab.com, 2026-04-04, 5/10): How DictationIM, corespeechd and coreaudiod may lose sync, and an undocumented idle timeout setting.
+1. [feat(mac): start the dictation built into macOS from Dictate](https://github.com/celestinryf/notes-desktop/pull/210) (github.com, 2026-12-11): An app starting DictationIM through the startDictation: action, tested on a macOS 26 virtual machine.
+2. [Fixing Chronic macOS Dictation Failures Structurally: A Practical Runbook](https://pochanglab.com/en/blog/macos-dictation-unresponsive-architecture) (pochanglab.com, 2026-04-04): How DictationIM, corespeechd and coreaudiod may lose sync, and an undocumented idle timeout setting.
 
 ## Not known yet
 

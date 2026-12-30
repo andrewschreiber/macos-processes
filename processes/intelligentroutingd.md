@@ -34,11 +34,13 @@ This launchd agent runs as the logged-in user, offers the Mach service com.apple
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.intelligentroutingd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/intelligentroutingd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.intelligentroutingd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/intelligentroutingd`.
 
 ## What it costs
 
@@ -78,12 +80,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Unable to remove intelligentroutingd task](https://web.archive.org/web/20261118133540/https://discussions.apple.com/thread/255612430) (Apple Community, archived copy, 5/10): A user reports daily freezes, full CPU use and heavy disk writes, and ended up erasing the drive.
-2. ["intelligentroutingd" process eating up m…](https://web.archive.org/web/20261118141534/https://discussions.apple.com/thread/255701051) (Apple Community, archived copy, 5/10): Reports very high CPU use on an M3 MacBook Air with macOS Sonoma 14.5.
-3. ["intelligentroutingd" process taking up 7…](https://web.archive.org/web/20261118135141/https://discussions.apple.com/thread/255699718) (Apple Community, archived copy, 4/10): Another user thread about its resource use.
-4. [Anyone know what is intelligentroutingd, showing to take 18GB ram in activity monitor](https://forums.macrumors.com/threads/anyone-know-what-is-intelligentroutingd-showing-to-take-18gb-ram-in-activity-monitor.2415743) (MacRumors Forums, 4/10): Reports very high memory use in Activity Monitor.
+1. [Unable to remove intelligentroutingd task](https://web.archive.org/web/20261118133540/https://discussions.apple.com/thread/255612430) (Apple Community, archived copy): A user reports daily freezes, full CPU use and heavy disk writes, and ended up erasing the drive.
+2. ["intelligentroutingd" process eating up m…](https://web.archive.org/web/20261118141534/https://discussions.apple.com/thread/255701051) (Apple Community, archived copy): Reports very high CPU use on an M3 MacBook Air with macOS Sonoma 14.5.
+3. ["intelligentroutingd" process taking up 7…](https://web.archive.org/web/20261118135141/https://discussions.apple.com/thread/255699718) (Apple Community, archived copy): Another user thread about its resource use.
+4. [Anyone know what is intelligentroutingd, showing to take 18GB ram in activity monitor](https://forums.macrumors.com/threads/anyone-know-what-is-intelligentroutingd-showing-to-take-18gb-ram-in-activity-monitor.2415743) (MacRumors Forums): Reports very high memory use in Activity Monitor.
 
 ## Not known yet
 

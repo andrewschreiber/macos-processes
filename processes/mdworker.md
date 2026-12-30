@@ -36,11 +36,13 @@ mdworker checks the type of a changed file and picks a matching importer plugin 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mdworker`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mdworker"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/mdworker`.
 
 ## What it costs
 
@@ -48,6 +50,7 @@ codesign -v -R='anchor apple' /System/Library/Frameworks/CoreServices.framework/
 |---|---|
 | Memory, idle desktop | 3 MB |
 | CPU time, idle desktop | 0.82 s in 30 minutes, 0.85 s in the first hour after startup |
+| Note | Spotlight was probably still indexing the new disk, so this is more than normal idle use |
 | Wakeups, idle desktop | 3 in 30 minutes |
 | Started by launchd | 1 time in the first hour |
 
@@ -111,13 +114,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [CI: Disable Spotlight indexing on macOS runners](https://github.com/ruby/ruby/pull/21238) (GitHub, 2026-12-26, 8/10): Measures builds with indexing on and off on macOS 15 and 26. Gains on macOS 26 were inconclusive.
-2. [Sploitlight: Analyzing a Spotlight-based macOS TCC vulnerability](https://www.microsoft.com/en-us/security/blog/2025/07/28/sploitlight-analyzing-a-spotlight-based-macos-tcc-vulnerability) (Microsoft Security Blog, 2025-07-28, 8/10): Shows how importers could leak protected files. Apple fixed CVE-2025-31199 on March 31, 2025.
-3. [Spotlight problems: mds\_stores and mdworker in trouble](https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/) (The Eclectic Light Company, 2022-12-08, 8/10): Diagnoses crashing importers, problem files, and damaged indexes.
-4. [How Spotlight indexes in Golden Gate](https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/) (The Eclectic Light Company, 2026-10-20, 7/10): Follows new files through indexing on macOS 27, with launch times from the log.
-5. [In the background: Spotlight indexing](https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/) (The Eclectic Light Company, 2026-02-10, 6/10): Timeline of indexing after login on macOS 26, and why long indexing may be normal.
+1. [CI: Disable Spotlight indexing on macOS runners](https://github.com/ruby/ruby/pull/21238) (GitHub, 2026-12-26): Measures builds with indexing on and off on macOS 15 and 26. Gains on macOS 26 were inconclusive.
+2. [Sploitlight: Analyzing a Spotlight-based macOS TCC vulnerability](https://www.microsoft.com/en-us/security/blog/2025/07/28/sploitlight-analyzing-a-spotlight-based-macos-tcc-vulnerability) (Microsoft Security Blog, 2025-07-28): Shows how importers could leak protected files. Apple fixed CVE-2025-31199 on March 31, 2025.
+3. [Spotlight problems: mds\_stores and mdworker in trouble](https://eclecticlight.co/2022/12/08/spotlight-problems-mds_stores-and-mdworker-in-trouble/) (The Eclectic Light Company, 2022-12-08): Diagnoses crashing importers, problem files, and damaged indexes.
+4. [How Spotlight indexes in Golden Gate](https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/) (The Eclectic Light Company, 2026-10-20): Follows new files through indexing on macOS 27, with launch times from the log.
+5. [In the background: Spotlight indexing](https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/) (The Eclectic Light Company, 2026-02-10): Timeline of indexing after login on macOS 26, and why long indexing may be normal.
 
 ## Not known yet
 

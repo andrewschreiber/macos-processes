@@ -36,11 +36,13 @@ Google Project Zero traced an incoming iMessage, mostly on macOS 11.1: apsd pass
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.imagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/IMCore.framework/imagent.app/Contents/MacOS/imagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.imagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/IMCore.framework/imagent.app/Contents/MacOS/imagent`.
 
 ## What it costs
 
@@ -107,9 +109,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [A Look at iMessage in iOS 14](https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html) (Google Project Zero, 2021-01-28, 5/10): Details the message pipeline, BlastDoor sandbox and restart throttling, mostly on macOS 11.1.
+1. [A Look at iMessage in iOS 14](https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html) (Google Project Zero, 2021-01-28): Details the message pipeline, BlastDoor sandbox and restart throttling, mostly on macOS 11.1.
 
 ## Not known yet
 

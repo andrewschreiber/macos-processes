@@ -36,11 +36,13 @@ It runs as root, is kept running by launchd, and matches /etc/fstab mount points
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.diskarbitrationd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/diskarbitrationd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.diskarbitrationd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/diskarbitrationd`.
 
 ## What it costs
 
@@ -109,12 +111,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS Tahoe appears to ignore /etc/fstab ro and noauto — findings and workaround](https://developer.apple.com/forums/thread/844839) (Apple Developer Forums, 2026, 8/10): Tests fstab rules on macOS 26, with a workaround using mount approval callbacks.
-2. [When the Finder suffers premature ejection: a longstanding bug](https://eclecticlight.co/2025/12/22/when-the-finder-suffers-premature-ejection-a-longstanding-bug/) (The Eclectic Light Company, 2025-12-22, 8/10): Log evidence of how a Finder eject reaches this process, and workarounds for false Force Eject dialogs.
-3. [How can I get the system to use my FSModule for probing?](https://developer.apple.com/forums/thread/786270) (Apple Developer Forums, 7/10): An Apple engineer explains file system checks before mounting and confirms a probing bug in the daemon.
-4. [macOS, diskarbitrationd](https://talk.tidbits.com/t/macos-diskarbitrationd/20049) (TidBITS Talk, 2022-09-22, 4/10): Users compare high CPU use on macOS 11 with a healthy Mac. No confirmed fix.
+1. [macOS Tahoe appears to ignore /etc/fstab ro and noauto — findings and workaround](https://developer.apple.com/forums/thread/844839) (Apple Developer Forums, 2026): Tests fstab rules on macOS 26, with a workaround using mount approval callbacks.
+2. [When the Finder suffers premature ejection: a longstanding bug](https://eclecticlight.co/2025/12/22/when-the-finder-suffers-premature-ejection-a-longstanding-bug/) (The Eclectic Light Company, 2025-12-22): Log evidence of how a Finder eject reaches this process, and workarounds for false Force Eject dialogs.
+3. [How can I get the system to use my FSModule for probing?](https://developer.apple.com/forums/thread/786270) (Apple Developer Forums): An Apple engineer explains file system checks before mounting and confirms a probing bug in the daemon.
+4. [macOS, diskarbitrationd](https://talk.tidbits.com/t/macos-diskarbitrationd/20049) (TidBITS Talk, 2022-09-22): Users compare high CPU use on macOS 11 with a healthy Mac. No confirmed fix.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user; Apple's man page says it has no c
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ServicesUIAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/ServicesUIAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ServicesUIAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/ServicesUIAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -80,9 +82,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Automator Quick Actions: Assistive Access](https://www.macosxautomation.com/automator/accessibility.html) (macosxautomation.com, 5/10): Illustrated steps for giving the agent Accessibility access, on a page marked as under construction.
+1. [Automator Quick Actions: Assistive Access](https://www.macosxautomation.com/automator/accessibility.html) (macosxautomation.com): Illustrated steps for giving the agent Accessibility access, on a page marked as under construction.
 
 ## Not known yet
 

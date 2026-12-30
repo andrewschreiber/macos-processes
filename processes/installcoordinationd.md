@@ -34,11 +34,13 @@ Apple has no man page for this daemon. A Mac log from December 2025 shows it han
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.installcoordinationd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/InstallCoordination.framework/Support/installcoordinationd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.installcoordinationd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/InstallCoordination.framework/Support/installcoordinationd`.
 
 ## What it costs
 
@@ -95,10 +97,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Log attachment: App Store update of a Mac app](https://developer.apple.com/forums/content/attachment/67e4bfa4-1ab6-44bb-811f-7c8958e082c7) (Apple Developer Forums, 2025-12-02, 5/10): Raw, step-by-step Mac log of an App Store update.
-2. [install: every app fails with IXPlaceholder (IXErrorDomain code=2): MobileInstallationHelperService has no on-disk framework executable](https://github.com/x86sim/x86sim/issues/279) (GitHub, 2026-12-11, 4/10): Simulator tool bug, not a normal Mac install. Logs show the daemon failing when it cannot reach its helper service.
+1. [Log attachment: App Store update of a Mac app](https://developer.apple.com/forums/content/attachment/67e4bfa4-1ab6-44bb-811f-7c8958e082c7) (Apple Developer Forums, 2025-12-02): Raw, step-by-step Mac log of an App Store update.
+2. [install: every app fails with IXPlaceholder (IXErrorDomain code=2): MobileInstallationHelperService has no on-disk framework executable](https://github.com/x86sim/x86sim/issues/279) (GitHub, 2026-12-11): Simulator tool bug, not a normal Mac install. Logs show the daemon failing when it cannot reach its helper service.
 
 ## Not known yet
 

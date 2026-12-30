@@ -34,11 +34,13 @@ This launchd agent runs as the logged-in user, not root, with Mach services for 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.stickersd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/Stickers.framework/Support/stickersd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.stickersd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/Stickers.framework/Support/stickersd`.
 
 ## What it costs
 
@@ -101,11 +103,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Stickers broken on iOS 18 / iPhone…](https://developer.apple.com/forums/thread/764980) (Apple Developer Forums, 2024-09, 6/10): iPhone case with stickersd logs of a corrupt sticker database. One user fixed it by restoring a backup onto final iOS 18.0.
-2. [AdamEXu/StickerHack](https://github.com/AdamEXu/StickerHack) (GitHub, 5/10): Third-party sticker import tool. It restarts stickersd after each import. The author calls it not the most reliable.
-3. [Two bugs on macOS 15.1.1 · Issue \#2 · AdamEXu/StickerHack](https://github.com/AdamEXu/StickerHack/issues/2) (GitHub, 2026-09-28, 4/10): One user on macOS 15.1.1 reports a different database location and missing columns; cause unclear.
+1. [Stickers broken on iOS 18 / iPhone…](https://developer.apple.com/forums/thread/764980) (Apple Developer Forums, 2024-09): iPhone case with stickersd logs of a corrupt sticker database. One user fixed it by restoring a backup onto final iOS 18.0.
+2. [AdamEXu/StickerHack](https://github.com/AdamEXu/StickerHack) (GitHub): Third-party sticker import tool. It restarts stickersd after each import. The author calls it not the most reliable.
+3. [Two bugs on macOS 15.1.1 · Issue \#2 · AdamEXu/StickerHack](https://github.com/AdamEXu/StickerHack/issues/2) (GitHub, 2026-09-28): One user on macOS 15.1.1 reports a different database location and missing columns; cause unclear.
 
 ## Not known yet
 

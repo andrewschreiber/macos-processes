@@ -36,11 +36,13 @@ launchd runs one copy as the logged-in user for that user's apps and another as 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CrashReporter`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/ReportCrash && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CrashReporter"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/ReportCrash`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - New crash reports are not saved, so developers lose help in diagnosing crashes. ([documented](https://keith.github.io/xcode-man-pages/ReportCrash.8.html))
 - The dialog that says an app quit unexpectedly and offers to reopen it or send a report to Apple may not appear. (inferred)
@@ -117,10 +119,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [iOS Simulator in Xcode 26.1 makes ReportCrash process run at 60-160% of CPU](https://developer.apple.com/forums/thread/806225) (Apple Developer Forums, 2025-11, 6/10): Developers describe the Simulator crash loop and give Feedback numbers.
-2. [How macOS reports crashes](https://eclecticlight.co/2021/12/10/how-macos-reports-crashes/) (The Eclectic Light Company, 2021-12-10, 5/10): Shows how ReportCrash and Problem Reporter fit together and how to get notifications instead of dialogs.
+1. [iOS Simulator in Xcode 26.1 makes ReportCrash process run at 60-160% of CPU](https://developer.apple.com/forums/thread/806225) (Apple Developer Forums, 2025-11): Developers describe the Simulator crash loop and give Feedback numbers.
+2. [How macOS reports crashes](https://eclecticlight.co/2021/12/10/how-macos-reports-crashes/) (The Eclectic Light Company, 2021-12-10): Shows how ReportCrash and Problem Reporter fit together and how to get notifications instead of dialogs.
 
 ## Discuss ReportCrash
 

@@ -36,11 +36,13 @@ Apps reach it through the DistributedNotificationCenter API. On macOS 27.3, laun
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.distnoted`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/distnoted && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.distnoted"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/distnoted`.
 
 ## What it costs
 
@@ -88,7 +90,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 ## launchd jobs
 
 - `com.apple.distnoted.xpc.agent` (agent), session: Background: `/System/Library/LaunchAgents/com.apple.distnoted.xpc.agent.plist`
-- `com.apple.distnoted.xpc.daemon` (daemon), session: [object Object]: `/System/Library/LaunchDaemons/com.apple.distnoted.xpc.daemon.plist`
+- `com.apple.distnoted.xpc.daemon` (daemon), session: System (behind a feature flag): `/System/Library/LaunchDaemons/com.apple.distnoted.xpc.daemon.plist`
 
 ## Security history
 
@@ -96,10 +98,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [bug\#15946: 24.3; Mac OS X, Mavericks, distnoted process](https://gnu.emacs.bug.narkive.com/B6FdEbAB/bug-15946-24-3-mac-os-x-mavericks-distnoted-process) (Narkive (GNU Emacs bug list), 2013-11-21, 8/10): Bug thread tracing distnoted growth to one app, with test builds and users confirming the fix.
-2. [Steam causing memory leak on OS X Mavericks](https://steamcommunity.com/discussions/forum/2/35221031754365464/) (Steam Community, 2014-08-18, 6/10): Several users link memory growth to Steam, with system call traces and workarounds.
+1. [bug\#15946: 24.3; Mac OS X, Mavericks, distnoted process](https://gnu.emacs.bug.narkive.com/B6FdEbAB/bug-15946-24-3-mac-os-x-mavericks-distnoted-process) (Narkive (GNU Emacs bug list), 2013-11-21): Bug thread tracing distnoted growth to one app, with test builds and users confirming the fix.
+2. [Steam causing memory leak on OS X Mavericks](https://steamcommunity.com/discussions/forum/2/35221031754365464/) (Steam Community, 2014-08-18): Several users link memory growth to Steam, with system call traces and workarounds.
 
 ## Not known yet
 

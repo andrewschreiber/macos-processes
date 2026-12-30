@@ -36,17 +36,19 @@ The man page says it probes networks for compatibility with system networking me
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.cfnetwork.CFNetworkAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CFNetwork.framework/Versions/A/Support/CFNetworkAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.cfnetwork.CFNetworkAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CFNetwork.framework/Versions/A/Support/CFNetworkAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -95,9 +97,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[WK2\]\[macOS\] Allow access to com.apple.cfnetwork.cfnetworkagent in the Network Process](https://bugs.webkit.org/show_bug.cgi?id=174320) (WebKit Bugzilla, 2017-07-10, 7/10): States what the process does and includes the WebKit sandbox patch.
+1. [\[WK2\]\[macOS\] Allow access to com.apple.cfnetwork.cfnetworkagent in the Network Process](https://bugs.webkit.org/show_bug.cgi?id=174320) (WebKit Bugzilla, 2017-07-10): States what the process does and includes the WebKit sandbox patch.
 
 ## Not known yet
 

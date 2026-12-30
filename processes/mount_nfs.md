@@ -34,17 +34,19 @@ The mount command is expected to run this tool, which calls mount(2) to attach t
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mount_nfs`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /sbin/mount_nfs && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mount_nfs"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/sbin/mount_nfs`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -88,13 +90,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Kernel Sandbox/System Policy intermittently denies ALL file access (not just mount syscall) on NFS mounts](https://developer.apple.com/forums/thread/837004) (Apple Developer Forums, 2026-07, 8/10): Long log-based case on macOS 26.5 and 26.6, with Apple engineer replies but no final fix.
-2. [Sandboxed applications fail to mount NFS using NetFSMountURLSync](https://developer.apple.com/forums/thread/817611) (Apple Developer Forums, 2026-03, 7/10): Privacy and sandbox log lines when a sandboxed app mounts NFS. Apple staff suspect a bug.
-3. [mount\_nfs.c](https://raw.githubusercontent.com/apple-oss-distributions/NFS/main/mount_nfs/mount_nfs.c) (Apple open source on GitHub, 6/10): Apple's source code, showing which nfs.conf values reach the kernel and how configupdate works.
-4. [\[SOLVED\] Mac issues connecting to NFS/ZFS on Proxmox](https://forum.proxmox.com/threads/mac-issues-connecting-to-nfs-zfs-on-proxmox.75846) (Proxmox Support Forum, 2020-09-13, 4/10): One user's failed mount, traced to a server requiring reserved ports, with the working command.
-5. [MOUNT\_NFS Command: Mount an NFS file system in macOS](https://ss64.com/mac/mount_nfs.html) (SS64, 4/10): Readable option list, including the configupdate command.
+1. [Kernel Sandbox/System Policy intermittently denies ALL file access (not just mount syscall) on NFS mounts](https://developer.apple.com/forums/thread/837004) (Apple Developer Forums, 2026-07): Long log-based case on macOS 26.5 and 26.6, with Apple engineer replies but no final fix.
+2. [Sandboxed applications fail to mount NFS using NetFSMountURLSync](https://developer.apple.com/forums/thread/817611) (Apple Developer Forums, 2026-03): Privacy and sandbox log lines when a sandboxed app mounts NFS. Apple staff suspect a bug.
+3. [mount\_nfs.c](https://raw.githubusercontent.com/apple-oss-distributions/NFS/main/mount_nfs/mount_nfs.c) (Apple open source on GitHub): Apple's source code, showing which nfs.conf values reach the kernel and how configupdate works.
+4. [\[SOLVED\] Mac issues connecting to NFS/ZFS on Proxmox](https://forum.proxmox.com/threads/mac-issues-connecting-to-nfs-zfs-on-proxmox.75846) (Proxmox Support Forum, 2020-09-13): One user's failed mount, traced to a server requiring reserved ports, with the working command.
+5. [MOUNT\_NFS Command: Mount an NFS file system in macOS](https://ss64.com/mac/mount_nfs.html) (SS64): Readable option list, including the configupdate command.
 
 ## Not known yet
 

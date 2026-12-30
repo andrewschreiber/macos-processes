@@ -36,11 +36,13 @@ launchd runs it as root and keeps it alive; Apple's man page says it works only 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AppleQEMUGuestAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/AppleQEMUGuestAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AppleQEMUGuestAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/AppleQEMUGuestAgent`.
 
 ## What it costs
 
@@ -89,12 +91,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [mac-guest-agent: Native QEMU Guest Agent for macOS and OS X VMs](https://github.com/mav2287/mac-guest-agent) (github.com, 7/10): Third-party agent project. Explains why Apple's agent does not launch under QEMU or Proxmox, and gives its command count.
-2. [Mojave beta 10.14.1 weird console message](https://developer.apple.com/forums/thread/109460) (developer.apple.com, 2018-10, 6/10): Several users report the same log flood on the 10.14.1 beta. No Apple reply appears.
-3. [AppleVirtUI errors in guestagent.log](https://forums.docker.com/t/applevirtui-errors-in-guestagent-log/59884) (forums.docker.com, 2018-10-04, 5/10): Shows the serial port error alongside the launchd restart messages.
-4. [AppleQEMUGuestAgent(8)](https://keith.github.io/xcode-man-pages/AppleQEMUGuestAgent.8.html) (keith.github.io, 2018-06-12, 4/10): Web copy of the man page.
+1. [mac-guest-agent: Native QEMU Guest Agent for macOS and OS X VMs](https://github.com/mav2287/mac-guest-agent) (github.com): Third-party agent project. Explains why Apple's agent does not launch under QEMU or Proxmox, and gives its command count.
+2. [Mojave beta 10.14.1 weird console message](https://developer.apple.com/forums/thread/109460) (developer.apple.com, 2018-10): Several users report the same log flood on the 10.14.1 beta. No Apple reply appears.
+3. [AppleVirtUI errors in guestagent.log](https://forums.docker.com/t/applevirtui-errors-in-guestagent-log/59884) (forums.docker.com, 2018-10-04): Shows the serial port error alongside the launchd restart messages.
+4. [AppleQEMUGuestAgent(8)](https://keith.github.io/xcode-man-pages/AppleQEMUGuestAgent.8.html) (keith.github.io, 2018-06-12): Web copy of the man page.
 
 ## Not known yet
 

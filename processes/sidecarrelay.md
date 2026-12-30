@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user and offers the Mach services com.a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sidecar-relay`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/SidecarRelay && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sidecar-relay"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/SidecarRelay`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -91,10 +93,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Recurring Sidecar timeout (-201) on macOS/iPadOS 26.6.2; terminating iPad SidecarRelay restores connectivity](https://developer.apple.com/forums/thread/850713) (Apple Developer Forums, 2026, 8/10): Exact commands, test results and limits of a workaround that restored Sidecar three times.
-2. [Sidecar not working with iMacPro1,1 on machines without iGPU](https://github.com/acidanthera/bugtracker/issues/589) (GitHub, 2019-11-30, 4/10): SidecarRelay errors in the unified log during a failed session on unsupported hardware.
+1. [Recurring Sidecar timeout (-201) on macOS/iPadOS 26.6.2; terminating iPad SidecarRelay restores connectivity](https://developer.apple.com/forums/thread/850713) (Apple Developer Forums, 2026): Exact commands, test results and limits of a workaround that restored Sidecar three times.
+2. [Sidecar not working with iMacPro1,1 on machines without iGPU](https://github.com/acidanthera/bugtracker/issues/589) (GitHub, 2019-11-30): SidecarRelay errors in the unified log during a failed session on unsupported hardware.
 
 ## Not known yet
 

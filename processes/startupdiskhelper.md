@@ -36,17 +36,19 @@ Apple's Mojave man page says it is not meant to be run directly. In macOS 27.3 i
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.startupdiskhelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/startupdiskhelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.startupdiskhelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/startupdiskhelper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -83,9 +85,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [mojave man page for startupdiskhelper](https://www.unix.com/man-page/mojave/8/startupdiskhelper/) (unix.com, 2016-11-11, 4/10): A copy of Apple's short man page.
+1. [mojave man page for startupdiskhelper](https://www.unix.com/man-page/mojave/8/startupdiskhelper/) (unix.com, 2016-11-11): A copy of Apple's short man page.
 
 ## Not known yet
 

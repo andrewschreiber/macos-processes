@@ -36,11 +36,13 @@ launchd runs it as root, and the man page says it is used by launchd only. An ol
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.smb-sync-preferences`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/smb-sync-preferences && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.smb-sync-preferences"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/smb-sync-preferences`.
 
 ## What it costs
 
@@ -80,10 +82,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [com.apple.smb.server.preferences.plist](https://github.com/unofficial-opensource-apple/samba/blob/master/tools/com.apple.smb.server.preferences.plist) (GitHub (mirror of Apple open source), 5/10): An early launchd job for the tool, with its watched file and timeout.
-2. [smb\_preferences.h](https://github.com/aosm/smb/blob/master/lib/smb/smb_preferences.h) (GitHub (mirror of Apple open source), 4/10): Apple's comments on how SMB server preferences are changed and synchronized, in old code.
+1. [com.apple.smb.server.preferences.plist](https://github.com/unofficial-opensource-apple/samba/blob/master/tools/com.apple.smb.server.preferences.plist) (GitHub (mirror of Apple open source)): An early launchd job for the tool, with its watched file and timeout.
+2. [smb\_preferences.h](https://github.com/aosm/smb/blob/master/lib/smb/smb_preferences.h) (GitHub (mirror of Apple open source)): Apple's comments on how SMB server preferences are changed and synchronized, in old code.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ This root daemon's layer sits between the disk partition and the file system and
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.corestoraged`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/corestoraged && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.corestoraged"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/corestoraged`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -85,12 +87,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 27 Golden Gate does not actually support CoreStorage or HFS+ volumes](https://wadetregaskis.com/macos-27-golden-gate-does-not-actually-support-corestorage-or-hfs-volumes/) (wadetregaskis.com, 2026-10-31, 8/10): Shows exact errors for mounting, converting and erasing CoreStorage volumes on macOS 27, without naming the daemon.
-2. [About support for encrypted Mac OS Extended disks in macOS 28 or later](https://support.apple.com/en-us/125615) (Apple Support, 8/10): Apple's steps to find, convert, decrypt or reformat affected disks.
-3. [Golden Gate Does Not Actually Support CoreStorage](https://mjtsai.com/blog/2026/11/02/golden-gate-does-not-actually-support-corestorage/) (Michael Tsai, 2026-11-02, 6/10): Collects conflicting reports, including encrypted HFS+ disks readable on macOS 27.2.1.
-4. [What is happening to encrypted HFS+?](https://eclecticlight.co/2026/07/28/what-is-happening-to-encrypted-hfs/) (The Eclectic Light Company, 2026-07-28, 6/10): Explains why CoreStorage existed and what ending encrypted HFS+ support affects.
+1. [macOS 27 Golden Gate does not actually support CoreStorage or HFS+ volumes](https://wadetregaskis.com/macos-27-golden-gate-does-not-actually-support-corestorage-or-hfs-volumes/) (wadetregaskis.com, 2026-10-31): Shows exact errors for mounting, converting and erasing CoreStorage volumes on macOS 27, without naming the daemon.
+2. [About support for encrypted Mac OS Extended disks in macOS 28 or later](https://support.apple.com/en-us/125615) (Apple Support): Apple's steps to find, convert, decrypt or reformat affected disks.
+3. [Golden Gate Does Not Actually Support CoreStorage](https://mjtsai.com/blog/2026/11/02/golden-gate-does-not-actually-support-corestorage/) (Michael Tsai, 2026-11-02): Collects conflicting reports, including encrypted HFS+ disks readable on macOS 27.2.1.
+4. [What is happening to encrypted HFS+?](https://eclecticlight.co/2026/07/28/what-is-happening-to-encrypted-hfs/) (The Eclectic Light Company, 2026-07-28): Explains why CoreStorage existed and what ending encrypted HFS+ support affects.
 
 ## Not known yet
 

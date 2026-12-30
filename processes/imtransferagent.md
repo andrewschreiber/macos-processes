@@ -34,11 +34,13 @@ Google Project Zero studied the iOS version. There, imagent tells IMTransferAgen
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.imtransferservices.IMTransferAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/IMTransferServices.framework/IMTransferAgent.app/Contents/MacOS/IMTransferAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.imtransferservices.IMTransferAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/IMTransferServices.framework/IMTransferAgent.app/Contents/MacOS/IMTransferAgent`.
 
 ## What it costs
 
@@ -98,11 +100,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Clipping Wings: Our Analysis of a Pegasus Spyware Sample](https://iverify.com/blog/clipping-wings-our-analysis-of-a-pegasus-spyware-sample) (iVerify, 2024-03-25, 5/10): For defenders: how its records in an iPhone backup helped date the arrival of malicious attachments.
-2. [A Look at iMessage in iOS 14](https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html) (Google Project Zero, 2021-01-28, 5/10): Shows its place in the iOS iMessage pipeline, next to imagent, apsd and BlastDoor.
-3. [Macbook won't send pictures through iMessage anymore](https://web.archive.org/web/20261119113059/https://discussions.apple.com/thread/8029128) (Apple Community, archived copy, 4/10): A user traces failed picture sending to a firewall block.
+1. [Clipping Wings: Our Analysis of a Pegasus Spyware Sample](https://iverify.com/blog/clipping-wings-our-analysis-of-a-pegasus-spyware-sample) (iVerify, 2024-03-25): For defenders: how its records in an iPhone backup helped date the arrival of malicious attachments.
+2. [A Look at iMessage in iOS 14](https://projectzero.google/2021/01/a-look-at-imessage-in-ios-14.html) (Google Project Zero, 2021-01-28): Shows its place in the iOS iMessage pipeline, next to imagent, apsd and BlastDoor.
+3. [Macbook won't send pictures through iMessage anymore](https://web.archive.org/web/20261119113059/https://discussions.apple.com/thread/8029128) (Apple Community, archived copy): A user traces failed picture sending to a firewall block.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ This Safari launch agent runs as the logged-in user. It serves the feature Apple
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Safari.PasswordBreachAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Cryptexes/App/usr/libexec/PasswordBreachAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Safari.PasswordBreachAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Cryptexes/App/usr/libexec/PasswordBreachAgent`.
 
 ## What it costs
 
@@ -97,11 +99,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Password Monitoring](https://support.apple.com/guide/security/sec78e79fc3b/web) (Apple Platform Security, 2021-02-18, 5/10): Explains the cryptographic protocol and what Apple's servers can learn, without naming the process.
-2. [PasswordBreachAgent and SafariLaunchAgent](https://forums.macrumors.com/threads/passwordbreachagent-and-safarilaunchagent.2389182) (MacRumors Forums, 5/10): Covers permission pop-ups on Ventura Macs with application restriction profiles, and the Monterey and Ventura paths.
-3. [Swift at Apple: Migrating the Password Monitoring service from Java](https://swift.org/blog/swift-at-apple-migrating-the-password-monitoring-service-from-java/) (Swift.org, 2025-06-02, 4/10): Describes the feature's server side and scale, without naming the process.
+1. [Password Monitoring](https://support.apple.com/guide/security/sec78e79fc3b/web) (Apple Platform Security, 2021-02-18): Explains the cryptographic protocol and what Apple's servers can learn, without naming the process.
+2. [PasswordBreachAgent and SafariLaunchAgent](https://forums.macrumors.com/threads/passwordbreachagent-and-safarilaunchagent.2389182) (MacRumors Forums): Covers permission pop-ups on Ventura Macs with application restriction profiles, and the Monterey and Ventura paths.
+3. [Swift at Apple: Migrating the Password Monitoring service from Java](https://swift.org/blog/swift-at-apple-migrating-the-password-monitoring-service-from-java/) (Swift.org, 2025-06-02): Describes the feature's server side and scale, without naming the process.
 
 ## Not known yet
 

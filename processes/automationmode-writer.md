@@ -36,17 +36,19 @@ This launchd daemon runs as root and offers two Mach services, one named reader 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.automationmode-writer`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AutomationMode.framework/automationmode-writer && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.automationmode-writer"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AutomationMode.framework/automationmode-writer`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -86,13 +88,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Xcode UI tests and what automationmodetool does and does not cover](https://jaemyeong.com/en/blog/xcode-ui-automation-automationmodetool/) (jaemyeong.com, 2026-10-04, 7/10): Separates Automation Mode authentication from privacy permissions. Status output checked on macOS 27.0.1.
-2. [WebDriverAgent constantly requests password to enable UI Automation on macOS Monterey](https://developer.apple.com/forums/thread/707040) (Apple Developer Forums, 2022-06, 7/10): An Apple engineer explains why the connected-device prompt exists and cannot be automated.
-3. [automationmodetool(1) man page](https://keith.github.io/xcode-man-pages/automationmodetool.1.html) (keith.github.io, 2021-03-18, 6/10): Mirror of Apple's manual for automationmodetool.
-4. [XCTest UI Tests Trigger Password Prompt on macOS Sequoia – How to Disable in CI?](https://developer.apple.com/forums/thread/793307) (Apple Developer Forums, 2025-07, 4/10): Shows the same prompt and fix on macOS Sequoia with Jenkins.
-5. [testmanagerd constantly requests password to enable UI Automation on macOS Monterey](https://developer.apple.com/forums/thread/693850) (Apple Developer Forums, 2021-11, 4/10): Describes the repeated prompt on a CI Mac and the command that stopped it for the poster.
+1. [Xcode UI tests and what automationmodetool does and does not cover](https://jaemyeong.com/en/blog/xcode-ui-automation-automationmodetool/) (jaemyeong.com, 2026-10-04): Separates Automation Mode authentication from privacy permissions. Status output checked on macOS 27.0.1.
+2. [WebDriverAgent constantly requests password to enable UI Automation on macOS Monterey](https://developer.apple.com/forums/thread/707040) (Apple Developer Forums, 2022-06): An Apple engineer explains why the connected-device prompt exists and cannot be automated.
+3. [automationmodetool(1) man page](https://keith.github.io/xcode-man-pages/automationmodetool.1.html) (keith.github.io, 2021-03-18): Mirror of Apple's manual for automationmodetool.
+4. [XCTest UI Tests Trigger Password Prompt on macOS Sequoia – How to Disable in CI?](https://developer.apple.com/forums/thread/793307) (Apple Developer Forums, 2025-07): Shows the same prompt and fix on macOS Sequoia with Jenkins.
+5. [testmanagerd constantly requests password to enable UI Automation on macOS Monterey](https://developer.apple.com/forums/thread/693850) (Apple Developer Forums, 2021-11): Describes the repeated prompt on a CI Mac and the command that stopped it for the poster.
 
 ## Not known yet
 

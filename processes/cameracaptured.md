@@ -34,11 +34,13 @@ This launchd daemon runs under the role account \_cmiodalassistants, links the C
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.cameracaptured`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/cameracaptured && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.cameracaptured"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/cameracaptured`.
 
 ## What it costs
 
@@ -86,10 +88,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Skip cameracaptured's GPU prewarm on the paravirtual Metal driver](https://github.com/Lakr233/vphone-cli/pull/565) (GitHub, 2026-10-04, 9/10): Traces a boot-time crash loop in virtualized iPadOS, not macOS, to the paravirtual Metal driver. Useful for VM builders.
-2. [iOS 27 beta 5: cameracaptured repeatedly crashes in BWVISNode with two stabilized front-camera video outputs](https://developer.apple.com/forums/thread/843969) (Apple Developer Forums, 8/10): A developer's iPhone report that a daemon crash gives the app a media services reset error, with a workaround.
+1. [Skip cameracaptured's GPU prewarm on the paravirtual Metal driver](https://github.com/Lakr233/vphone-cli/pull/565) (GitHub, 2026-10-04): Traces a boot-time crash loop in virtualized iPadOS, not macOS, to the paravirtual Metal driver. Useful for VM builders.
+2. [iOS 27 beta 5: cameracaptured repeatedly crashes in BWVISNode with two stabilized front-camera video outputs](https://developer.apple.com/forums/thread/843969) (Apple Developer Forums): A developer's iPhone report that a daemon crash gives the app a media services reset error, with a workaround.
 
 ## Not known yet
 

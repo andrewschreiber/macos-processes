@@ -36,11 +36,13 @@ Kandji's researchers found that diskutil sends it mount requests, which it passe
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.storagekitd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/storagekitd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.storagekitd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/storagekitd`.
 
 ## What it costs
 
@@ -109,13 +111,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Mitigate storagekitd idle-exit kills during APFS resize](https://github.com/omacom/omarchy-mac-installer/pull/296) (GitHub, 2026-12-10, 10/10): Why macOS can end the daemon as idle while it is still working.
-2. [Wait for a busy macOS pressure image creation to clear](https://github.com/realkarych/kora/issues/1351) (GitHub, 2026-11-11, 9/10): Traces busy-disk errors in automated image creation on macOS build machines.
-3. [Resize can stall after the APFS shrink, leaving the container smaller than disk0s2](https://github.com/omacom/omarchy-mac-installer/issues/196) (GitHub, 2026-11-06, 9/10): Logs, reproduction and recovery steps for the stalled APFS shrink on macOS 27.
-4. [Uncovering Apple Vulnerabilities: diskarbitrationd and storagekitd Audit Part 3](https://www.iru.com/blog/macos-audit-story-part3) (Iru (formerly Kandji), 2025-02-21, 9/10): How diskutil, storagekitd and diskarbitrationd handle mounts, and flaws Apple has fixed.
-5. [Analyzing CVE-2024-44243, a macOS System Integrity Protection bypass through kernel extensions](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243/) (Microsoft Security Blog, 2025-01-13, 9/10): Why defenders should monitor this daemon's child processes.
+1. [Mitigate storagekitd idle-exit kills during APFS resize](https://github.com/omacom/omarchy-mac-installer/pull/296) (GitHub, 2026-12-10): Why macOS can end the daemon as idle while it is still working.
+2. [Wait for a busy macOS pressure image creation to clear](https://github.com/realkarych/kora/issues/1351) (GitHub, 2026-11-11): Traces busy-disk errors in automated image creation on macOS build machines.
+3. [Resize can stall after the APFS shrink, leaving the container smaller than disk0s2](https://github.com/omacom/omarchy-mac-installer/issues/196) (GitHub, 2026-11-06): Logs, reproduction and recovery steps for the stalled APFS shrink on macOS 27.
+4. [Uncovering Apple Vulnerabilities: diskarbitrationd and storagekitd Audit Part 3](https://www.iru.com/blog/macos-audit-story-part3) (Iru (formerly Kandji), 2025-02-21): How diskutil, storagekitd and diskarbitrationd handle mounts, and flaws Apple has fixed.
+5. [Analyzing CVE-2024-44243, a macOS System Integrity Protection bypass through kernel extensions](https://www.microsoft.com/en-us/security/blog/2025/01/13/analyzing-cve-2024-44243/) (Microsoft Security Blog, 2025-01-13): Why defenders should monitor this daemon's child processes.
 
 ## Not known yet
 

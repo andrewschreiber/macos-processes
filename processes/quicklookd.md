@@ -36,17 +36,19 @@ It picks a generator by the document's content type, loads it on first request, 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.QuickLookDaemon`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/QuickLook.framework/Resources/quicklookd.app/Contents/MacOS/quicklookd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.QuickLookDaemon"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/QuickLook.framework/Resources/quicklookd.app/Contents/MacOS/quicklookd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -100,13 +102,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Tackle QuickLook problems](https://eclecticlight.co/2026/05/20/tackle-quicklook-problems/) (eclecticlight.co, 2026-05-20, 9/10): Current steps for missing or generic thumbnails in Quick Look as a whole; does not name quicklookd.
-2. [How QuickLook provides thumbnails and previews](https://eclecticlight.co/2026/05/18/how-quicklook-provides-thumbnails-and-previews/) (eclecticlight.co, 2026-05-18, 6/10): Traces how recent macOS makes and caches thumbnails. Names a thumbnailing daemon, not quicklookd.
-3. [Quick Look Programming Guide: Quick Look Architecture](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Articles/QLArchitecture.html) (developer.apple.com, 6/10): Apple's archived account of how the daemon, client apps and generators work together; predates app extensions.
-4. [How Sequoia has changed QuickLook and its thumbnails](https://eclecticlight.co/2024/10/31/how-sequoia-has-changed-quicklook-and-its-thumbnails/) (eclecticlight.co, 2024-10-31, 5/10): Explains why custom thumbnails vanished in macOS 15. Does not name quicklookd.
-5. [A quick look at QuickLook and its problems](https://eclecticlight.co/2024/04/05/a-quick-look-at-quicklook-and-its-problems/) (eclecticlight.co, 2024-04-05, 5/10): Covers qlmanage testing, resets, and why Finder can hold gigabytes of thumbnails in memory.
+1. [Tackle QuickLook problems](https://eclecticlight.co/2026/05/20/tackle-quicklook-problems/) (eclecticlight.co, 2026-05-20): Current steps for missing or generic thumbnails in Quick Look as a whole; does not name quicklookd.
+2. [How QuickLook provides thumbnails and previews](https://eclecticlight.co/2026/05/18/how-quicklook-provides-thumbnails-and-previews/) (eclecticlight.co, 2026-05-18): Traces how recent macOS makes and caches thumbnails. Names a thumbnailing daemon, not quicklookd.
+3. [Quick Look Programming Guide: Quick Look Architecture](https://developer.apple.com/library/archive/documentation/UserExperience/Conceptual/Quicklook_Programming_Guide/Articles/QLArchitecture.html) (developer.apple.com): Apple's archived account of how the daemon, client apps and generators work together; predates app extensions.
+4. [How Sequoia has changed QuickLook and its thumbnails](https://eclecticlight.co/2024/10/31/how-sequoia-has-changed-quicklook-and-its-thumbnails/) (eclecticlight.co, 2024-10-31): Explains why custom thumbnails vanished in macOS 15. Does not name quicklookd.
+5. [A quick look at QuickLook and its problems](https://eclecticlight.co/2024/04/05/a-quick-look-at-quicklook-and-its-problems/) (eclecticlight.co, 2024-04-05): Covers qlmanage testing, resets, and why Finder can hold gigabytes of thumbnails in memory.
 
 ## Not known yet
 

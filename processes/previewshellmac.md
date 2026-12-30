@@ -36,17 +36,19 @@ Part of macOS, not the Xcode app bundle, it is run by launchd as the logged-in u
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.PreviewShellMac`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/PreviewShellMac.app/Contents/MacOS/PreviewShellMac && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.PreviewShellMac"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/PreviewShellMac.app/Contents/MacOS/PreviewShellMac`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -80,9 +82,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Post by 图拉鼎 (tualatrix) on PreviewShellMac memory use](https://x.com/tualatrix/status/1919600701380145654) (X, 2025, 4/10): First-hand report, in Chinese, of the high memory use.
+1. [Post by 图拉鼎 (tualatrix) on PreviewShellMac memory use](https://x.com/tualatrix/status/1919600701380145654) (X, 2025): First-hand report, in Chinese, of the high memory use.
 
 ## Not known yet
 

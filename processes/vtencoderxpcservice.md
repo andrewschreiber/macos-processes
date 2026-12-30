@@ -34,17 +34,19 @@ macOS starts this service, part of VideoToolbox.framework, when an app needs it.
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.coremedia.videoencoder`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTEncoderXPCService.xpc/Contents/MacOS/VTEncoderXPCService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.coremedia.videoencoder"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/VideoToolbox.framework/Versions/A/XPCServices/VTEncoderXPCService.xpc/Contents/MacOS/VTEncoderXPCService`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -81,11 +83,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [iOS Simulator panel helper keeps encoding forever after the simulator is shut down: unbounded VTEncoderXPCService growth](https://github.com/anthropics/claude-code/issues/94520) (GitHub, 2026-09-15, 10/10): Logs tying encoder memory to the client app, with a fix confirmed by the app's maintainer.
-2. [Encode in software during tests to avoid a hardware encoder kernel panic](https://github.com/dixmcmillan/markclip/pull/5) (GitHub, 2026-10, 8/10): A developer's analysis of an M3 Pro kernel panic on macOS 27.0.1, linked to an orphaned encoder session.
-3. [Teams for Mac causes VTEncoderXPCService to use large amounts of memory during video calls](https://techcommunity.microsoft.com/discussions/microsoftteams/teams-for-mac-causes-vtencoderxpcservice-to-use-large-amounts-of-memory-during-v/4117771/replies/4146799) (Microsoft Tech Community, 2024-04-18, 5/10): Compares memory use in two Teams versions; root cause not found.
+1. [iOS Simulator panel helper keeps encoding forever after the simulator is shut down: unbounded VTEncoderXPCService growth](https://github.com/anthropics/claude-code/issues/94520) (GitHub, 2026-09-15): Logs tying encoder memory to the client app, with a fix confirmed by the app's maintainer.
+2. [Encode in software during tests to avoid a hardware encoder kernel panic](https://github.com/dixmcmillan/markclip/pull/5) (GitHub, 2026-10): A developer's analysis of an M3 Pro kernel panic on macOS 27.0.1, linked to an orphaned encoder session.
+3. [Teams for Mac causes VTEncoderXPCService to use large amounts of memory during video calls](https://techcommunity.microsoft.com/discussions/microsoftteams/teams-for-mac-causes-vtencoderxpcservice-to-use-large-amounts-of-memory-during-v/4117771/replies/4146799) (Microsoft Tech Community, 2024-04-18): Compares memory use in two Teams versions; root cause not found.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ Google Project Zero describes its Mach service, com.apple.audio.audiohald, as th
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.audio.coreaudiod`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/coreaudiod && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.audio.coreaudiod"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/coreaudiod`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.audio.coreaudiod`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -110,13 +112,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Breaking the Sound Barrier, Part I: Fuzzing](https://projectzero.google/2025/05/breaking-sound-barrier-part-i-fuzzing.html) (Google Project Zero, 2025-05, 9/10): Explains the Mach service, which sandboxed apps can reach it, and how a since-fixed flaw was found.
-2. [Firefox keeps coreaudiod active, which prevents sleep on MacOS](https://bugzilla.mozilla.org/show_bug.cgi?id=1821102) (Mozilla Bugzilla, 9/10): Tracks why Firefox can hold streams open, with reports up to macOS 26.6.2.
-3. [Xcode fait craquer macOS Tahoe](https://www.macg.co/macos/2025/10/xcode-fait-craquer-macos-tahoe-304617) (MacGeneration, 2025-10-29, 6/10): French report on crackling when iPhone simulators overload the Mac on macOS 26.
-4. [Install fails on macOS 14](https://github.com/kyleneideck/BackgroundMusic/issues/705) (GitHub, 2023-12-05, 6/10): Shows how a driver installer handled the macOS 14.4 restart change.
-5. [Why are coreaudiod and launchd using a high amount of resources?](https://docs.macstadium.com/iaas/iaas-faqs/why-are-coreaudiod-and-launchd-using-a-high-amount-of-resources.md) (MacStadium, 5/10): One hosted Mac case linking high CPU to a crashed Bluetooth daemon. Its commands may not suit current macOS.
+1. [Breaking the Sound Barrier, Part I: Fuzzing](https://projectzero.google/2025/05/breaking-sound-barrier-part-i-fuzzing.html) (Google Project Zero, 2025-05): Explains the Mach service, which sandboxed apps can reach it, and how a since-fixed flaw was found.
+2. [Firefox keeps coreaudiod active, which prevents sleep on MacOS](https://bugzilla.mozilla.org/show_bug.cgi?id=1821102) (Mozilla Bugzilla): Tracks why Firefox can hold streams open, with reports up to macOS 26.6.2.
+3. [Xcode fait craquer macOS Tahoe](https://www.macg.co/macos/2025/10/xcode-fait-craquer-macos-tahoe-304617) (MacGeneration, 2025-10-29): French report on crackling when iPhone simulators overload the Mac on macOS 26.
+4. [Install fails on macOS 14](https://github.com/kyleneideck/BackgroundMusic/issues/705) (GitHub, 2023-12-05): Shows how a driver installer handled the macOS 14.4 restart change.
+5. [Why are coreaudiod and launchd using a high amount of resources?](https://docs.macstadium.com/iaas/iaas-faqs/why-are-coreaudiod-and-launchd-using-a-high-amount-of-resources.md) (MacStadium): One hosted Mac case linking high CPU to a crashed Bluetooth daemon. Its commands may not suit current macOS.
 
 ## Not known yet
 

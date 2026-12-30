@@ -36,11 +36,13 @@ It runs as root and also lists the contents of automounted directories for autof
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.automountd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/automountd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.automountd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/automountd`.
 
 ## What it costs
 
@@ -102,11 +104,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Fix for replicated server entries in Leopard autofs](https://hea-www.harvard.edu/~fine/OSX/autofs-repl-fix.html) (hea-www.harvard.edu, 2008-04-14, 7/10): Traces a Leopard bug with replicated servers to the automountd source. The author notes it was fixed in 10.6.
-2. [Use autofs on Mac OS X to mount network shares automatically during access](https://gist.github.com/rudelm/7bcc905ab748ab9879ea) (gist.github.com, 6/10): SMB setup steps, with comments on mount paths, root-owned mounts and updates that replace auto\_master.
-3. [Autofs: Automatically Mounting Network File Shares in Mac OS X](https://github.com/seamusdemora/seamusdemora.github.io/blob/master/AutoFS.md) (github.com, 2009-06, 4/10): 2009 technical white paper on maps, timeouts and authentication. Old, but detailed.
+1. [Fix for replicated server entries in Leopard autofs](https://hea-www.harvard.edu/~fine/OSX/autofs-repl-fix.html) (hea-www.harvard.edu, 2008-04-14): Traces a Leopard bug with replicated servers to the automountd source. The author notes it was fixed in 10.6.
+2. [Use autofs on Mac OS X to mount network shares automatically during access](https://gist.github.com/rudelm/7bcc905ab748ab9879ea) (gist.github.com): SMB setup steps, with comments on mount paths, root-owned mounts and updates that replace auto\_master.
+3. [Autofs: Automatically Mounting Network File Shares in Mac OS X](https://github.com/seamusdemora/seamusdemora.github.io/blob/master/AutoFS.md) (github.com, 2009-06): 2009 technical white paper on maps, timeouts and authentication. Old, but detailed.
 
 ## Not known yet
 

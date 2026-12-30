@@ -35,17 +35,19 @@ A launchd agent, it runs as the logged-in user, not root, and is reachable throu
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.usermanagerhelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/usermanagerhelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.usermanagerhelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/usermanagerhelper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -72,7 +74,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

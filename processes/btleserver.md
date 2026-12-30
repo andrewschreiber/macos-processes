@@ -36,17 +36,19 @@ A root daemon started by the launchd job com.apple.BTServer.le, which also regis
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.BTLEServer`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/BTLEServer && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.BTLEServer"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/BTLEServer`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -94,13 +96,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [G9N9N 0x011B 批次：report 2 被 BTLEServer 丢弃，普通按键全部收不到](https://github.com/brightac/remote-buddy/issues/1) (GitHub, 2026-11-18, 8/10): Explains, in Chinese, why a paired remote's buttons do nothing: its firmware sends shorter reports than declared.
-2. [g9n9n-btleserver-log-recovery-design.md](https://github.com/zfdang/remote-buddy/blob/main/docs/g9n9n-btleserver-log-recovery-design.md) (GitHub, 8/10): Describes, in Chinese, the report length check and the bluetoothd and BTLEServer log lines.
-3. [siri-remote-mic](https://github.com/TINKPA/siri-remote-mic) (GitHub, 2026, 7/10): Research on Siri Remote audio handling. The tool needs SIP disabled; the page explains the risks.
-4. [SiriSpy - iOS bug allowed apps to eavesdrop on your conversations with Siri](https://rambo.codes/posts/2022-10-25-sirispy-ios-bug-allowed-apps-to-eavesdrop) (rambo.codes, 2022-10-25, 6/10): Covers a fixed 2022 Siri audio flaw that on macOS involved the companion BTLEServerAgent, not this daemon.
-5. [\[Bug\]: G9N9N idle disconnect (reason 719) triggers ~8s connect/cancel polling loop that races with macOS BTLEServer on wake](https://github.com/zfdang/remote-buddy/issues/423) (GitHub, 2026-12-10, 5/10): Shows how an app's repeated connection attempts can collide with the process and drop a waking remote.
+1. [G9N9N 0x011B 批次：report 2 被 BTLEServer 丢弃，普通按键全部收不到](https://github.com/brightac/remote-buddy/issues/1) (GitHub, 2026-11-18): Explains, in Chinese, why a paired remote's buttons do nothing: its firmware sends shorter reports than declared.
+2. [g9n9n-btleserver-log-recovery-design.md](https://github.com/zfdang/remote-buddy/blob/main/docs/g9n9n-btleserver-log-recovery-design.md) (GitHub): Describes, in Chinese, the report length check and the bluetoothd and BTLEServer log lines.
+3. [siri-remote-mic](https://github.com/TINKPA/siri-remote-mic) (GitHub, 2026): Research on Siri Remote audio handling. The tool needs SIP disabled; the page explains the risks.
+4. [SiriSpy - iOS bug allowed apps to eavesdrop on your conversations with Siri](https://rambo.codes/posts/2022-10-25-sirispy-ios-bug-allowed-apps-to-eavesdrop) (rambo.codes, 2022-10-25): Covers a fixed 2022 Siri audio flaw that on macOS involved the companion BTLEServerAgent, not this daemon.
+5. [\[Bug\]: G9N9N idle disconnect (reason 719) triggers ~8s connect/cancel polling loop that races with macOS BTLEServer on wake](https://github.com/zfdang/remote-buddy/issues/423) (GitHub, 2026-12-10): Shows how an app's repeated connection attempts can collide with the process and drop a waking remote.
 
 ## Not known yet
 

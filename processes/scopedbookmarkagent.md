@@ -36,11 +36,13 @@ It runs per user, outside the App Sandbox, and signs each bookmark with a cookie
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ScopedBookmarkAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/ScopedBookmarkAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ScopedBookmarkAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/ScopedBookmarkAgent`.
 
 ## What it costs
 
@@ -104,13 +106,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Analyzing CVE-2025-31191: A macOS security-scoped bookmarks-based sandbox escape](https://microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape) (Microsoft Security Blog, 2025-05-01, 9/10): The finder's analysis of the flaw, with the Defender alert name.
-2. [Security scoped bookmarks not valid anymore in macOS 14.7.5 / 13.7.5](https://developer.apple.com/forums/thread/779247) (Apple Developer Forums, 2025-04, 9/10): An Apple engineer explains the key move, self-repair logic and why old bookmarks can break.
-3. [\[Bug\]: macOS showOpenDialog can hang the app after Open even without securityScopedBookmarks](https://github.com/electron/electron/issues/54737) (GitHub, 2026-10-07, 8/10): Stack samples from macOS 26.7 show an app frozen waiting for the agent.
-4. [\[macOS Sequoia\] Sudden surge of "failed to retrieve app-scope key" logs and failed URL security scoping](https://developer.apple.com/forums/thread/765433) (Apple Developer Forums, 2024-10, 8/10): Shows the exact error text, with Apple's accepted answer.
-5. [Creating file bookmarks doesn't work anymore on macOS 15 Sequoia](https://developer.apple.com/forums/thread/764435?page=2) (Apple Developer Forums, 8/10): An Apple engineer gives the hang's cause and the builds with the full fix.
+1. [Analyzing CVE-2025-31191: A macOS security-scoped bookmarks-based sandbox escape](https://microsoft.com/en-us/security/blog/2025/05/01/analyzing-cve-2025-31191-a-macos-security-scoped-bookmarks-based-sandbox-escape) (Microsoft Security Blog, 2025-05-01): The finder's analysis of the flaw, with the Defender alert name.
+2. [Security scoped bookmarks not valid anymore in macOS 14.7.5 / 13.7.5](https://developer.apple.com/forums/thread/779247) (Apple Developer Forums, 2025-04): An Apple engineer explains the key move, self-repair logic and why old bookmarks can break.
+3. [\[Bug\]: macOS showOpenDialog can hang the app after Open even without securityScopedBookmarks](https://github.com/electron/electron/issues/54737) (GitHub, 2026-10-07): Stack samples from macOS 26.7 show an app frozen waiting for the agent.
+4. [\[macOS Sequoia\] Sudden surge of "failed to retrieve app-scope key" logs and failed URL security scoping](https://developer.apple.com/forums/thread/765433) (Apple Developer Forums, 2024-10): Shows the exact error text, with Apple's accepted answer.
+5. [Creating file bookmarks doesn't work anymore on macOS 15 Sequoia](https://developer.apple.com/forums/thread/764435?page=2) (Apple Developer Forums): An Apple engineer gives the hang's cause and the builds with the full fix.
 
 ## Not known yet
 

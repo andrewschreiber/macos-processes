@@ -36,17 +36,19 @@ Apple's man page calls this launchd agent, run for the logged-in user, the Sidec
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sidecar-display-agent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/SidecarDisplayAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sidecar-display-agent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/SidecarDisplayAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -92,12 +94,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[Bug\] AWDL Helper 因后台常驻的 SidecarDisplayAgent 进程误判，导致未连接随航时也持续跳过](https://github.com/skyhua0224/moonlight-macos-enhanced/issues/134) (GitHub, 2026-11-25, 9/10): Shows that the agent outlasts Sidecar sessions, and why apps should check the display list. In Chinese.
-2. [On using (and documenting) Sidecar at 120hz with the virtual display trick](https://github.com/waydabber/BetterDisplay/discussions/5609) (GitHub, 8/10): Measures Sidecar frame rates on macOS 27.2.1 and explains the stream's limit.
-3. [sidecar-fit-macos](https://github.com/Game-5040/sidecar-fit-macos) (GitHub, 8/10): Explains Sidecar blur and letterboxing on macOS 26 Hackintosh systems, step by step.
-4. [Sidecar not working with iMacPro1,1 on machines without iGPU](https://github.com/acidanthera/bugtracker/issues/589) (GitHub, 2019-11-30, 4/10): Agent, SidecarRelay and avconferenced logs from a failed Hackintosh session.
+1. [\[Bug\] AWDL Helper 因后台常驻的 SidecarDisplayAgent 进程误判，导致未连接随航时也持续跳过](https://github.com/skyhua0224/moonlight-macos-enhanced/issues/134) (GitHub, 2026-11-25): Shows that the agent outlasts Sidecar sessions, and why apps should check the display list. In Chinese.
+2. [On using (and documenting) Sidecar at 120hz with the virtual display trick](https://github.com/waydabber/BetterDisplay/discussions/5609) (GitHub): Measures Sidecar frame rates on macOS 27.2.1 and explains the stream's limit.
+3. [sidecar-fit-macos](https://github.com/Game-5040/sidecar-fit-macos) (GitHub): Explains Sidecar blur and letterboxing on macOS 26 Hackintosh systems, step by step.
+4. [Sidecar not working with iMacPro1,1 on machines without iGPU](https://github.com/acidanthera/bugtracker/issues/589) (GitHub, 2019-11-30): Agent, SidecarRelay and avconferenced logs from a failed Hackintosh session.
 
 ## Not known yet
 

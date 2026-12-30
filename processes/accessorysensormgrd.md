@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user, offers the Mach service com.apple
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.accessorysensormgrd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/accessorysensormgrd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.accessorysensormgrd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/accessorysensormgrd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -69,10 +71,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Here's everything we learned about AirPods with cameras this week](https://9to5mac.com/?p=1065513) (9to5Mac, 2026-08-21, 6/10): Describes image capture code for unreleased AirPods with cameras. Uses the daemon's name, but calls it a framework.
-2. [Camera AirPods Code Reveals Image Capture Resolution, Status Light, Person Detection, and More](https://www.macrumors.com/2026/08/21/camera-airpods-code-reveals-hardware-details/) (MacRumors, 2026-08-21, 6/10): Details the related AccessorySensorManager framework: capture modes, calibration and person detection. Not confirmed by Apple.
+1. [Here's everything we learned about AirPods with cameras this week](https://9to5mac.com/?p=1065513) (9to5Mac, 2026-08-21): Describes image capture code for unreleased AirPods with cameras. Uses the daemon's name, but calls it a framework.
+2. [Camera AirPods Code Reveals Image Capture Resolution, Status Light, Person Detection, and More](https://www.macrumors.com/2026/08/21/camera-airpods-code-reveals-hardware-details/) (MacRumors, 2026-08-21): Details the related AccessorySensorManager framework: capture modes, calibration and person detection. Not confirmed by Apple.
 
 ## Not known yet
 

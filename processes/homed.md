@@ -36,11 +36,13 @@ homed is a launchd agent for the logged-in user and is kept alive, so expect it 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.homed`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/HomeKitDaemon.framework/Support/homed && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.homed"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/HomeKitDaemon.framework/Support/homed`.
 
 ## What it costs
 
@@ -108,11 +110,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Bricked com.apple.homekit.config CloudKit container](https://developer.apple.com/forums/thread/756724) (Apple Developer Forums, 2024-06, 8/10): Traces constant homed activity to a corrupted home in iCloud, with failed attempts and Apple's final fix.
-2. [homed service using 50% of CPU](https://web.archive.org/web/20261116110255/https://discussions.apple.com/thread/254922619) (Apple Community, archived copy, 6/10): A macOS 13.4 user ties high CPU use to two CloudKit database files. A reply suggests signing out first.
-3. [Daily com.apple.homed.plist corruption on 2017 iMac with Ventura](https://web.archive.org/web/20261120160026/https://discussions.apple.com/thread/256171356) (Apple Community, 2025-10-23, archived copy, 5/10): Reports a homed preference file that is corrupted at the same time each day on macOS 13.7.8.
+1. [Bricked com.apple.homekit.config CloudKit container](https://developer.apple.com/forums/thread/756724) (Apple Developer Forums, 2024-06): Traces constant homed activity to a corrupted home in iCloud, with failed attempts and Apple's final fix.
+2. [homed service using 50% of CPU](https://web.archive.org/web/20261116110255/https://discussions.apple.com/thread/254922619) (Apple Community, archived copy): A macOS 13.4 user ties high CPU use to two CloudKit database files. A reply suggests signing out first.
+3. [Daily com.apple.homed.plist corruption on 2017 iMac with Ventura](https://web.archive.org/web/20261120160026/https://discussions.apple.com/thread/256171356) (Apple Community, 2025-10-23, archived copy): Reports a homed preference file that is corrupted at the same time each day on macOS 13.7.8.
 
 ## Not known yet
 

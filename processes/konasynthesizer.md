@@ -36,11 +36,13 @@ This sandboxed Apple app extension has a system voice provider entitlement, link
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ax.KonaTTSSupport.KonaSynthesizer`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/iOSSupport/System/Library/ExtensionKit/Extensions/KonaSynthesizer.appex/Contents/MacOS/KonaSynthesizer && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ax.KonaTTSSupport.KonaSynthesizer"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/iOSSupport/System/Library/ExtensionKit/Extensions/KonaSynthesizer.appex/Contents/MacOS/KonaSynthesizer`.
 
 ## What it costs
 
@@ -81,7 +83,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

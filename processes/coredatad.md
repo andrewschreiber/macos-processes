@@ -36,17 +36,19 @@ A launchd agent for the logged-in user, it offers the Mach service com.apple.cor
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.coredatad`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/coredatad && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.coredatad"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/coredatad`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -89,10 +91,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [TN3163: Understanding the synchronization of NSPersistentCloudKitContainer](https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer.md) (Apple Developer, 2024-02-28, 7/10): Shows how to trace sync steps in the logs and spot system throttles. Does not name coredatad.
-2. [TN3164: Debugging the synchronization of NSPersistentCloudKitContainer](https://developer.apple.com/documentation/technotes/tn3164-debugging-the-synchronization-of-nspersistentcloudkitcontainer.md) (Apple Developer, 2024-02-20, 7/10): Explains common sync errors, CloudKit limits and developer fixes. Does not name coredatad.
+1. [TN3163: Understanding the synchronization of NSPersistentCloudKitContainer](https://developer.apple.com/documentation/technotes/tn3163-understanding-the-synchronization-of-nspersistentcloudkitcontainer.md) (Apple Developer, 2024-02-28): Shows how to trace sync steps in the logs and spot system throttles. Does not name coredatad.
+2. [TN3164: Debugging the synchronization of NSPersistentCloudKitContainer](https://developer.apple.com/documentation/technotes/tn3164-debugging-the-synchronization-of-nspersistentcloudkitcontainer.md) (Apple Developer, 2024-02-20): Explains common sync errors, CloudKit limits and developer fixes. Does not name coredatad.
 
 ## Not known yet
 

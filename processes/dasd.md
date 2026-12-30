@@ -36,11 +36,13 @@ An Apple engineer calls it the Duet Activity Scheduler Daemon, or DAS; it often 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.dasd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/dasd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.dasd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/dasd`.
 
 ## What it costs
 
@@ -113,13 +115,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Fix background activities that don't run](https://eclecticlight.co/2026/07/16/fix-background-activities-that-dont-run/) (The Eclectic Light Company, 2026-07-16, 9/10): Helps you tell launchd jobs from DAS jobs and find why one did not run.
-2. [Fix dasd Using 100% CPU on MacOS 27](https://osxdaily.com/2026/10/26/fix-dasd-using-100-cpu-on-macos-27/) (OS X Daily, 2026-10-26, 8/10): Full steps and backup commands for the PowerLog workaround, plus what did not help.
-3. [How DAS starts up and loads 700 background activities](https://eclecticlight.co/2026/07/20/how-das-starts-up-and-loads-700-background-activities/) (The Eclectic Light Company, 2026-07-20, 8/10): Follows startup in the log, with timings and a held-back Time Machine backup.
-4. [High CPU usage due to processes "appstoreagent" and "dasd" exactly between midnight and 9 am](https://forums.macrumors.com/threads/high-cpu-usage-due-to-processes-appstoreagent-and-dasd-exactly-between-midnight-and-9-am.2490572/) (MacRumors Forums, 2026-09-27, 7/10): User thread on the overnight macOS 27 CPU problem.
-5. [anyone else experiencing dasd memory leak on beta 2](https://forums.macrumors.com/threads/anyone-else-experiencing-dasd-memory-leak-on-beta-2.2484579/) (MacRumors Forums, 2026, 7/10): Several users compare very high memory use on macOS 27 betas.
+1. [Fix background activities that don't run](https://eclecticlight.co/2026/07/16/fix-background-activities-that-dont-run/) (The Eclectic Light Company, 2026-07-16): Helps you tell launchd jobs from DAS jobs and find why one did not run.
+2. [Fix dasd Using 100% CPU on MacOS 27](https://osxdaily.com/2026/10/26/fix-dasd-using-100-cpu-on-macos-27/) (OS X Daily, 2026-10-26): Full steps and backup commands for the PowerLog workaround, plus what did not help.
+3. [How DAS starts up and loads 700 background activities](https://eclecticlight.co/2026/07/20/how-das-starts-up-and-loads-700-background-activities/) (The Eclectic Light Company, 2026-07-20): Follows startup in the log, with timings and a held-back Time Machine backup.
+4. [High CPU usage due to processes "appstoreagent" and "dasd" exactly between midnight and 9 am](https://forums.macrumors.com/threads/high-cpu-usage-due-to-processes-appstoreagent-and-dasd-exactly-between-midnight-and-9-am.2490572/) (MacRumors Forums, 2026-09-27): User thread on the overnight macOS 27 CPU problem.
+5. [anyone else experiencing dasd memory leak on beta 2](https://forums.macrumors.com/threads/anyone-else-experiencing-dasd-memory-leak-on-beta-2.2484579/) (MacRumors Forums, 2026): Several users compare very high memory use on macOS 27 betas.
 
 ## Not known yet
 

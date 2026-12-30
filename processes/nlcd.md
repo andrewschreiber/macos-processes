@@ -36,17 +36,19 @@ Started by launchd as root, it links the PacketFilter framework and holds the co
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.nlcd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/nlcd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.nlcd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/nlcd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -82,11 +84,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Network Link conditioner doesn't work on macOS Sierra](https://developer.apple.com/forums/thread/66042) (Apple Developer Forums, 6/10): Apple support explains why major macOS upgrades can break the tool.
-2. [Network Link Conditioner: Simulating Slow Networking](https://www.avanderlee.com/debugging/network-link-conditioner-utility/) (SwiftLee, 2025-01-27, 4/10): Shows where to get the Mac tool and compares a Simulator-only option.
-3. [Network Link Conditioner](https://nshipster.com/network-link-conditioner/) (NSHipster, 2019-07-29, 4/10): Lists the presets and covers a pane that disappears on macOS 10.14.
+1. [Network Link conditioner doesn't work on macOS Sierra](https://developer.apple.com/forums/thread/66042) (Apple Developer Forums): Apple support explains why major macOS upgrades can break the tool.
+2. [Network Link Conditioner: Simulating Slow Networking](https://www.avanderlee.com/debugging/network-link-conditioner-utility/) (SwiftLee, 2025-01-27): Shows where to get the Mac tool and compares a Simulator-only option.
+3. [Network Link Conditioner](https://nshipster.com/network-link-conditioner/) (NSHipster, 2019-07-29): Lists the presets and covers a pane that disappears on macOS 10.14.
 
 ## Not known yet
 

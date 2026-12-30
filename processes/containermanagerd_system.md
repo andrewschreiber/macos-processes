@@ -36,11 +36,13 @@ This launch daemon runs as root under launchd, provides the Mach services com.ap
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.containermanagerd_system`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/containermanagerd_system && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.containermanagerd_system"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/containermanagerd_system`.
 
 ## What it costs
 
@@ -91,9 +93,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [containermanagerd\_system(8)](https://manp.gs/mac/8/containermanagerd_system) (manp.gs, 5/10): Web copy of Apple's man page, with full file list and history.
+1. [containermanagerd\_system(8)](https://manp.gs/mac/8/containermanagerd_system) (manp.gs): Web copy of Apple's man page, with full file list and history.
 
 ## Not known yet
 

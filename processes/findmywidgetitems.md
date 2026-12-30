@@ -34,11 +34,13 @@ This sandboxed extension inside FindMy.app links WidgetKit, SwiftUI and AppInten
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.findmy.FindMyWidgetItems`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/FindMy.app/Contents/PlugIns/FindMyWidgetItems.appex/Contents/MacOS/FindMyWidgetItems && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.findmy.FindMyWidgetItems"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/FindMy.app/Contents/PlugIns/FindMyWidgetItems.appex/Contents/MacOS/FindMyWidgetItems`.
 
 ## What it costs
 
@@ -86,9 +88,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Find My User Guide for Mac: Find My widgets](https://support.apple.com/en-ph/guide/findmy-mac/fmmb6deaa8be/4.0/mac/15.0) (support.apple.com, 5/10): Apple's page on the Find My widgets pictures the Items widget but does not name the process.
+1. [Find My User Guide for Mac: Find My widgets](https://support.apple.com/en-ph/guide/findmy-mac/fmmb6deaa8be/4.0/mac/15.0) (support.apple.com): Apple's page on the Find My widgets pictures the Items widget but does not name the process.
 
 ## Not known yet
 

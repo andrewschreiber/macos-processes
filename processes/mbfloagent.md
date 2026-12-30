@@ -34,17 +34,19 @@ This launch agent is stored inside Setup Assistant.app, and Apple's man page say
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mbfloagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/Setup Assistant.app/Contents/Resources/mbfloagent' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mbfloagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Setup Assistant.app/Contents/Resources/mbfloagent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -85,10 +87,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [mbfloagent?](https://web.archive.org/web/20261119113713/https://discussions.apple.com/thread/7331341) (Apple Community, archived copy, 5/10): Users whose iPhoto library was reported as in use by mbfloagent, and the restart that cleared it.
-2. [mbfloagent wants to make changes](https://web.archive.org/web/20261118111121/https://discussions.apple.com/thread/253610941) (Apple Community, archived copy, 4/10): A user saw an mbfloagent permission prompt after a Safari and Big Sur update; no definitive answer.
+1. [mbfloagent?](https://web.archive.org/web/20261119113713/https://discussions.apple.com/thread/7331341) (Apple Community, archived copy): Users whose iPhoto library was reported as in use by mbfloagent, and the restart that cleared it.
+2. [mbfloagent wants to make changes](https://web.archive.org/web/20261118111121/https://discussions.apple.com/thread/253610941) (Apple Community, archived copy): A user saw an mbfloagent permission prompt after a Safari and Big Sur update; no definitive answer.
 
 ## Not known yet
 

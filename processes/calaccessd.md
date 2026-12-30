@@ -34,11 +34,13 @@ This per-user launchd agent also registers the Mach service com.apple.CalendarAg
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.calaccessd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CalendarDaemon.framework/Support/calaccessd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.calaccessd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CalendarDaemon.framework/Support/calaccessd`.
 
 ## What it costs
 
@@ -107,13 +109,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Issue \#2: calendar access fails on macOS](https://github.com/usetrmnl/trmnl-companion/issues/2) (github.com, 2026-07-17, 9/10): For developers: a log shows how a missing calendar entitlement makes access fail. The maintainer reports a fix.
-2. [What Is calaccessd on Mac? The Calendar Data Daemon](https://www.ribbonmac.com/guides/calaccessd-mac) (ribbonmac.com, 2026-11-18, 7/10): Measurements from one Mac on macOS 27.0.1, with notes on dataaccessd, sleep delays and simulator copies.
-3. [MacCalendar repeatedly requests calendar permission, causing high tccd CPU use and battery drain (in Chinese)](https://github.com/bylinxx/MacCalendar/issues/57) (github.com, 2026-09-17, 7/10): Logs of an app repeating calendar access requests on a macOS 27 beta.
-4. [Permission issue accessing Reminders through EventKit in MacOS app](https://developer.apple.com/forums/thread/745752) (developer.apple.com, 2024-02, 7/10): Shows the calaccessd sandbox error on macOS 14.2.1 and the App Sandbox setting that solved it for the poster.
-5. [Re: Some events not syncing with all apps](https://techcommunity.microsoft.com/discussions/outlookgeneral/re-some-events-not-syncing-with-all-apps/4428660) (techcommunity.microsoft.com, 2025-06-30, 4/10): A user reports which of several steps restored missing Exchange events.
+1. [Issue \#2: calendar access fails on macOS](https://github.com/usetrmnl/trmnl-companion/issues/2) (github.com, 2026-07-17): For developers: a log shows how a missing calendar entitlement makes access fail. The maintainer reports a fix.
+2. [What Is calaccessd on Mac? The Calendar Data Daemon](https://www.ribbonmac.com/guides/calaccessd-mac) (ribbonmac.com, 2026-11-18): Measurements from one Mac on macOS 27.0.1, with notes on dataaccessd, sleep delays and simulator copies.
+3. [MacCalendar repeatedly requests calendar permission, causing high tccd CPU use and battery drain (in Chinese)](https://github.com/bylinxx/MacCalendar/issues/57) (github.com, 2026-09-17): Logs of an app repeating calendar access requests on a macOS 27 beta.
+4. [Permission issue accessing Reminders through EventKit in MacOS app](https://developer.apple.com/forums/thread/745752) (developer.apple.com, 2024-02): Shows the calaccessd sandbox error on macOS 14.2.1 and the App Sandbox setting that solved it for the poster.
+5. [Re: Some events not syncing with all apps](https://techcommunity.microsoft.com/discussions/outlookgeneral/re-some-events-not-syncing-with-all-apps/4428660) (techcommunity.microsoft.com, 2025-06-30): A user reports which of several steps restored missing Exchange events.
 
 ## Not known yet
 

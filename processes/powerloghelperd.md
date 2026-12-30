@@ -36,17 +36,19 @@ A root daemon managed by launchd, not to be run from the command line, it offers
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.powerlogHelperd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/powerlogHelperd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.powerlogHelperd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/powerlogHelperd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -89,9 +91,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Powerloghelperd causing massive battery drain](https://github.com/checkra1n/BugTracker/issues/343) (GitHub (checkra1n BugTracker), 2019-11-14, 7/10): Jailbroken iPhones only: links this process and its memory limit to a Battery page that does not load.
+1. [Powerloghelperd causing massive battery drain](https://github.com/checkra1n/BugTracker/issues/343) (GitHub (checkra1n BugTracker), 2019-11-14): Jailbroken iPhones only: links this process and its memory limit to a Battery page that does not load.
 
 ## Not known yet
 

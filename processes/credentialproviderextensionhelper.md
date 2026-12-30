@@ -34,17 +34,19 @@ This sandboxed XPC service in Apple's private SafariFoundation framework asks Pl
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.SafariFoundation.CredentialProviderExtensionHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SafariFoundation.framework/Versions/A/XPCServices/CredentialProviderExtensionHelper.xpc/Contents/MacOS/CredentialProviderExtensionHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.SafariFoundation.CredentialProviderExtensionHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SafariFoundation.framework/Versions/A/XPCServices/CredentialProviderExtensionHelper.xpc/Contents/MacOS/CredentialProviderExtensionHelper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -76,9 +78,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [AutoFill extension loading woes](https://developer.apple.com/forums/thread/828372) (Apple Developer Forums, 2026-06, 7/10): Shows the helper's discovery log on macOS 26.5, with an Apple engineer's reading; the problem stays unsolved.
+1. [AutoFill extension loading woes](https://developer.apple.com/forums/thread/828372) (Apple Developer Forums, 2026-06): Shows the helper's discovery log on macOS 26.5, with an Apple engineer's reading; the problem stays unsolved.
 
 ## Not known yet
 

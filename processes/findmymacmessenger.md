@@ -36,17 +36,19 @@ Part of Apple's private FindMyMac framework, it is defined twice in launchd unde
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.FindMyMacMessenger`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/FindMyMac.framework/Resources/FindMyMacMessenger.app/Contents/MacOS/FindMyMacMessenger && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.FindMyMacMessenger"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/FindMyMac.framework/Resources/FindMyMacMessenger.app/Contents/MacOS/FindMyMacMessenger`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -71,9 +73,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [com.apple.findmymacmessenger.plist (sysBuilder 10.8)](https://github.com/rustymyers/scripts/blob/master/shell/sysBuilder/10.8/LaunchDaemons/com.apple.findmymacmessenger.plist) (GitHub, 5/10): Older launchd daemon file, with its Mach service and one-second throttle interval.
+1. [com.apple.findmymacmessenger.plist (sysBuilder 10.8)](https://github.com/rustymyers/scripts/blob/master/shell/sysBuilder/10.8/LaunchDaemons/com.apple.findmymacmessenger.plist) (GitHub): Older launchd daemon file, with its Mach service and one-second throttle interval.
 
 ## Not known yet
 

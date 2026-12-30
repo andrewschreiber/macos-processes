@@ -36,11 +36,13 @@ Researchers identify it as the daemon behind the DifferentialPrivacy framework, 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.dprivacyd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/dprivacyd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.dprivacyd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/dprivacyd`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.dprivacyd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -109,11 +111,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Auditing Apple's DifferentialPrivacy.framework: Implementation Bugs, Misconfigurations, and Practical Risks](https://arxiv.org/html/2605.21378) (arxiv.org, 2026-05-20, 8/10): Tests privacy guarantees on macOS 14.2 and 15.6, with Apple's response.
-2. [Privacy Loss in Apple's Implementation of Differential Privacy on MacOS 10.12](https://ar5iv.labs.arxiv.org/html/1709.02753) (ar5iv.labs.arxiv.org, 2017, 6/10): Reverse engineers the daemon, database, privacy budget and scheduled tasks.
-3. [Learning with Privacy at Scale](https://machinelearning.apple.com/research/learning-with-privacy-at-scale) (machinelearning.apple.com, 2017-12, 5/10): Apple's account of the system, including where to see records in Console. It does not cover the process name.
+1. [Auditing Apple's DifferentialPrivacy.framework: Implementation Bugs, Misconfigurations, and Practical Risks](https://arxiv.org/html/2605.21378) (arxiv.org, 2026-05-20): Tests privacy guarantees on macOS 14.2 and 15.6, with Apple's response.
+2. [Privacy Loss in Apple's Implementation of Differential Privacy on MacOS 10.12](https://ar5iv.labs.arxiv.org/html/1709.02753) (ar5iv.labs.arxiv.org, 2017): Reverse engineers the daemon, database, privacy budget and scheduled tasks.
+3. [Learning with Privacy at Scale](https://machinelearning.apple.com/research/learning-with-privacy-at-scale) (machinelearning.apple.com, 2017-12): Apple's account of the system, including where to see records in Console. It does not cover the process name.
 
 ## Not known yet
 

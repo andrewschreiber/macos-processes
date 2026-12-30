@@ -34,11 +34,13 @@ It links WidgetKit and SwiftUI, runs in the app sandbox, and has entitlements fo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.findmy.FindMyWidgetPeople`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/FindMy.app/Contents/PlugIns/FindMyWidgetPeople.appex/Contents/MacOS/FindMyWidgetPeople && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.findmy.FindMyWidgetPeople"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/FindMy.app/Contents/PlugIns/FindMyWidgetPeople.appex/Contents/MacOS/FindMyWidgetPeople`.
 
 ## What it costs
 
@@ -88,7 +90,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

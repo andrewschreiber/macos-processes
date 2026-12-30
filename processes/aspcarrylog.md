@@ -36,11 +36,13 @@ Apple's man page says it analyzes command activity, not the data itself, to impr
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ASPCarryLog`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/ASPCarryLog && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ASPCarryLog"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/ASPCarryLog`.
 
 ## What it costs
 
@@ -96,9 +98,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [com.apple.nand](https://developer.apple.com/forums/thread/703782) (Apple Developer Forums, 2022-04, 6/10): A 2023 reply shows launchctl output and a power assertion log line from an M1 Mac. Nobody explains the process.
+1. [com.apple.nand](https://developer.apple.com/forums/thread/703782) (Apple Developer Forums, 2022-04): A 2023 reply shows launchctl output and a power assertion log line from an M1 Mac. Nobody explains the process.
 
 ## Not known yet
 

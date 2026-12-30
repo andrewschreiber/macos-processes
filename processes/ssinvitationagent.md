@@ -36,17 +36,19 @@ This launchd agent sits inside Apple's ScreensharingAgent bundle and offers two 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ssinvitationagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/RemoteManagement/ScreensharingAgent.bundle/Contents/Support/SSInvitationAgent.app/Contents/MacOS/SSInvitationAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ssinvitationagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/RemoteManagement/ScreensharingAgent.bundle/Contents/Support/SSInvitationAgent.app/Contents/MacOS/SSInvitationAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -88,11 +90,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Respondus - Error "SSInvitationAgent Error" on Mac](https://tdx.msu.edu/TDClient/32/Portal/KB/PrintArticle?ID=1635) (Michigan State University, 2026-10-27, 4/10): Steps for the same LockDown Browser error, revised recently.
-2. [You must close SSInvitationAgent in a Mac](https://uca.teamdynamix.com/TDClient/1923/Portal/KB/PrintArticle?ID=172598) (University of Central Arkansas, 2026-04-23, 4/10): Explains why LockDown Browser names this process and gives the full steps.
-3. [Respondus Mac "SSInvitationAgent" Error](https://services.gvsu.edu/TDClient/60/Portal/KB/ArticleDet?ID=24928) (Grand Valley State University, 4/10): Says the error appears while LockDown Browser starts up.
+1. [Respondus - Error "SSInvitationAgent Error" on Mac](https://tdx.msu.edu/TDClient/32/Portal/KB/PrintArticle?ID=1635) (Michigan State University, 2026-10-27): Steps for the same LockDown Browser error, revised recently.
+2. [You must close SSInvitationAgent in a Mac](https://uca.teamdynamix.com/TDClient/1923/Portal/KB/PrintArticle?ID=172598) (University of Central Arkansas, 2026-04-23): Explains why LockDown Browser names this process and gives the full steps.
+3. [Respondus Mac "SSInvitationAgent" Error](https://services.gvsu.edu/TDClient/60/Portal/KB/ArticleDet?ID=24928) (Grand Valley State University): Says the error appears while LockDown Browser starts up.
 
 ## Not known yet
 

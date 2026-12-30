@@ -34,17 +34,19 @@ An app inside Apple's private UniversalAccess framework, it runs as a launchd ag
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.accessibility.DFRHUD`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/UniversalAccess.framework/Versions/A/Resources/DFRHUD.app/Contents/MacOS/DFRHUD && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.accessibility.DFRHUD"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/UniversalAccess.framework/Versions/A/Resources/DFRHUD.app/Contents/MacOS/DFRHUD`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -87,9 +89,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [DFRHUD and TouchBarServer high CPU when idle](https://web.archive.org/web/20261116192324/https://discussions.apple.com/thread/251236040) (Apple Community, 2020, archived copy, 5/10): High idle CPU with an external monitor, and the result of turning off Touch Bar zoom.
+1. [DFRHUD and TouchBarServer high CPU when idle](https://web.archive.org/web/20261116192324/https://discussions.apple.com/thread/251236040) (Apple Community, 2020, archived copy): High idle CPU with an external monitor, and the result of turning off Touch Bar zoom.
 
 ## Not known yet
 

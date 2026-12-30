@@ -36,11 +36,13 @@ The man page says fskitd coordinates with other daemons and translates requests 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.fskitd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/fskitd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.fskitd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/fskitd`.
 
 ## What it costs
 
@@ -103,13 +105,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [FSKit backend: fskitd does not report macfuse-local module on macOS 26.6.2 and 27.0 beta (extension registered and enabled)](https://github.com/macfuse/macfuse/issues/1192) (GitHub, 2026-08-23, 9/10): Logs, many user reports and attempted fixes for an enabled module that fskitd does not list.
-2. [FSKit External-Volume Mount Fails During Removable Volumes TCC Authorization](https://developer.apple.com/forums/thread/856011) (Apple Developer Forums, 2026-11, 8/10): Privacy permission logs for a failed fskitd mount, with an Apple engineer's advice on testing Terminal's access.
-3. [FSKit local mounts fail on macOS 15.7.8: fskitd rejects mountVolume call from /sbin/mount (MountError Code=4)](https://github.com/macfuse/macfuse/issues/1242) (GitHub, 2026-12-06, 7/10): Shows the log error, which the macFUSE maintainer attributes to a bug in macOS 15.7.8.
-4. [AppEx lifecycle improvements](https://developer.apple.com/forums/thread/831396) (Apple Developer Forums, 2026-06, 7/10): An Apple engineer confirms work on fskitd and LaunchServices sync in macOS 26.5.
-5. ["File system named macfuse not found" with -obackend=fskit](https://github.com/macfuse/macfuse/issues/1132) (GitHub, 2025-12-10, 7/10): Long thread with fskitd logs, maintainer comments and a tip for unresponsive extension switches.
+1. [FSKit backend: fskitd does not report macfuse-local module on macOS 26.6.2 and 27.0 beta (extension registered and enabled)](https://github.com/macfuse/macfuse/issues/1192) (GitHub, 2026-08-23): Logs, many user reports and attempted fixes for an enabled module that fskitd does not list.
+2. [FSKit External-Volume Mount Fails During Removable Volumes TCC Authorization](https://developer.apple.com/forums/thread/856011) (Apple Developer Forums, 2026-11): Privacy permission logs for a failed fskitd mount, with an Apple engineer's advice on testing Terminal's access.
+3. [FSKit local mounts fail on macOS 15.7.8: fskitd rejects mountVolume call from /sbin/mount (MountError Code=4)](https://github.com/macfuse/macfuse/issues/1242) (GitHub, 2026-12-06): Shows the log error, which the macFUSE maintainer attributes to a bug in macOS 15.7.8.
+4. [AppEx lifecycle improvements](https://developer.apple.com/forums/thread/831396) (Apple Developer Forums, 2026-06): An Apple engineer confirms work on fskitd and LaunchServices sync in macOS 26.5.
+5. ["File system named macfuse not found" with -obackend=fskit](https://github.com/macfuse/macfuse/issues/1132) (GitHub, 2025-12-10): Long thread with fskitd logs, maintainer comments and a tip for unresponsive extension switches.
 
 ## Not known yet
 

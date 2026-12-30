@@ -34,11 +34,13 @@ This sandboxed Apple extension in the system ExtensionKit folder has a signing i
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.settings-intents.AirDropHandoffIntents`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/ExtensionKit/Extensions/AirDropHandoffIntentsExtension.appex/Contents/MacOS/AirDropHandoffIntentsExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.settings-intents.AirDropHandoffIntents"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/ExtensionKit/Extensions/AirDropHandoffIntentsExtension.appex/Contents/MacOS/AirDropHandoffIntentsExtension`.
 
 ## What it costs
 
@@ -71,9 +73,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Change AirDrop & Continuity settings on Mac](https://support.apple.com/guide/mac-help/mchl6a407f99/mac) (support.apple.com, 6/10): Apple explains each setting in the pane this extension appears to serve, without naming the process.
+1. [Change AirDrop & Continuity settings on Mac](https://support.apple.com/guide/mac-help/mchl6a407f99/mac) (support.apple.com): Apple explains each setting in the pane this extension appears to serve, without naming the process.
 
 ## Not known yet
 

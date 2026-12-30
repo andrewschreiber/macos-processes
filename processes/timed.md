@@ -36,11 +36,13 @@ launchd starts it at load as the \_timed user and keeps it alive. It merges time
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.timed`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/timed && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.timed"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/timed`.
 
 ## What it costs
 
@@ -110,12 +112,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [System time, clocks and their syncing in macOS](https://eclecticlight.co/2025/05/21/system-time-clocks-and-their-syncing-in-macos/) (The Eclectic Light Company, 2025-05-21, 8/10): Walks through log entries from startup to first sync and explains VPN and virtual machine clock problems.
-2. [Mac clock lost time ... with side effects](https://talk.tidbits.com/t/mac-clock-lost-time-with-side-effects/32541) (TidBITS Talk, 2025-12, 6/10): A macOS 26.2 case of a clock 23 hours behind, affecting Maps and Weather.
-3. [Has anyone got the time? How High Sierra has changed time synchronisation](https://eclecticlight.co/2017/10/27/has-anyone-got-the-time-how-high-sierra-has-changed-time-synchronisation) (The Eclectic Light Company, 2017-10-27, 6/10): Describes the three timed property lists and a prompt about incoming connections to timed.
-4. [ntpd, timed and chronyd in 10.13](https://developer.apple.com/forums/thread/83240) (Apple Developer Forums, 2017-07, 5/10): A user's early observations of timed polling and an adjtime bug in the 10.13 beta.
+1. [System time, clocks and their syncing in macOS](https://eclecticlight.co/2025/05/21/system-time-clocks-and-their-syncing-in-macos/) (The Eclectic Light Company, 2025-05-21): Walks through log entries from startup to first sync and explains VPN and virtual machine clock problems.
+2. [Mac clock lost time ... with side effects](https://talk.tidbits.com/t/mac-clock-lost-time-with-side-effects/32541) (TidBITS Talk, 2025-12): A macOS 26.2 case of a clock 23 hours behind, affecting Maps and Weather.
+3. [Has anyone got the time? How High Sierra has changed time synchronisation](https://eclecticlight.co/2017/10/27/has-anyone-got-the-time-how-high-sierra-has-changed-time-synchronisation) (The Eclectic Light Company, 2017-10-27): Describes the three timed property lists and a prompt about incoming connections to timed.
+4. [ntpd, timed and chronyd in 10.13](https://developer.apple.com/forums/thread/83240) (Apple Developer Forums, 2017-07): A user's early observations of timed polling and an adjtime bug in the 10.13 beta.
 
 ## Not known yet
 

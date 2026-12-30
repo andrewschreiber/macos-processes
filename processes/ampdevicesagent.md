@@ -36,17 +36,19 @@ It runs as a launchd agent for the logged-in user, not as root; Apple's man page
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AMPDevicesAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AMPDevices.framework/Versions/A/Support/AMPDevicesAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AMPDevicesAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AMPDevices.framework/Versions/A/Support/AMPDevicesAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -106,11 +108,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Catalina failed to sync iPhone with Finder](https://github.com/ryanzzff/til/blob/master/mac/catalina-failed-to-sync-iphone-with-finder.md) (github.com, 6/10): Has log lines from a failed connection to compare with your own.
-2. [AMPDevicesAgent explained](https://georgegarside.com/blog/macos/stop-finder-opening-when-connecting-iphone/) (georgegarside.com, 2019-12-13, 5/10): Covers the keychain access list, sync settings and high CPU use on Catalina, with reader comments.
-3. [AMPDevicesAgent? What Is It?](https://macreports.com/ampdevicesagent-what-is-it/) (macreports.com, 2019-11-28, 4/10): Shows the keychain prompt's wording, says the process is Apple's, and suggests Always Allow on a trusted Mac.
+1. [Catalina failed to sync iPhone with Finder](https://github.com/ryanzzff/til/blob/master/mac/catalina-failed-to-sync-iphone-with-finder.md) (github.com): Has log lines from a failed connection to compare with your own.
+2. [AMPDevicesAgent explained](https://georgegarside.com/blog/macos/stop-finder-opening-when-connecting-iphone/) (georgegarside.com, 2019-12-13): Covers the keychain access list, sync settings and high CPU use on Catalina, with reader comments.
+3. [AMPDevicesAgent? What Is It?](https://macreports.com/ampdevicesagent-what-is-it/) (macreports.com, 2019-11-28): Shows the keychain prompt's wording, says the process is Apple's, and suggests Always Allow on a trusted Mac.
 
 ## Not known yet
 

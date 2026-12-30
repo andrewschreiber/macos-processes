@@ -36,11 +36,13 @@ This launchd agent runs for the logged-in user and offers the Mach service com.a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sirittsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SiriTTSService.framework/sirittsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sirittsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SiriTTSService.framework/sirittsd`.
 
 ## What it costs
 
@@ -95,11 +97,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fwprep: keep SiriTTS available on demand for speech synthesis](https://github.com/tiann/iDroid/pull/4388) (GitHub, 2026-12-22, 7/10): Tests speech with the service disabled and enabled, in an iOS guest on Android, not a Mac.
-2. [better-say](https://github.com/Dan2552/better-say) (GitHub, 4/10): Explains how a command-line tool uses the daemon for Siri voices, and that private interface's limits.
-3. [Working with audio from special and hidden sources](https://rogueamoeba.com/support/knowledgebase/?showArticle=Misc-HiddenSources&product=SoundSource) (Rogue Amoeba Support, 4/10): Shows which processes play Siri and other system speech on each macOS version.
+1. [fwprep: keep SiriTTS available on demand for speech synthesis](https://github.com/tiann/iDroid/pull/4388) (GitHub, 2026-12-22): Tests speech with the service disabled and enabled, in an iOS guest on Android, not a Mac.
+2. [better-say](https://github.com/Dan2552/better-say) (GitHub): Explains how a command-line tool uses the daemon for Siri voices, and that private interface's limits.
+3. [Working with audio from special and hidden sources](https://rogueamoeba.com/support/knowledgebase/?showArticle=Misc-HiddenSources&product=SoundSource) (Rogue Amoeba Support): Shows which processes play Siri and other system speech on each macOS version.
 
 ## Not known yet
 

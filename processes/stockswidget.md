@@ -36,11 +36,13 @@ It links Apple's WidgetKit and Apple News frameworks, which fits the related new
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.stocks.widget`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Stocks.app/Contents/PlugIns/StocksWidget.appex/Contents/MacOS/StocksWidget && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.stocks.widget"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Stocks.app/Contents/PlugIns/StocksWidget.appex/Contents/MacOS/StocksWidget`.
 
 ## What it costs
 
@@ -86,9 +88,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Use Stocks widgets on Mac](https://support.apple.com/en-la/guide/stocks/st83ed914f64/6.0/mac/14.0) (Apple Support, 5/10): Apple's guide to the two widget types and their customization. It does not name the process.
+1. [Use Stocks widgets on Mac](https://support.apple.com/en-la/guide/stocks/st83ed914f64/6.0/mac/14.0) (Apple Support): Apple's guide to the two widget types and their customization. It does not name the process.
 
 ## Not known yet
 

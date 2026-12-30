@@ -36,11 +36,13 @@ This per-user agent caches the Services declarations in each Info.plist, so it d
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.pbs`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/pbs && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.pbs"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/pbs`.
 
 ## What it costs
 
@@ -99,12 +101,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Providing a Service](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/SysServices/Articles/providing.html) (Apple Developer Documentation Archive, 6/10): Apple's developer guide on where to install a Service and how to test it with pbs.
-2. [Réinitialiser la liste des Services de macOS](https://blog.gete.net/2018/09/20/reinitialiser-la-liste-des-services-de-macos/) (blog.gete.net, 2018-09-20, 4/10): French post on a renamed Service that kept its old name until a pbs command reset the menu.
-3. [At your service: Services menus](https://eclecticlight.co/2018/01/22/at-your-service-services-menus/) (The Eclectic Light Company, 2018-01-22, 4/10): How Services are collected and how to check whether a missing one was recognized.
-4. [Applescript to manage keyboard contextual services](https://www.macscripter.net/t/applescript-to-manage-keyboard-contextual-services/70314) (MacScripter, 2017-01-16, 4/10): How the pbs preferences store each Service's state, written for macOS Sierra.
+1. [Providing a Service](https://developer.apple.com/library/content/documentation/Cocoa/Conceptual/SysServices/Articles/providing.html) (Apple Developer Documentation Archive): Apple's developer guide on where to install a Service and how to test it with pbs.
+2. [Réinitialiser la liste des Services de macOS](https://blog.gete.net/2018/09/20/reinitialiser-la-liste-des-services-de-macos/) (blog.gete.net, 2018-09-20): French post on a renamed Service that kept its old name until a pbs command reset the menu.
+3. [At your service: Services menus](https://eclecticlight.co/2018/01/22/at-your-service-services-menus/) (The Eclectic Light Company, 2018-01-22): How Services are collected and how to check whether a missing one was recognized.
+4. [Applescript to manage keyboard contextual services](https://www.macscripter.net/t/applescript-to-manage-keyboard-contextual-services/70314) (MacScripter, 2017-01-16): How the pbs preferences store each Service's state, written for macOS Sierra.
 
 ## Not known yet
 

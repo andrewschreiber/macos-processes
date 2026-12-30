@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user and is part of Apple's private Med
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mediastream.mstreamd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MediaStream.framework/Versions/A/Support/mstreamd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mediastream.mstreamd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MediaStream.framework/Versions/A/Support/mstreamd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -99,11 +101,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What Is photolibraryd on Mac? The Photos Library Agent](https://coreguard.app/insights/what-is-photolibraryd-mac/) (coreguard.app, 2026-08-13, 5/10): Compares Photos background processes on macOS 26.6; the publisher sells a Mac monitoring app.
-2. [Overload CPU macOS Catalina - mstreamd \[HowTo Fix\]](https://ihowto.tips/en/macos/overload-cpu-macos-catalina-mstreamd-howto-fix.html) (ihowto.tips, 2019-07-12, 4/10): Old first-hand report of high CPU use on the Catalina beta, with no reader confirmation.
-3. [mstreamd(8)](https://keith.github.io/xcode-man-pages/mstreamd.8.html) (keith.github.io, 2018-12-18, 4/10): Web copy of the man page, the only Apple description of this process found.
+1. [What Is photolibraryd on Mac? The Photos Library Agent](https://coreguard.app/insights/what-is-photolibraryd-mac/) (coreguard.app, 2026-08-13): Compares Photos background processes on macOS 26.6; the publisher sells a Mac monitoring app.
+2. [Overload CPU macOS Catalina - mstreamd \[HowTo Fix\]](https://ihowto.tips/en/macos/overload-cpu-macos-catalina-mstreamd-howto-fix.html) (ihowto.tips, 2019-07-12): Old first-hand report of high CPU use on the Catalina beta, with no reader confirmation.
+3. [mstreamd(8)](https://keith.github.io/xcode-man-pages/mstreamd.8.html) (keith.github.io, 2018-12-18): Web copy of the man page, the only Apple description of this process found.
 
 ## Not known yet
 

@@ -35,11 +35,13 @@ This launchd daemon runs as root, offers the Mach service com.apple.coreduetd.co
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.contextstored`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/contextstored && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.contextstored"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreDuetContext.framework/Resources/contextstored`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.contextstored`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -91,9 +93,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [MacBook Air (M1, 2020) experiencing frequent memory warnings due to high usage by contextstored and powerd processes](https://web.archive.org/web/20261119140925/https://discussions.apple.com/thread/256179297) (discussions.apple.com, archived copy, 4/10): One user's report of very high memory use, seen only in search results; the page could not be opened.
+1. [MacBook Air (M1, 2020) experiencing frequent memory warnings due to high usage by contextstored and powerd processes](https://web.archive.org/web/20261119140925/https://discussions.apple.com/thread/256179297) (discussions.apple.com, archived copy): One user's report of very high memory use, seen only in search results; the page could not be opened.
 
 ## Not known yet
 

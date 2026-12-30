@@ -36,11 +36,13 @@ It runs as a per-user launchd agent. Developers who examined live Macs report th
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.facetimemessagestored`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/FaceTimeMessageStore.framework/facetimemessagestored && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.facetimemessagestored"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/FaceTimeMessageStore.framework/facetimemessagestored`.
 
 ## What it costs
 
@@ -93,13 +95,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Feature request: Visual Voicemail service (list, transcripts, and audio for carrier and FaceTime voicemails)](https://github.com/mattt/iMCP/issues/252) (GitHub, 2026-09-28, 7/10): Describes the database, message table and media file layout, checked on a live Mac.
-2. [Add Visual Voicemail service](https://github.com/mattt/iMCP/pull/253) (GitHub, 2026-09-28, 7/10): Tests on macOS 27.2, including the changed carrier voicemail format and missing transcripts.
-3. [FTMSTOOL(8)](https://manp.gs/mac/1/ftmstool) (manp.gs, 2024-12-31, 7/10): Copy of Apple's man page for the companion command-line tool. It names the message types stored.
-4. [arraypress/swift-call-log](https://github.com/arraypress/swift-call-log) (GitHub, 5/10): Shows how the voicemail store sits next to call history, and that reading it needs Full Disk Access.
-5. [Add FaceTime Messages](https://github.com/abrignoni/iLEAPP/pull/2652) (GitHub, 2026-11-01, 4/10): Forensic parser for the iOS database, with tests on how records match media files.
+1. [Feature request: Visual Voicemail service (list, transcripts, and audio for carrier and FaceTime voicemails)](https://github.com/mattt/iMCP/issues/252) (GitHub, 2026-09-28): Describes the database, message table and media file layout, checked on a live Mac.
+2. [Add Visual Voicemail service](https://github.com/mattt/iMCP/pull/253) (GitHub, 2026-09-28): Tests on macOS 27.2, including the changed carrier voicemail format and missing transcripts.
+3. [FTMSTOOL(8)](https://manp.gs/mac/1/ftmstool) (manp.gs, 2024-12-31): Copy of Apple's man page for the companion command-line tool. It names the message types stored.
+4. [arraypress/swift-call-log](https://github.com/arraypress/swift-call-log) (GitHub): Shows how the voicemail store sits next to call history, and that reading it needs Full Disk Access.
+5. [Add FaceTime Messages](https://github.com/abrignoni/iLEAPP/pull/2652) (GitHub, 2026-11-01): Forensic parser for the iOS database, with tests on how records match media files.
 
 ## Not known yet
 

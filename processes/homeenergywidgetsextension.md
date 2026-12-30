@@ -34,11 +34,13 @@ This extension inside Home.app links WidgetKit, HomeEnergyUI and EnergyKitFounda
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Home.HomeEnergyWidgets`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Home.app/Contents/PlugIns/HomeEnergyWidgetsExtension.appex/Contents/MacOS/HomeEnergyWidgetsExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Home.HomeEnergyWidgets"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Home.app/Contents/PlugIns/HomeEnergyWidgetsExtension.appex/Contents/MacOS/HomeEnergyWidgetsExtension`.
 
 ## What it costs
 
@@ -91,7 +93,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

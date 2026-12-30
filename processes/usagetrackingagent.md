@@ -34,11 +34,13 @@ This per-user launchd agent sits inside Apple's private UsageTracking framework,
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.UsageTrackingAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/UsageTracking.framework/Versions/A/UsageTrackingAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.UsageTrackingAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/UsageTracking.framework/Versions/A/UsageTrackingAgent`.
 
 ## What it costs
 
@@ -92,9 +94,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Usage time tracking is being killed by jetsam](https://developer.apple.com/forums/thread/756959) (Apple Developer Forums, 2024-06, 6/10): iOS logs show the agent killed for memory use; an Apple engineer says the issue is known, with no recommended workaround.
+1. [Usage time tracking is being killed by jetsam](https://developer.apple.com/forums/thread/756959) (Apple Developer Forums, 2024-06): iOS logs show the agent killed for memory use; an Apple engineer says the issue is known, with no recommended workaround.
 
 ## Not known yet
 

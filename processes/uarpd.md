@@ -34,11 +34,13 @@ A security researcher says it processes update data coming from a connected acce
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.uarpd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/uarpd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.uarpd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/uarpd`.
 
 ## What it costs
 
@@ -54,7 +56,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.uarpd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -88,9 +90,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [CVE-2026-86924: A Bluetooth Heap Overflow in uarpd](https://www.mzamat.io/blog/cve-2026-86924-bluetooth-uarp-heap-overflow/) (mzamat.io, 2026-09-15, 10/10): The credited researcher explains the flaw, its limits and the fixed releases.
+1. [CVE-2026-86924: A Bluetooth Heap Overflow in uarpd](https://www.mzamat.io/blog/cve-2026-86924-bluetooth-uarp-heap-overflow/) (mzamat.io, 2026-09-15): The credited researcher explains the flaw, its limits and the fixed releases.
 
 ## Not known yet
 

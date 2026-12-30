@@ -36,11 +36,13 @@ This XPC service sits inside Apple's private MobileAssetDaemon framework. It has
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.MobileAsset.DownloadService.Builtin`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MobileAssetDaemon.framework/Versions/A/XPCServices/com.apple.MobileAsset.DownloadService.Builtin.xpc/Contents/MacOS/com.apple.MobileAsset.DownloadService.Builtin && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.MobileAsset.DownloadService.Builtin"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MobileAssetDaemon.framework/Versions/A/XPCServices/com.apple.MobileAsset.DownloadService.Builtin.xpc/Contents/MacOS/com.apple.MobileAsset.DownloadService.Builtin`.
 
 ## What it costs
 
@@ -102,12 +104,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Confirmed (\#304): Apple Intelligence download block profile stalls macOS 27.3 Software Update at ~6.43 GB](https://github.com/jithin-sabu/purge-app/issues/570) (GitHub, 2026-12-16, 9/10): Log timeline of a stalled macOS 27.3 update, with cause and fix.
-2. [Software Update stalls on the blocked model downloads during a macOS update](https://github.com/omlahore/RemoveMacAI/issues/109) (GitHub, 2026-10-26, 9/10): Several users' logs of the same stall, with staging timeouts and the developer's workaround.
-3. [What is mobileassetd on a Mac? Why it downloads gigabytes and whether to block it](https://kilobat.app/guides/what-is-mobileassetd) (Kilobat, 2026-11-01, 6/10): A network monitor vendor on what the parent service downloads and what blocking it stops.
-4. [\`mobileassetd\` network activity](https://developer.apple.com/forums/thread/830210) (Apple Developer Forums, 2026-06, 5/10): For VM image builders: an Apple engineer says there is no central way to wait for all downloads.
+1. [Confirmed (\#304): Apple Intelligence download block profile stalls macOS 27.3 Software Update at ~6.43 GB](https://github.com/jithin-sabu/purge-app/issues/570) (GitHub, 2026-12-16): Log timeline of a stalled macOS 27.3 update, with cause and fix.
+2. [Software Update stalls on the blocked model downloads during a macOS update](https://github.com/omlahore/RemoveMacAI/issues/109) (GitHub, 2026-10-26): Several users' logs of the same stall, with staging timeouts and the developer's workaround.
+3. [What is mobileassetd on a Mac? Why it downloads gigabytes and whether to block it](https://kilobat.app/guides/what-is-mobileassetd) (Kilobat, 2026-11-01): A network monitor vendor on what the parent service downloads and what blocking it stops.
+4. [\`mobileassetd\` network activity](https://developer.apple.com/forums/thread/830210) (Apple Developer Forums, 2026-06): For VM image builders: an Apple engineer says there is no central way to wait for all downloads.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ SecurityAgent is the user interface part of Authorization Services. It runs apar
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.SecurityAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/Security.framework/Versions/A/MachServices/SecurityAgent.bundle/Contents/MacOS/SecurityAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.SecurityAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/Security.framework/Versions/A/MachServices/SecurityAgent.bundle/Contents/MacOS/SecurityAgent`.
 
 ## What it costs
 
@@ -109,13 +111,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [SecurityAgent taking focus for plugin in macOS 26.1](https://developer.apple.com/forums/thread/807112) (Apple Developer Forums, 2025-11, 9/10): Traces the focus problem through logs, with bug numbers, workarounds and Apple engineer replies.
-2. [SFAuthorizationPluginView password field does not accept keyboard input until click on macOS Tahoe 26.4.1](https://developer.apple.com/forums/thread/824458) (Apple Developer Forums, 2026-04, 8/10): Covers a related keyboard focus regression in 26.4, with a bug number and Apple's developer workaround.
-3. [Technical Note TN2108](https://developer.apple.com/library/mac/technotes/tn2108/_index.html) (Apple Developer Documentation Archive, 2008-09-08, 4/10): Old but official note on debugging plug-ins and which process and user host them.
-4. [Security Server and Security Agent](https://developer.apple.com/library/archive/documentation/Security/Conceptual/Security_Overview/Architecture/Architecture.html) (Apple Developer Documentation Archive, 4/10): Apple's explanation of why the dialog runs in its own process.
-5. [Authorization Plugin Modification](https://www.elastic.co/guide/en/security/current/authorization-plugin-modification.html) (Elastic, 4/10): Detection rule that watches the plug-in folder, with known legitimate exceptions.
+1. [SecurityAgent taking focus for plugin in macOS 26.1](https://developer.apple.com/forums/thread/807112) (Apple Developer Forums, 2025-11): Traces the focus problem through logs, with bug numbers, workarounds and Apple engineer replies.
+2. [SFAuthorizationPluginView password field does not accept keyboard input until click on macOS Tahoe 26.4.1](https://developer.apple.com/forums/thread/824458) (Apple Developer Forums, 2026-04): Covers a related keyboard focus regression in 26.4, with a bug number and Apple's developer workaround.
+3. [Technical Note TN2108](https://developer.apple.com/library/mac/technotes/tn2108/_index.html) (Apple Developer Documentation Archive, 2008-09-08): Old but official note on debugging plug-ins and which process and user host them.
+4. [Security Server and Security Agent](https://developer.apple.com/library/archive/documentation/Security/Conceptual/Security_Overview/Architecture/Architecture.html) (Apple Developer Documentation Archive): Apple's explanation of why the dialog runs in its own process.
+5. [Authorization Plugin Modification](https://www.elastic.co/guide/en/security/current/authorization-plugin-modification.html) (Elastic): Detection rule that watches the plug-in folder, with known legitimate exceptions.
 
 ## Not known yet
 

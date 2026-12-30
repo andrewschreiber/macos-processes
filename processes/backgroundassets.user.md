@@ -36,11 +36,13 @@ This launchd agent offers the Mach services com.apple.backgroundassets.user and 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.backgroundassets.user`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/backgroundassets.user && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.backgroundassets.user"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/backgroundassets.user`.
 
 ## What it costs
 
@@ -93,9 +95,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Managed asset pack download fails with \`PipelineNotFound\` at 100 % after the app is backgrounded (iOS 27)](https://developer.apple.com/forums/thread/848686) (Apple Developer Forums, 2026, 5/10): Developer report on iOS 27 with log details from this process. We read only the forum listing's excerpt.
+1. [Managed asset pack download fails with \`PipelineNotFound\` at 100 % after the app is backgrounded (iOS 27)](https://developer.apple.com/forums/thread/848686) (Apple Developer Forums, 2026): Developer report on iOS 27 with log details from this process. We read only the forum listing's excerpt.
 
 ## Not known yet
 

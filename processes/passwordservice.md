@@ -36,17 +36,19 @@ Services ask it to authenticate users whose AuthenticationAuthority attribute be
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.PasswordService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/PasswordService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.PasswordService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/PasswordService`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -85,11 +87,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [mkpassdb man page](https://keith.github.io/xcode-man-pages/mkpassdb.8.html) (keith.github.io, 5/10): Documents the tool that manages the password database, keys and replicas, and warns about destructive options.
-2. [PasswordService in Uninterruptible wait](https://www.afp548.com/forums/topic/passwordservice-in-uninterruptible-wait/amp/) (AFP548, 2008-02-05, 4/10): An admin on Mac OS X 10.4.11 asks about disk waits on an Open Directory master. No confirmed cause.
-3. [OS X Server 4.0 Advanced Administration: Open Directory](https://help.apple.com/advancedserveradmin/mac/4.0/en.lproj/apd39C9CF1E-7EFF-469B-AAC8-04BBFB2371E9.html) (help.apple.com, 4/10): Apple's advice on ports, backup media and replication traffic for Open Directory servers.
+1. [mkpassdb man page](https://keith.github.io/xcode-man-pages/mkpassdb.8.html) (keith.github.io): Documents the tool that manages the password database, keys and replicas, and warns about destructive options.
+2. [PasswordService in Uninterruptible wait](https://www.afp548.com/forums/topic/passwordservice-in-uninterruptible-wait/amp/) (AFP548, 2008-02-05): An admin on Mac OS X 10.4.11 asks about disk waits on an Open Directory master. No confirmed cause.
+3. [OS X Server 4.0 Advanced Administration: Open Directory](https://help.apple.com/advancedserveradmin/mac/4.0/en.lproj/apd39C9CF1E-7EFF-469B-AAC8-04BBFB2371E9.html) (help.apple.com): Apple's advice on ports, backup media and replication traffic for Open Directory servers.
 
 ## Not known yet
 

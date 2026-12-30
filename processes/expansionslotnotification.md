@@ -34,17 +34,19 @@ This launchd agent starts at load, runs as the logged-in user, links Apple's Use
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ExpansionSlotNotification`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/ExpansionSlotNotification && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ExpansionSlotNotification"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/ExpansionSlotNotification`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -77,9 +79,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Install PCIe cards in your Mac Pro (2019)](https://support.apple.com/101640) (support.apple.com, 2024-06-04, 7/10): Apple's steps for the misconfigured card notification and slot bandwidth, without naming this process.
+1. [Install PCIe cards in your Mac Pro (2019)](https://support.apple.com/101640) (support.apple.com, 2024-06-04): Apple's steps for the misconfigured card notification and slot bandwidth, without naming this process.
 
 ## Not known yet
 

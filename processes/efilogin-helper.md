@@ -36,11 +36,13 @@ It belongs to Apple's private EFILogin framework, and launchd runs it as root on
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.efilogin-helper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/EFILogin.framework/Resources/efilogin-helper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.efilogin-helper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/EFILogin.framework/Resources/efilogin-helper`.
 
 ## What it costs
 
@@ -86,11 +88,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Show keyboard input menu on FileVault encrypted Mac](https://community.jamf.com/general-discussions-2/show-keyboard-input-menu-on-filevault-encrypted-mac-43308) (Jamf Nation, 2013-06, 6/10): Log showing the helper during a pre-boot login cache rebuild. The commands are for old macOS versions.
-2. [Il mistero del processo efilogin-helper che impegna quasi tutto il processore del Mac](https://spider-mac.com/2018/03/14/il-mistero-del-processo-efilogin-helper-che-impegna-quasi-tutto-il-processore-del-mac/) (SPIDER-MAC, 2018-03-14, 5/10): Italian article with the wallpaper workaround. Apple's source does not support its claim that the process checks EFI integrity.
-3. [bootcaches.c (kext\_tools)](https://raw.githubusercontent.com/apple-oss-distributions/kext_tools/main/bootcaches.c) (Apple open source on GitHub, 4/10): Apple code that calls the EFILogin framework to rebuild login screen resources, without naming the helper.
+1. [Show keyboard input menu on FileVault encrypted Mac](https://community.jamf.com/general-discussions-2/show-keyboard-input-menu-on-filevault-encrypted-mac-43308) (Jamf Nation, 2013-06): Log showing the helper during a pre-boot login cache rebuild. The commands are for old macOS versions.
+2. [Il mistero del processo efilogin-helper che impegna quasi tutto il processore del Mac](https://spider-mac.com/2018/03/14/il-mistero-del-processo-efilogin-helper-che-impegna-quasi-tutto-il-processore-del-mac/) (SPIDER-MAC, 2018-03-14): Italian article with the wallpaper workaround. Apple's source does not support its claim that the process checks EFI integrity.
+3. [bootcaches.c (kext\_tools)](https://raw.githubusercontent.com/apple-oss-distributions/kext_tools/main/bootcaches.c) (Apple open source on GitHub): Apple code that calls the EFILogin framework to rebuild login screen resources, without naming the helper.
 
 ## Not known yet
 

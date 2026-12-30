@@ -36,17 +36,19 @@ Its settings file master.cf controls which Postfix daemons it may start. Apple D
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.master`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/postfix/master && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.master"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/postfix/master`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -88,13 +90,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How to modify the launchctl config to start Postfix?](https://developer.apple.com/forums/thread/816382?answerId=877047022) (Apple Developer Forums, 2026-02, 8/10): Apple's position on the built-in Postfix, plus a Sequoia user's complete replacement launchd job.
-2. [Why is postfix running on my Mac?](https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704) (TidBITS Talk, 2022-08-09, 6/10): Traces repeating Postfix launches on macOS 12 to leftover maildrop files and explains both launchd jobs.
-3. [Postfix on macos - 2](https://nohair-github.github.io/postfix/postfix_on_macos_2.html) (nohair-github.github.io, 2022-04-20, 5/10): Deprecated guide to a separate configuration folder and custom job on macOS 11 and 12, with boot scripts marked incorrect.
-4. [Fix for postfix not launching reliably at boot time](https://lists.macports.org/pipermail/macports-users/2020-November/049031.html) (MacPorts mailing list, 2020-11-29, 5/10): Describes the boot time port conflict with a MacPorts copy on Mojave.
-5. [Configurig the postfix MTA to securely forward to a smarthost on macOS](https://brianreiter.org/2020/06/24/postfix-macos/) (brianreiter.org, 2020-06-24, 5/10): Full setup for relaying mail through an outside server, with comments on the 60 second exit.
+1. [How to modify the launchctl config to start Postfix?](https://developer.apple.com/forums/thread/816382?answerId=877047022) (Apple Developer Forums, 2026-02): Apple's position on the built-in Postfix, plus a Sequoia user's complete replacement launchd job.
+2. [Why is postfix running on my Mac?](https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704) (TidBITS Talk, 2022-08-09): Traces repeating Postfix launches on macOS 12 to leftover maildrop files and explains both launchd jobs.
+3. [Postfix on macos - 2](https://nohair-github.github.io/postfix/postfix_on_macos_2.html) (nohair-github.github.io, 2022-04-20): Deprecated guide to a separate configuration folder and custom job on macOS 11 and 12, with boot scripts marked incorrect.
+4. [Fix for postfix not launching reliably at boot time](https://lists.macports.org/pipermail/macports-users/2020-November/049031.html) (MacPorts mailing list, 2020-11-29): Describes the boot time port conflict with a MacPorts copy on Mojave.
+5. [Configurig the postfix MTA to securely forward to a smarthost on macOS](https://brianreiter.org/2020/06/24/postfix-macos/) (brianreiter.org, 2020-06-24): Full setup for relaying mail through an outside server, with comments on the 60 second exit.
 
 ## Not known yet
 

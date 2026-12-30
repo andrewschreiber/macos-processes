@@ -36,11 +36,13 @@ It runs as root from a launchd daemon job, with entitlements for APFS snapshots,
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.backupd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/TimeMachine/backupd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.backupd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/TimeMachine/backupd`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.backupd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -120,13 +122,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Time Machine backup fails with Authentication Error 80 on TBS-h574TX](https://community.qnap.com/t/time-machine-backup-fails-with-authentication-error-80-on-tbs-h574tx/5613) (QNAP Community, 2026-03-20, 9/10): Log analysis of the macOS 26.4 network backup failure, with one user's detailed repair.
-2. [Can you slim macOS down?](https://eclecticlight.co/2026/01/21/can-you-slim-macos-down/) (The Eclectic Light Company, 2026-01-21, 8/10): Log entries showing why backupd still runs when Time Machine is off.
-3. [Why Time Machine backups can be interminably slow](https://eclecticlight.co/2022/01/20/why-time-machine-backups-can-be-interminably-slow/) (The Eclectic Light Company, 2022-01-20, 8/10): Measures how disk throttling and efficiency cores limit backup speed on M1 Macs.
-4. [How does Time Machine make a backup?](https://eclecticlight.co/2023/03/01/how-does-time-machine-make-a-backup/) (The Eclectic Light Company, 2023-03-01, 7/10): Each phase of a backup to local storage in macOS Ventura 13.2.1.
-5. [Does removing I/O throttling make backups faster?](https://eclecticlight.co/2022/02/28/does-removing-i-o-throttling-make-backups-faster/) (The Eclectic Light Company, 2022-02-28, 7/10): Compares backup speeds with throttling on and off, and warns that the change affects all processes.
+1. [Time Machine backup fails with Authentication Error 80 on TBS-h574TX](https://community.qnap.com/t/time-machine-backup-fails-with-authentication-error-80-on-tbs-h574tx/5613) (QNAP Community, 2026-03-20): Log analysis of the macOS 26.4 network backup failure, with one user's detailed repair.
+2. [Can you slim macOS down?](https://eclecticlight.co/2026/01/21/can-you-slim-macos-down/) (The Eclectic Light Company, 2026-01-21): Log entries showing why backupd still runs when Time Machine is off.
+3. [Why Time Machine backups can be interminably slow](https://eclecticlight.co/2022/01/20/why-time-machine-backups-can-be-interminably-slow/) (The Eclectic Light Company, 2022-01-20): Measures how disk throttling and efficiency cores limit backup speed on M1 Macs.
+4. [How does Time Machine make a backup?](https://eclecticlight.co/2023/03/01/how-does-time-machine-make-a-backup/) (The Eclectic Light Company, 2023-03-01): Each phase of a backup to local storage in macOS Ventura 13.2.1.
+5. [Does removing I/O throttling make backups faster?](https://eclecticlight.co/2022/02/28/does-removing-i-o-throttling-make-backups-faster/) (The Eclectic Light Company, 2022-02-28): Compares backup speeds with throttling on and off, and warns that the change affects all processes.
 
 ## Discuss backupd
 

@@ -36,11 +36,13 @@ It generates the layers for SocialLayer.framework, and CoreAnimation renders the
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sociallayerd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SocialLayer.framework/sociallayerd.app/Contents/MacOS/sociallayerd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sociallayerd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SocialLayer.framework/sociallayerd.app/Contents/MacOS/sociallayerd`.
 
 ## What it costs
 
@@ -97,12 +99,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. ['sociallayerd' exited unexpectedly.](https://web.archive.org/web/20261119124008/https://discussions.apple.com/thread/255104222) (Apple Community, 2023-09-03, archived copy, 6/10): Has a macOS 13.5.1 crash report to compare with yours. The search excerpt showed no fix.
-2. [Unknown crash of sociallayerd on Mac](https://web.archive.org/web/20261114003354/https://discussions.apple.com/thread/256335932) (Apple Community, archived copy, 6/10): Repeated crash pop-ups on an M1 Pro Mac with macOS 26.5.2. Replies give general suggestions, not a cause.
-3. [Add Shared with You to your app](https://developer.apple.com/videos/play/wwdc2022/10094/) (Apple Developer, 2022, 5/10): Apple explains the privacy design of Shared with You, without naming sociallayerd.
-4. [some messages not syncing to macbook](https://web.archive.org/web/20261116213255/https://discussions.apple.com/thread/253738587) (Apple Community, archived copy, 4/10): A user restored the missing Messages in iCloud option by turning sociallayerd and related items back on.
+1. ['sociallayerd' exited unexpectedly.](https://web.archive.org/web/20261119124008/https://discussions.apple.com/thread/255104222) (Apple Community, 2023-09-03, archived copy): Has a macOS 13.5.1 crash report to compare with yours. The search excerpt showed no fix.
+2. [Unknown crash of sociallayerd on Mac](https://web.archive.org/web/20261114003354/https://discussions.apple.com/thread/256335932) (Apple Community, archived copy): Repeated crash pop-ups on an M1 Pro Mac with macOS 26.5.2. Replies give general suggestions, not a cause.
+3. [Add Shared with You to your app](https://developer.apple.com/videos/play/wwdc2022/10094/) (Apple Developer, 2022): Apple explains the privacy design of Shared with You, without naming sociallayerd.
+4. [some messages not syncing to macbook](https://web.archive.org/web/20261116213255/https://discussions.apple.com/thread/253738587) (Apple Community, archived copy): A user restored the missing Messages in iCloud option by turning sociallayerd and related items back on.
 
 ## Not known yet
 

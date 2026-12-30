@@ -36,17 +36,19 @@ launchd runs it as root from the system job com.apple.logkextloadsd, which offer
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.logkextloadsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/logkextloadsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.logkextloadsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/logkextloadsd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -68,9 +70,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [logkextloadsd(8) mojave man page](https://www.unix.com/man-page/mojave/8/LOGKEXTLOADSD/) (unix.com, 2012-11-12, 4/10): Apple's man page from macOS Mojave, for comparison with the current one.
+1. [logkextloadsd(8) mojave man page](https://www.unix.com/man-page/mojave/8/LOGKEXTLOADSD/) (unix.com, 2012-11-12): Apple's man page from macOS Mojave, for comparison with the current one.
 
 ## Not known yet
 

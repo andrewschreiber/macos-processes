@@ -36,17 +36,19 @@ The system daemon diskarbitrationd detects the disk event and messages this agen
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.DiskArbitrationAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/DiskArbitration.framework/Versions/A/Support/DiskArbitrationAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.DiskArbitrationAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/DiskArbitration.framework/Versions/A/Support/DiskArbitrationAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -89,12 +91,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [DADialog.m, DiskArbitrationAgent source](https://raw.githubusercontent.com/apple-oss-distributions/DiskArbitration/main/DiskArbitrationAgent/DADialog.m) (Apple open source on GitHub, 6/10): Apple's code for all three alerts, with their exact text, buttons and button actions.
-2. [DADialog.c, diskarbitrationd source](https://raw.githubusercontent.com/apple-oss-distributions/DiskArbitration/main/diskarbitrationd/DADialog.c) (Apple open source on GitHub, 6/10): How the daemon reaches the agent, and the three preferences that suppress each alert.
-3. [DiskArbitrationAgent.m, main program source](https://raw.githubusercontent.com/apple-oss-distributions/DiskArbitration/main/DiskArbitrationAgent/DiskArbitrationAgent.m) (Apple open source on GitHub, 5/10): The agent's main program: its Mach service listener and three accepted actions.
-4. [Console user for diskarbitrationd, agent dialogs without XPC/CFUserNotification](https://github.com/nextbsd/nextbsd-userland/issues/199) (GitHub, nextbsd-userland, 2026-09-21, 4/10): Developers porting Disk Arbitration map which daemon code triggers each alert.
+1. [DADialog.m, DiskArbitrationAgent source](https://raw.githubusercontent.com/apple-oss-distributions/DiskArbitration/main/DiskArbitrationAgent/DADialog.m) (Apple open source on GitHub): Apple's code for all three alerts, with their exact text, buttons and button actions.
+2. [DADialog.c, diskarbitrationd source](https://raw.githubusercontent.com/apple-oss-distributions/DiskArbitration/main/diskarbitrationd/DADialog.c) (Apple open source on GitHub): How the daemon reaches the agent, and the three preferences that suppress each alert.
+3. [DiskArbitrationAgent.m, main program source](https://raw.githubusercontent.com/apple-oss-distributions/DiskArbitration/main/DiskArbitrationAgent/DiskArbitrationAgent.m) (Apple open source on GitHub): The agent's main program: its Mach service listener and three accepted actions.
+4. [Console user for diskarbitrationd, agent dialogs without XPC/CFUserNotification](https://github.com/nextbsd/nextbsd-userland/issues/199) (GitHub, nextbsd-userland, 2026-09-21): Developers porting Disk Arbitration map which daemon code triggers each alert.
 
 ## Not known yet
 

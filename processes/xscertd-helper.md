@@ -34,17 +34,19 @@ Its man page says only that xscertd uses it for various functions and that it sh
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.xscertd-helper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/xscertd-helper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.xscertd-helper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/xscertd-helper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -71,9 +73,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Verify your certificates for macOS Server 5.3 and earlier](https://support.apple.com/en-mo/101266) (support.apple.com, 2024-06-07, 7/10): Apple's full steps for checking which tools can use the Open Directory CA keys.
+1. [Verify your certificates for macOS Server 5.3 and earlier](https://support.apple.com/en-mo/101266) (support.apple.com, 2024-06-07): Apple's full steps for checking which tools can use the Open Directory CA keys.
 
 ## Not known yet
 

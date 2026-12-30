@@ -36,17 +36,19 @@ The daemon keeps a table of chat invitations, which a caller's talk client check
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ntalkd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/ntalkd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ntalkd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/ntalkd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -85,10 +87,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [TALKD(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/talkd.8.html) (keith.github.io, 2008-08-21, 5/10): Web copy of Apple's manual page, with the default state and enable command.
-2. [Talk and Ntalk](https://cs.columbia.edu/~hgs/internet/talk.html) (cs.columbia.edu, 5/10): Explains the talk protocol step by step, including ports and client connections.
+1. [TALKD(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/talkd.8.html) (keith.github.io, 2008-08-21): Web copy of Apple's manual page, with the default state and enable command.
+2. [Talk and Ntalk](https://cs.columbia.edu/~hgs/internet/talk.html) (cs.columbia.edu): Explains the talk protocol step by step, including ports and client connections.
 
 ## Not known yet
 

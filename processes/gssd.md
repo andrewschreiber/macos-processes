@@ -36,17 +36,19 @@ The kernel sends gssd Mach messages, and gssd sets up or accepts security contex
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.gssd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/gssd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.gssd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/gssd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -84,11 +86,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [OS X Kerberized NFS is incompatible with Active Directory](https://www.cl.cam.ac.uk/~mgk25/osx-kerberos-nfs.html) (cl.cam.ac.uk, 7/10): Explains the encryption type mismatch that broke Kerberos NFS in OS X 10.10 and 10.11, fixed in macOS 10.12.
-2. [gssd.c, Apple's published source for gssd](https://raw.githubusercontent.com/apple-oss-distributions/gssd/main/gssd.c) (github.com, 6/10): Shows the kernel calls gssd accepts, its idle exit, and its error logging.
-3. [nfs\_gss.c, Apple's published kernel NFS source](https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-4570.1.46/bsd/nfs/nfs_gss.c) (github.com, 5/10): Shows how the kernel's NFS client calls gssd, retries, and reports failures.
+1. [OS X Kerberized NFS is incompatible with Active Directory](https://www.cl.cam.ac.uk/~mgk25/osx-kerberos-nfs.html) (cl.cam.ac.uk): Explains the encryption type mismatch that broke Kerberos NFS in OS X 10.10 and 10.11, fixed in macOS 10.12.
+2. [gssd.c, Apple's published source for gssd](https://raw.githubusercontent.com/apple-oss-distributions/gssd/main/gssd.c) (github.com): Shows the kernel calls gssd accepts, its idle exit, and its error logging.
+3. [nfs\_gss.c, Apple's published kernel NFS source](https://raw.githubusercontent.com/apple-oss-distributions/xnu/xnu-4570.1.46/bsd/nfs/nfs_gss.c) (github.com): Shows how the kernel's NFS client calls gssd, retries, and reports failures.
 
 ## Not known yet
 

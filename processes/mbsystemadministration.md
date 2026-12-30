@@ -36,17 +36,19 @@ This launchd daemon sits inside the Setup Assistant app bundle, and Apple's man 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mbsystemadministration`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/Setup Assistant.app/Contents/Resources/mbsystemadministration' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mbsystemadministration"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Setup Assistant.app/Contents/Resources/mbsystemadministration`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -90,11 +92,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Setup Assistant fails on first boot after a fresh install from the m27 installer Recovery (macpro71)](https://github.com/minhnhan-tran/macOS27-HacktinMac/issues/20) (GitHub, 2026-12-06, 9/10): Setup hang on an unofficial macOS 27 build. A stuck NTFS mount blocked this process; a language setting needed a separate fix.
-2. [New macOS vulnerability, Migraine, could bypass System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection) (Microsoft Security Blog, 2023-05-30, 8/10): Explains how this process links Migration Assistant and Setup Assistant, in research on a since-fixed flaw.
-3. [OS X v10.11.1 - Frozen Login and/or Blank Screen After Login](https://glvnst.tumblr.com/post/131705224306/os-x-v10111-frozen-login-andor-blank-screen) (galvanist, 2015, 5/10): Old login freeze with this process's log lines. The author's unverified workaround disables a system daemon.
+1. [Setup Assistant fails on first boot after a fresh install from the m27 installer Recovery (macpro71)](https://github.com/minhnhan-tran/macOS27-HacktinMac/issues/20) (GitHub, 2026-12-06): Setup hang on an unofficial macOS 27 build. A stuck NTFS mount blocked this process; a language setting needed a separate fix.
+2. [New macOS vulnerability, Migraine, could bypass System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection) (Microsoft Security Blog, 2023-05-30): Explains how this process links Migration Assistant and Setup Assistant, in research on a since-fixed flaw.
+3. [OS X v10.11.1 - Frozen Login and/or Blank Screen After Login](https://glvnst.tumblr.com/post/131705224306/os-x-v10111-frozen-login-andor-blank-screen) (galvanist, 2015): Old login freeze with this process's log lines. The author's unverified workaround disables a system daemon.
 
 ## Not known yet
 

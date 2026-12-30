@@ -35,11 +35,13 @@ It runs as root, and launchd keeps it alive. Its entitlements cover SMC sensors,
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.thermalmonitord`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/thermalmonitord && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.thermalmonitord"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/thermalmonitord`.
 
 ## What it costs
 
@@ -54,7 +56,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - On an iPhone, the system watchdog forced a kernel panic after thermalmonitord did not check in for 180 seconds. The log listed a missing sensor. We found no confirmed Mac case. ([reported](https://developer.apple.com/forums/content/attachment/a16c90e6-ebb4-416e-b47d-ac6756b7d3de))
 - Temperature monitoring and the response to heat would probably suffer on a Mac. (inferred)
@@ -83,10 +85,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [iPhone panic log attached to an Apple Developer Forums post](https://developer.apple.com/forums/content/attachment/a16c90e6-ebb4-416e-b47d-ac6756b7d3de) (Apple Developer Forums, 2020-07-23, 5/10): A full iPhone log of such a panic, to compare with your own report.
-2. [iPhone Kernel Panics](https://www.ifixit.com/Wiki/iPhone_Kernel_Panics) (iFixit, 5/10): Explains these watchdog panics on iPhones, not Macs, with and without a missing sensor.
+1. [iPhone panic log attached to an Apple Developer Forums post](https://developer.apple.com/forums/content/attachment/a16c90e6-ebb4-416e-b47d-ac6756b7d3de) (Apple Developer Forums, 2020-07-23): A full iPhone log of such a panic, to compare with your own report.
+2. [iPhone Kernel Panics](https://www.ifixit.com/Wiki/iPhone_Kernel_Panics) (iFixit): Explains these watchdog panics on iPhones, not Macs, with and without a missing sensor.
 
 ## Not known yet
 

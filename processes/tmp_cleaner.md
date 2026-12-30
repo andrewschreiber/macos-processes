@@ -36,17 +36,19 @@ This root daemon is started by the launchd job com.apple.tmp\_cleaner; Apple's m
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/tmp_cleaner && echo "signed by Apple"
+codesign -v -R='anchor apple' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/tmp_cleaner`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -85,11 +87,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS: background process manager becomes unreachable after 3 days, because tmp\_cleaner deletes its pid and config files in /tmp](https://github.com/cachix/devenv/issues/3316) (GitHub, 2026-10-24, 10/10): Shows the cleanup rule on macOS 27.0.1 and how a background tool fails when its files are deleted.
-2. [Only sockets under /tmp: macOS's nightly cleaner deletes an instance's registry entry and run files after three days](https://github.com/muruhq/muru/issues/948) (GitHub, 2026-11-26, 7/10): Traces lost files to a midnight run and explains keeping only sockets in /tmp.
-3. [fix(daemon): keep held runtime files fresh and exit when one is lost](https://github.com/DeusData/codebase-memory-mcp/pull/2289) (GitHub, 2026-09-21, 7/10): Explains why locked files still get deleted, with a merged fix and timing evidence.
+1. [macOS: background process manager becomes unreachable after 3 days, because tmp\_cleaner deletes its pid and config files in /tmp](https://github.com/cachix/devenv/issues/3316) (GitHub, 2026-10-24): Shows the cleanup rule on macOS 27.0.1 and how a background tool fails when its files are deleted.
+2. [Only sockets under /tmp: macOS's nightly cleaner deletes an instance's registry entry and run files after three days](https://github.com/muruhq/muru/issues/948) (GitHub, 2026-11-26): Traces lost files to a midnight run and explains keeping only sockets in /tmp.
+3. [fix(daemon): keep held runtime files fresh and exit when one is lost](https://github.com/DeusData/codebase-memory-mcp/pull/2289) (GitHub, 2026-09-21): Explains why locked files still get deleted, with a merged fix and timing evidence.
 
 ## Not known yet
 

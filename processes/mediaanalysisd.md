@@ -36,11 +36,13 @@ Apps reach it through VisionKit, and on Apple silicon its models use the Neural 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mediaanalysisd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mediaanalysisd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MediaAnalysis.framework/Versions/A/mediaanalysisd`.
 
 ## What it costs
 
@@ -111,13 +113,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How QuickLook Preview doesn't tell Apple about images](https://eclecticlight.co/2023/01/27/how-quicklook-preview-doesnt-tell-apple-about-images/) (The Eclectic Light Company, 2023-01-27, 8/10): Examines firewall alerts for this process and what the connections were for.
-2. [How Spotlight indexes in Golden Gate](https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/) (The Eclectic Light Company, 2026-10-20, 7/10): Log timings of text extraction from new files on macOS 27.0.1.
-3. [In the background: Spotlight indexing](https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/) (The Eclectic Light Company, 2026-02-10, 7/10): Duration and priority of text extraction after startup on macOS 26.2.
-4. [Fixing mediaanalysisd Storage and CPU Use](https://mjtsai.com/blog/2025/07/07/fixing-mediaanalysisd-storage-and-cpu-use/) (Michael Tsai, 2025-07-07, 7/10): Reports of storage and CPU problems, with reader comments up to macOS 26.1.
-5. [How do Live Text and Visual Look Up work now?](https://eclecticlight.co/2025/08/12/how-do-live-text-and-visual-look-up-work-now/) (The Eclectic Light Company, 2025-08-12, 6/10): Follows one image through the logs, from first request to network query.
+1. [How QuickLook Preview doesn't tell Apple about images](https://eclecticlight.co/2023/01/27/how-quicklook-preview-doesnt-tell-apple-about-images/) (The Eclectic Light Company, 2023-01-27): Examines firewall alerts for this process and what the connections were for.
+2. [How Spotlight indexes in Golden Gate](https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/) (The Eclectic Light Company, 2026-10-20): Log timings of text extraction from new files on macOS 27.0.1.
+3. [In the background: Spotlight indexing](https://eclecticlight.co/2026/02/10/in-the-background-spotlight-indexing/) (The Eclectic Light Company, 2026-02-10): Duration and priority of text extraction after startup on macOS 26.2.
+4. [Fixing mediaanalysisd Storage and CPU Use](https://mjtsai.com/blog/2025/07/07/fixing-mediaanalysisd-storage-and-cpu-use/) (Michael Tsai, 2025-07-07): Reports of storage and CPU problems, with reader comments up to macOS 26.1.
+5. [How do Live Text and Visual Look Up work now?](https://eclecticlight.co/2025/08/12/how-do-live-text-and-visual-look-up-work-now/) (The Eclectic Light Company, 2025-08-12): Follows one image through the logs, from first request to network query.
 
 ## Not known yet
 

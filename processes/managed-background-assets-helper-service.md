@@ -36,11 +36,13 @@ This XPC service in Apple's private ManagedBackgroundAssets framework checks whe
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.backgroundassets.managed.helper.service`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/PrivateFrameworks/ManagedBackgroundAssets.framework/Versions/A/XPCServices/Managed Background Assets Helper Service.xpc/Contents/MacOS/Managed Background Assets Helper Service' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.backgroundassets.managed.helper.service"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/ManagedBackgroundAssets.framework/Versions/A/XPCServices/Managed Background Assets Helper Service.xpc/Contents/MacOS/Managed Background Assets Helper Service`.
 
 ## What it costs
 
@@ -91,12 +93,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Apple-hosted asset pack not found on macOS](https://developer.apple.com/forums/thread/807154) (Apple Developer Forums, 2025, 9/10): Covers the feature on Macs, with logs, diagnostic commands and an Apple engineer's confirmation of a fix.
-2. [statusUpdates Sometimes Emits No Events for an Already Scheduled Asset Pack Download](https://developer.apple.com/forums/thread/859468) (Apple Developer Forums, 2026, 8/10): Compares this helper's logs in a working and a silent download. No reply from Apple when read.
-3. [WWDC25 session 325 on Apple-Hosted Background Assets](https://developer.apple.com/videos/play/wwdc2025/325/) (Apple Developer, 2025, 6/10): Apple explains download policies, hosting, storage and local testing.
-4. [Background Assets](https://developer.apple.com/forums/tags/background-assets) (Apple Developer Forums, 5/10): Lists current threads, including an iOS report of helper connection errors on 74 devices.
+1. [Apple-hosted asset pack not found on macOS](https://developer.apple.com/forums/thread/807154) (Apple Developer Forums, 2025): Covers the feature on Macs, with logs, diagnostic commands and an Apple engineer's confirmation of a fix.
+2. [statusUpdates Sometimes Emits No Events for an Already Scheduled Asset Pack Download](https://developer.apple.com/forums/thread/859468) (Apple Developer Forums, 2026): Compares this helper's logs in a working and a silent download. No reply from Apple when read.
+3. [WWDC25 session 325 on Apple-Hosted Background Assets](https://developer.apple.com/videos/play/wwdc2025/325/) (Apple Developer, 2025): Apple explains download policies, hosting, storage and local testing.
+4. [Background Assets](https://developer.apple.com/forums/tags/background-assets) (Apple Developer Forums): Lists current threads, including an iOS report of helper connection errors on 74 devices.
 
 ## Not known yet
 

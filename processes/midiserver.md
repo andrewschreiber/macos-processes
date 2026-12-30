@@ -34,17 +34,19 @@ A launchd agent running as the logged-in user, with one instance serving every C
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.MIDIServer`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreMIDI.framework/MIDIServer && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.MIDIServer"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreMIDI.framework/MIDIServer`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -95,12 +97,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [midi: never crash at start-up when macOS stops its MIDI server](https://github.com/radio-crestin/church-hub/pull/94) (GitHub, 2026-10-04, 9/10): Measures the macOS 27 shutdown delay and shows app crashes before and after a workaround.
-2. [test(coremidi): keep MIDIServer running during the tests](https://github.com/csound/csound/pull/3834) (GitHub, 2026-12-29, 7/10): For developers: error -304 failure counts and a helper process that keeps the server running.
-3. [Cubase 15 not opening Spins on Coremidi on Mac Tahoe](https://forums.steinberg.net/t/cubase-15-not-opening-spins-on-coremidi-on-mac-tahoe/1032712) (Steinberg Forums, 2026-05-16, 6/10): Cubase hang on macOS 26.3. One user fixed it by rebooting. One suggested step deletes third-party MIDI drivers.
-4. [macOS Mojave: TotalMix MIDIServer high CPU load](https://forum.rme-audio.de/viewtopic.php?id=27742) (RME User Forum, 2018-10-11, 5/10): Links the load to one app and the order in which devices were powered on.
+1. [midi: never crash at start-up when macOS stops its MIDI server](https://github.com/radio-crestin/church-hub/pull/94) (GitHub, 2026-10-04): Measures the macOS 27 shutdown delay and shows app crashes before and after a workaround.
+2. [test(coremidi): keep MIDIServer running during the tests](https://github.com/csound/csound/pull/3834) (GitHub, 2026-12-29): For developers: error -304 failure counts and a helper process that keeps the server running.
+3. [Cubase 15 not opening Spins on Coremidi on Mac Tahoe](https://forums.steinberg.net/t/cubase-15-not-opening-spins-on-coremidi-on-mac-tahoe/1032712) (Steinberg Forums, 2026-05-16): Cubase hang on macOS 26.3. One user fixed it by rebooting. One suggested step deletes third-party MIDI drivers.
+4. [macOS Mojave: TotalMix MIDIServer high CPU load](https://forum.rme-audio.de/viewtopic.php?id=27742) (RME User Forum, 2018-10-11): Links the load to one app and the order in which devices were powered on.
 
 ## Not known yet
 

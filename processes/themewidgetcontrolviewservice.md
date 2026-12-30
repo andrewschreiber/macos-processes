@@ -36,17 +36,19 @@ One developer's analysis says AppKit sends the tiling menu items to an XPC servi
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.appkit.xpc.ThemeWidgetControlViewService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/AppKit.framework/Versions/C/XPCServices/ThemeWidgetControlViewService.xpc/Contents/MacOS/ThemeWidgetControlViewService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.appkit.xpc.ThemeWidgetControlViewService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/AppKit.framework/Versions/C/XPCServices/ThemeWidgetControlViewService.xpc/Contents/MacOS/ThemeWidgetControlViewService`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -78,11 +80,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[Bug\]: macOS \`list\_windows\` reports the system window-sharing indicator as an ordinary application window](https://github.com/trycua/cua/issues/3909) (GitHub, 2026-09-16, 8/10): Shows the sharing indicator in window lists and how it was traced to this service.
-2. [fix(cua-driver): mark overlay and input-dead rows in list\_windows](https://github.com/trycua/cua/pull/3910) (GitHub, 2026-09-16, 7/10): Test on macOS 26.1 that tells the sharing indicator from the service's other views.
-3. [复刻 macOS 红绿灯悬停菜单](https://innei.in/posts/tinkering/macos-zoom-button-hover-menu) (innei.in, 7/10): In Chinese. Explains how the green button menu passes between app and XPC service.
+1. [\[Bug\]: macOS \`list\_windows\` reports the system window-sharing indicator as an ordinary application window](https://github.com/trycua/cua/issues/3909) (GitHub, 2026-09-16): Shows the sharing indicator in window lists and how it was traced to this service.
+2. [fix(cua-driver): mark overlay and input-dead rows in list\_windows](https://github.com/trycua/cua/pull/3910) (GitHub, 2026-09-16): Test on macOS 26.1 that tells the sharing indicator from the service's other views.
+3. [复刻 macOS 红绿灯悬停菜单](https://innei.in/posts/tinkering/macos-zoom-button-hover-menu) (innei.in): In Chinese. Explains how the green button menu passes between app and XPC service.
 
 ## Not known yet
 

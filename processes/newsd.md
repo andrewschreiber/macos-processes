@@ -36,17 +36,19 @@ It runs as the logged-in user, from Apple's private NewsDaemon framework. Apple 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.newsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/NewsDaemon.framework/newsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.newsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/NewsDaemon.framework/newsd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -93,13 +95,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How to fix Apple News download bug on macOS Big Sur](https://9to5mac.com/2021/01/25/fix-apple-news-download-bug-macos-big-sur/) (9to5Mac, 2021-01-25, 5/10): Explains the Big Sur problem and Apple Support's suggested iCloud steps.
-2. [newsd process on Big Sur downloading MASSIVE amounts of traffic](https://web.archive.org/web/20261116095821/https://discussions.apple.com/thread/252209292) (Apple Community, archived copy, 5/10): Long thread with measured traffic, host names and mixed workaround results.
-3. [Ventura newsd maxing out internet connection downloading large amounts of data](https://web.archive.org/web/20261116111855/https://discussions.apple.com/thread/254704052) (Apple Community, archived copy, 5/10): Shows that users still reported heavy downloads on macOS Ventura.
-4. [newsd chewing through many megabytes of downloads per second](https://web.archive.org/web/20261116101954/https://discussions.apple.com/thread/252539789) (Apple Community, archived copy, 4/10): A user reports continued downloads with News sync off on every device.
-5. [Monterey newsd process downloading huge amounts of data](https://web.archive.org/web/20261116112927/https://discussions.apple.com/thread/255277107) (Apple Community, archived copy, 4/10): Monterey report: the process kept coming back and used up a data cap.
+1. [How to fix Apple News download bug on macOS Big Sur](https://9to5mac.com/2021/01/25/fix-apple-news-download-bug-macos-big-sur/) (9to5Mac, 2021-01-25): Explains the Big Sur problem and Apple Support's suggested iCloud steps.
+2. [newsd process on Big Sur downloading MASSIVE amounts of traffic](https://web.archive.org/web/20261116095821/https://discussions.apple.com/thread/252209292) (Apple Community, archived copy): Long thread with measured traffic, host names and mixed workaround results.
+3. [Ventura newsd maxing out internet connection downloading large amounts of data](https://web.archive.org/web/20261116111855/https://discussions.apple.com/thread/254704052) (Apple Community, archived copy): Shows that users still reported heavy downloads on macOS Ventura.
+4. [newsd chewing through many megabytes of downloads per second](https://web.archive.org/web/20261116101954/https://discussions.apple.com/thread/252539789) (Apple Community, archived copy): A user reports continued downloads with News sync off on every device.
+5. [Monterey newsd process downloading huge amounts of data](https://web.archive.org/web/20261116112927/https://discussions.apple.com/thread/255277107) (Apple Community, archived copy): Monterey report: the process kept coming back and used up a data cap.
 
 ## Not known yet
 

@@ -34,11 +34,13 @@ This per-user launchd agent sits inside Apple's private NewDeviceOutreach framew
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ndoagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/NewDeviceOutreach.framework/ndoagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ndoagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/NewDeviceOutreach.framework/ndoagent`.
 
 ## What it costs
 
@@ -93,9 +95,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Command line to show the AppleCare status and expiration date for the Mac](https://community.jamf.com/t5/jamf-pro/command-line-to-show-the-applecare-status-and-expirate-date-for/td-p/278804) (Jamf Nation, 2022-11-29, 4/10): Admins share a script that reads the coverage end date and discuss why the file is sometimes missing.
+1. [Command line to show the AppleCare status and expiration date for the Mac](https://community.jamf.com/t5/jamf-pro/command-line-to-show-the-applecare-status-and-expirate-date-for/td-p/278804) (Jamf Nation, 2022-11-29): Admins share a script that reads the coverage end date and discuss why the file is sometimes missing.
 
 ## Not known yet
 

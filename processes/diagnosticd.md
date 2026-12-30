@@ -34,23 +34,25 @@ Apps and system processes write messages through os\_log. The separate logd daem
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.diagnosticd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/diagnosticd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.diagnosticd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/diagnosticd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Live log viewing in Console and with log stream would probably stop. (inferred)
 
@@ -103,10 +105,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Xcode 10.0 diagnosticd high CPU w/iPhone XR Simulator](https://developer.apple.com/forums/thread/108952) (Apple Developer Forums, 2018, 5/10): A case tied to the simulated iPhone XR, but not the XS or XS Max.
-2. [Watch and iPhone Simulator diagnosticd hogging CPU and Memory](https://developer.apple.com/forums/thread/81939) (Apple Developer Forums, 2017, 5/10): Many user reports from Xcode 9 to 11, with workarounds for Simulator and Playground load.
+1. [Xcode 10.0 diagnosticd high CPU w/iPhone XR Simulator](https://developer.apple.com/forums/thread/108952) (Apple Developer Forums, 2018): A case tied to the simulated iPhone XR, but not the XS or XS Max.
+2. [Watch and iPhone Simulator diagnosticd hogging CPU and Memory](https://developer.apple.com/forums/thread/81939) (Apple Developer Forums, 2017): Many user reports from Xcode 9 to 11, with workarounds for Simulator and Playground load.
 
 ## Not known yet
 

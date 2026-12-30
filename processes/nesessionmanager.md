@@ -34,11 +34,13 @@ This root launchd daemon publishes separate Mach services for content filters, f
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.nesessionmanager`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/nesessionmanager && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.nesessionmanager"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/nesessionmanager`.
 
 ## What it costs
 
@@ -54,7 +56,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - VPN and content filter sessions probably cannot start, stop or keep their network policy. (inferred)
 
@@ -103,12 +105,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [nesessionmanager “Resetting VPN On Demand” after sleep/wake](https://developer.apple.com/forums/thread/813735) (Apple Developer Forums, 6/10): A VPN developer reports this log message after sleep and wake on macOS 14 and 15.
-2. [nesessionmanager exits with active Packet Tunnel sessions and causes NEProviderStopReasonInternalError](https://developer.apple.com/forums/thread/840958) (Apple Developer Forums, 6/10): An iOS 26.5.2 report, not macOS: the daemon is ended over its memory limit and tunnels drop.
-3. [Is there official way to restart nesessionmanger on macOS instead of killing it?](https://developer.apple.com/forums/thread/729034) (Apple Developer Forums, 5/10): Covers the launchctl restart and the Apple engineer's reply that it is not supported.
-4. [nesessionmanager sometimes not deallocating tunnel on VPN disconnect](https://developer.apple.com/forums/thread/739094) (Apple Developer Forums, 4/10): A developer thread about a tunnel sometimes not released after the VPN disconnects.
+1. [nesessionmanager “Resetting VPN On Demand” after sleep/wake](https://developer.apple.com/forums/thread/813735) (Apple Developer Forums): A VPN developer reports this log message after sleep and wake on macOS 14 and 15.
+2. [nesessionmanager exits with active Packet Tunnel sessions and causes NEProviderStopReasonInternalError](https://developer.apple.com/forums/thread/840958) (Apple Developer Forums): An iOS 26.5.2 report, not macOS: the daemon is ended over its memory limit and tunnels drop.
+3. [Is there official way to restart nesessionmanger on macOS instead of killing it?](https://developer.apple.com/forums/thread/729034) (Apple Developer Forums): Covers the launchctl restart and the Apple engineer's reply that it is not supported.
+4. [nesessionmanager sometimes not deallocating tunnel on VPN disconnect](https://developer.apple.com/forums/thread/739094) (Apple Developer Forums): A developer thread about a tunnel sometimes not released after the VPN disconnects.
 
 ## Not known yet
 

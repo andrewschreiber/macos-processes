@@ -36,11 +36,13 @@ It runs system-wide as the \_appstore user, starts at load, and has entitlements
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.appstored`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AppStoreDaemon.framework/Support/appstored && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.appstored"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AppStoreDaemon.framework/Support/appstored`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.appstored`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -120,11 +122,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How to get the best out of the App Store](https://eclecticlight.co/2021/04/30/how-to-get-the-best-out-of-the-app-store/) (The Eclectic Light Company, 2021-04-30, 6/10): Walks through each update stage in the log and shows where failures happen.
-2. [appstored process downloading crazy amounts of data even when AppStore app is not running](https://web.archive.org/web/20261116111126/https://discussions.apple.com/thread/253126528) (Apple Community, 2021, archived copy, 4/10): User report of heavy background downloads on macOS 11.5.2, closed without a confirmed fix.
-3. [appstored downloading a lot of data in the background in metered connections](https://web.archive.org/web/20261116104549/https://discussions.apple.com/thread/253743988) (Apple Community, archived copy, 4/10): Report of 24 GB used on a company-managed laptop over a metered connection.
+1. [How to get the best out of the App Store](https://eclecticlight.co/2021/04/30/how-to-get-the-best-out-of-the-app-store/) (The Eclectic Light Company, 2021-04-30): Walks through each update stage in the log and shows where failures happen.
+2. [appstored process downloading crazy amounts of data even when AppStore app is not running](https://web.archive.org/web/20261116111126/https://discussions.apple.com/thread/253126528) (Apple Community, 2021, archived copy): User report of heavy background downloads on macOS 11.5.2, closed without a confirmed fix.
+3. [appstored downloading a lot of data in the background in metered connections](https://web.archive.org/web/20261116104549/https://discussions.apple.com/thread/253743988) (Apple Community, archived copy): Report of 24 GB used on a company-managed laptop over a metered connection.
 
 ## Discuss appstored
 

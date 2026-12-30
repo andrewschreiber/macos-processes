@@ -36,17 +36,19 @@ launchd runs it as an agent for the logged-in user, and one developer who examin
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.PIPAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/PIPAgent.app/Contents/MacOS/PIPAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.PIPAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/PIPAgent.app/Contents/MacOS/PIPAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -82,11 +84,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS: clearing pictureInPictureActive in didStop crashes PIPAgent on the software route](https://github.com/superuser404notfound/AetherEngine/issues/1201) (GitHub, 2026-12-05, 10/10): Crash stack, trigger and tested workaround for the abort on window close on macOS 27.0.
-2. [PiP: let the app reach macOS's PiP agent](https://github.com/starl3xx/sweeter/pull/144) (GitHub, 2026-10-15, 8/10): Logs and a sandbox check showing why a sandboxed app can be refused access.
-3. [Mac: the system's Picture in Picture, and a pinned pop-out on every desktop](https://github.com/czubaker/Specto/pull/91) (GitHub, 2026-12-17, 4/10): A second project with the same sandbox block, and the entitlement that fixed it.
+1. [macOS: clearing pictureInPictureActive in didStop crashes PIPAgent on the software route](https://github.com/superuser404notfound/AetherEngine/issues/1201) (GitHub, 2026-12-05): Crash stack, trigger and tested workaround for the abort on window close on macOS 27.0.
+2. [PiP: let the app reach macOS's PiP agent](https://github.com/starl3xx/sweeter/pull/144) (GitHub, 2026-10-15): Logs and a sandbox check showing why a sandboxed app can be refused access.
+3. [Mac: the system's Picture in Picture, and a pinned pop-out on every desktop](https://github.com/czubaker/Specto/pull/91) (GitHub, 2026-12-17): A second project with the same sandbox block, and the entitlement that fixed it.
 
 ## Not known yet
 

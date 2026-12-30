@@ -34,11 +34,13 @@ Logs published by users show it scoring what each device plays to decide which o
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.cloudpaird`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/audioaccessoryd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.cloudpaird"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/audioaccessoryd`.
 
 ## What it costs
 
@@ -106,13 +108,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\`audiomxd\` consuming CPU after macOS 27.3 update](https://developer.apple.com/forums/thread/865453) (Apple Developer Forums, 2026-12, 9/10): Logs, stack and tested workarounds for the loop with no logged-in user.
-2. [Hardware (macOS): Which Mac audio takes the AirPods from the iPhone, and what does the Mac send when its playback stops?](https://github.com/mhijazi1/librepods/issues/257) (GitHub, 2026-11-09, 9/10): Timed tests of which Mac sounds take AirPods from a playing iPhone.
-3. [Hardware: What does macOS do with AirPods ownership when 'Connect to This Mac' changes right after playback stops?](https://github.com/mhijazi1/librepods/issues/255) (GitHub, 2026-11-09, 9/10): Logs of what the Connect to This Mac setting changes.
-4. [macos-audiomxd-governor-bugfix](https://github.com/je4yfc/macos-audiomxd-governor-bugfix) (GitHub, 9/10): Explains the earlier loop, which the author says macOS 26.6.1 fixed.
-5. [Feature request: Detect competing audioaccessoryd connections that keep coreaudiod busy across logins](https://github.com/InsaneArts/atlas/issues/107) (GitHub, 2026-12-19, 8/10): Measurements of two user sessions whose copies compete.
+1. [\`audiomxd\` consuming CPU after macOS 27.3 update](https://developer.apple.com/forums/thread/865453) (Apple Developer Forums, 2026-12): Logs, stack and tested workarounds for the loop with no logged-in user.
+2. [Hardware (macOS): Which Mac audio takes the AirPods from the iPhone, and what does the Mac send when its playback stops?](https://github.com/mhijazi1/librepods/issues/257) (GitHub, 2026-11-09): Timed tests of which Mac sounds take AirPods from a playing iPhone.
+3. [Hardware: What does macOS do with AirPods ownership when 'Connect to This Mac' changes right after playback stops?](https://github.com/mhijazi1/librepods/issues/255) (GitHub, 2026-11-09): Logs of what the Connect to This Mac setting changes.
+4. [macos-audiomxd-governor-bugfix](https://github.com/je4yfc/macos-audiomxd-governor-bugfix) (GitHub): Explains the earlier loop, which the author says macOS 26.6.1 fixed.
+5. [Feature request: Detect competing audioaccessoryd connections that keep coreaudiod busy across logins](https://github.com/InsaneArts/atlas/issues/107) (GitHub, 2026-12-19): Measurements of two user sessions whose copies compete.
 
 ## Not known yet
 

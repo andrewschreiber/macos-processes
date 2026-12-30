@@ -36,11 +36,13 @@ One developer's analysis describes the app, Siri AI.app, as a small interface sh
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.campo`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Applications/Siri AI.app/Contents/MacOS/Siri AI' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.campo"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Siri AI.app/Contents/MacOS/Siri AI`.
 
 ## What it costs
 
@@ -111,12 +113,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Exploration : Siri AI (macOS 27) comme canal de Reprise, sans accessibilité](https://github.com/heraisys-sas/reprise-harness/issues/395) (GitHub, 2026-12-08, 8/10): In French. Bundle analysis and log traces showing related services and the Private Cloud Compute path.
-2. [Không đụng Siri AI (Spotlight), luật Siri mặc định tắt](https://github.com/mskkhanh/Loop/pull/4) (GitHub, 2026-12-09, 7/10): In Vietnamese. How disabling com.apple.campo broke Command-Space, and how a tool was changed to avoid it.
-3. [Ask HN: Is it impossible to disable Siri on macOS 27?](https://news.ycombinator.com/item?id=49786609) (Hacker News, 2026-09-21, 7/10): Several users compare its behavior with Siri off, and when killed or disabled.
-4. [Siri AI: Use the Siri app on Mac](https://support.apple.com/guide/mac-help/siri-ai-use-the-siri-app-q7ny3g54v9lk/mac) (Apple Support, 6/10): Apple's guide to conversations, attachments, retention and sync in the app.
+1. [Exploration : Siri AI (macOS 27) comme canal de Reprise, sans accessibilité](https://github.com/heraisys-sas/reprise-harness/issues/395) (GitHub, 2026-12-08): In French. Bundle analysis and log traces showing related services and the Private Cloud Compute path.
+2. [Không đụng Siri AI (Spotlight), luật Siri mặc định tắt](https://github.com/mskkhanh/Loop/pull/4) (GitHub, 2026-12-09): In Vietnamese. How disabling com.apple.campo broke Command-Space, and how a tool was changed to avoid it.
+3. [Ask HN: Is it impossible to disable Siri on macOS 27?](https://news.ycombinator.com/item?id=49786609) (Hacker News, 2026-09-21): Several users compare its behavior with Siri off, and when killed or disabled.
+4. [Siri AI: Use the Siri app on Mac](https://support.apple.com/guide/mac-help/siri-ai-use-the-siri-app-q7ny3g54v9lk/mac) (Apple Support): Apple's guide to conversations, attachments, retention and sync in the app.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ It is a plug-in in Apple's private AppleVirtualPlatform framework and links the 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AppleVirtualPlatform.Identity.Virtio`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/PlugIns/com.apple.AppleVirtualPlatform.Identity.Virtio.vzplugin/Contents/MacOS/com.apple.Virtualization.AppleVirtualPlatformIdentity && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AppleVirtualPlatform.Identity.Virtio"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AppleVirtualPlatform.framework/Versions/A/PlugIns/com.apple.AppleVirtualPlatform.Identity.Virtio.vzplugin/Contents/MacOS/com.apple.Virtualization.AppleVirtualPlatformIdentity`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -86,10 +88,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [The virtual machine failed to start ghcr.io/cirruslabs/macos-sequoia-xcode:16.4](https://github.com/openai/tart/issues/1067) (GitHub, 2025-05-06, 8/10): Logs from the framework's Identity category beside a key generation failure, with mixed results for several workarounds.
-2. [Using iCloud with macOS virtual machines](https://developer.apple.com/tutorials/data/documentation/virtualization/using-icloud-with-macos-virtual-machines.md) (Apple Developer Documentation, 6/10): Apple's rules for when a VM gets or changes identity, without naming the process.
+1. [The virtual machine failed to start ghcr.io/cirruslabs/macos-sequoia-xcode:16.4](https://github.com/openai/tart/issues/1067) (GitHub, 2025-05-06): Logs from the framework's Identity category beside a key generation failure, with mixed results for several workarounds.
+2. [Using iCloud with macOS virtual machines](https://developer.apple.com/tutorials/data/documentation/virtualization/using-icloud-with-macos-virtual-machines.md) (Apple Developer Documentation): Apple's rules for when a VM gets or changes identity, without naming the process.
 
 ## Not known yet
 

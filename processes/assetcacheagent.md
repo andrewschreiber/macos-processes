@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user; its man page says it has no confi
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AssetCache.agent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/AssetCacheAgent/AssetCacheAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AssetCache.agent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/AssetCacheAgent/AssetCacheAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -88,9 +90,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Content caching declarative configuration for Apple devices](https://support.apple.com/guide/deployment/depa23d42e67/web) (support.apple.com, 6/10): Lists macOS 27 declarative settings for content caching, including alerts.
+1. [Content caching declarative configuration for Apple devices](https://support.apple.com/guide/deployment/depa23d42e67/web) (support.apple.com): Lists macOS 27 declarative settings for content caching, including alerts.
 
 ## Not known yet
 

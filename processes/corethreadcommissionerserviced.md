@@ -36,11 +36,13 @@ It runs as a launchd agent for the logged-in user and offers the Mach service co
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ThreadCommissionerService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreThreadCommissionerService.framework/CoreThreadCommissionerServiced && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ThreadCommissionerService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreThreadCommissionerService.framework/CoreThreadCommissionerServiced`.
 
 ## What it costs
 
@@ -83,12 +85,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How to test application using Thread networking on MacOS?](https://developer.apple.com/forums/thread/776089) (Apple Developer Forums, 2025, 4/10): Shows the error a Mac developer got when the connection to this service was interrupted.
-2. [Thread Network API not working](https://developer.apple.com/forums/thread/775559) (Apple Developer Forums, 2025, 4/10): Shows error 4099, where the connection to this service was invalidated.
-3. [THClient "storeCredentials" error: "Can not store frozen credentials"](https://developer.apple.com/forums/thread/765080) (Apple Developer Forums, 2024-09, 4/10): Covers a credential storage error and one user's workaround: deleting saved Thread credentials in Keychain Access.
-4. [Managing Thread network credentials](https://developer.apple.com/documentation/threadnetwork/managing-thread-network-credentials.md) (Apple Developer Documentation, 4/10): Apple explains where Thread credentials are kept and when an app needs a person's consent to read them.
+1. [How to test application using Thread networking on MacOS?](https://developer.apple.com/forums/thread/776089) (Apple Developer Forums, 2025): Shows the error a Mac developer got when the connection to this service was interrupted.
+2. [Thread Network API not working](https://developer.apple.com/forums/thread/775559) (Apple Developer Forums, 2025): Shows error 4099, where the connection to this service was invalidated.
+3. [THClient "storeCredentials" error: "Can not store frozen credentials"](https://developer.apple.com/forums/thread/765080) (Apple Developer Forums, 2024-09): Covers a credential storage error and one user's workaround: deleting saved Thread credentials in Keychain Access.
+4. [Managing Thread network credentials](https://developer.apple.com/documentation/threadnetwork/managing-thread-network-credentials.md) (Apple Developer Documentation): Apple explains where Thread credentials are kept and when an app needs a person's consent to read them.
 
 ## Not known yet
 

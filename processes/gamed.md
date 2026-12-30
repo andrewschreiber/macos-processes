@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user and offers the service com.apple.g
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.gamed`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/gamed && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.gamed"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/gamed`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -109,10 +111,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Apple patches zero-day flaw in iOS 15, but without crediting outspoken researcher](https://9to5mac.com/2021/10/13/apple-patches-zero-day-flaw-in-ios-15/) (9to5mac.com, 2021-10-13, 5/10): Background on the 2021 gamed flaw and its disclosure, covering iOS, not macOS.
-2. [gamed on Mac: Network Use and Game Center](https://bytetally.app/en/process/gamed/) (bytetally.app, 2026-08-08, 4/10): A network monitor maker's list of reasons for the traffic and how to measure it.
+1. [Apple patches zero-day flaw in iOS 15, but without crediting outspoken researcher](https://9to5mac.com/2021/10/13/apple-patches-zero-day-flaw-in-ios-15/) (9to5mac.com, 2021-10-13): Background on the 2021 gamed flaw and its disclosure, covering iOS, not macOS.
+2. [gamed on Mac: Network Use and Game Center](https://bytetally.app/en/process/gamed/) (bytetally.app, 2026-08-08): A network monitor maker's list of reasons for the traffic and how to measure it.
 
 ## Not known yet
 

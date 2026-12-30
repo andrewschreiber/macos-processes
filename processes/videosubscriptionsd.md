@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user, offers the service com.apple.Vide
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.videosubscriptionsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/videosubscriptionsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.videosubscriptionsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/videosubscriptionsd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -88,9 +90,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [App Crash after some days - videosubcriptionsd](https://developer.apple.com/forums/thread/105147) (Apple Developer Forums, 2018-06, 5/10): Crash report from an iPad on iOS 11.3, not a Mac, showing a crash on the subscription migration queue.
+1. [App Crash after some days - videosubcriptionsd](https://developer.apple.com/forums/thread/105147) (Apple Developer Forums, 2018-06): Crash report from an iPad on iOS 11.3, not a Mac, showing a crash on the subscription migration queue.
 
 ## Not known yet
 

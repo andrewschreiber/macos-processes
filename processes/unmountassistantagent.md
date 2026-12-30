@@ -34,17 +34,19 @@ It is a launchd agent that runs as the logged-in user, not as root. According to
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.UnmountAssistantAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/UnmountAssistantAgent.app/Contents/MacOS/UnmountAssistantAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.UnmountAssistantAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/UnmountAssistantAgent.app/Contents/MacOS/UnmountAssistantAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -85,10 +87,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Why can't I eject the destination volume after the backup task has completed?](https://bombich.com/kb/ccc5/why-cant-i-eject-destination-volume-after-backup-task-has-completed) (bombich.com, 2021-04-21, 7/10): Shows how to find this agent's messages in Console, and lists common backup disk blockers.
-2. [What to do when macOS won't let you unmount a volume](https://eclecticlight.co/2025/01/24/what-to-do-when-macos-wont-let-you-unmount-a-volume/) (eclecticlight.co, 2025-01-24, 6/10): Covers the eject failure message without naming the agent, and explains lsof output.
+1. [Why can't I eject the destination volume after the backup task has completed?](https://bombich.com/kb/ccc5/why-cant-i-eject-destination-volume-after-backup-task-has-completed) (bombich.com, 2021-04-21): Shows how to find this agent's messages in Console, and lists common backup disk blockers.
+2. [What to do when macOS won't let you unmount a volume](https://eclecticlight.co/2025/01/24/what-to-do-when-macos-wont-let-you-unmount-a-volume/) (eclecticlight.co, 2025-01-24): Covers the eject failure message without naming the agent, and explains lsof output.
 
 ## Not known yet
 

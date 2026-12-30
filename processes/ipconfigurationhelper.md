@@ -36,17 +36,19 @@ Apple's published source shows one job: fetching and checking details about a ne
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.IPConfiguration.IPConfigurationHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/IPConfiguration.framework/Versions/A/XPCServices/IPConfigurationHelper.xpc/Contents/MacOS/IPConfigurationHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.IPConfiguration.IPConfigurationHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/IPConfiguration.framework/Versions/A/XPCServices/IPConfigurationHelper.xpc/Contents/MacOS/IPConfigurationHelper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -72,10 +74,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [IPConfigurationHelper source folder in bootp](https://github.com/apple-oss-distributions/bootp/tree/main/IPConfigurationHelper) (GitHub (Apple OSS Distributions), 6/10): Apple's source code, with the request, validation rules and privilege drop.
-2. [RFC 8801: Discovering Provisioning Domain Names and Data](https://www.rfc-editor.org/rfc/rfc8801) (RFC Editor, 5/10): The standard behind the request: when a host may fetch the data and what the JSON contains.
+1. [IPConfigurationHelper source folder in bootp](https://github.com/apple-oss-distributions/bootp/tree/main/IPConfigurationHelper) (GitHub (Apple OSS Distributions)): Apple's source code, with the request, validation rules and privilege drop.
+2. [RFC 8801: Discovering Provisioning Domain Names and Data](https://www.rfc-editor.org/rfc/rfc8801) (RFC Editor): The standard behind the request: when a host may fetch the data and what the JSON contains.
 
 ## Not known yet
 

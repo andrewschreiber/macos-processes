@@ -36,11 +36,13 @@ launchd runs it as a per-user agent and restarts it after it quits. Users report
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.wallpaper.agent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/WallpaperAgent.app/Contents/MacOS/WallpaperAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.wallpaper.agent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/WallpaperAgent.app/Contents/MacOS/WallpaperAgent`.
 
 ## What it costs
 
@@ -105,13 +107,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[macOS 27\] com.apple.wallpaper.caches still grows unboundedly during 1-minute playlist rotation](https://github.com/MMFoundation/WallpaperMachine/issues/421) (GitHub, 2026-12-22, 9/10): Why playlist rotation creates new bitmaps, with a 7-day test after turning the option off.
-2. [Wallpaper updates fill the disk via macOS WallpaperAgent cache (~24 GB in 5 days)](https://github.com/zamanworks/iconscape/issues/1) (GitHub, 2026-12-09, 9/10): File counts, sizes, daily growth, Apple feedback numbers and a before-and-after cache clearing test.
-3. [com.apple.wallpaper.caches taking up 100GB in space](https://github.com/MMFoundation/WallpaperMachine/discussions/75) (GitHub, 2026-10-23, 8/10): How picture count and display size add up to 104 GB, and which app version reduced the growth.
-4. [MacOS Sonoma Screen Saver Configuration plist](https://github.com/JohnCoates/Aerial/issues/1332) (GitHub, 2023-10-02, 8/10): Developers work out the Index.plist format and why edits need an agent restart.
-5. [Adding wallpaper folders to macOS System Settings](https://bartreardon.github.io/2025/12/04/adding-wallpaper-folders-to-macos-system-settings.html) (bartreardon.github.io, 2025-12-04, 7/10): For admins: how macOS 26 stores added wallpaper folders, and a tool to add them.
+1. [\[macOS 27\] com.apple.wallpaper.caches still grows unboundedly during 1-minute playlist rotation](https://github.com/MMFoundation/WallpaperMachine/issues/421) (GitHub, 2026-12-22): Why playlist rotation creates new bitmaps, with a 7-day test after turning the option off.
+2. [Wallpaper updates fill the disk via macOS WallpaperAgent cache (~24 GB in 5 days)](https://github.com/zamanworks/iconscape/issues/1) (GitHub, 2026-12-09): File counts, sizes, daily growth, Apple feedback numbers and a before-and-after cache clearing test.
+3. [com.apple.wallpaper.caches taking up 100GB in space](https://github.com/MMFoundation/WallpaperMachine/discussions/75) (GitHub, 2026-10-23): How picture count and display size add up to 104 GB, and which app version reduced the growth.
+4. [MacOS Sonoma Screen Saver Configuration plist](https://github.com/JohnCoates/Aerial/issues/1332) (GitHub, 2023-10-02): Developers work out the Index.plist format and why edits need an agent restart.
+5. [Adding wallpaper folders to macOS System Settings](https://bartreardon.github.io/2025/12/04/adding-wallpaper-folders-to-macos-system-settings.html) (bartreardon.github.io, 2025-12-04): For admins: how macOS 26 stores added wallpaper folders, and a tool to add them.
 
 ## Not known yet
 

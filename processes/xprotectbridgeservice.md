@@ -36,11 +36,13 @@ According to a 2026 analysis by Arnaud Abbati, this XPC service in Apple's priva
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.XProtectBridgeService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XProtectBridgeService.xpc/Contents/MacOS/XProtectBridgeService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.XProtectBridgeService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XProtectBridgeService.xpc/Contents/MacOS/XProtectBridgeService`.
 
 ## What it costs
 
@@ -86,10 +88,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [XProtect behavioral flop](https://melomac.com/posts/xprotect-behavioral-flop/) (melomac.com, 2026-02-04, 9/10): Traces an event from kernel to database and covers a recording flaw fixed in macOS 26.2.
-2. [What do XProtect BehaviourService and Bastion rules do?](https://eclecticlight.co/2024/06/28/what-do-xprotect-behaviourservice-and-bastion-rules-do/) (eclecticlight.co, 2024-06-28, 4/10): Explains the behavior rules, but does not name this process.
+1. [XProtect behavioral flop](https://melomac.com/posts/xprotect-behavioral-flop/) (melomac.com, 2026-02-04): Traces an event from kernel to database and covers a recording flaw fixed in macOS 26.2.
+2. [What do XProtect BehaviourService and Bastion rules do?](https://eclecticlight.co/2024/06/28/what-do-xprotect-behaviourservice-and-bastion-rules-do/) (eclecticlight.co, 2024-06-28): Explains the behavior rules, but does not name this process.
 
 ## Not known yet
 

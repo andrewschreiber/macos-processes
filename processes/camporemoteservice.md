@@ -34,11 +34,13 @@ This XPC service in Apple's private CampoUIServices framework draws the Ask Siri
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CampoRemoteService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CampoUIServices.framework/Versions/A/XPCServices/CampoRemoteService.xpc/Contents/MacOS/CampoRemoteService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CampoRemoteService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CampoUIServices.framework/Versions/A/XPCServices/CampoRemoteService.xpc/Contents/MacOS/CampoRemoteService`.
 
 ## What it costs
 
@@ -92,12 +94,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Crash on mouse hover on macOS 27: Writing Tools (NSCampoLightweightUIController.m:1429) exception escapes sendEvent:](https://github.com/manaflow-ai/cmux/issues/87041) (GitHub (manaflow-ai/cmux), 2026-12-19, 8/10): Log lines and stack frames linking hover connections to app crashes, plus other affected apps.
-2. [\[BUG\] macOS 27.0.1 crash (SIGABRT) when Writing Tools CampoLightweightUI NSException hits TaoApp::sendEvent: nounwind](https://github.com/vlinx-io/VelaTerm/issues/187) (GitHub (vlinx-io/VelaTerm), 2026-11-19, 8/10): Why Rust based apps abort on the hover exception, and which update fixed it.
-3. [Right-click "Ask Siri" aborts on an unsatisfiable layout constraint](https://github.com/textmatelives/textmate/issues/94) (GitHub (textmatelives/textmate), 2026-09-29, 7/10): Reproducible crash with a report, and the service's part in the Ask Siri field.
-4. [Keep macOS's Siri affordance off Dormouse's webviews](https://github.com/diffplug/dormouse/pull/825) (GitHub (diffplug/dormouse), 2026-09-28, 7/10): Measures which developer settings suppress the Siri button in web views.
+1. [Crash on mouse hover on macOS 27: Writing Tools (NSCampoLightweightUIController.m:1429) exception escapes sendEvent:](https://github.com/manaflow-ai/cmux/issues/87041) (GitHub (manaflow-ai/cmux), 2026-12-19): Log lines and stack frames linking hover connections to app crashes, plus other affected apps.
+2. [\[BUG\] macOS 27.0.1 crash (SIGABRT) when Writing Tools CampoLightweightUI NSException hits TaoApp::sendEvent: nounwind](https://github.com/vlinx-io/VelaTerm/issues/187) (GitHub (vlinx-io/VelaTerm), 2026-11-19): Why Rust based apps abort on the hover exception, and which update fixed it.
+3. [Right-click "Ask Siri" aborts on an unsatisfiable layout constraint](https://github.com/textmatelives/textmate/issues/94) (GitHub (textmatelives/textmate), 2026-09-29): Reproducible crash with a report, and the service's part in the Ask Siri field.
+4. [Keep macOS's Siri affordance off Dormouse's webviews](https://github.com/diffplug/dormouse/pull/825) (GitHub (diffplug/dormouse), 2026-09-28): Measures which developer settings suppress the Siri button in web views.
 
 ## Not known yet
 

@@ -34,11 +34,13 @@ This app extension inside Notes.app links Apple's Intents framework, and its ent
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Notes.IntentsExtension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Notes.app/Contents/PlugIns/com.apple.Notes.IntentsExtension.appex/Contents/MacOS/com.apple.Notes.IntentsExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Notes.IntentsExtension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Notes.app/Contents/PlugIns/com.apple.Notes.IntentsExtension.appex/Contents/MacOS/com.apple.Notes.IntentsExtension`.
 
 ## What it costs
 
@@ -82,7 +84,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ launchd runs it as root through the com.apple.NetworkSharing job. An older versi
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.InternetSharing`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/InternetSharing && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.InternetSharing"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/InternetSharing`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -108,13 +110,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [A vmnet network starting deletes a running network's bridge when both were given the same bridge name](https://github.com/nicholas-lonsinger/kernova/issues/2181) (GitHub (kernova), 2026-11-30, 10/10): Log lines for the bridge name collision and the macOS 27.3 recheck.
-2. [Stop the vmnet anchor on every helper exit (stacked on \#2357)](https://github.com/apple/container/pull/2633) (GitHub (apple/container), 2026-12-10, 8/10): Traces a daemon hang to a stuck rtadvd child process, with a spindump and workaround.
-3. [VM hangs at "Starting…" when vmnet can't start the local network interface](https://github.com/TablePlus/VMPal-issue-tracker/issues/46) (GitHub (VMPal), 2026-10-12, 8/10): Symptoms of a hung daemon on macOS 27.0.1, including a stale interface on bridge100.
-4. [Pin each vmnet network's bridge with an anchor interface (\#2051)](https://github.com/apple/container/pull/2357) (GitHub (apple/container), 2026-10-06, 8/10): How bridges are destroyed and reused, and why subnets can stay stranded.
-5. [vmnet\_network\_ref loses its DHCP reservations and port-forwarding rules when its last interface leaves](https://developer.apple.com/forums/thread/847642) (Apple Developer Forums, 2026-09, 7/10): A small reproduction of lost DHCP reservations and port forwarding rules.
+1. [A vmnet network starting deletes a running network's bridge when both were given the same bridge name](https://github.com/nicholas-lonsinger/kernova/issues/2181) (GitHub (kernova), 2026-11-30): Log lines for the bridge name collision and the macOS 27.3 recheck.
+2. [Stop the vmnet anchor on every helper exit (stacked on \#2357)](https://github.com/apple/container/pull/2633) (GitHub (apple/container), 2026-12-10): Traces a daemon hang to a stuck rtadvd child process, with a spindump and workaround.
+3. [VM hangs at "Starting…" when vmnet can't start the local network interface](https://github.com/TablePlus/VMPal-issue-tracker/issues/46) (GitHub (VMPal), 2026-10-12): Symptoms of a hung daemon on macOS 27.0.1, including a stale interface on bridge100.
+4. [Pin each vmnet network's bridge with an anchor interface (\#2051)](https://github.com/apple/container/pull/2357) (GitHub (apple/container), 2026-10-06): How bridges are destroyed and reused, and why subnets can stay stranded.
+5. [vmnet\_network\_ref loses its DHCP reservations and port-forwarding rules when its last interface leaves](https://developer.apple.com/forums/thread/847642) (Apple Developer Forums, 2026-09): A small reproduction of lost DHCP reservations and port forwarding rules.
 
 ## Not known yet
 

@@ -35,17 +35,19 @@ This Apple daemon runs as root and launchd keeps it alive, so its presence alone
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.inboxupdaterd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/inboxupdaterd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.inboxupdaterd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/inboxupdaterd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -82,9 +84,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Your next MacBook may come out of the box already up to date–but how?](https://www.macworld.com/article/2843766/your-next-macbook-may-come-out-of-the-box-already-up-to-date-but-how.html) (Macworld, 2025-07-09, 4/10): Background on sealed-box updates for Macs. It does not name inboxupdaterd, so the connection is inferred.
+1. [Your next MacBook may come out of the box already up to date–but how?](https://www.macworld.com/article/2843766/your-next-macbook-may-come-out-of-the-box-already-up-to-date-but-how.html) (Macworld, 2025-07-09): Background on sealed-box updates for Macs. It does not name inboxupdaterd, so the connection is inferred.
 
 ## Not known yet
 

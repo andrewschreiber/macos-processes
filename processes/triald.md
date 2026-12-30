@@ -36,11 +36,13 @@ Howard Oakley of The Eclectic Light Company concluded from its logs that Trial a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.triald`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/triald && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.triald"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/triald`.
 
 ## What it costs
 
@@ -54,7 +56,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Features such as Siri would probably stop getting updated models and experiment settings through Trial. (inferred)
 - Play Next in Music appeared to break for one user who emptied and locked ~/Library/Trial. ([reported](https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/))
@@ -112,13 +114,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What is triald and why is it taking so much disk space?](https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/) (The Eclectic Light Company, 2022-03-31, 7/10): Studies the service, its folder and daily schedule; reader comments cover the database and backups.
-2. [Digging deeper into Trial using Mints](https://eclecticlight.co/2022/04/04/digging-deeper-into-trial-using-mints/) (The Eclectic Light Company, 2022-04-04, 6/10): Shows 24 hours of Trial in the unified log and which features call it.
-3. [triald Process Using High CPU on Mac, What's Going On?](https://osxdaily.com/2022/06/19/triald-process-using-high-cpu-on-mac-whats-going-on) (OSXDaily, 2022-06-19, 5/10): Collects workarounds such as turning off Siri, with mixed results and reader comments on what helped.
-4. [Does anyone know what the process triald actually does?](https://talk.tidbits.com/t/does-anyone-know-what-the-process-triald-actually-does/18556) (TidBITS Talk, 2022-03-27, 5/10): One user reports high CPU use that ended after deleting Siri and Dictation history.
-5. [triald is all about Machine Learning](https://eclecticlight.co/2022/04/06/triald-is-all-about-machine-learning/) (The Eclectic Light Company, 2022-04-06, 4/10): Explains why the author thinks Trial delivers models rather than trains them.
+1. [What is triald and why is it taking so much disk space?](https://eclecticlight.co/2022/03/31/what-is-triald-and-why-is-it-taking-so-much-disk-space/) (The Eclectic Light Company, 2022-03-31): Studies the service, its folder and daily schedule; reader comments cover the database and backups.
+2. [Digging deeper into Trial using Mints](https://eclecticlight.co/2022/04/04/digging-deeper-into-trial-using-mints/) (The Eclectic Light Company, 2022-04-04): Shows 24 hours of Trial in the unified log and which features call it.
+3. [triald Process Using High CPU on Mac, What's Going On?](https://osxdaily.com/2022/06/19/triald-process-using-high-cpu-on-mac-whats-going-on) (OSXDaily, 2022-06-19): Collects workarounds such as turning off Siri, with mixed results and reader comments on what helped.
+4. [Does anyone know what the process triald actually does?](https://talk.tidbits.com/t/does-anyone-know-what-the-process-triald-actually-does/18556) (TidBITS Talk, 2022-03-27): One user reports high CPU use that ended after deleting Siri and Dictation history.
+5. [triald is all about Machine Learning](https://eclecticlight.co/2022/04/06/triald-is-all-about-machine-learning/) (The Eclectic Light Company, 2022-04-06): Explains why the author thinks Trial delivers models rather than trains them.
 
 ## Not known yet
 

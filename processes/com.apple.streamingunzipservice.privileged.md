@@ -36,11 +36,13 @@ This XPC service in Apple's private StreamingZip framework writes there through 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.StreamingUnzipService.privileged`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/StreamingZip.framework/Versions/A/XPCServices/com.apple.StreamingUnzipService.privileged.xpc/Contents/MacOS/com.apple.StreamingUnzipService.privileged && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.StreamingUnzipService.privileged"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/StreamingZip.framework/Versions/A/XPCServices/com.apple.StreamingUnzipService.privileged.xpc/Contents/MacOS/com.apple.StreamingUnzipService.privileged`.
 
 ## What it costs
 
@@ -81,10 +83,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [The Nightmare of Apple's OTA Update: Bypassing the Signature Verification and Pwning the Kernel](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/) (jhftss.github.io, 2023-10-15, 7/10): Explains why Apple added the service and how it fits into updates.
-2. [How does Ventura update faster? Inside the macOS update process](https://eclecticlight.co/2022/11/14/how-does-ventura-update-faster-inside-the-macos-update-process/) (eclecticlight.co, 2022-11-14, 5/10): Follows a Ventura update through the log, showing when the non-privileged unzip service is busy.
+1. [The Nightmare of Apple's OTA Update: Bypassing the Signature Verification and Pwning the Kernel](https://jhftss.github.io/The-Nightmare-of-Apple-OTA-Update/) (jhftss.github.io, 2023-10-15): Explains why Apple added the service and how it fits into updates.
+2. [How does Ventura update faster? Inside the macOS update process](https://eclecticlight.co/2022/11/14/how-does-ventura-update-faster-inside-the-macos-update-process/) (eclecticlight.co, 2022-11-14): Follows a Ventura update through the log, showing when the non-privileged unzip service is busy.
 
 ## Not known yet
 

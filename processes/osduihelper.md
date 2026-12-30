@@ -36,17 +36,19 @@ Part of Apple's OSDFramework, it is a launchd agent for the logged-in user, reac
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.OSDUIHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/OSDUIHelper.app/Contents/MacOS/OSDUIHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.OSDUIHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/OSDUIHelper.app/Contents/MacOS/OSDUIHelper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -76,11 +78,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What is the new name of the OSDUIHelper process on macOS Tahoe?](https://developer.apple.com/forums/thread/804054) (Apple Developer Forums, 2025-10, 9/10): An Apple engineer explains why apps should not kill this process or rely on its name or behavior.
-2. [How to hide or replace the volume and brightness pop-up on a Mac (2026)](https://egemertbalcik.com/notes/replace-volume-brightness-hud-mac/) (egemertbalcik.com, 2026-11-03, 7/10): Compares replacement overlay apps and explains why pausing this helper no longer hides the macOS 26 pop-up.
-3. [mac-hardware-volume-control README](https://github.com/eamq/mac-hardware-volume-control/blob/main/README.md) (GitHub, 6/10): Describes how a tool uses this helper on recent macOS, and why it cannot show the newer banner.
+1. [What is the new name of the OSDUIHelper process on macOS Tahoe?](https://developer.apple.com/forums/thread/804054) (Apple Developer Forums, 2025-10): An Apple engineer explains why apps should not kill this process or rely on its name or behavior.
+2. [How to hide or replace the volume and brightness pop-up on a Mac (2026)](https://egemertbalcik.com/notes/replace-volume-brightness-hud-mac/) (egemertbalcik.com, 2026-11-03): Compares replacement overlay apps and explains why pausing this helper no longer hides the macOS 26 pop-up.
+3. [mac-hardware-volume-control README](https://github.com/eamq/mac-hardware-volume-control/blob/main/README.md) (GitHub): Describes how a tool uses this helper on recent macOS, and why it cannot show the newer banner.
 
 ## Not known yet
 

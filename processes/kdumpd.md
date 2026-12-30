@@ -36,17 +36,19 @@ The panicking Mac is the client and gets the server's address through boot argum
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.kdumpd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/kdumpd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.kdumpd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/kdumpd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -92,12 +94,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Technical Note TN2118](https://discmaster.textfiles.com/file/19409/Dev.CD%20Mar%2005.iso/%20What's%20New/Technical%20Notes%20and%20Q&As/ADC%20Reference%20Library/technotes/tn2004/tn2118.html?html=true) (discmaster.textfiles.com, 2004, 7/10): Archived Apple note on design, file naming and security risks, with obsolete setup steps.
-2. [MacOS Two-machine Kernel Debugging](https://diverto.github.io/2022/03/06/macos-two-Machine-kernel-debugging) (diverto.github.io, 2022-03-06, 6/10): Full setup on macOS 12, with separate limits for Apple silicon and Intel. Targets need SIP disabled.
-3. [Network Kernel Core Dump](https://steipete.me/posts/2020/network-kernel-core-dump) (steipete.me, 2020, 6/10): Steps for both Macs, including boot arguments and forcing a dump when the client hangs.
-4. [Setting Up a Core Dump Server](https://manualsdump.com/en/manuals/apple-10.6/145821/178) (manualsdump.com, 6/10): Copy of an Apple 10.6 manual page with server requirements, directory permissions and the check command.
+1. [Technical Note TN2118](https://discmaster.textfiles.com/file/19409/Dev.CD%20Mar%2005.iso/%20What's%20New/Technical%20Notes%20and%20Q&As/ADC%20Reference%20Library/technotes/tn2004/tn2118.html?html=true) (discmaster.textfiles.com, 2004): Archived Apple note on design, file naming and security risks, with obsolete setup steps.
+2. [MacOS Two-machine Kernel Debugging](https://diverto.github.io/2022/03/06/macos-two-Machine-kernel-debugging) (diverto.github.io, 2022-03-06): Full setup on macOS 12, with separate limits for Apple silicon and Intel. Targets need SIP disabled.
+3. [Network Kernel Core Dump](https://steipete.me/posts/2020/network-kernel-core-dump) (steipete.me, 2020): Steps for both Macs, including boot arguments and forcing a dump when the client hangs.
+4. [Setting Up a Core Dump Server](https://manualsdump.com/en/manuals/apple-10.6/145821/178) (manualsdump.com): Copy of an Apple 10.6 manual page with server requirements, directory permissions and the check command.
 
 ## Not known yet
 

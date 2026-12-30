@@ -36,11 +36,13 @@ launchd runs it as root under the job com.apple.familycontrols; Apple's man page
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.parentalcontrolsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/FamilyControls.framework/Resources/parentalcontrolsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.parentalcontrolsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/FamilyControls.framework/Resources/parentalcontrolsd`.
 
 ## What it costs
 
@@ -100,9 +102,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [parentalcontrolsd CPU/RAM Usage](https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854) (Jamf Nation, 2016-04-22, 5/10): Long admin thread, 2016 to 2019, on profiles, macOS versions and workarounds for high CPU and memory use.
+1. [parentalcontrolsd CPU/RAM Usage](https://community.jamf.com/general-discussions-2/parentalcontrolsd-cpu-ram-usage-10854) (Jamf Nation, 2016-04-22): Long admin thread, 2016 to 2019, on profiles, macOS versions and workarounds for high CPU and memory use.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ It runs as an agent for the logged-in user and as a daemon under the account \_t
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.trustevaluationagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/TrustEvaluationAgent.framework/Resources/trustevaluationagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.trustevaluationagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/TrustEvaluationAgent.framework/Resources/trustevaluationagent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -83,13 +85,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [sandbox: an agent on macOS reaches the system trust store (TrustEvaluationAgent)](https://github.com/NodeSpy/conductor/pull/221) (GitHub, 2026-11-05, 10/10): Denied lookup, curl error, and before and after tests on macOS 27.2.
-2. [sandbox: allow Keychain trust evaluation on macOS](https://github.com/Homebrew/brew/pull/24120) (GitHub, 2026-09-29, 10/10): Why Homebrew's sandbox broke Git clones with keychain-only CAs, and the merged fix.
-3. [Apple OpenSSL Verification Surprises](https://hynek.me/articles/apple-openssl-verification-surprises/) (hynek.me, 2014-03-03, 8/10): How the fallback can overrule an app's own certificate checks, including pinning.
-4. [Mac sandbox: HTTPS to sites whose root CA isn't in /etc/ssl/cert.pem fails with curl error 60](https://github.com/NicL9923/agent-interface/issues/516) (GitHub, 2026-11-29, 7/10): The privacy argument against allowing the service in a sandbox, and another fix.
-5. [fix(macos): allow the trust evaluation agent in the sandbox profile](https://github.com/May-Agent/heel/pull/167) (GitHub, 2026-11-03, 6/10): The exact sandbox log line to search for.
+1. [sandbox: an agent on macOS reaches the system trust store (TrustEvaluationAgent)](https://github.com/NodeSpy/conductor/pull/221) (GitHub, 2026-11-05): Denied lookup, curl error, and before and after tests on macOS 27.2.
+2. [sandbox: allow Keychain trust evaluation on macOS](https://github.com/Homebrew/brew/pull/24120) (GitHub, 2026-09-29): Why Homebrew's sandbox broke Git clones with keychain-only CAs, and the merged fix.
+3. [Apple OpenSSL Verification Surprises](https://hynek.me/articles/apple-openssl-verification-surprises/) (hynek.me, 2014-03-03): How the fallback can overrule an app's own certificate checks, including pinning.
+4. [Mac sandbox: HTTPS to sites whose root CA isn't in /etc/ssl/cert.pem fails with curl error 60](https://github.com/NicL9923/agent-interface/issues/516) (GitHub, 2026-11-29): The privacy argument against allowing the service in a sandbox, and another fix.
+5. [fix(macos): allow the trust evaluation agent in the sandbox profile](https://github.com/May-Agent/heel/pull/167) (GitHub, 2026-11-03): The exact sandbox log line to search for.
 
 ## Not known yet
 

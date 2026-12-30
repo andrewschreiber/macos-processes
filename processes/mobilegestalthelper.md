@@ -35,17 +35,19 @@ launchd runs it as root with the Mach service com.apple.mobilegestalt.xpc. On th
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.MobileGestaltHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/MobileGestaltHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.MobileGestaltHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/MobileGestaltHelper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -72,7 +74,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## launchd jobs
 
-- `com.apple.mobilegestalt.xpc` (daemon), session: [object Object]: `/System/Library/LaunchDaemons/com.apple.mobilegestalt.xpc.plist`
+- `com.apple.mobilegestalt.xpc` (daemon), session: System (behind a feature flag): `/System/Library/LaunchDaemons/com.apple.mobilegestalt.xpc.plist`
 
 ## Security history
 
@@ -80,11 +82,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[iOS\] Issue a temporary extension to the MobileGestalt daemon when the MobileGestalt cache is invalid](https://bugs.webkit.org/show_bug.cgi?id=214965) (WebKit Bugzilla, 2020-07-30, 6/10): Explains what fails on iOS when a sandboxed process cannot reach the daemon.
-2. [Guess-Talt: Reversing iOS's system property provider](https://newosxbook.com/articles/guesstalt.html) (newosxbook.com, 2015-05-23, 5/10): Shows how the library, its cache and this helper interacted on iOS 8.
-3. [Is there a way to use libMobileGestalt.tbd in an Apple-approved manner?](https://developer.apple.com/forums/thread/793602) (Apple Developer Forums, 2025-07, 4/10): An Apple engineer explains that the library behind this helper is not an API for developers.
+1. [\[iOS\] Issue a temporary extension to the MobileGestalt daemon when the MobileGestalt cache is invalid](https://bugs.webkit.org/show_bug.cgi?id=214965) (WebKit Bugzilla, 2020-07-30): Explains what fails on iOS when a sandboxed process cannot reach the daemon.
+2. [Guess-Talt: Reversing iOS's system property provider](https://newosxbook.com/articles/guesstalt.html) (newosxbook.com, 2015-05-23): Shows how the library, its cache and this helper interacted on iOS 8.
+3. [Is there a way to use libMobileGestalt.tbd in an Apple-approved manner?](https://developer.apple.com/forums/thread/793602) (Apple Developer Forums, 2025-07): An Apple engineer explains that the library behind this helper is not an API for developers.
 
 ## Not known yet
 

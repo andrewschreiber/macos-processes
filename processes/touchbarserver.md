@@ -34,17 +34,19 @@ launchd runs this render server, as Apple's man page calls it, as a root daemon 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.touchbarserver`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/TouchBarServer && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.touchbarserver"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/TouchBarServer`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -89,10 +91,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macbook-fix-touchbar](https://github.com/miquels/macbook-fix-touchbar) (GitHub, 6/10): Links Touch Bar hardware hangs to watchdog reboots; the workaround adds a sudo rule for every user.
-2. [touchbar-guard](https://github.com/g-autof/touchbar-guard) (GitHub, 6/10): Describes ghost touches and kernel panics on Macs with a dead Touch Bar display. The tool is a third-party daemon.
+1. [macbook-fix-touchbar](https://github.com/miquels/macbook-fix-touchbar) (GitHub): Links Touch Bar hardware hangs to watchdog reboots; the workaround adds a sudo rule for every user.
+2. [touchbar-guard](https://github.com/g-autof/touchbar-guard) (GitHub): Describes ghost touches and kernel panics on Macs with a dead Touch Bar display. The tool is a third-party daemon.
 
 ## Not known yet
 

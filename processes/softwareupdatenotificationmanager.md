@@ -36,11 +36,13 @@ It is a per-user launchd agent inside Apple's private SoftwareUpdate framework, 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.SoftwareUpdateNotificationManager`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SoftwareUpdate.framework/Resources/SoftwareUpdateNotificationManager.app/Contents/MacOS/SoftwareUpdateNotificationManager && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.SoftwareUpdateNotificationManager"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SoftwareUpdate.framework/Resources/SoftwareUpdateNotificationManager.app/Contents/MacOS/SoftwareUpdateNotificationManager`.
 
 ## What it costs
 
@@ -104,11 +106,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How your Mac can update macOS when you don't want it to](https://eclecticlight.co/2025/02/27/how-your-mac-can-update-macos-when-you-dont-want-it-to/) (The Eclectic Light Company, 2025-02-27, 8/10): Traces an unwanted overnight update from 15.1.1 to 15.3.1 through the log.
-2. [Can you avoid a forced upgrade to Sonoma?](https://eclecticlight.co/2024/02/12/can-you-avoid-a-forced-upgrade-to-sonoma/) (The Eclectic Light Company, 2024-02-12, 7/10): Shows how the process decides when to post a major upgrade notice, and how to delay it.
-3. [DDM Software Update Logs](https://www.sudoade.com/ddm-software-update-logs-2/) (sudoade.com, 6/10): Log lines from a managed update to macOS 14.1.1, including this process's forced restart.
+1. [How your Mac can update macOS when you don't want it to](https://eclecticlight.co/2025/02/27/how-your-mac-can-update-macos-when-you-dont-want-it-to/) (The Eclectic Light Company, 2025-02-27): Traces an unwanted overnight update from 15.1.1 to 15.3.1 through the log.
+2. [Can you avoid a forced upgrade to Sonoma?](https://eclecticlight.co/2024/02/12/can-you-avoid-a-forced-upgrade-to-sonoma/) (The Eclectic Light Company, 2024-02-12): Shows how the process decides when to post a major upgrade notice, and how to delay it.
+3. [DDM Software Update Logs](https://www.sudoade.com/ddm-software-update-logs-2/) (sudoade.com): Log lines from a managed update to macOS 14.1.1, including this process's forced restart.
 
 ## Not known yet
 

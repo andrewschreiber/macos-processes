@@ -34,17 +34,19 @@ It is a launchd agent that runs as the logged-in user. An older copy of its job,
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ReportGPURestart`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/ReportGPURestart && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ReportGPURestart"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/ReportGPURestart`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -80,9 +82,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Recurring error: A graphics problem has been detected](https://web.archive.org/web/20261116190321/https://discussions.apple.com/thread/6596475) (Apple Community, 2014-10, archived copy, 4/10): Yosemite users compare causes of a repeating graphics alert, including the stale link.
+1. [Recurring error: A graphics problem has been detected](https://web.archive.org/web/20261116190321/https://discussions.apple.com/thread/6596475) (Apple Community, 2014-10, archived copy): Yosemite users compare causes of a repeating graphics alert, including the stale link.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ macOS runs two copies: an agent for the logged-in user, and a privileged daemon 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.nsurlsessiond`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/nsurlsessiond && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.nsurlsessiond"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/nsurlsessiond`.
 
 ## What it costs
 
@@ -106,13 +108,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Completed macOS upgrade stays under nsurlsessiond when the log names softwareupdated](https://github.com/kevinabouhanna/NetworkMonitor/issues/809) (GitHub, 2026-11-27, 10/10): Traces a 17.8 GB connection to Software Update with log evidence.
-2. [Reproduce attribution of background URLSession sockets to their owners](https://github.com/kevinabouhanna/NetworkMonitor/pull/768) (GitHub, 2026-11-26, 9/10): Shows by test that one daemon process serves several apps, and how to match each connection.
-3. [URLSession Monitor](https://www.monkeybreadsoftware.com/URLSessionMonitor/) (Monkeybread Software, 2026-12-29, 8/10): Lists background transfers by app, with notes on hidden URLs in the log.
-4. [Excessive Data Consumption by nsurlsessiond on macOS When Microsoft Office is Installed](https://developer.apple.com/forums/thread/774246) (Apple Developer Forums, 2025-02, 4/10): One report of heavy traffic linked to a third-party app, with a short Apple staff reply.
-5. [Energy Efficiency Guide for Mac Apps: Schedule Background Networking](https://developer.apple.com/legacy/library/documentation/Performance/Conceptual/power_efficiency_guidelines_osx/SchedulingNetworkActivity.html) (Apple Developer Documentation Archive, 2016-09-13, 4/10): Explains why Apple moves transfers out of apps, and when the system retries or defers them.
+1. [Completed macOS upgrade stays under nsurlsessiond when the log names softwareupdated](https://github.com/kevinabouhanna/NetworkMonitor/issues/809) (GitHub, 2026-11-27): Traces a 17.8 GB connection to Software Update with log evidence.
+2. [Reproduce attribution of background URLSession sockets to their owners](https://github.com/kevinabouhanna/NetworkMonitor/pull/768) (GitHub, 2026-11-26): Shows by test that one daemon process serves several apps, and how to match each connection.
+3. [URLSession Monitor](https://www.monkeybreadsoftware.com/URLSessionMonitor/) (Monkeybread Software, 2026-12-29): Lists background transfers by app, with notes on hidden URLs in the log.
+4. [Excessive Data Consumption by nsurlsessiond on macOS When Microsoft Office is Installed](https://developer.apple.com/forums/thread/774246) (Apple Developer Forums, 2025-02): One report of heavy traffic linked to a third-party app, with a short Apple staff reply.
+5. [Energy Efficiency Guide for Mac Apps: Schedule Background Networking](https://developer.apple.com/legacy/library/documentation/Performance/Conceptual/power_efficiency_guidelines_osx/SchedulingNetworkActivity.html) (Apple Developer Documentation Archive, 2016-09-13): Explains why Apple moves transfers out of apps, and when the system retries or defers them.
 
 ## Not known yet
 

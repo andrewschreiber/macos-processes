@@ -34,11 +34,13 @@ It is an XPC service, so it runs on behalf of another process and has no launchd
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.StocksKitService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/StocksKit.framework/XPCServices/StocksKitService.xpc/Contents/MacOS/StocksKitService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.StocksKitService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/StocksKit.framework/XPCServices/StocksKitService.xpc/Contents/MacOS/StocksKitService`.
 
 ## What it costs
 
@@ -86,10 +88,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [ci(macos): allow stocks-data-service.v.aaplimg.com in the view-test job under audit](https://github.com/ArcavenAE/marvel/pull/769) (github.com, 2026-10-08, 6/10): Build machine monitoring ties a flagged Apple host to this process, with addresses and times.
-2. [How to restart Spotlight, and why you might want to](https://eclecticlight.co/2025/12/02/how-to-restart-spotlight-and-why-you-might-want-to/) (eclecticlight.co, 2025-12-02, 6/10): Log excerpts show the service ending with Spotlight; the article explains the Finder method.
+1. [ci(macos): allow stocks-data-service.v.aaplimg.com in the view-test job under audit](https://github.com/ArcavenAE/marvel/pull/769) (github.com, 2026-10-08): Build machine monitoring ties a flagged Apple host to this process, with addresses and times.
+2. [How to restart Spotlight, and why you might want to](https://eclecticlight.co/2025/12/02/how-to-restart-spotlight-and-why-you-might-want-to/) (eclecticlight.co, 2025-12-02): Log excerpts show the service ending with Spotlight; the article explains the Finder method.
 
 ## Not known yet
 

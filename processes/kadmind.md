@@ -34,17 +34,19 @@ Part of Heimdal, the Kerberos implementation in macOS, it should run only on a r
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.kadmind`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/Heimdal.framework/Helpers/kadmind && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.kadmind"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/Heimdal.framework/Helpers/kadmind`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -81,11 +83,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [kadmind.sb](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/kadmind.sb) (GitHub (apple-oss-distributions), 6/10): Apple's sandbox profile: the files, services and ports kadmind may use, for comparing with telemetry.
-2. [kadmind.c](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/kadmin/kadmind.c) (GitHub (apple-oss-distributions), 6/10): Server source code, including port selection and sandbox entry.
-3. [com.apple.Kerberos.kadmind.plist](https://github.com/apple-oss-distributions/Heimdal/blob/main/packages/mac/com.apple.Kerberos.kadmind.plist) (GitHub (apple-oss-distributions), 5/10): Apple's launchd job, with the file condition.
+1. [kadmind.sb](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/packages/mac/kadmind.sb) (GitHub (apple-oss-distributions)): Apple's sandbox profile: the files, services and ports kadmind may use, for comparing with telemetry.
+2. [kadmind.c](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/kadmin/kadmind.c) (GitHub (apple-oss-distributions)): Server source code, including port selection and sandbox entry.
+3. [com.apple.Kerberos.kadmind.plist](https://github.com/apple-oss-distributions/Heimdal/blob/main/packages/mac/com.apple.Kerberos.kadmind.plist) (GitHub (apple-oss-distributions)): Apple's launchd job, with the file condition.
 
 ## Not known yet
 

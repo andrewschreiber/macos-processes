@@ -36,23 +36,25 @@ launchd runs this server part of CUPS as root under the job org.cups.cupsd, usin
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/cupsd && echo "signed by Apple"
+codesign -v -R='anchor apple' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/cupsd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`org.cups.cupsd`). With System Integrity Protection on, it stayed off after two restarts. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -103,10 +105,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Tahoe 26.2 breaks printing with PaperCut](https://developer.apple.com/forums/thread/811948) (Apple Developer Forums, 2026-01, 10/10): An Apple engineer explains why cupsd ignores cups-files.conf since macOS 26.2 and what vendors can do.
-2. [Allow non-administrator users to install printers on macOS](https://learn.microsoft.com/en-us/universal-print/macos/universal-print-macos-guide-remove-admin-requirement) (Microsoft Learn, 2026-06-04, 5/10): Shows a full macOS cupsd.conf, including the rule for who may add printers.
+1. [Tahoe 26.2 breaks printing with PaperCut](https://developer.apple.com/forums/thread/811948) (Apple Developer Forums, 2026-01): An Apple engineer explains why cupsd ignores cups-files.conf since macOS 26.2 and what vendors can do.
+2. [Allow non-administrator users to install printers on macOS](https://learn.microsoft.com/en-us/universal-print/macos/universal-print-macos-guide-remove-admin-requirement) (Microsoft Learn, 2026-06-04): Shows a full macOS cupsd.conf, including the rule for who may add printers.
 
 ## Not known yet
 

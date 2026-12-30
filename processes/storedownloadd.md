@@ -36,17 +36,19 @@ This launchd agent in Apple's private CommerceKit framework runs as the logged-i
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.storedownloadd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/storedownloadd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.storedownloadd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/storedownloadd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -94,11 +96,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\`update\` hangs on macOS 27.4 beta: storedownloadd rejects mas (code signing requirement \`anchor apple\`)](https://github.com/mas-cli/mas/issues/1375) (GitHub (mas-cli/mas), 2026-12-16, 9/10): Logs showing why mas hangs on the 27.4 beta, confirmed by other users. No fix yet.
-2. [vpp redownload call timed out \<mdmclienterror:72\>](https://community.jamf.com:443/t5/jamf-pro/vpp-redownload-call-timed-out-lt-mdmclienterror-72-gt/td-p/206286) (Jamf Community, 2019-02-18, 7/10): Crash report and logs from failed managed installs on macOS 10.14. A fix was reported, but some admins still saw failures.
-3. [Was ist storedownloadd und warum läuft dieser Prozess auf meinem Mac?](https://www.sir-apfelot.de/was-ist-storedownloadd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-57271/) (Sir Apfelot, 2024-01-26, 4/10): German explanation, with advice for one app's stuck update.
+1. [\`update\` hangs on macOS 27.4 beta: storedownloadd rejects mas (code signing requirement \`anchor apple\`)](https://github.com/mas-cli/mas/issues/1375) (GitHub (mas-cli/mas), 2026-12-16): Logs showing why mas hangs on the 27.4 beta, confirmed by other users. No fix yet.
+2. [vpp redownload call timed out \<mdmclienterror:72\>](https://community.jamf.com:443/t5/jamf-pro/vpp-redownload-call-timed-out-lt-mdmclienterror-72-gt/td-p/206286) (Jamf Community, 2019-02-18): Crash report and logs from failed managed installs on macOS 10.14. A fix was reported, but some admins still saw failures.
+3. [Was ist storedownloadd und warum läuft dieser Prozess auf meinem Mac?](https://www.sir-apfelot.de/was-ist-storedownloadd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-57271/) (Sir Apfelot, 2024-01-26): German explanation, with advice for one app's stuck update.
 
 ## Not known yet
 

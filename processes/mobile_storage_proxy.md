@@ -35,17 +35,19 @@ This root launchd daemon offers the Mach service com.apple.mobile.storage\_mount
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mobile_storage_proxy`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/mobile_storage_proxy && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mobile_storage_proxy"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/mobile_storage_proxy`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -78,9 +80,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [gist:4118235](https://gist.github.com/4118235) (gist.github.com, 2012-11-20, 4/10): An iPhone log, not a Mac log, that shows its lookup and mount errors next to those of MobileStorageMounter.
+1. [gist:4118235](https://gist.github.com/4118235) (gist.github.com, 2012-11-20): An iPhone log, not a Mac log, that shows its lookup and mount errors next to those of MobileStorageMounter.
 
 ## Not known yet
 

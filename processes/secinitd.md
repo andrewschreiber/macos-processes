@@ -36,11 +36,13 @@ A third-party analysis says system library code inside the app sends the request
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.secinitd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/secinitd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.secinitd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/secinitd`.
 
 ## What it costs
 
@@ -101,13 +103,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Crash in libsystem\_secinit: failed integrity checks for container](https://developer.apple.com/forums/thread/836638) (Apple Developer Forums, 2026-07, 8/10): Apple engineer explains the container ownership check and which secinitd log entries to look for.
-2. [Sandboxed RAR helper hangs in App Sandbox initialisation on macOS 27.2](https://github.com/danieljustus/symaira-media/issues/15) (GitHub, 2026-12-12, 7/10): Stack samples and logs of a launch hang on 27.2.1, gone on 27.3, cause unknown.
-3. [HookCase examples: the secinit subsystem](https://www.github.com/steven-michaud/HookCase/blob/master/examples-secinit.md) (GitHub, 7/10): Detailed third-party analysis of how apps and secinitd communicate during sandbox setup.
-4. [Slow load time, code signing, and the sandbox container](https://michelf.ca/blog/2018/slow-load-time-code-sign-sandbox-container/) (michelf.ca, 2018-08-31, 6/10): Traces a 22 second app launch to a bloated container record, with before and after timings.
-5. [XPC between sandboxed launchd helper and app](https://developer.apple.com/forums/thread/118718) (Apple Developer Forums, 2019-06, 5/10): Apple engineer explains the user ID mismatch error and why App Sandbox does not suit daemons.
+1. [Crash in libsystem\_secinit: failed integrity checks for container](https://developer.apple.com/forums/thread/836638) (Apple Developer Forums, 2026-07): Apple engineer explains the container ownership check and which secinitd log entries to look for.
+2. [Sandboxed RAR helper hangs in App Sandbox initialisation on macOS 27.2](https://github.com/danieljustus/symaira-media/issues/15) (GitHub, 2026-12-12): Stack samples and logs of a launch hang on 27.2.1, gone on 27.3, cause unknown.
+3. [HookCase examples: the secinit subsystem](https://www.github.com/steven-michaud/HookCase/blob/master/examples-secinit.md) (GitHub): Detailed third-party analysis of how apps and secinitd communicate during sandbox setup.
+4. [Slow load time, code signing, and the sandbox container](https://michelf.ca/blog/2018/slow-load-time-code-sign-sandbox-container/) (michelf.ca, 2018-08-31): Traces a 22 second app launch to a bloated container record, with before and after timings.
+5. [XPC between sandboxed launchd helper and app](https://developer.apple.com/forums/thread/118718) (Apple Developer Forums, 2019-06): Apple engineer explains the user ID mismatch error and why App Sandbox does not suit daemons.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ launchd starts it as root from the job org.openldap.slapd. In Apple's published 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.slapd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/slapd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.slapd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/slapd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -97,12 +99,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Recovering A Corrupt OpenLDAP Database On OSX Server](https://prestonlee.com/?p=657) (prestonlee.com, 2009-07-08, 8/10): Log lines from a slapd restart loop, the repair, and other recovery routes in the comments.
-2. [Fix a broken Open Directory](https://automatica-astro.pages.dev/2016/01/fix-a-broken-open-directory) (Automatica, 2016-01-20, 6/10): Full commands for repairing both databases or restoring them from a server backup.
-3. [org.openldap.slapd.plist](https://raw.githubusercontent.com/apple-oss-distributions/OpenLDAP/main/AppleExtras/Resources/org.openldap.slapd.plist) (Apple open source on GitHub, 5/10): Launch arguments, file limits and the keep-alive condition.
-4. [OpenLDAP Software 2.4 Administrator's Guide: Running slapd](https://www.openldap.org/doc/admin24/runningslapd.html) (OpenLDAP, 4/10): The project's guide to command options, listening addresses and stopping slapd cleanly, not specific to macOS.
+1. [Recovering A Corrupt OpenLDAP Database On OSX Server](https://prestonlee.com/?p=657) (prestonlee.com, 2009-07-08): Log lines from a slapd restart loop, the repair, and other recovery routes in the comments.
+2. [Fix a broken Open Directory](https://automatica-astro.pages.dev/2016/01/fix-a-broken-open-directory) (Automatica, 2016-01-20): Full commands for repairing both databases or restoring them from a server backup.
+3. [org.openldap.slapd.plist](https://raw.githubusercontent.com/apple-oss-distributions/OpenLDAP/main/AppleExtras/Resources/org.openldap.slapd.plist) (Apple open source on GitHub): Launch arguments, file limits and the keep-alive condition.
+4. [OpenLDAP Software 2.4 Administrator's Guide: Running slapd](https://www.openldap.org/doc/admin24/runningslapd.html) (OpenLDAP): The project's guide to command options, listening addresses and stopping slapd cleanly, not specific to macOS.
 
 ## Not known yet
 

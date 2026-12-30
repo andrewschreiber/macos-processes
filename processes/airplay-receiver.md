@@ -36,11 +36,13 @@ launchd starts it at load as an agent for the logged-in user and keeps it alive,
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.airplay.receiver`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/AirPlay Receiver.app/Contents/MacOS/AirPlay Receiver' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.airplay.receiver"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/AirPlay Receiver.app/Contents/MacOS/AirPlay Receiver`.
 
 ## What it costs
 
@@ -100,11 +102,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [AirBorne](https://oligo.security/blog/airborne) (Oligo Security, 2025, 8/10): Explains the 2025 AirPlay flaws and which receiver settings exposed a Mac, not this process.
-2. [The macOS system must disable Airplay Receiver](https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277124) (STIG Viewer, 2026-02-11, 6/10): Gives the compliance check and profile fix that disable the feature on macOS 26.
-3. [Disabling AirPlay Receiver](https://community.jamf.com/t5/jamf-pro/disabling-airplay-receiver/m-p/254690) (Jamf Nation, 2021-12-20, 4/10): Admins compare a profile that users could undo with the restrictions key for the feature.
+1. [AirBorne](https://oligo.security/blog/airborne) (Oligo Security, 2025): Explains the 2025 AirPlay flaws and which receiver settings exposed a Mac, not this process.
+2. [The macOS system must disable Airplay Receiver](https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277124) (STIG Viewer, 2026-02-11): Gives the compliance check and profile fix that disable the feature on macOS 26.
+3. [Disabling AirPlay Receiver](https://community.jamf.com/t5/jamf-pro/disabling-airplay-receiver/m-p/254690) (Jamf Nation, 2021-12-20): Admins compare a profile that users could undo with the restrictions key for the feature.
 
 ## Not known yet
 

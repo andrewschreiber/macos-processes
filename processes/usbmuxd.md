@@ -36,11 +36,13 @@ Its man page calls it the iOS communications daemon and says it starts at boot w
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.usbmuxd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/Resources/usbmuxd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.usbmuxd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/Resources/usbmuxd`.
 
 ## What it costs
 
@@ -99,9 +101,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Learn how iOS devices sync over USB by enabling usbmuxd's debug logs](https://worthdoingbadly.com/usbmuxdebug/) (worthdoingbadly.com, 2018-11-25, 6/10): Shows how to log which Mac programs access a connected device.
+1. [Learn how iOS devices sync over USB by enabling usbmuxd's debug logs](https://worthdoingbadly.com/usbmuxdebug/) (worthdoingbadly.com, 2018-11-25): Shows how to log which Mac programs access a connected device.
 
 ## Not known yet
 

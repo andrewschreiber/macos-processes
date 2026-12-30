@@ -34,17 +34,19 @@ This launchd agent runs as the logged-in user; Apple's man page says it has no c
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ptpcamerad`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/ptpcamerad && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ptpcamerad"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/ptpcamerad`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -88,13 +90,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 26: ptpcamerad ignores SIGTERM, so the camera is never released (needs SIGKILL)](https://github.com/DigitalN/Open-Shutter-Count/issues/34) (GitHub, 2026-11-07, 9/10): Reproduction with ioreg output on macOS 26.6.2, and the app maintainer's change.
-2. [ptp2: fall back to a USB device reset when the class reset is refused](https://github.com/gphoto/libgphoto2/pull/1306) (GitHub, 2026-08-28, 9/10): Shows how killing the process mid-transfer can leave a camera stuck, with a merged libgphoto2 fix.
-3. [macOS Multi-Camera USB Challenges](https://eclipseclick.com/blog/macos-multi-camera-usb-challenges/) (eclipseClick Blog, 2026-03-31, 7/10): A developer lists what failed and worked with Canon and Nikon cameras on one Mac.
-4. [Sudo Required To Successfully Run gphoto2 Command on Canon 5DS R from MacOS 14.1 and Newer via USB](https://github.com/gphoto/libgphoto2/issues/1064) (GitHub, 2024-11-23, 6/10): Long-running libgphoto2 issue with mixed results for sudo and repeated killing.
-5. [Sony CrSDK on macOS Apple Silicon](https://eclipseclick.com/blog/sony-crsdk-macos-apple-silicon/) (eclipseClick Blog, 2026-04-28, 5/10): Explains launchctl disable and bootout behavior for this agent on macOS 15.
+1. [macOS 26: ptpcamerad ignores SIGTERM, so the camera is never released (needs SIGKILL)](https://github.com/DigitalN/Open-Shutter-Count/issues/34) (GitHub, 2026-11-07): Reproduction with ioreg output on macOS 26.6.2, and the app maintainer's change.
+2. [ptp2: fall back to a USB device reset when the class reset is refused](https://github.com/gphoto/libgphoto2/pull/1306) (GitHub, 2026-08-28): Shows how killing the process mid-transfer can leave a camera stuck, with a merged libgphoto2 fix.
+3. [macOS Multi-Camera USB Challenges](https://eclipseclick.com/blog/macos-multi-camera-usb-challenges/) (eclipseClick Blog, 2026-03-31): A developer lists what failed and worked with Canon and Nikon cameras on one Mac.
+4. [Sudo Required To Successfully Run gphoto2 Command on Canon 5DS R from MacOS 14.1 and Newer via USB](https://github.com/gphoto/libgphoto2/issues/1064) (GitHub, 2024-11-23): Long-running libgphoto2 issue with mixed results for sudo and repeated killing.
+5. [Sony CrSDK on macOS Apple Silicon](https://eclipseclick.com/blog/sony-crsdk-macos-apple-silicon/) (eclipseClick Blog, 2026-04-28): Explains launchctl disable and bootout behavior for this agent on macOS 15.
 
 ## Not known yet
 

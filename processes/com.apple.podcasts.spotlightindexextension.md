@@ -34,11 +34,13 @@ It is an app extension inside Podcasts.app and links the Core Spotlight framewor
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.podcasts.SpotlightIndexExtension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Podcasts.app/Contents/PlugIns/com.apple.podcasts.SpotlightIndexExtension.appex/Contents/MacOS/com.apple.podcasts.SpotlightIndexExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.podcasts.SpotlightIndexExtension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Podcasts.app/Contents/PlugIns/com.apple.podcasts.SpotlightIndexExtension.appex/Contents/MacOS/com.apple.podcasts.SpotlightIndexExtension`.
 
 ## What it costs
 
@@ -84,9 +86,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Regenerating your app's indexes on demand](https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md) (Apple Developer, 4/10): Apple explains when the system runs reindexing extensions, without naming Podcasts.
+1. [Regenerating your app's indexes on demand](https://developer.apple.com/documentation/corespotlight/regenerating-your-app-s-indexes-on-demand.md) (Apple Developer): Apple explains when the system runs reindexing extensions, without naming Podcasts.
 
 ## Not known yet
 

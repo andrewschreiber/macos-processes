@@ -35,11 +35,13 @@ The launchd job com.apple.memory-maintenance runs it as root, with entitlements 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mmaintenanced`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/mmaintenanced && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mmaintenanced"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/mmaintenanced`.
 
 ## What it costs
 
@@ -75,11 +77,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [About iOS's Overnight Reboots](https://gist.github.com/coolstar/6c84a47a7a007de8bedeaf6d9eda4f6d) (gist.github.com, 2019-01-23, 6/10): Traces overnight userspace reboots on jailbroken iOS 9 to 11 devices, not macOS, to this daemon.
-2. [Predator iOS Spyware: Undocumented Anti-Analysis Techniques](https://www.jamf.com/blog/predator-spyware-anti-analysis-techniques-ios-error-codes-detection/) (jamf.com, 2026-01-14, 5/10): For defenders: reports that Predator spyware kills this daemon to hinder memory forensics, on iOS, not macOS.
-3. [mmaintenanced "OOM"](https://pastebin.com/FetvitZ4) (pastebin.com, 2016-02-03, 5/10): Raw iOS 9.0.2 log of the daemon recording a high water mark activity and starting a userspace reboot.
+1. [About iOS's Overnight Reboots](https://gist.github.com/coolstar/6c84a47a7a007de8bedeaf6d9eda4f6d) (gist.github.com, 2019-01-23): Traces overnight userspace reboots on jailbroken iOS 9 to 11 devices, not macOS, to this daemon.
+2. [Predator iOS Spyware: Undocumented Anti-Analysis Techniques](https://www.jamf.com/blog/predator-spyware-anti-analysis-techniques-ios-error-codes-detection/) (jamf.com, 2026-01-14): For defenders: reports that Predator spyware kills this daemon to hinder memory forensics, on iOS, not macOS.
+3. [mmaintenanced "OOM"](https://pastebin.com/FetvitZ4) (pastebin.com, 2016-02-03): Raw iOS 9.0.2 log of the daemon recording a high water mark activity and starting a userspace reboot.
 
 ## Not known yet
 

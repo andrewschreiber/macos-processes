@@ -36,11 +36,13 @@ The counters reach it through a memory-mapped file written with the ProactiveEve
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.proactiveeventtrackerd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/proactiveeventtrackerd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.proactiveeventtrackerd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/proactiveeventtrackerd`.
 
 ## What it costs
 
@@ -88,10 +90,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [yardens-sb-profs/proactiveeventtrackerd.sb](https://github.com/blacktop/yardens-sb-profs/blob/main/proactiveeventtrackerd.sb) (github.com, 5/10): Sandbox profile showing which paths the process may use, apparently from an iOS-family system, not macOS.
-2. [J's Entitlement DataBase](https://newosxbook.com/ent.php?osVer=MacOS15&ent=com.apple.proactive.eventtracker) (newosxbook.com, 5/10): Lists the macOS 15 programs that hold the event tracker entitlement, including Mail and suggestd.
+1. [yardens-sb-profs/proactiveeventtrackerd.sb](https://github.com/blacktop/yardens-sb-profs/blob/main/proactiveeventtrackerd.sb) (github.com): Sandbox profile showing which paths the process may use, apparently from an iOS-family system, not macOS.
+2. [J's Entitlement DataBase](https://newosxbook.com/ent.php?osVer=MacOS15&ent=com.apple.proactive.eventtracker) (newosxbook.com): Lists the macOS 15 programs that hold the event tracker entitlement, including Mail and suggestd.
 
 ## Not known yet
 

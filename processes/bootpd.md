@@ -36,17 +36,19 @@ DHCP and BOOTP are off by default and are enabled through /etc/bootpd.plist or c
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.bootpd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/bootpd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.bootpd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/bootpd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -97,13 +99,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 26 Tahoe: bridge subnet changed to 192.168.2.0/24, conflicts with local network](https://github.com/canonical/multipass/issues/4383) (GitHub (canonical/multipass), 2025-09-22, 8/10): macOS 26 subnet change, VPN and local network conflicts, and a QEMU address range workaround.
-2. [feat(runner): host VM-DHCP breaker, stop cloning while VMs get no address (default on)](https://github.com/danielraffel/tartci/pull/390) (GitHub (danielraffel/tartci), 2026-10-05, 7/10): Dated outages on a VM build host where bootpd stopped answering, with logs and recovery steps.
-3. [Configure shared networking IP address](https://github.com/utmapp/UTM/issues/3294) (GitHub (utmapp/UTM), 7/10): Choosing the VM address range in UTM, updated for macOS 26.4.
-4. [shared network mode not working on Mac M1](https://github.com/lima-vm/lima/issues/1259) (GitHub (lima-vm/lima), 2022-12-23, 6/10): Long thread on VMs without an address, with the firewall workaround and macOS 12 to 14 reports.
-5. [Remove the bootpd firewall unblock that runs sudo on macOS](https://github.com/kubernetes/minikube/pull/24219) (GitHub (kubernetes/minikube), 2026-12-09, 5/10): Why minikube dropped its automatic bootpd firewall fix.
+1. [macOS 26 Tahoe: bridge subnet changed to 192.168.2.0/24, conflicts with local network](https://github.com/canonical/multipass/issues/4383) (GitHub (canonical/multipass), 2025-09-22): macOS 26 subnet change, VPN and local network conflicts, and a QEMU address range workaround.
+2. [feat(runner): host VM-DHCP breaker, stop cloning while VMs get no address (default on)](https://github.com/danielraffel/tartci/pull/390) (GitHub (danielraffel/tartci), 2026-10-05): Dated outages on a VM build host where bootpd stopped answering, with logs and recovery steps.
+3. [Configure shared networking IP address](https://github.com/utmapp/UTM/issues/3294) (GitHub (utmapp/UTM)): Choosing the VM address range in UTM, updated for macOS 26.4.
+4. [shared network mode not working on Mac M1](https://github.com/lima-vm/lima/issues/1259) (GitHub (lima-vm/lima), 2022-12-23): Long thread on VMs without an address, with the firewall workaround and macOS 12 to 14 reports.
+5. [Remove the bootpd firewall unblock that runs sudo on macOS](https://github.com/kubernetes/minikube/pull/24219) (GitHub (kubernetes/minikube), 2026-12-09): Why minikube dropped its automatic bootpd firewall fix.
 
 ## Not known yet
 

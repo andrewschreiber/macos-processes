@@ -36,11 +36,13 @@ It runs as an agent for the logged-in user, kept alive by launchd, and shares th
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.systemuiserver`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/SystemUIServer.app/Contents/MacOS/SystemUIServer && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.systemuiserver"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/SystemUIServer.app/Contents/MacOS/SystemUIServer`.
 
 ## What it costs
 
@@ -107,12 +109,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What Is SystemUIServer on Mac? The Menu Bar Process](https://www.ribbonmac.com/guides/systemuiserver-mac) (ribbonmac.com, 2026-11-29, 9/10): Measurements from one Mac with macOS 27.0.1, and the split with Control Center. The site sells a window manager.
-2. [Q&A: No system memory](https://eclecticlight.co/2015/08/18/qa-no-system-memory/) (eclecticlight.co, 2015-08-18, 5/10): Explains how leaks in menu bar software can show up as SystemUIServer memory use. Old, but specific.
-3. [How to restart and fix frozen top menu bar on Mac](https://www.idownloadblog.com/2015/02/24/restart-frozen-menu-bar-extras-mac/) (idownloadblog.com, 2026-09-10, 4/10): Shows how to restart a frozen menu bar with Activity Monitor or Terminal.
-4. [How to remove the shadow from window screenshots in macOS](https://flaviocopes.com/remove-shadow-macos-screenshots) (flaviocopes.com, 2026-08-07, 4/10): Explains why a screenshot setting needs this restart, and how to undo the setting.
+1. [What Is SystemUIServer on Mac? The Menu Bar Process](https://www.ribbonmac.com/guides/systemuiserver-mac) (ribbonmac.com, 2026-11-29): Measurements from one Mac with macOS 27.0.1, and the split with Control Center. The site sells a window manager.
+2. [Q&A: No system memory](https://eclecticlight.co/2015/08/18/qa-no-system-memory/) (eclecticlight.co, 2015-08-18): Explains how leaks in menu bar software can show up as SystemUIServer memory use. Old, but specific.
+3. [How to restart and fix frozen top menu bar on Mac](https://www.idownloadblog.com/2015/02/24/restart-frozen-menu-bar-extras-mac/) (idownloadblog.com, 2026-09-10): Shows how to restart a frozen menu bar with Activity Monitor or Terminal.
+4. [How to remove the shadow from window screenshots in macOS](https://flaviocopes.com/remove-shadow-macos-screenshots) (flaviocopes.com, 2026-08-07): Explains why a screenshot setting needs this restart, and how to undo the setting.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ It is an XPC service inside Apple's private UIFoundation framework, and its sign
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.textkit.nsattributedstringagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/UIFoundation.framework/Versions/A/XPCServices/nsattributedstringagent.xpc/Contents/MacOS/nsattributedstringagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.textkit.nsattributedstringagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/UIFoundation.framework/Versions/A/XPCServices/nsattributedstringagent.xpc/Contents/MacOS/nsattributedstringagent`.
 
 ## What it costs
 
@@ -92,13 +94,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[Bug\]: Software Update pane hangs: nsattributedstringagent crashes in GLRendererFloat with root patches (Haswell + Kepler)](https://github.com/bridgepatcher/BridgePatcher/issues/1167) (GitHub (BridgePatcher), 2026-12-20, 9/10): Crash analysis for unsupported Macs with root patches. Its remedy modifies system files.
-2. [Fix history window hanging on HTML with unreachable images](https://github.com/p0deje/Maccy/pull/1644) (GitHub (Maccy), 2026-11-18, 9/10): Explains how unreachable images in HTML freeze a waiting app, with a stack sample.
-3. [Bug: MeetingBar leaks system icon rendition caches until com.apple.iconservices.store fills the disk](https://github.com/leits/MeetingBar/issues/984) (GitHub (MeetingBar), 2026-09-30, 8/10): Links repeated conversions to an icon cache of about 190 GB, a cause the maintainer did not confirm.
-4. [emClient 11 on MacOS 27.0.1 causes a crash in the process: nsattributedstringagent](https://forum.emclient.com/t/emclient-11-on-macos-27-0-1-causes-a-crash-in-the-process-nsattributedstringagent/119403) (eM Client forum, 2026-10-11, 7/10): Crash at app start and after wake on macOS 27.0.1. A reply points to Spotlight indexing.
-5. [Strip HTML notes without leaking mach ports](https://github.com/leits/MeetingBar/pull/953) (GitHub (MeetingBar), 2026-07-14, 7/10): Measures a Mach port leak per HTML conversion and shows the app's workaround.
+1. [\[Bug\]: Software Update pane hangs: nsattributedstringagent crashes in GLRendererFloat with root patches (Haswell + Kepler)](https://github.com/bridgepatcher/BridgePatcher/issues/1167) (GitHub (BridgePatcher), 2026-12-20): Crash analysis for unsupported Macs with root patches. Its remedy modifies system files.
+2. [Fix history window hanging on HTML with unreachable images](https://github.com/p0deje/Maccy/pull/1644) (GitHub (Maccy), 2026-11-18): Explains how unreachable images in HTML freeze a waiting app, with a stack sample.
+3. [Bug: MeetingBar leaks system icon rendition caches until com.apple.iconservices.store fills the disk](https://github.com/leits/MeetingBar/issues/984) (GitHub (MeetingBar), 2026-09-30): Links repeated conversions to an icon cache of about 190 GB, a cause the maintainer did not confirm.
+4. [emClient 11 on MacOS 27.0.1 causes a crash in the process: nsattributedstringagent](https://forum.emclient.com/t/emclient-11-on-macos-27-0-1-causes-a-crash-in-the-process-nsattributedstringagent/119403) (eM Client forum, 2026-10-11): Crash at app start and after wake on macOS 27.0.1. A reply points to Spotlight indexing.
+5. [Strip HTML notes without leaking mach ports](https://github.com/leits/MeetingBar/pull/953) (GitHub (MeetingBar), 2026-07-14): Measures a Mach port leak per HTML conversion and shows the app's workaround.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ This shell script walks the file system with find and writes file names and path
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/locate.updatedb && echo "signed by Apple"
+codesign -v -R='anchor apple' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/locate.updatedb`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -89,11 +91,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Find files fast with locate](https://eclecticlight.co/2018/03/24/find-files-fast-with-locate/) (The Eclectic Light Company, 2018-03-24, 6/10): Shows how to enable the job, force a refresh, and why Home folders are mostly missing.
-2. [updatedb.sh, source of locate.updatedb](https://raw.githubusercontent.com/apple-oss-distributions/shell_cmds/main/locate/locate/updatedb.sh) (Apple open source on GitHub, 6/10): The script itself, including the default excluded paths.
-3. [A Saturday mystery, or, locatedb considered harmful](https://tenfourfox.blogspot.com/2016/10/a-saturday-mystery-or-locatedb.html) (TenFourFox Development, 2016-10-08, 5/10): Traces an hours-long find process to the update on old Mac OS X versions.
+1. [Find files fast with locate](https://eclecticlight.co/2018/03/24/find-files-fast-with-locate/) (The Eclectic Light Company, 2018-03-24): Shows how to enable the job, force a refresh, and why Home folders are mostly missing.
+2. [updatedb.sh, source of locate.updatedb](https://raw.githubusercontent.com/apple-oss-distributions/shell_cmds/main/locate/locate/updatedb.sh) (Apple open source on GitHub): The script itself, including the default excluded paths.
+3. [A Saturday mystery, or, locatedb considered harmful](https://tenfourfox.blogspot.com/2016/10/a-saturday-mystery-or-locatedb.html) (TenFourFox Development, 2016-10-08): Traces an hours-long find process to the update on old Mac OS X versions.
 
 ## Not known yet
 

@@ -33,11 +33,13 @@ This XPC service in Apple's private MobileAccessoryUpdater framework links CoreU
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.UARPUpdaterServiceHID`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/XPCServices/UARPUpdaterServiceHID.xpc/Contents/MacOS/UARPUpdaterServiceHID && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.UARPUpdaterServiceHID"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MobileAccessoryUpdater.framework/XPCServices/UARPUpdaterServiceHID.xpc/Contents/MacOS/UARPUpdaterServiceHID`.
 
 ## What it costs
 
@@ -73,7 +75,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

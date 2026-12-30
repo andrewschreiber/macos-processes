@@ -36,11 +36,13 @@ Apple's man page says users should not run it manually. launchd defines three jo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.diskimagesiod`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/diskimagesiod && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.diskimagesiod"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/diskimagesiod`.
 
 ## What it costs
 
@@ -98,10 +100,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Dismal write performance of Disk Images](https://eclecticlight.co/2022/07/07/dismal-write-performance-of-disk-images/) (The Eclectic Light Company, 2022-07-07, 6/10): Measures disk image write speeds and compares threads and CPU use of diskimagesiod and diskimages-helper.
-2. [Time Machine and CPU cycles](https://talk.tidbits.com/t/time-machine-and-cpu-cycles/31485) (TidBITS Talk, 2025-07-13, 4/10): Follows CPU use across several Time Machine backups to a Time Capsule, which posters suspect but do not prove is the cause.
+1. [Dismal write performance of Disk Images](https://eclecticlight.co/2022/07/07/dismal-write-performance-of-disk-images/) (The Eclectic Light Company, 2022-07-07): Measures disk image write speeds and compares threads and CPU use of diskimagesiod and diskimages-helper.
+2. [Time Machine and CPU cycles](https://talk.tidbits.com/t/time-machine-and-cpu-cycles/31485) (TidBITS Talk, 2025-07-13): Follows CPU use across several Time Machine backups to a Time Capsule, which posters suspect but do not prove is the cause.
 
 ## Not known yet
 

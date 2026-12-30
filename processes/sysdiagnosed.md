@@ -34,11 +34,13 @@ launchd starts it as root under the job com.apple.sysdiagnose, which also regist
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sysdiagnosed`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/sysdiagnosed && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sysdiagnosed"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/sysdiagnosed`.
 
 ## What it costs
 
@@ -100,11 +102,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Explainer: sysdiagnose and logarchives](https://eclecticlight.co/2026/06/27/explainer-sysdiagnose-and-logarchives/) (The Eclectic Light Company, 2026-06-27, 6/10): Explains the log archive inside a sysdiagnose, how entries are lost over time, and which macOS versions open it.
-2. [More useful information gleaned from sysdiagnose](https://eclecticlight.co/2016/02/08/more-useful-information-gleaned-from-sysdiagnose/) (The Eclectic Light Company, 2016-02-08, 4/10): Explains which output files help with which problems. Old, so file names may differ.
-3. [sysdiagnose(1) man page, macOS Mojave](https://unix.com/man-page/mojave/1/sysdiagnose/) (unix.com, 4/10): Lists options, including collecting only logs or skipping parts. It is from Mojave, so check your local copy.
+1. [Explainer: sysdiagnose and logarchives](https://eclecticlight.co/2026/06/27/explainer-sysdiagnose-and-logarchives/) (The Eclectic Light Company, 2026-06-27): Explains the log archive inside a sysdiagnose, how entries are lost over time, and which macOS versions open it.
+2. [More useful information gleaned from sysdiagnose](https://eclecticlight.co/2016/02/08/more-useful-information-gleaned-from-sysdiagnose/) (The Eclectic Light Company, 2016-02-08): Explains which output files help with which problems. Old, so file names may differ.
+3. [sysdiagnose(1) man page, macOS Mojave](https://unix.com/man-page/mojave/1/sysdiagnose/) (unix.com): Lists options, including collecting only logs or skipping parts. It is from Mojave, so check your local copy.
 
 ## Not known yet
 

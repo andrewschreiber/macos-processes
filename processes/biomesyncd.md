@@ -36,11 +36,13 @@ It runs as a launchd agent for the logged-in user. Its man page points to biomed
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.biomesyncd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/biomesyncd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.biomesyncd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/biomesyncd`.
 
 ## What it costs
 
@@ -101,12 +103,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Biome Mac \<\> iPhone sync trouble, please help!](https://developer.apple.com/forums/thread/842219) (Apple Developer Forums, 2026-08, 7/10): Examines sync.db when iPhone records stop reaching a Mac on macOS 26.6. Does not name biomesyncd.
-2. [Biome isn't about biometrics, but suggestions](https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/) (The Eclectic Light Company, 2022-06-27, 6/10): Explains Biome's parts, folders and launchd jobs, and mentions reports of high CPU and large folders.
-3. [biome-screentime-exporter](https://github.com/SonyCore/biome-screentime-exporter) (GitHub, 5/10): Describes synced app usage records and how late they can arrive. Does not name biomesyncd.
-4. [aw-import-screentime](https://github.com/ActivityWatch/aw-import-screentime) (GitHub, 4/10): Shows where synced device data sits and what to check when it is empty. Does not name biomesyncd.
+1. [Biome Mac \<\> iPhone sync trouble, please help!](https://developer.apple.com/forums/thread/842219) (Apple Developer Forums, 2026-08): Examines sync.db when iPhone records stop reaching a Mac on macOS 26.6. Does not name biomesyncd.
+2. [Biome isn't about biometrics, but suggestions](https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/) (The Eclectic Light Company, 2022-06-27): Explains Biome's parts, folders and launchd jobs, and mentions reports of high CPU and large folders.
+3. [biome-screentime-exporter](https://github.com/SonyCore/biome-screentime-exporter) (GitHub): Describes synced app usage records and how late they can arrive. Does not name biomesyncd.
+4. [aw-import-screentime](https://github.com/ActivityWatch/aw-import-screentime) (GitHub): Shows where synced device data sits and what to check when it is empty. Does not name biomesyncd.
 
 ## Not known yet
 

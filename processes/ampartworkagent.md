@@ -36,11 +36,13 @@ This sandboxed per-user agent is managed by launchd and reached through the Mach
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AMPArtworkAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AMPLibrary.framework/Versions/A/Support/AMPArtworkAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AMPArtworkAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AMPLibrary.framework/Versions/A/Support/AMPArtworkAgent`.
 
 ## What it costs
 
@@ -107,11 +109,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [AMPArtwork Agent 100% CPU Usage in Mac OS Catalina](https://www.johnlarge.co.uk/ampartwork-agent-100-cpu-usage-in-mac-os-catalina-fixed/) (johnlarge.co.uk, 2020-07-14, 7/10): Full reset procedure with backup warnings. One commenter says it also worked after upgrading to Big Sur.
-2. [macOS catalina and music](https://125px.com/articles/computer/macos-catalina-and-music/) (125px.com, 2020-05-26, 6/10): Diagnosis of high CPU use in Music and AMPArtworkAgent, with log messages, failed attempts, and the library re-import that worked.
-3. [AMPUnplugged](https://strawberrysw.com/ampunplugged/) (strawberrysw.com, 5/10): Developer's product page on external drives that stay busy or fail to eject. It lists no risks.
+1. [AMPArtwork Agent 100% CPU Usage in Mac OS Catalina](https://www.johnlarge.co.uk/ampartwork-agent-100-cpu-usage-in-mac-os-catalina-fixed/) (johnlarge.co.uk, 2020-07-14): Full reset procedure with backup warnings. One commenter says it also worked after upgrading to Big Sur.
+2. [macOS catalina and music](https://125px.com/articles/computer/macos-catalina-and-music/) (125px.com, 2020-05-26): Diagnosis of high CPU use in Music and AMPArtworkAgent, with log messages, failed attempts, and the library re-import that worked.
+3. [AMPUnplugged](https://strawberrysw.com/ampunplugged/) (strawberrysw.com): Developer's product page on external drives that stay busy or fail to eject. It lists no risks.
 
 ## Not known yet
 

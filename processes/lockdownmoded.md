@@ -36,11 +36,13 @@ Jamf Threat Labs identifies it as the daemon of Apple's LockdownMode framework; 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.lockdownmoded`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/LockdownMode.framework/Versions/A/XPCServices/lockdownmoded && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.lockdownmoded"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/LockdownMode.framework/Versions/A/XPCServices/lockdownmoded`.
 
 ## What it costs
 
@@ -92,11 +94,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [About Lockdown Mode](https://support.apple.com/en-us/105120) (Apple Support, 6/10): Apple's full list of the mode's limits, and its rules for profiles and managed devices.
-2. [Mac OS Lockdown Mode flawed](https://community.jamf.com/general-discussions-2/mac-os-lockdown-mode-flawed-32895) (Jamf Nation Community, 2024-05-23, 5/10): Admins report lost Remote Desktop and SSH access on macOS Sonoma, even after the mode is turned off.
-3. [Fake Lockdown Mode: A post-exploitation tampering technique](https://www.jamf.com/blog/fake-lockdown-mode/) (Jamf, 2023-12-05, 5/10): Names the daemon and explains Lockdown Mode's move from user space into the kernel on iOS.
+1. [About Lockdown Mode](https://support.apple.com/en-us/105120) (Apple Support): Apple's full list of the mode's limits, and its rules for profiles and managed devices.
+2. [Mac OS Lockdown Mode flawed](https://community.jamf.com/general-discussions-2/mac-os-lockdown-mode-flawed-32895) (Jamf Nation Community, 2024-05-23): Admins report lost Remote Desktop and SSH access on macOS Sonoma, even after the mode is turned off.
+3. [Fake Lockdown Mode: A post-exploitation tampering technique](https://www.jamf.com/blog/fake-lockdown-mode/) (Jamf, 2023-12-05): Names the daemon and explains Lockdown Mode's move from user space into the kernel on iOS.
 
 ## Not known yet
 

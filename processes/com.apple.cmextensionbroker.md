@@ -33,11 +33,13 @@ This XPC service inside Apple's CoreMedia framework has one private entitlement,
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CMExtensionBroker`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreMedia.framework/Versions/A/XPCServices/com.apple.CMExtensionBroker.xpc/Contents/MacOS/com.apple.CMExtensionBroker && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CMExtensionBroker"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreMedia.framework/Versions/A/XPCServices/com.apple.CMExtensionBroker.xpc/Contents/MacOS/com.apple.CMExtensionBroker`.
 
 ## What it costs
 
@@ -65,7 +67,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

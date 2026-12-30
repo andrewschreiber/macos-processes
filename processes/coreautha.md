@@ -36,17 +36,19 @@ Apple's man page calls it the LocalAuthentication user interface agent and says 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.LocalAuthentication.UIAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/LocalAuthentication.framework/Support/coreautha.bundle/Contents/MacOS/coreautha && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.LocalAuthentication.UIAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/LocalAuthentication.framework/Support/coreautha.bundle/Contents/MacOS/coreautha`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -84,9 +86,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [System log attached to an Apple Developer Forums post](https://developer.apple.com/forums/content/attachment/1836b4fc-11be-4116-9b45-8162d957ad8f) (developer.apple.com, 2024-03-18, 4/10): Raw log of coreautha closing its dialog, releasing Touch ID assertions and talking to loginwindow.
+1. [System log attached to an Apple Developer Forums post](https://developer.apple.com/forums/content/attachment/1836b4fc-11be-4116-9b45-8162d957ad8f) (developer.apple.com, 2024-03-18): Raw log of coreautha closing its dialog, releasing Touch ID assertions and talking to loginwindow.
 
 ## Not known yet
 

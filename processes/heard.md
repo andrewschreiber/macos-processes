@@ -34,11 +34,13 @@ It is a per-user launchd agent from the private HearingCore framework, and its B
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.accessibility.heard`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/HearingCore.framework/heard && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.accessibility.heard"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/HearingCore.framework/heard`.
 
 ## What it costs
 
@@ -107,13 +109,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fwprep: disable heard, which reconnects to a pruned audioaccessoryd without pause](https://github.com/tiann/iDroid/pull/361) (GitHub, 2026-12-11, 8/10): Shows the audioaccessoryd dependency and the retry loop without it, on modified firmware, not a standard Mac.
-2. [Heard process on Mac](https://web.archive.org/web/20261116203242/https://discussions.apple.com/thread/254720479) (Apple Community, archived copy, 6/10): Users trace heard to Background Sounds and show a log filter for the com.apple.Hearing subsystem.
-3. [\[Background Sounds\] Fix toggle error when the heard daemon is not running](https://github.com/raycast/extensions/pull/31228) (GitHub, 2026-09-17, 5/10): Explains why a Background Sounds toggle showed an error when heard was not running, though the setting was saved.
-4. [Observe Call State Logs via heard daemon (accessibility service)](https://developer.apple.com/forums/thread/705888) (Apple Developer Forums, 2022-05, 5/10): iOS logs show heard tracking calls for Background Sounds and shutting down when not needed.
-5. [bgsounds.sh: Toggle macOS Background Sounds on or off.](https://gist.github.com/sloanlance/0bd6ab31a93c4e24539e8317b1c6a46a) (GitHub Gist, 4/10): Script showing the Background Sounds preference keys and the signal sent to heard.
+1. [fwprep: disable heard, which reconnects to a pruned audioaccessoryd without pause](https://github.com/tiann/iDroid/pull/361) (GitHub, 2026-12-11): Shows the audioaccessoryd dependency and the retry loop without it, on modified firmware, not a standard Mac.
+2. [Heard process on Mac](https://web.archive.org/web/20261116203242/https://discussions.apple.com/thread/254720479) (Apple Community, archived copy): Users trace heard to Background Sounds and show a log filter for the com.apple.Hearing subsystem.
+3. [\[Background Sounds\] Fix toggle error when the heard daemon is not running](https://github.com/raycast/extensions/pull/31228) (GitHub, 2026-09-17): Explains why a Background Sounds toggle showed an error when heard was not running, though the setting was saved.
+4. [Observe Call State Logs via heard daemon (accessibility service)](https://developer.apple.com/forums/thread/705888) (Apple Developer Forums, 2022-05): iOS logs show heard tracking calls for Background Sounds and shutting down when not needed.
+5. [bgsounds.sh: Toggle macOS Background Sounds on or off.](https://gist.github.com/sloanlance/0bd6ab31a93c4e24539e8317b1c6a46a) (GitHub Gist): Script showing the Background Sounds preference keys and the signal sent to heard.
 
 ## Not known yet
 

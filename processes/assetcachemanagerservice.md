@@ -36,11 +36,13 @@ This launchd daemon runs as root, and its man page says it has no configuration 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AssetCacheManagerService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AssetCacheServicesExtensions.framework/XPCServices/AssetCacheManagerService.xpc/Contents/MacOS/AssetCacheManagerService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AssetCacheManagerService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AssetCacheServicesExtensions.framework/XPCServices/AssetCacheManagerService.xpc/Contents/MacOS/AssetCacheManagerService`.
 
 ## What it costs
 
@@ -108,11 +110,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Troubleshooting Apple Content Cache Registration Failures: A Deep Dive](https://www.a6n.co.uk/2025/11/troubleshooting-apple-content-cache.html) (a6n.co.uk, 2025-11-05, 8/10): Follows a failed activation on macOS 26.0 with status output and a packet capture, and deletes the settings file.
-2. [Inside the Content Caching server: performance and troubleshooting](https://eclecticlight.co/2021/06/15/inside-the-content-caching-server-performance-and-troubleshooting/) (The Eclectic Light Company, 2021-06-15, 6/10): Explains the cache's log entries, including its five-minute summary.
-3. [Content Caching server in macOS](https://georgegarside.com/blog/macos/high-sierra-content-caching/) (George Garside, 2017-09-23, 4/10): Covers the "temporarily unavailable" error and testing the connection to Apple's registration server.
+1. [Troubleshooting Apple Content Cache Registration Failures: A Deep Dive](https://www.a6n.co.uk/2025/11/troubleshooting-apple-content-cache.html) (a6n.co.uk, 2025-11-05): Follows a failed activation on macOS 26.0 with status output and a packet capture, and deletes the settings file.
+2. [Inside the Content Caching server: performance and troubleshooting](https://eclecticlight.co/2021/06/15/inside-the-content-caching-server-performance-and-troubleshooting/) (The Eclectic Light Company, 2021-06-15): Explains the cache's log entries, including its five-minute summary.
+3. [Content Caching server in macOS](https://georgegarside.com/blog/macos/high-sierra-content-caching/) (George Garside, 2017-09-23): Covers the "temporarily unavailable" error and testing the connection to Apple's registration server.
 
 ## Not known yet
 

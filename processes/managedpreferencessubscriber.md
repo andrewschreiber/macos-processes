@@ -34,11 +34,13 @@ Published macOS 27 logs show remotemanagementd fetching a declaration and trigge
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.remotemanagement.ManagedPreferencesSubscriber`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/ManagedPreferencesSubscriber.xpc/Contents/MacOS/ManagedPreferencesSubscriber && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.remotemanagement.ManagedPreferencesSubscriber"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/ManagedPreferencesSubscriber.xpc/Contents/MacOS/ManagedPreferencesSubscriber`.
 
 ## What it costs
 
@@ -88,9 +90,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [WDAC for macOS? App Control on macOS 27 with Intune](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/) (intuneirl.com, 2026-10-01, 9/10): Timed logs of app rules being applied, replaced and rejected, with the full Intune setup.
+1. [WDAC for macOS? App Control on macOS 27 with Intune](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/) (intuneirl.com, 2026-10-01): Timed logs of app rules being applied, replaced and rejected, with the full Intune setup.
 
 ## Not known yet
 

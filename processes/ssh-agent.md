@@ -36,17 +36,19 @@ Programs find this OpenSSH agent through SSH\_AUTH\_SOCK; macOS runs it as the p
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ssh-agent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/bin/ssh-agent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ssh-agent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/bin/ssh-agent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -92,13 +94,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fix: find the SSH agent socket where macOS 27 keeps it, by asking launchd first](https://github.com/cheapsteak/tbd/pull/1350) (GitHub, 2026-11-02, 9/10): Shows the macOS 27.0.1 socket location and a way for tools to find it.
-2. [fix(ssh-agent): find the live agent when SSH\_AUTH\_SOCK has gone stale](https://github.com/antimatter-studios/trove/pull/91) (GitHub, 2026-09-06, 7/10): Explains why long-running shells and apps lose the agent after a restart.
-3. [macOS bundled OpenSSH 8.6p1 seems don't support FIDO keys](https://developer.apple.com/forums/thread/698683) (Apple Developer Forums, 2022-01, 7/10): Debug output for failed security key signing, an Apple engineer's reply, and user workarounds.
-4. [I gave the MacBook Pro a try](https://ounapuu.ee/posts/2026/03/04/apfel/) (ounapuu.ee, 2026-03-04, 6/10): One user's account of SSH logins hanging after the macOS 26.3 upgrade, with a partial workaround.
-5. [TN2449: OpenSSH updates in macOS 10.12.2](https://developer.apple.com/library/archive/technotes/tn2449/_index.html) (Apple Developer, 6/10): Apple's explanation of why keys no longer load automatically, with config examples.
+1. [fix: find the SSH agent socket where macOS 27 keeps it, by asking launchd first](https://github.com/cheapsteak/tbd/pull/1350) (GitHub, 2026-11-02): Shows the macOS 27.0.1 socket location and a way for tools to find it.
+2. [fix(ssh-agent): find the live agent when SSH\_AUTH\_SOCK has gone stale](https://github.com/antimatter-studios/trove/pull/91) (GitHub, 2026-09-06): Explains why long-running shells and apps lose the agent after a restart.
+3. [macOS bundled OpenSSH 8.6p1 seems don't support FIDO keys](https://developer.apple.com/forums/thread/698683) (Apple Developer Forums, 2022-01): Debug output for failed security key signing, an Apple engineer's reply, and user workarounds.
+4. [I gave the MacBook Pro a try](https://ounapuu.ee/posts/2026/03/04/apfel/) (ounapuu.ee, 2026-03-04): One user's account of SSH logins hanging after the macOS 26.3 upgrade, with a partial workaround.
+5. [TN2449: OpenSSH updates in macOS 10.12.2](https://developer.apple.com/library/archive/technotes/tn2449/_index.html) (Apple Developer): Apple's explanation of why keys no longer load automatically, with config examples.
 
 ## Not known yet
 

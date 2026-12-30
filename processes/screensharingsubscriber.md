@@ -36,11 +36,13 @@ It is an XPC service inside Apple's private RemoteManagement framework. Logs pub
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.remotemanagement.ScreenSharingSubscriber`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/ScreenSharingSubscriber.xpc/Contents/MacOS/ScreenSharingSubscriber && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.remotemanagement.ScreenSharingSubscriber"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/ScreenSharingSubscriber.xpc/Contents/MacOS/ScreenSharingSubscriber`.
 
 ## What it costs
 
@@ -88,11 +90,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Reading DDM logging on macOS Sequoia](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/) (Der Flounder, 2025-08-19, 6/10): Shows real log output from this process and how to filter the log for declarative management.
-2. [Screen Sharing declarative configuration](https://support.apple.com/guide/deployment/dep26ac077b3/web) (Apple Platform Deployment, 5/10): Explains each managed setting, including the default port and enrollment types.
-3. [What is ScreenSharingSubscriber process on MacBook Pro?](https://web.archive.org/web/20261118130252/https://discussions.apple.com/thread/255337154) (Apple Community, 2023, archived copy, 4/10): A user with remote management off asks why it runs and posts log entries.
+1. [Reading DDM logging on macOS Sequoia](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/) (Der Flounder, 2025-08-19): Shows real log output from this process and how to filter the log for declarative management.
+2. [Screen Sharing declarative configuration](https://support.apple.com/guide/deployment/dep26ac077b3/web) (Apple Platform Deployment): Explains each managed setting, including the default port and enrollment types.
+3. [What is ScreenSharingSubscriber process on MacBook Pro?](https://web.archive.org/web/20261118130252/https://discussions.apple.com/thread/255337154) (Apple Community, 2023, archived copy): A user with remote management off asks why it runs and posts log entries.
 
 ## Not known yet
 

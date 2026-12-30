@@ -36,11 +36,13 @@ It is a root daemon started by launchd. It offers a Mach service named com.apple
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.PowerUIAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/PowerUIAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.PowerUIAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/PowerUIAgent`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.PowerUIAgent`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -106,12 +108,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS battery calibration overrides the charge limit (Issue \#1846)](https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/issues/1846) (GitHub, 2026-10-07, 8/10): Logs from several users explain why macOS can charge to 100% despite a limit.
-2. [Pro 1.40.3 / macOS 27.3: limit lost after shutting down unplugged](https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/issues/1886) (GitHub, 2026-12-21, 7/10): Timestamped logs of a third-party app setting and clearing the limit on 27.3.
-3. [Soglia: menu bar app built on the macOS charge limit](https://github.com/cpibia/Soglia) (GitHub, 2026, 4/10): Developer notes on an app that sets the charge limit, which PowerUIAgent and the SMC firmware enforce.
-4. [chargectl: Battery charge limiter for Mac](https://github.com/tyldra/chargectl) (GitHub, 2026, 4/10): Describes how a third-party tool talks to the process and warns that these private interfaces can change.
+1. [macOS battery calibration overrides the charge limit (Issue \#1846)](https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/issues/1846) (GitHub, 2026-10-07): Logs from several users explain why macOS can charge to 100% despite a limit.
+2. [Pro 1.40.3 / macOS 27.3: limit lost after shutting down unplugged](https://github.com/AppHouseKitchen/AlDente-Battery_Care_and_Monitoring/issues/1886) (GitHub, 2026-12-21): Timestamped logs of a third-party app setting and clearing the limit on 27.3.
+3. [Soglia: menu bar app built on the macOS charge limit](https://github.com/cpibia/Soglia) (GitHub, 2026): Developer notes on an app that sets the charge limit, which PowerUIAgent and the SMC firmware enforce.
+4. [chargectl: Battery charge limiter for Mac](https://github.com/tyldra/chargectl) (GitHub, 2026): Describes how a third-party tool talks to the process and warns that these private interfaces can change.
 
 ## Not known yet
 

@@ -34,11 +34,13 @@ It is a root daemon that launchd starts at load. An engineer who traced a login 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.usermanagerd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/usermanagerd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.usermanagerd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/usermanagerd`.
 
 ## What it costs
 
@@ -95,12 +97,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macmini-m4-126 offline — usermanagerd OOM crash loop from stale task-user personas (FB25361234)](https://github.com/taskcluster/community-tc-config/issues/1042) (GitHub, 2026-10-29, 10/10): Full macOS 26.4 diagnosis with logs, timeline, persona file structure and before and after results.
-2. [builder-upgrade: reset oversized persona keybags; require a desktop session on return](https://github.com/mozilla-platform-ops/relops-bootstrap/pull/96) (GitHub, 2026-10-29, 8/10): Same failure on Mozilla build Macs after a macOS 15 upgrade, with a scripted repair.
-3. [generic-worker (macOS multiuser): task user logins hang once \`persona.kb\` grows too large](https://github.com/taskcluster/taskcluster/issues/9364) (GitHub, 2026-10-29, 6/10): Covers the cause, the persona ID limit and the planned workaround for build workers.
-4. [generic-worker: reuse macOS task user UIDs and GeneratedUIDs](https://github.com/taskcluster/taskcluster/pull/9369) (GitHub, 2026-11, 5/10): Proposes reusing user IDs to stop file growth, and debates drawbacks. Still open when read.
+1. [macmini-m4-126 offline — usermanagerd OOM crash loop from stale task-user personas (FB25361234)](https://github.com/taskcluster/community-tc-config/issues/1042) (GitHub, 2026-10-29): Full macOS 26.4 diagnosis with logs, timeline, persona file structure and before and after results.
+2. [builder-upgrade: reset oversized persona keybags; require a desktop session on return](https://github.com/mozilla-platform-ops/relops-bootstrap/pull/96) (GitHub, 2026-10-29): Same failure on Mozilla build Macs after a macOS 15 upgrade, with a scripted repair.
+3. [generic-worker (macOS multiuser): task user logins hang once \`persona.kb\` grows too large](https://github.com/taskcluster/taskcluster/issues/9364) (GitHub, 2026-10-29): Covers the cause, the persona ID limit and the planned workaround for build workers.
+4. [generic-worker: reuse macOS task user UIDs and GeneratedUIDs](https://github.com/taskcluster/taskcluster/pull/9369) (GitHub, 2026-11): Proposes reusing user IDs to stop file growth, and debates drawbacks. Still open when read.
 
 ## Not known yet
 

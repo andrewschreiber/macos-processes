@@ -34,11 +34,13 @@ NewsTag is an app extension inside News.app, and it links Apple's WidgetKit fram
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.news.tag`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/News.app/Contents/PlugIns/NewsTag.appex/Contents/MacOS/NewsTag && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.news.tag"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/News.app/Contents/PlugIns/NewsTag.appex/Contents/MacOS/NewsTag`.
 
 ## What it costs
 
@@ -84,9 +86,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [NewsToday2](https://forums.macrumors.com/threads/newstoday2.2280304) (MacRumors Forums, 4/10): A user finds NewsTag and NewsToday2 in Activity Monitor; others discuss why they run.
+1. [NewsToday2](https://forums.macrumors.com/threads/newstoday2.2280304) (MacRumors Forums): A user finds NewsTag and NewsToday2 in Activity Monitor; others discuss why they run.
 
 ## Not known yet
 

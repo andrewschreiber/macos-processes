@@ -36,11 +36,13 @@ launchd starts it as root when an APFS volume is detected. Its man page does not
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.apfsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/apfsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.apfsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/apfsd`.
 
 ## What it costs
 
@@ -99,9 +101,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[Release\] macOS Sequoia 15.8](https://www.insanelymac.com/forum/topic/363201-release-macos-sequoia-158/) (InsanelyMac, 2026-09, 7/10): A process sample points to defragmentation, and a user traced the load to a backup drive.
+1. [\[Release\] macOS Sequoia 15.8](https://www.insanelymac.com/forum/topic/363201-release-macos-sequoia-158/) (InsanelyMac, 2026-09): A process sample points to defragmentation, and a user traced the load to a backup drive.
 
 ## Not known yet
 

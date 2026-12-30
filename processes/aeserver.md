@@ -36,17 +36,19 @@ Its system-wide launchd job, com.apple.AEServer, runs as the \_eppc user rather 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AEServer`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreServices.framework/Frameworks/AE.framework/Versions/A/Support/AEServer && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AEServer"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Frameworks/AE.framework/Versions/A/Support/AEServer`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -96,13 +98,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [The macOS system must disable Remote Apple Events (V-277102)](https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277102) (STIG Viewer, 2026-02-11, 7/10): Gives the audit command and expected result for checking that the job is disabled on macOS 26.
-2. [ZDI-22-1065: Apple macOS Remote Events memory corruption vulnerability](https://www.zerodayinitiative.com/advisories/ZDI-22-1065) (Zero Day Initiative, 2022-08-15, 7/10): Ties CVE-2022-22630 to AEServer and gives the disclosure timeline.
-3. [Bad Apples: Weaponizing native macOS primitives for movement and execution](https://blog.talosintelligence.com/bad-apples-weaponizing-native-macos-primitives-for-movement-and-execution/) (Cisco Talos, 2026-04-21, 6/10): Explains how attackers misuse the feature, which process trees to watch, and how to harden a fleet.
-4. [Send event: errAEPrivilegeError -10004](https://developer.apple.com/forums/thread/725284) (Apple Developer Forums, 2023-02, 6/10): An Apple engineer suggests why queued replies fail over eppc and advises waiting for the reply.
-5. [Lateral Movement on macOS: Unique and Popular Techniques and In-the-Wild Examples](https://unit42.paloaltonetworks.com/unique-popular-techniques-lateral-movement-macos/) (Unit 42, 2024-11-22, 5/10): Names the unified log subsystem and category for remote Apple events.
+1. [The macOS system must disable Remote Apple Events (V-277102)](https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277102) (STIG Viewer, 2026-02-11): Gives the audit command and expected result for checking that the job is disabled on macOS 26.
+2. [ZDI-22-1065: Apple macOS Remote Events memory corruption vulnerability](https://www.zerodayinitiative.com/advisories/ZDI-22-1065) (Zero Day Initiative, 2022-08-15): Ties CVE-2022-22630 to AEServer and gives the disclosure timeline.
+3. [Bad Apples: Weaponizing native macOS primitives for movement and execution](https://blog.talosintelligence.com/bad-apples-weaponizing-native-macos-primitives-for-movement-and-execution/) (Cisco Talos, 2026-04-21): Explains how attackers misuse the feature, which process trees to watch, and how to harden a fleet.
+4. [Send event: errAEPrivilegeError -10004](https://developer.apple.com/forums/thread/725284) (Apple Developer Forums, 2023-02): An Apple engineer suggests why queued replies fail over eppc and advises waiting for the reply.
+5. [Lateral Movement on macOS: Unique and Popular Techniques and In-the-Wild Examples](https://unit42.paloaltonetworks.com/unique-popular-techniques-lateral-movement-macos/) (Unit 42, 2024-11-22): Names the unified log subsystem and category for remote Apple events.
 
 ## Not known yet
 

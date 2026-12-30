@@ -36,17 +36,19 @@ It is an app bundle inside Apple's QuickLookUI framework, and launchd runs it as
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.quicklook.ui.helper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/Quartz.framework/Frameworks/QuickLookUI.framework/Resources/QuickLookUIHelper.app/Contents/MacOS/QuickLookUIHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.quicklook.ui.helper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/Quartz.framework/Frameworks/QuickLookUI.framework/Resources/QuickLookUIHelper.app/Contents/MacOS/QuickLookUIHelper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -87,9 +89,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What happens when you double-click a document? Processes, problems and solutions](https://eclecticlight.co/2020/05/04/what-happens-when-you-double-click-a-document-processes-problems-and-solutions/) (The Eclectic Light Company, 2020-05-04, 5/10): Follows a document double-click through the macOS 10.15 log, including this helper's part.
+1. [What happens when you double-click a document? Processes, problems and solutions](https://eclecticlight.co/2020/05/04/what-happens-when-you-double-click-a-document-processes-problems-and-solutions/) (The Eclectic Light Company, 2020-05-04): Follows a document double-click through the macOS 10.15 log, including this helper's part.
 
 ## Not known yet
 

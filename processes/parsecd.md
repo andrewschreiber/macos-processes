@@ -36,11 +36,13 @@ It is a launchd agent for the logged-in user, inside the private CoreParsec fram
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.parsecd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreParsec.framework/parsecd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.parsecd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreParsec.framework/parsecd`.
 
 ## What it costs
 
@@ -103,10 +105,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Touristd and paresecd want to use your confidential information](https://community.jamf.com/t5/jamf-pro/touristd-and-paresecd-want-to-use-your-confidential-information/m-p/201105) (Jamf Nation Community, 2018-05-04, 5/10): Admins trace repeated keychain prompts on High Sierra. One workaround weakens a keychain item's protection by opening it to all programs.
-2. [parsecd process gone crazy](https://forums.macrumors.com/threads/parsecd-process-gone-crazy.2123025) (MacRumors Forums, 5/10): Users link high CPU use on macOS 10.14 to Safari.
+1. [Touristd and paresecd want to use your confidential information](https://community.jamf.com/t5/jamf-pro/touristd-and-paresecd-want-to-use-your-confidential-information/m-p/201105) (Jamf Nation Community, 2018-05-04): Admins trace repeated keychain prompts on High Sierra. One workaround weakens a keychain item's protection by opening it to all programs.
+2. [parsecd process gone crazy](https://forums.macrumors.com/threads/parsecd-process-gone-crazy.2123025) (MacRumors Forums): Users link high CPU use on macOS 10.14 to Safari.
 
 ## Not known yet
 

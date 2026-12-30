@@ -36,11 +36,13 @@ It links Apple's MacinTalk framework and carries an entitlement named for system
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.speech.MacinTalkFramework.MacinTalkAUSP`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/iOSSupport/System/Library/ExtensionKit/Extensions/MacinTalkAUSP.appex/Contents/MacOS/MacinTalkAUSP && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.speech.MacinTalkFramework.MacinTalkAUSP"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/iOSSupport/System/Library/ExtensionKit/Extensions/MacinTalkAUSP.appex/Contents/MacOS/MacinTalkAUSP`.
 
 ## What it costs
 
@@ -87,10 +89,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [TextToSpeech crashing Safari?](https://web.archive.org/web/20261116234113/https://discussions.apple.com/thread/255655882) (Apple Community, archived copy, 6/10): Browser crashes on macOS 14.5, with a crash report pointing to loading the voice list.
-2. [Dave Wood: PSA: If your Mac is constantly crashing](https://mastodon.social/@davewoodx/112571421141601149) (mastodon.social, 5/10): Ties the crashes to one preference file after the macOS 14.5 upgrade.
+1. [TextToSpeech crashing Safari?](https://web.archive.org/web/20261116234113/https://discussions.apple.com/thread/255655882) (Apple Community, archived copy): Browser crashes on macOS 14.5, with a crash report pointing to loading the voice list.
+2. [Dave Wood: PSA: If your Mac is constantly crashing](https://mastodon.social/@davewoodx/112571421141601149) (mastodon.social): Ties the crashes to one preference file after the macOS 14.5 upgrade.
 
 ## Not known yet
 

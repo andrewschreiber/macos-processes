@@ -34,11 +34,13 @@ It is an app extension inside the built-in Notes app, and it links Apple's Widge
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Notes.WidgetExtension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Notes.app/Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/MacOS/com.apple.Notes.WidgetExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Notes.WidgetExtension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Notes.app/Contents/PlugIns/com.apple.Notes.WidgetExtension.appex/Contents/MacOS/com.apple.Notes.WidgetExtension`.
 
 ## What it costs
 
@@ -93,10 +95,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Notes User Guide for Mac: Notes widgets](https://support.apple.com/guide/notes/apdc28344070/mac) (support.apple.com, 5/10): Apple's page on the Folder and Note widgets; does not name the process.
-2. [Keeping a widget up to date](https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date) (developer.apple.com, 4/10): Explains when the system wakes widget extensions and how it limits reloads; does not name this process.
+1. [Notes User Guide for Mac: Notes widgets](https://support.apple.com/guide/notes/apdc28344070/mac) (support.apple.com): Apple's page on the Folder and Note widgets; does not name the process.
+2. [Keeping a widget up to date](https://developer.apple.com/documentation/widgetkit/keeping-a-widget-up-to-date) (developer.apple.com): Explains when the system wakes widget extensions and how it limits reloads; does not name this process.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ Developers report that each SFSpeechRecognizer in an app opens its own connectio
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.speech.localspeechrecognition`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/Speech.framework/Versions/A/XPCServices/localspeechrecognition.xpc/Contents/MacOS/localspeechrecognition && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.speech.localspeechrecognition"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/Speech.framework/Versions/A/XPCServices/localspeechrecognition.xpc/Contents/MacOS/localspeechrecognition`.
 
 ## What it costs
 
@@ -96,13 +98,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fix: decide Apple dictation readiness from installed locales](https://github.com/steerlabs/opensteer/pull/396) (GitHub (steerlabs), 2026-11-02, 9/10): Explains what goes wrong in an app when the idle service is killed, with macOS 26 and 27 tests.
-2. [macOS Talk Mode leaks localspeechrecognition: new SFSpeechRecognizer per session grows the service to 42 GB RSS](https://github.com/openclaw/openclaw/issues/133486) (GitHub (openclaw), 2026-08-30, 9/10): Logs, timeline and process sample of a runaway instance. Closed as stale, not confirmed fixed.
-3. [Live Preview shows no words for most macOS 26 users (session refuses to start)](https://github.com/saurabhav88/EnviousWispr/issues/4937) (GitHub (EnviousWispr), 2026-11-24, 7/10): Shows the connection error and service launch times on an affected Mac.
-4. [fix(live-preview): keep working when macOS 26 loses the language claim (\#4937)](https://github.com/saurabhav88/EnviousWispr/pull/4938) (GitHub (EnviousWispr), 2026-11-24, 7/10): App-side fix: keep transcribing without a language claim after the service exits.
-5. [Error throws while using the speech recognition service in my app](https://developer.apple.com/forums/thread/715516) (Apple Developer Forums, 2022-09, 4/10): Apple engineer ties errors 1101 and 1107 to XPC trouble. An iOS log shows a memory limit kill.
+1. [fix: decide Apple dictation readiness from installed locales](https://github.com/steerlabs/opensteer/pull/396) (GitHub (steerlabs), 2026-11-02): Explains what goes wrong in an app when the idle service is killed, with macOS 26 and 27 tests.
+2. [macOS Talk Mode leaks localspeechrecognition: new SFSpeechRecognizer per session grows the service to 42 GB RSS](https://github.com/openclaw/openclaw/issues/133486) (GitHub (openclaw), 2026-08-30): Logs, timeline and process sample of a runaway instance. Closed as stale, not confirmed fixed.
+3. [Live Preview shows no words for most macOS 26 users (session refuses to start)](https://github.com/saurabhav88/EnviousWispr/issues/4937) (GitHub (EnviousWispr), 2026-11-24): Shows the connection error and service launch times on an affected Mac.
+4. [fix(live-preview): keep working when macOS 26 loses the language claim (\#4937)](https://github.com/saurabhav88/EnviousWispr/pull/4938) (GitHub (EnviousWispr), 2026-11-24): App-side fix: keep transcribing without a language claim after the service exits.
+5. [Error throws while using the speech recognition service in my app](https://developer.apple.com/forums/thread/715516) (Apple Developer Forums, 2022-09): Apple engineer ties errors 1101 and 1107 to XPC trouble. An iOS log shows a memory limit kill.
 
 ## Not known yet
 

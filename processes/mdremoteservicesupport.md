@@ -33,17 +33,19 @@ This XPC service has no launchd job in the facts recorded here. Its entitlements
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.MDRemoteServiceSupport`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/XPCServices/MDRemoteServiceSupport.xpc/Contents/MacOS/MDRemoteServiceSupport && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.MDRemoteServiceSupport"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/Library/Apple/System/Library/PrivateFrameworks/MobileDevice.framework/Versions/A/XPCServices/MDRemoteServiceSupport.xpc/Contents/MacOS/MDRemoteServiceSupport`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -72,9 +74,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Apple helpers started while no job runs stop the service until a person ends them](https://github.com/jerryfane/macserve/issues/340) (GitHub, 2026-12-26, 6/10): Shows it appearing after a macOS VM install and staying alive in a GUI session with parent PID 1.
+1. [Apple helpers started while no job runs stop the service until a person ends them](https://github.com/jerryfane/macserve/issues/340) (GitHub, 2026-12-26): Shows it appearing after a macOS VM install and staying alive in a GUI session with parent PID 1.
 
 ## Not known yet
 

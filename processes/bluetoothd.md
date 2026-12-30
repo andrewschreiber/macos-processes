@@ -34,11 +34,13 @@ launchd starts it as root at load and keeps it alive; CoreBluetooth apps reach i
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.bluetoothd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/bluetoothd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.bluetoothd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/bluetoothd`.
 
 ## What it costs
 
@@ -53,7 +55,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Handoff, Continuity and Instant Hotspot may not work between devices, as Apple says of Bluetooth being off. ([documented](https://support.apple.com/guide/mac-help/turn-bluetooth-on-or-off-blth1008/mac))
 - Bluetooth keyboards, mice, trackpads and headphones would probably disconnect. (inferred)
@@ -116,12 +118,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 26.7: opening Control Center Sound causes BLE HID mouse lag, HID service loss, and result 307](https://developer.apple.com/forums/thread/848173) (Apple Developer Forums, 2026-09, 8/10): bluetoothd log lines for a failing mouse, with an Apple engineer's reply.
-2. [MagicPairing: Apple's Take on Securing Bluetooth Peripherals](https://ar5iv.arxiv.org/html/2005.07255) (arXiv, 2020, 5/10): Research paper on the daemon's AirPods pairing and the flaws found in it.
-3. [bluetoothd high cpu usage](https://web.archive.org/web/20261116212319/https://discussions.apple.com/thread/253487034) (Apple Community, archived copy, 5/10): Long Monterey-era thread on high CPU use; one user fixed it by removing paired devices.
-4. [DEMO: Attaching InternalBlue to the Proprietary macOS IOBluetooth Framework](https://ar5iv.arxiv.org/html/2005.14606) (arXiv, 2020, 4/10): How CoreBluetooth, bluetoothd and IOBluetooth fit together on Mojave and Catalina.
+1. [macOS 26.7: opening Control Center Sound causes BLE HID mouse lag, HID service loss, and result 307](https://developer.apple.com/forums/thread/848173) (Apple Developer Forums, 2026-09): bluetoothd log lines for a failing mouse, with an Apple engineer's reply.
+2. [MagicPairing: Apple's Take on Securing Bluetooth Peripherals](https://ar5iv.arxiv.org/html/2005.07255) (arXiv, 2020): Research paper on the daemon's AirPods pairing and the flaws found in it.
+3. [bluetoothd high cpu usage](https://web.archive.org/web/20261116212319/https://discussions.apple.com/thread/253487034) (Apple Community, archived copy): Long Monterey-era thread on high CPU use; one user fixed it by removing paired devices.
+4. [DEMO: Attaching InternalBlue to the Proprietary macOS IOBluetooth Framework](https://ar5iv.arxiv.org/html/2005.14606) (arXiv, 2020): How CoreBluetooth, bluetoothd and IOBluetooth fit together on Mojave and Catalina.
 
 ## Not known yet
 

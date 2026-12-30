@@ -36,17 +36,19 @@ It is a launchd agent that runs as the logged-in user, next to the fskitd daemon
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.fskit_agent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/fskit_agent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.fskit_agent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/fskit_agent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -92,13 +94,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [FSKit: File System Extensions toggles remain off and ignore clicks on macOS 26.6.2](https://github.com/macfuse/macfuse/issues/1194) (GitHub (macFUSE), 2026-08-30, 9/10): Maintainer shows with logs why the switch fails in one view but works in By Category.
-2. [Onyx for Mac: drives stay disks across updates, and the fallback is never silent](https://github.com/rmantilla13/onyxfs/pull/97) (GitHub (onyxfs), 2026-09-30, 7/10): Developer notes, from his own logs, on how an app update can make the agent forget an enabled module.
-3. [fskit\_agent / enabledModules.plist In-Memory Cache Desync & Dirty ext4 Superblock Handling](https://github.com/HuanchuanTech/xlinuxfs/issues/1) (GitHub (xlinuxfs), 2026-08-25, 7/10): One user's theory about stale enablement state. The maintainer recommends the normal enablement flow over the script.
-4. [AppEx lifecycle improvements](https://developer.apple.com/forums/thread/831396) (Apple Developer Forums, 2026-06, 7/10): Apple staff on stale extension registrations, per-user state and mounting as root.
-5. [How can I get the system to use my FSModule for probing?](https://developer.apple.com/forums/thread/786270) (Apple Developer Forums, 5/10): Apple engineer compares module counts in fskit\_agent and fskitd logs, then corrects himself and points to the developer's extension.
+1. [FSKit: File System Extensions toggles remain off and ignore clicks on macOS 26.6.2](https://github.com/macfuse/macfuse/issues/1194) (GitHub (macFUSE), 2026-08-30): Maintainer shows with logs why the switch fails in one view but works in By Category.
+2. [Onyx for Mac: drives stay disks across updates, and the fallback is never silent](https://github.com/rmantilla13/onyxfs/pull/97) (GitHub (onyxfs), 2026-09-30): Developer notes, from his own logs, on how an app update can make the agent forget an enabled module.
+3. [fskit\_agent / enabledModules.plist In-Memory Cache Desync & Dirty ext4 Superblock Handling](https://github.com/HuanchuanTech/xlinuxfs/issues/1) (GitHub (xlinuxfs), 2026-08-25): One user's theory about stale enablement state. The maintainer recommends the normal enablement flow over the script.
+4. [AppEx lifecycle improvements](https://developer.apple.com/forums/thread/831396) (Apple Developer Forums, 2026-06): Apple staff on stale extension registrations, per-user state and mounting as root.
+5. [How can I get the system to use my FSModule for probing?](https://developer.apple.com/forums/thread/786270) (Apple Developer Forums): Apple engineer compares module counts in fskit\_agent and fskitd logs, then corrects himself and points to the developer's extension.
 
 ## Not known yet
 

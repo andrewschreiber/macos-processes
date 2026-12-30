@@ -34,17 +34,19 @@ Apple's Security source code shows an internal function asking the com.apple.sec
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.authtrampoline`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/Security.framework/authtrampoline && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.authtrampoline"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/Security.framework/authtrampoline`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -83,11 +85,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fix(sdcard): write macOS cards through authopen](https://github.com/pcavadas/tmp-nam/pull/13) (GitHub, 2026-10-05, 9/10): Log evidence of refused removable disk access, and a fix tested on macOS 12.7.6 and 26.7.1.
-2. [fix(elevate): run approved plans via caller-tree sudo handoff for macOS App Management TCC](https://github.com/qwts/managed-machine/pull/208) (GitHub, 2026-10-14, 5/10): Why root commands started this way can be denied changes to apps in the Applications folder.
-3. [trampolineClient.cpp](https://github.com/apple-oss-distributions/Security/blob/main/OSX/libsecurity_authorization/lib/trampolineClient.cpp) (GitHub (Apple open source), 4/10): Apple's client code for both this daemon and the older helper.
+1. [fix(sdcard): write macOS cards through authopen](https://github.com/pcavadas/tmp-nam/pull/13) (GitHub, 2026-10-05): Log evidence of refused removable disk access, and a fix tested on macOS 12.7.6 and 26.7.1.
+2. [fix(elevate): run approved plans via caller-tree sudo handoff for macOS App Management TCC](https://github.com/qwts/managed-machine/pull/208) (GitHub, 2026-10-14): Why root commands started this way can be denied changes to apps in the Applications folder.
+3. [trampolineClient.cpp](https://github.com/apple-oss-distributions/Security/blob/main/OSX/libsecurity_authorization/lib/trampolineClient.cpp) (GitHub (Apple open source)): Apple's client code for both this daemon and the older helper.
 
 ## Not known yet
 

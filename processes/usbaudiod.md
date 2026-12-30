@@ -36,23 +36,25 @@ launchd runs it as a system daemon under the \_coreaudiod account for devices th
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.usbaudiod`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Audio/Plug-Ins/usbaudio.bundle/Contents/MacOS/usbaudiod && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.usbaudiod"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Audio/Plug-Ins/usbaudio.bundle/Contents/MacOS/usbaudiod`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.usbaudiod`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -91,13 +93,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Convert CoreAudio AudioObjectID to IOUSB LocationID](https://developer.apple.com/forums/thread/801522) (Apple Developer Forums, 9/10): Explains the user space driver move and how apps can still match audio devices to USB devices.
-2. [USB DAC stays on "No sound" during playback on macOS (Issue \#94)](https://github.com/0xdoublesharp/gnarlyr/issues/94) (GitHub, 2026-12-02, 8/10): Traces a usbaudiod log error to a device's feedback polling interval and shows the firmware change that restored playback.
-3. [usb-audio-guard](https://github.com/ilmimris/usb-audio-guard) (GitHub, 7/10): Lists usbaudiod log errors for silent audio behind hubs and KVM switches, with a read-only log check.
-4. [Audio glitches on Mac after macOS Tahoe update](https://web.archive.org/web/20261114031142/https://discussions.apple.com/thread/256140785) (Apple Community, archived copy, 7/10): Long thread with the same message, matching coreaudiod log events and temporary workarounds.
-5. [MacBook M1 Pro with USB headphones crackling on Zoom Call after macOS Tahoe upgrade](https://web.archive.org/web/20261114015805/https://discussions.apple.com/thread/256194101) (Apple Community, archived copy, 6/10): Ties crackling during calls on macOS 26.1 to a repeating usbaudiod timestamp message.
+1. [Convert CoreAudio AudioObjectID to IOUSB LocationID](https://developer.apple.com/forums/thread/801522) (Apple Developer Forums): Explains the user space driver move and how apps can still match audio devices to USB devices.
+2. [USB DAC stays on "No sound" during playback on macOS (Issue \#94)](https://github.com/0xdoublesharp/gnarlyr/issues/94) (GitHub, 2026-12-02): Traces a usbaudiod log error to a device's feedback polling interval and shows the firmware change that restored playback.
+3. [usb-audio-guard](https://github.com/ilmimris/usb-audio-guard) (GitHub): Lists usbaudiod log errors for silent audio behind hubs and KVM switches, with a read-only log check.
+4. [Audio glitches on Mac after macOS Tahoe update](https://web.archive.org/web/20261114031142/https://discussions.apple.com/thread/256140785) (Apple Community, archived copy): Long thread with the same message, matching coreaudiod log events and temporary workarounds.
+5. [MacBook M1 Pro with USB headphones crackling on Zoom Call after macOS Tahoe upgrade](https://web.archive.org/web/20261114015805/https://discussions.apple.com/thread/256194101) (Apple Community, archived copy): Ties crackling during calls on macOS 26.1 to a repeating usbaudiod timestamp message.
 
 ## Not known yet
 

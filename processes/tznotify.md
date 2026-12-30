@@ -34,11 +34,13 @@ The Apple Wiki says it alerts the user when the Mac's current time zone is on th
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.TimeZoneUpdates.tznotify`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/tznotify && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.TimeZoneUpdates.tznotify"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/tznotify`.
 
 ## What it costs
 
@@ -91,11 +93,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [com.apple.MobileAsset.TimeZoneUpdate](https://theapplewiki.com/wiki/Com.apple.MobileAsset.TimeZoneUpdate) (The Apple Wiki, 5/10): Names tznotify and explains the update asset, the alert list and the tzd daemon.
-2. [Apple Sends Overnight Time Zone Fix to Canadian iPhones. Here's Why](https://www.iphoneincanada.ca/2026/05/27/apple-iphone-time-zone-update-canada/) (iPhone in Canada, 2026-05-27, 4/10): A recent rule change in Canada that triggered the prompt; mostly about iPhone.
-3. [Updated Time Zone Information Available, Fix](https://macreports.com/updated-time-zone-information-available-fix/) (macReports, 2022-08-26, 4/10): Explains the message, why time zone rules change and how to install the update.
+1. [com.apple.MobileAsset.TimeZoneUpdate](https://theapplewiki.com/wiki/Com.apple.MobileAsset.TimeZoneUpdate) (The Apple Wiki): Names tznotify and explains the update asset, the alert list and the tzd daemon.
+2. [Apple Sends Overnight Time Zone Fix to Canadian iPhones. Here's Why](https://www.iphoneincanada.ca/2026/05/27/apple-iphone-time-zone-update-canada/) (iPhone in Canada, 2026-05-27): A recent rule change in Canada that triggered the prompt; mostly about iPhone.
+3. [Updated Time Zone Information Available, Fix](https://macreports.com/updated-time-zone-information-available-fix/) (macReports, 2022-08-26): Explains the message, why time zone rules change and how to install the update.
 
 ## Not known yet
 

@@ -35,11 +35,13 @@ Apple's published source shows an XPC service with one command, fetchData, which
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CodeSigningHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/com.apple.CodeSigningHelper.xpc/Contents/MacOS/com.apple.CodeSigningHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CodeSigningHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/com.apple.CodeSigningHelper.xpc/Contents/MacOS/com.apple.CodeSigningHelper`.
 
 ## What it costs
 
@@ -77,11 +79,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [CodeSigningHelper/main.cpp](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_codesigning/CodeSigningHelper/main.cpp) (Apple open source on GitHub, 6/10): The helper's complete source: requests, checks and returned data.
-2. [com.apple.CodeSigningHelper.sb](https://github.com/st3fan/osx-10.9/blob/master/Security-55471/libsecurity_codesigning/CodeSigningHelper/com.apple.CodeSigningHelper.sb) (GitHub mirror of OS X 10.9 source, 5/10): The OS X 10.9 sandbox profile: denies by default, then allows file reads.
-3. [libsecurity\_codesigning/lib/piddiskrep.cpp](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_codesigning/lib/piddiskrep.cpp) (Apple open source on GitHub, 4/10): The calling side: when the framework contacts the helper and what happens without an answer.
+1. [CodeSigningHelper/main.cpp](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_codesigning/CodeSigningHelper/main.cpp) (Apple open source on GitHub): The helper's complete source: requests, checks and returned data.
+2. [com.apple.CodeSigningHelper.sb](https://github.com/st3fan/osx-10.9/blob/master/Security-55471/libsecurity_codesigning/CodeSigningHelper/com.apple.CodeSigningHelper.sb) (GitHub mirror of OS X 10.9 source): The OS X 10.9 sandbox profile: denies by default, then allows file reads.
+3. [libsecurity\_codesigning/lib/piddiskrep.cpp](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/OSX/libsecurity_codesigning/lib/piddiskrep.cpp) (Apple open source on GitHub): The calling side: when the framework contacts the helper and what happens without an answer.
 
 ## Not known yet
 

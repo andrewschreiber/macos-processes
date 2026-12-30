@@ -36,11 +36,13 @@ Apple's man page says it must not be invoked directly. Its job registers notific
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.wifi.WiFiAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/WiFiAgent.app/Contents/MacOS/WiFiAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.wifi.WiFiAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/WiFiAgent.app/Contents/MacOS/WiFiAgent`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Wi-Fi tasks airportd hands to the user session, such as join and hotspot notifications, probably fail. (inferred)
 - A macOS Mojave user reported that joining an iPhone Personal Hotspot and other Wi-Fi connections failed while WiFiAgent was quitting unexpectedly. ([reported](https://web.archive.org/web/20261118042456/https://discussions.apple.com/thread/250663791), not rechecked)
@@ -102,10 +104,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [com.apple.wifi.WiFiAgent spamming system.log - no Wifi installed](https://github.com/varszegimarcell/Optiplex-3020-Hackintosh-OpenCore/issues/15) (GitHub, 2021-03-18, 6/10): Respawn loop on a PC without Wi-Fi, which the reporter says ended after a corrected USB map.
-2. [WifiAgent quit unexpectedly after MBP2013 Sonoma upgrade](https://www.insanelymac.com/forum/topic/358270-wifiagent-quit-unexpectedly-after-mbp2013-sonoma-upgrade/) (InsanelyMac, 2023-12-18, 5/10): Crash popups on an unsupported Mac upgraded with OpenCore Legacy Patcher; no replies or fix.
+1. [com.apple.wifi.WiFiAgent spamming system.log - no Wifi installed](https://github.com/varszegimarcell/Optiplex-3020-Hackintosh-OpenCore/issues/15) (GitHub, 2021-03-18): Respawn loop on a PC without Wi-Fi, which the reporter says ended after a corrected USB map.
+2. [WifiAgent quit unexpectedly after MBP2013 Sonoma upgrade](https://www.insanelymac.com/forum/topic/358270-wifiagent-quit-unexpectedly-after-mbp2013-sonoma-upgrade/) (InsanelyMac, 2023-12-18): Crash popups on an unsupported Mac upgraded with OpenCore Legacy Patcher; no replies or fix.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ Launchd keeps it alive as a root daemon. A 2024 iOS analysis calls it the core o
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.eligibilityd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/eligibilityd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.eligibilityd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/eligibilityd`.
 
 ## What it costs
 
@@ -90,10 +92,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How iOS Restricts Features by Region: A Look at MobileGestalt and Eligibility](https://hsu.cy/2024/09/ios-feature-regional-lockout/) (hsu.cy, 2024-09-26, 5/10): Lists inputs, feature code names and rule files for iOS, not macOS.
-2. [plist failed to open after upgrading Xcode to Version 16.4 (16F6)](https://developer.apple.com/forums/thread/786561) (Apple Developer Forums, 2025-06, 4/10): Discusses the missing eligibility.plist message in the simulator. Most replies treat it as noise.
+1. [How iOS Restricts Features by Region: A Look at MobileGestalt and Eligibility](https://hsu.cy/2024/09/ios-feature-regional-lockout/) (hsu.cy, 2024-09-26): Lists inputs, feature code names and rule files for iOS, not macOS.
+2. [plist failed to open after upgrading Xcode to Version 16.4 (16F6)](https://developer.apple.com/forums/thread/786561) (Apple Developer Forums, 2025-06): Discusses the missing eligibility.plist message in the simulator. Most replies treat it as noise.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ This launchd agent runs as the logged-in user, and Apple says users should not l
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.homeenergyd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/iOSSupport/System/Library/PrivateFrameworks/HomeEnergyDaemon.framework/Support/homeenergyd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.homeenergyd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/iOSSupport/System/Library/PrivateFrameworks/HomeEnergyDaemon.framework/Support/homeenergyd`.
 
 ## What it costs
 
@@ -97,9 +99,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How to fix 'homeenergyd quit unexpectedly…](https://web.archive.org/web/20261114024529/https://discussions.apple.com/thread/256186741) (Apple Community, 2025, archived copy, 4/10): One user's repeated crash pop-ups on macOS 15.7 after a downgrade from Tahoe. Seen only in search results.
+1. [How to fix 'homeenergyd quit unexpectedly…](https://web.archive.org/web/20261114024529/https://discussions.apple.com/thread/256186741) (Apple Community, 2025, archived copy): One user's repeated crash pop-ups on macOS 15.7 after a downgrade from Tahoe. Seen only in search results.
 
 ## Not known yet
 

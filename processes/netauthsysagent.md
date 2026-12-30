@@ -36,17 +36,19 @@ Two launchd jobs run it, a per-user agent (com.apple.netauth.user.auth) and a ro
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.NetAuthSysAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/NetAuthAgent.app/Contents/MacOS/NetAuthSysAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.NetAuthSysAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/NetAuthAgent.app/Contents/MacOS/NetAuthSysAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -99,10 +101,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [SMB traffic not received for App Proxy on macOS](https://developer.apple.com/forums/thread/724560) (Apple Developer Forums, 2023, 7/10): A developer finds this process behind SMB traffic, and an Apple engineer replies about smbfs.
-2. [Shell command to stop NetAuthSysAgent on Mac OS Catalina](https://www.empegbbs.com/ubbthreads.php/topics/372856/Re:_Shell_command_to_stop_NetA) (empegbbs.com, 2020, 5/10): Details Finder hangs with Samba shares and compares commands that stop the process.
+1. [SMB traffic not received for App Proxy on macOS](https://developer.apple.com/forums/thread/724560) (Apple Developer Forums, 2023): A developer finds this process behind SMB traffic, and an Apple engineer replies about smbfs.
+2. [Shell command to stop NetAuthSysAgent on Mac OS Catalina](https://www.empegbbs.com/ubbthreads.php/topics/372856/Re:_Shell_command_to_stop_NetA) (empegbbs.com, 2020): Details Finder hangs with Samba shares and compares commands that stop the process.
 
 ## Not known yet
 

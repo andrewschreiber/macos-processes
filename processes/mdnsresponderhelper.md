@@ -36,11 +36,13 @@ mDNSResponder runs as the unprivileged account \_mdnsresponder; Apple's undated 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mDNSResponderHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/mDNSResponderHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mDNSResponderHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/mDNSResponderHelper`.
 
 ## What it costs
 
@@ -93,9 +95,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [README.privsep (mDNSResponder source)](https://third-party-mirror.googlesource.com/mDNSResponder/+/refs/heads/main/mDNSMacOSX/README.privsep) (googlesource.com, 5/10): Source notes on the privilege split, the helper's calls and the design reasons.
+1. [README.privsep (mDNSResponder source)](https://third-party-mirror.googlesource.com/mDNSResponder/+/refs/heads/main/mDNSMacOSX/README.privsep) (googlesource.com): Source notes on the privilege split, the helper's calls and the design reasons.
 
 ## Not known yet
 

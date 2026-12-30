@@ -36,11 +36,13 @@ Since macOS Sequoia, XProtect reads its rules from a bundle in /private/var/prot
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.XProtectFramework.UpdateService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XProtectUpdateService.xpc/Contents/MacOS/XProtectUpdateService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.XProtectFramework.UpdateService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/XprotectFramework.framework/Versions/A/XPCServices/XProtectUpdateService.xpc/Contents/MacOS/XProtectUpdateService`.
 
 ## What it costs
 
@@ -101,13 +103,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Yule log: XProtect updates and MACLs](https://eclecticlight.co/2026/12/24/yule-log-xprotect-updates-and-macls/) (The Eclectic Light Company, 2026-12-24, 10/10): Follows one complete run through the log, from iCloud check to finished update.
-2. [Why your Mac may struggle to update XProtect](https://eclecticlight.co/2026/11/04/why-your-mac-may-struggle-to-update-xprotect/) (The Eclectic Light Company, 2026-11-04, 9/10): Shows the iCloud errors that blocked updates on Sequoia 15.8, and the macOS versions affected.
-3. [How XProtect is updated](https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/) (The Eclectic Light Company, 2026-08-20, 6/10): Compares the Software Update and iCloud routes and explains the xprotect command's options.
-4. [Explainer: How is XProtect's data updated?](https://eclecticlight.co/2025/10/11/explainer-how-is-xprotects-data-updated/) (The Eclectic Light Company, 2025-10-11, 6/10): Explains how updating changed from Sequoia to Tahoe.
-5. [XProtect has changed again in macOS Sequoia 15.2](https://eclecticlight.co/2024/12/19/xprotect-has-changed-again-in-macos-sequoia-15-2/) (The Eclectic Light Company, 2024-12-19, 5/10): Records the macOS 15.2 changes, describing the iCloud service without naming the process.
+1. [Yule log: XProtect updates and MACLs](https://eclecticlight.co/2026/12/24/yule-log-xprotect-updates-and-macls/) (The Eclectic Light Company, 2026-12-24): Follows one complete run through the log, from iCloud check to finished update.
+2. [Why your Mac may struggle to update XProtect](https://eclecticlight.co/2026/11/04/why-your-mac-may-struggle-to-update-xprotect/) (The Eclectic Light Company, 2026-11-04): Shows the iCloud errors that blocked updates on Sequoia 15.8, and the macOS versions affected.
+3. [How XProtect is updated](https://eclecticlight.co/2026/08/20/how-xprotect-is-updated/) (The Eclectic Light Company, 2026-08-20): Compares the Software Update and iCloud routes and explains the xprotect command's options.
+4. [Explainer: How is XProtect's data updated?](https://eclecticlight.co/2025/10/11/explainer-how-is-xprotects-data-updated/) (The Eclectic Light Company, 2025-10-11): Explains how updating changed from Sequoia to Tahoe.
+5. [XProtect has changed again in macOS Sequoia 15.2](https://eclecticlight.co/2024/12/19/xprotect-has-changed-again-in-macos-sequoia-15-2/) (The Eclectic Light Company, 2024-12-19): Records the macOS 15.2 changes, describing the iCloud service without naming the process.
 
 ## Not known yet
 

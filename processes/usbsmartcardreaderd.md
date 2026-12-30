@@ -36,17 +36,19 @@ This CryptoTokenKit slot driver runs as root and, according to an Apple engineer
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.usbsmartcardreaderd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CryptoTokenKit/usbsmartcardreaderd.slotd/Contents/MacOS/usbsmartcardreaderd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.usbsmartcardreaderd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CryptoTokenKit/usbsmartcardreaderd.slotd/Contents/MacOS/usbsmartcardreaderd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -96,13 +98,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Apple's own CCID driver in Sonoma](https://blog.apdu.fr/posts/2023/11/apple-own-ccid-driver-in-sonoma/) (blog.apdu.fr, 2023-11-13, 9/10): The open source driver's author compares both drivers and shows how to check, switch and log them.
-2. [alc6/ccid-rs: Pure-Rust host driver for USB CCID smart-card readers](https://github.com/alc6/ccid-rs) (GitHub, 7/10): Tests on macOS 27.2 of how it starts, claims readers and responds to being stopped.
-3. [macOS Golden Gate and smart cards status](https://blog.apdu.fr/posts/2026/09/macos-golden-gate-and-smart-cards-status/) (blog.apdu.fr, 2026-09-30, 6/10): Status on macOS 27, with a retest of the SCardControl() problem.
-4. [macOS Tahoe and smart cards status](https://blog.apdu.fr/posts/2025/10/macos-tahoe-and-smart-cards-status/) (blog.apdu.fr, 2025-10-02, 6/10): Status on macOS 26, with a pointer to bugs found since Sonoma.
-5. [Use CCID interface instead of CryptoTokenKit API](https://developer.apple.com/forums/thread/803636) (Apple Developer Forums, 2025-10, 6/10): An Apple engineer explains which API the driver uses and how a developer can reach a reader directly.
+1. [Apple's own CCID driver in Sonoma](https://blog.apdu.fr/posts/2023/11/apple-own-ccid-driver-in-sonoma/) (blog.apdu.fr, 2023-11-13): The open source driver's author compares both drivers and shows how to check, switch and log them.
+2. [alc6/ccid-rs: Pure-Rust host driver for USB CCID smart-card readers](https://github.com/alc6/ccid-rs) (GitHub): Tests on macOS 27.2 of how it starts, claims readers and responds to being stopped.
+3. [macOS Golden Gate and smart cards status](https://blog.apdu.fr/posts/2026/09/macos-golden-gate-and-smart-cards-status/) (blog.apdu.fr, 2026-09-30): Status on macOS 27, with a retest of the SCardControl() problem.
+4. [macOS Tahoe and smart cards status](https://blog.apdu.fr/posts/2025/10/macos-tahoe-and-smart-cards-status/) (blog.apdu.fr, 2025-10-02): Status on macOS 26, with a pointer to bugs found since Sonoma.
+5. [Use CCID interface instead of CryptoTokenKit API](https://developer.apple.com/forums/thread/803636) (Apple Developer Forums, 2025-10): An Apple engineer explains which API the driver uses and how a developer can reach a reader directly.
 
 ## Not known yet
 

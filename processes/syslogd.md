@@ -36,11 +36,13 @@ launchd starts syslogd as root and keeps it running. It takes messages from UNIX
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.syslogd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/syslogd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.syslogd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/syslogd`.
 
 ## What it costs
 
@@ -93,11 +95,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS syslogd Vulnerability CVE-2026-113929 Allows Local Apps to Gain Root Privileges](https://cybersecuritynews.com/macos-syslogd-vulnerability/) (Cyber Security News, 2026-12-21, 8/10): Explains the cause of the flaw fixed in macOS 27.3, with update advice for managed Macs.
-2. [ASL.CONF(5) File Formats Manual](https://keith.github.io/xcode-man-pages/asl.conf.5.html) (keith.github.io, 2008-09-19, 5/10): Full syntax of the storage and routing rules.
-3. [SYSLOGD(8) System Manager's Manual](https://leancrew.com/all-this/man/man8/syslogd.html) (leancrew.com, 5/10): Web copy of Apple's manual page, with the modules, network input, files and expiry rules.
+1. [macOS syslogd Vulnerability CVE-2026-113929 Allows Local Apps to Gain Root Privileges](https://cybersecuritynews.com/macos-syslogd-vulnerability/) (Cyber Security News, 2026-12-21): Explains the cause of the flaw fixed in macOS 27.3, with update advice for managed Macs.
+2. [ASL.CONF(5) File Formats Manual](https://keith.github.io/xcode-man-pages/asl.conf.5.html) (keith.github.io, 2008-09-19): Full syntax of the storage and routing rules.
+3. [SYSLOGD(8) System Manager's Manual](https://leancrew.com/all-this/man/man8/syslogd.html) (leancrew.com): Web copy of Apple's manual page, with the modules, network input, files and expiry rules.
 
 ## Not known yet
 

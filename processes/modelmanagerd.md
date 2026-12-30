@@ -34,11 +34,13 @@ Apple describes it as part of the on-device orchestration layer, deciding how to
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.modelmanagerd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/modelmanagerd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.modelmanagerd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/modelmanagerd`.
 
 ## What it costs
 
@@ -53,7 +55,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.modelmanagerd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -92,9 +94,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Anonymous Request Routing](https://security.apple.com/documentation/private-cloud-compute/requestflow) (Apple Security Research, 7/10): Apple's account of how a request reaches Private Cloud Compute.
+1. [Anonymous Request Routing](https://security.apple.com/documentation/private-cloud-compute/requestflow) (Apple Security Research): Apple's account of how a request reaches Private Cloud Compute.
 
 ## Not known yet
 

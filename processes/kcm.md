@@ -36,17 +36,19 @@ This credential cache daemon of Heimdal, the Kerberos software built into macOS,
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.kcm`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/Heimdal.framework/Helpers/kcm && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.kcm"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/Heimdal.framework/Helpers/kcm`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -85,9 +87,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Mojave Security Update 2021-004](https://forums.macrumors.com/threads/mojave-security-update-2021-004.2297615) (MacRumors Forums, 2021, 4/10): Users trace the Mojave hangs to kcm and compare workarounds.
+1. [Mojave Security Update 2021-004](https://forums.macrumors.com/threads/mojave-security-update-2021-004.2297615) (MacRumors Forums, 2021): Users trace the Mojave hangs to kcm and compare workarounds.
 
 ## Not known yet
 

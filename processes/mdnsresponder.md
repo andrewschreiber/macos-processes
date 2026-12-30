@@ -36,11 +36,13 @@ It starts at boot and runs as the \_mdnsresponder user.
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mDNSResponder`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/mDNSResponder && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mDNSResponder"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/mDNSResponder`.
 
 ## What it costs
 
@@ -118,12 +120,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 26 breaks /etc/resolver/ supplemental DNS for custom TLDs](https://gist.github.com/adamamyl/81b78eced40feae50eae7c4f3bec1f5a) (GitHub Gist, 2026-03, 9/10): For developers with private domains: a reproduction and resolver file changes that worked for some commenters.
-2. [\[macOS 27.2\]: System-Wide DNS Resolution Failures After Sleep/Wake – mDNSResponder and NETransparentProxyProvider](https://developer.apple.com/forums/thread/856056) (Apple Developer Forums, 2026-11, 8/10): Spindumps show the resolver queue waiting in the kernel after wake. An Apple engineer asks whether a content filter is key.
-3. [DNS resolution failures in macOS 26 & 27](https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27/) (wadetregaskis.com, 2026-10, 7/10): Compares workarounds for failed lookups, with comments on Defender, configd and later macOS 27 builds.
-4. [Solution: PiHole and high Mac CPU Usage, failed sleep on mDNSResponder](https://discourse.pi-hole.net/t/solution-pihole-and-high-mac-cpu-usage-failed-sleep-on-mdnsresponder/75064) (Pi-hole Userspace, 2025-01-09, 6/10): One user traces high CPU and failed sleep to blocked Private Relay names; one reply dissents.
+1. [macOS 26 breaks /etc/resolver/ supplemental DNS for custom TLDs](https://gist.github.com/adamamyl/81b78eced40feae50eae7c4f3bec1f5a) (GitHub Gist, 2026-03): For developers with private domains: a reproduction and resolver file changes that worked for some commenters.
+2. [\[macOS 27.2\]: System-Wide DNS Resolution Failures After Sleep/Wake – mDNSResponder and NETransparentProxyProvider](https://developer.apple.com/forums/thread/856056) (Apple Developer Forums, 2026-11): Spindumps show the resolver queue waiting in the kernel after wake. An Apple engineer asks whether a content filter is key.
+3. [DNS resolution failures in macOS 26 & 27](https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27/) (wadetregaskis.com, 2026-10): Compares workarounds for failed lookups, with comments on Defender, configd and later macOS 27 builds.
+4. [Solution: PiHole and high Mac CPU Usage, failed sleep on mDNSResponder](https://discourse.pi-hole.net/t/solution-pihole-and-high-mac-cpu-usage-failed-sleep-on-mdnsresponder/75064) (Pi-hole Userspace, 2025-01-09): One user traces high CPU and failed sleep to blocked Private Relay names; one reply dissents.
 
 ## Not known yet
 

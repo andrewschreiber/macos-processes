@@ -34,17 +34,19 @@ This app extension ships with macOS as part of Quick Look, links ImageIO and Cor
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.quicklook.thumbnail.ImageExtension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/ExtensionKit/Extensions/ImageThumbnailExtension.appex/Contents/MacOS/ImageThumbnailExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.quicklook.thumbnail.ImageExtension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/ExtensionKit/Extensions/ImageThumbnailExtension.appex/Contents/MacOS/ImageThumbnailExtension`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -83,12 +85,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Tackle QuickLook problems](https://eclecticlight.co/2026/05/20/tackle-quicklook-problems/) (The Eclectic Light Company, 2026-05-20, 6/10): Shows how to trace a thumbnail request in the log and find where it fails.
-2. [QuickLook Thumbnail generation problems with Canon CR3 RAW images (Sequoia)](https://web.archive.org/web/20261116085310/https://discussions.apple.com/thread/255833122) (Apple Community, archived copy, 6/10): Users trace the CPU load to CR3 HDR PQ files and compare workarounds.
-3. [Finder stops rendering thumbnails after opening folder with DNG files](https://web.archive.org/web/20261120165545/https://discussions.apple.com/thread/256017291) (Apple Community, archived copy, 6/10): Describes the DNG trigger across several macOS 15 versions and what changed in 15.5.
-4. [Missing QuickLook thumbnail for supported (Canon R Series) camera RAW file type (Sequoia)](https://web.archive.org/web/20261116092437/https://discussions.apple.com/thread/255830113) (Apple Community, archived copy, 5/10): Discusses missing CR3 thumbnails and a suspected link to embedded HEVC previews.
+1. [Tackle QuickLook problems](https://eclecticlight.co/2026/05/20/tackle-quicklook-problems/) (The Eclectic Light Company, 2026-05-20): Shows how to trace a thumbnail request in the log and find where it fails.
+2. [QuickLook Thumbnail generation problems with Canon CR3 RAW images (Sequoia)](https://web.archive.org/web/20261116085310/https://discussions.apple.com/thread/255833122) (Apple Community, archived copy): Users trace the CPU load to CR3 HDR PQ files and compare workarounds.
+3. [Finder stops rendering thumbnails after opening folder with DNG files](https://web.archive.org/web/20261120165545/https://discussions.apple.com/thread/256017291) (Apple Community, archived copy): Describes the DNG trigger across several macOS 15 versions and what changed in 15.5.
+4. [Missing QuickLook thumbnail for supported (Canon R Series) camera RAW file type (Sequoia)](https://web.archive.org/web/20261116092437/https://discussions.apple.com/thread/255830113) (Apple Community, archived copy): Discusses missing CR3 thumbnails and a suspected link to embedded HEVC previews.
 
 ## Not known yet
 

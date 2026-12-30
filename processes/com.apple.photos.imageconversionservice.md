@@ -34,17 +34,19 @@ This sandboxed XPC service in Apple's private MediaConversionService framework h
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.photos.ImageConversionService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MediaConversionService.framework/Versions/A/XPCServices/com.apple.photos.ImageConversionService.xpc/Contents/MacOS/com.apple.photos.ImageConversionService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.photos.ImageConversionService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MediaConversionService.framework/Versions/A/XPCServices/com.apple.photos.ImageConversionService.xpc/Contents/MacOS/com.apple.photos.ImageConversionService`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -89,10 +91,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Is it normal for ImageConversionService to be creating and deleting files by itself?](https://web.archive.org/web/20261116204256/https://discussions.apple.com/thread/255655724) (Apple Community, archived copy, 5/10): A Ventura 13.3.1 user describes high CPU use and constant temporary folder changes after an iPhone import.
-2. [Problem with Apple Image Conversion Service](https://forums.macrumors.com/threads/problem-with-apple-image-conversion-service.2213197/) (MacRumors Forums, 2019, 4/10): Users compare heavy CPU use on a new MacBook Pro, one with iCloud Photos off.
+1. [Is it normal for ImageConversionService to be creating and deleting files by itself?](https://web.archive.org/web/20261116204256/https://discussions.apple.com/thread/255655724) (Apple Community, archived copy): A Ventura 13.3.1 user describes high CPU use and constant temporary folder changes after an iPhone import.
+2. [Problem with Apple Image Conversion Service](https://forums.macrumors.com/threads/problem-with-apple-image-conversion-service.2213197/) (MacRumors Forums, 2019): Users compare heavy CPU use on a new MacBook Pro, one with iCloud Photos off.
 
 ## Not known yet
 

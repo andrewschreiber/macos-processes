@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user, with Mach services that include b
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.enhancedloggingd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/enhancedloggingd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.enhancedloggingd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/enhancedloggingd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -92,13 +94,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Trigger Enhanced Log Collection on macOS 27 with Intune: Tokens, Logs and Fixes](https://intuneirl.com/trigger-enhanced-log-collection-on-macos-27-with-intune-tokens-logs-and-fixes/) (Intune - In Real Life, 2026-10-07, 9/10): Follows a test session through the Mac's logs, with processes, prompts and errors.
-2. [Trigger Enhanced Log Collection](https://developer.apple.com/documentation/devicemanagement/trigger-enhanced-log-collection-command.md) (Apple Developer, 7/10): Apple's reference for the command, consent modes, status items and test tokens.
-3. [Apple Platform Deployment: log collection](https://support.apple.com/guide/deployment/dep7f0830442/web) (Apple Support, 6/10): Apple's administrator guide, with support agreement and token requirements.
-4. [Device Action: Enhanced Log Collection - Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-management/actions/apple-enhanced-logging) (Microsoft Learn, 2026-08-27, 5/10): How to start, cancel and monitor a collection from Intune, with required permissions.
-5. [Apple @ Work: Remote AppleCare log collection is one of the most underrated updates in macOS 27](https://9to5mac.com/2026/10/10/apple-work-remote-applecare-log-collection-is-one-of-the-most-useful-behind-the-scenes-updates-in-macos-27/) (9to5Mac, 2026-10-10, 4/10): Covers support log collection before macOS 27 and why the change helps IT teams.
+1. [Trigger Enhanced Log Collection on macOS 27 with Intune: Tokens, Logs and Fixes](https://intuneirl.com/trigger-enhanced-log-collection-on-macos-27-with-intune-tokens-logs-and-fixes/) (Intune - In Real Life, 2026-10-07): Follows a test session through the Mac's logs, with processes, prompts and errors.
+2. [Trigger Enhanced Log Collection](https://developer.apple.com/documentation/devicemanagement/trigger-enhanced-log-collection-command.md) (Apple Developer): Apple's reference for the command, consent modes, status items and test tokens.
+3. [Apple Platform Deployment: log collection](https://support.apple.com/guide/deployment/dep7f0830442/web) (Apple Support): Apple's administrator guide, with support agreement and token requirements.
+4. [Device Action: Enhanced Log Collection - Microsoft Intune](https://learn.microsoft.com/en-us/intune/device-management/actions/apple-enhanced-logging) (Microsoft Learn, 2026-08-27): How to start, cancel and monitor a collection from Intune, with required permissions.
+5. [Apple @ Work: Remote AppleCare log collection is one of the most underrated updates in macOS 27](https://9to5mac.com/2026/10/10/apple-work-remote-applecare-log-collection-is-one-of-the-most-useful-behind-the-scenes-updates-in-macos-27/) (9to5Mac, 2026-10-10): Covers support log collection before macOS 27 and why the change helps IT teams.
 
 ## Not known yet
 

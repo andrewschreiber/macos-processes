@@ -36,11 +36,13 @@ Apple's man page calls it the macOS daemon that supports ReplayKit and says user
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.replayd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/replayd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.replayd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/replayd`.
 
 ## What it costs
 
@@ -111,13 +113,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [ScreenCaptureKit authorization fails after tccd exhausts file descriptors (FB24757092)](https://developer.apple.com/forums/thread/848165) (Apple Developer Forums, 2026-09, 7/10): Logs of a case where replayd reports a denial but the fault is in tccd. An Apple engineer replies.
-2. [BTT cause replayd memory usage to continiously grow](https://community.folivora.ai/t/btt-cause-replayd-memory-usage-to-continiously-grow/46936) (BetterTouchTool Community, 2026-05-05, 7/10): One user traces the growth to a single feature, with replies from the app's developer.
-3. [ScreenCaptureKit crash](https://developer.apple.com/forums/thread/772365) (Apple Developer Forums, 2025-01, 7/10): Small test program, error log and results on macOS 13.6, 14.4 and 15.1.
-4. [Meridian ticket 524](https://sourceforge.net/p/meridianos/tickets/524/) (SourceForge, 2026-07-21, 6/10): For developers: 14 app crash reports that all fault on the XPC queue to replayd.
-5. [High RAM usage from replayd system daemon when thumbnails are enabled](https://github.com/lwouis/alt-tab-macos/issues/4194) (GitHub, 2025-02-04, 6/10): Many users' memory figures over 18 months, including one without AltTab installed. Closed with no confirmed cause.
+1. [ScreenCaptureKit authorization fails after tccd exhausts file descriptors (FB24757092)](https://developer.apple.com/forums/thread/848165) (Apple Developer Forums, 2026-09): Logs of a case where replayd reports a denial but the fault is in tccd. An Apple engineer replies.
+2. [BTT cause replayd memory usage to continiously grow](https://community.folivora.ai/t/btt-cause-replayd-memory-usage-to-continiously-grow/46936) (BetterTouchTool Community, 2026-05-05): One user traces the growth to a single feature, with replies from the app's developer.
+3. [ScreenCaptureKit crash](https://developer.apple.com/forums/thread/772365) (Apple Developer Forums, 2025-01): Small test program, error log and results on macOS 13.6, 14.4 and 15.1.
+4. [Meridian ticket 524](https://sourceforge.net/p/meridianos/tickets/524/) (SourceForge, 2026-07-21): For developers: 14 app crash reports that all fault on the XPC queue to replayd.
+5. [High RAM usage from replayd system daemon when thumbnails are enabled](https://github.com/lwouis/alt-tab-macos/issues/4194) (GitHub, 2025-02-04): Many users' memory figures over 18 months, including one without AltTab installed. Closed with no confirmed cause.
 
 ## Not known yet
 

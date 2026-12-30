@@ -36,11 +36,13 @@ Apple's man page says it works with the sandbox and secinitd, should not be run 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.containermanagerd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/containermanagerd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.containermanagerd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/containermanagerd`.
 
 ## What it costs
 
@@ -92,9 +94,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What are all those Containers?](https://eclecticlight.co/2024/08/05/what-are-all-those-containers/) (The Eclectic Light Company, 2024-08-05, 6/10): Explains what containers hold, how Sonoma and Sequoia protect them, and why manual removal can lose data.
+1. [What are all those Containers?](https://eclecticlight.co/2024/08/05/what-are-all-those-containers/) (The Eclectic Light Company, 2024-08-05): Explains what containers hold, how Sonoma and Sequoia protect them, and why manual removal can lose data.
 
 ## Not known yet
 

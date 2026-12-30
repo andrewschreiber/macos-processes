@@ -34,11 +34,13 @@ This per-user launchd agent offers Mach services for video conferencing, its cam
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.avconferenced`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/avconferenced && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.avconferenced"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/avconferenced`.
 
 ## What it costs
 
@@ -101,11 +103,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [M1 And Sidecar Memory Leakage](https://forums.macrumors.com/threads/m1-and-sidecar-memory-leakage.2289412/) (MacRumors Forums, 5/10): Memory and swap figures from an M1 Mac using Sidecar, and what happened after disconnecting.
-2. [Real-Time Streaming Media Software Engineer (AVConference) @ Apple](https://jobs.anitab.org/companies/apple/jobs/62519823-real-time-streaming-media-software-engineer-avconference) (AnitaB.org job board, 2025-11-20, 4/10): Apple's own list of features built by the team behind the framework this process links.
-3. [Massive FaceTime memory leak?](https://forums.macrumors.com/threads/massive-facetime-memory-leak.2034948/) (MacRumors Forums, 4/10): Several users compare memory growth, and one says the discrete GPU stays on after FaceTime closes.
+1. [M1 And Sidecar Memory Leakage](https://forums.macrumors.com/threads/m1-and-sidecar-memory-leakage.2289412/) (MacRumors Forums): Memory and swap figures from an M1 Mac using Sidecar, and what happened after disconnecting.
+2. [Real-Time Streaming Media Software Engineer (AVConference) @ Apple](https://jobs.anitab.org/companies/apple/jobs/62519823-real-time-streaming-media-software-engineer-avconference) (AnitaB.org job board, 2025-11-20): Apple's own list of features built by the team behind the framework this process links.
+3. [Massive FaceTime memory leak?](https://forums.macrumors.com/threads/massive-facetime-memory-leak.2034948/) (MacRumors Forums): Several users compare memory growth, and one says the discrete GPU stays on after FaceTime closes.
 
 ## Not known yet
 

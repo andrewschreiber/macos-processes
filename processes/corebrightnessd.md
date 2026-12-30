@@ -36,11 +36,13 @@ launchd runs it as root and keeps it alive, and it offers the Mach service com.a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.corebrightnessd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/corebrightnessd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.corebrightnessd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/corebrightnessd`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Night Shift, including its schedule, would probably stop working. (inferred)
 - The brightness keys and Control Center brightness control would probably stop working, as one developer names this process as their daemon. ([inferred](https://github.com/adfleshner/mac-glimmer/blob/main/docs/how-it-works.md))
@@ -107,13 +109,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Make Night Shift follow macOS schedule semantics and release 1.1.14](https://github.com/iTvX/mac-switch/pull/87) (GitHub, 2026-09-27, 10/10): Explains why manual Night Shift changes revert and how the daemon stores them as temporary overrides.
-2. [light: a bright room no longer hides the flash; auto-brightness is switched off for it and put back](https://github.com/baditaflorin/aivoicebus/pull/169) (GitHub, 2026-12-15, 9/10): Shows with a log message why macOS ignores manual keyboard light changes in a bright room.
-3. [Glimmer: how it works](https://github.com/adfleshner/mac-glimmer/blob/main/docs/how-it-works.md) (GitHub, 8/10): Traces lost brightness control and a dark keyboard to a swapped screen, with macOS Sequoia log lines.
-4. [Was ist corebrightnessd und warum läuft dieser Prozess auf meinem Mac?](https://www.sir-apfelot.de/was-ist-corebrightnessd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-58689/) (Sir Apfelot, 2024-04-10, 5/10): German overview with the 2017 high CPU reports and several workarounds.
-5. [SOLVED: Set True Tone, Auto Brightness, and Brightness Level (Display Settings)](https://community.jamf.com/general-discussions-2/solved-set-true-tone-auto-brightness-and-brightness-level-display-settings-32080) (Jamf Nation, 2024-01-30, 5/10): Admins compare display settings scripts, with mixed results, including changes that revert.
+1. [Make Night Shift follow macOS schedule semantics and release 1.1.14](https://github.com/iTvX/mac-switch/pull/87) (GitHub, 2026-09-27): Explains why manual Night Shift changes revert and how the daemon stores them as temporary overrides.
+2. [light: a bright room no longer hides the flash; auto-brightness is switched off for it and put back](https://github.com/baditaflorin/aivoicebus/pull/169) (GitHub, 2026-12-15): Shows with a log message why macOS ignores manual keyboard light changes in a bright room.
+3. [Glimmer: how it works](https://github.com/adfleshner/mac-glimmer/blob/main/docs/how-it-works.md) (GitHub): Traces lost brightness control and a dark keyboard to a swapped screen, with macOS Sequoia log lines.
+4. [Was ist corebrightnessd und warum läuft dieser Prozess auf meinem Mac?](https://www.sir-apfelot.de/was-ist-corebrightnessd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-58689/) (Sir Apfelot, 2024-04-10): German overview with the 2017 high CPU reports and several workarounds.
+5. [SOLVED: Set True Tone, Auto Brightness, and Brightness Level (Display Settings)](https://community.jamf.com/general-discussions-2/solved-set-true-tone-auto-brightness-and-brightness-level-display-settings-32080) (Jamf Nation, 2024-01-30): Admins compare display settings scripts, with mixed results, including changes that revert.
 
 ## Not known yet
 

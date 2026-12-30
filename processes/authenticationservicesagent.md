@@ -34,11 +34,13 @@ This launch agent runs as the logged-in user, and its man page says it has no co
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AuthenticationServicesCore.AuthenticationServicesAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Cryptexes/App/usr/libexec/AuthenticationServicesAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AuthenticationServicesCore.AuthenticationServicesAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Cryptexes/App/usr/libexec/AuthenticationServicesAgent`.
 
 ## What it costs
 
@@ -103,13 +105,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Passkeys: a WebKit page asking for passkey autofill blocks every later passkey request, even after Ardia restarts](https://github.com/ardia-browser/ardia/issues/7026) (GitHub (ardia-browser/ardia), 2026-12-06, 10/10): Agent log lines from macOS 27.2.1. Explains the one-request limit for apps without Apple's web browser entitlement.
-2. [Passkeys stop working on every site after a sign-in page offers one in its username field](https://github.com/ZigaoWang/zigzag/issues/348) (GitHub (ZigaoWang/zigzag), 2026-11-18, 10/10): Traces the stuck request to WebKit code and gives a log command to check for it.
-3. [bug: Passkeys and Touch ID fail in both Chromium and WebKit on Crest 0.12.0](https://github.com/crest-browser/Crest/issues/1816) (GitHub (crest-browser/Crest), 2026-12-11, 7/10): Similar errors in another browser on macOS 27.2.1. A reboot helped the reporter.
-4. [Passkeys don't work with Strongbox](https://github.com/ZigaoWang/zigzag/issues/344) (GitHub (ZigaoWang/zigzag), 2026-11-18, 7/10): A user on macOS 27.0 with no passkey sheet confirms that the browser update fixed it.
-5. [Safari extension triggers high CPU authentication service in Safari Technology Preview 201 (Safari 18.0)](https://github.com/bitwarden/clients/issues/10651) (GitHub (bitwarden/clients), 2024-08-21, 6/10): Steps and versions for the Technology Preview high CPU report, closed without a fix.
+1. [Passkeys: a WebKit page asking for passkey autofill blocks every later passkey request, even after Ardia restarts](https://github.com/ardia-browser/ardia/issues/7026) (GitHub (ardia-browser/ardia), 2026-12-06): Agent log lines from macOS 27.2.1. Explains the one-request limit for apps without Apple's web browser entitlement.
+2. [Passkeys stop working on every site after a sign-in page offers one in its username field](https://github.com/ZigaoWang/zigzag/issues/348) (GitHub (ZigaoWang/zigzag), 2026-11-18): Traces the stuck request to WebKit code and gives a log command to check for it.
+3. [bug: Passkeys and Touch ID fail in both Chromium and WebKit on Crest 0.12.0](https://github.com/crest-browser/Crest/issues/1816) (GitHub (crest-browser/Crest), 2026-12-11): Similar errors in another browser on macOS 27.2.1. A reboot helped the reporter.
+4. [Passkeys don't work with Strongbox](https://github.com/ZigaoWang/zigzag/issues/344) (GitHub (ZigaoWang/zigzag), 2026-11-18): A user on macOS 27.0 with no passkey sheet confirms that the browser update fixed it.
+5. [Safari extension triggers high CPU authentication service in Safari Technology Preview 201 (Safari 18.0)](https://github.com/bitwarden/clients/issues/10651) (GitHub (bitwarden/clients), 2024-08-21): Steps and versions for the Technology Preview high CPU report, closed without a fix.
 
 ## Not known yet
 

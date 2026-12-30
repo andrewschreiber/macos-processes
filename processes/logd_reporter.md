@@ -34,11 +34,13 @@ launchd runs it as root under the job com.apple.logd\_reporter, which offers no 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.logd_reporter`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/logd_reporter && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.logd_reporter"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/logd_reporter`.
 
 ## What it costs
 
@@ -69,9 +71,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [logd\_reporter(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/logd_reporter.8.html) (keith.github.io, 2022-12-19, 4/10): Web copy of Apple's short man page.
+1. [logd\_reporter(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/logd_reporter.8.html) (keith.github.io, 2022-12-19): Web copy of Apple's short man page.
 
 ## Not known yet
 

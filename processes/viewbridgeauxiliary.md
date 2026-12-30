@@ -34,11 +34,13 @@ A 2016 reverse engineering article says an extension can vend its view through V
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ViewBridgeAuxiliary`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/ViewBridge.framework/Versions/A/XPCServices/ViewBridgeAuxiliary.xpc/Contents/MacOS/ViewBridgeAuxiliary && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ViewBridgeAuxiliary"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/ViewBridge.framework/Versions/A/XPCServices/ViewBridgeAuxiliary.xpc/Contents/MacOS/ViewBridgeAuxiliary`.
 
 ## What it costs
 
@@ -77,9 +79,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Reikey keeps detecting "ViewBridgeAuxiliary"](https://github.com/objective-see/ReiKey/issues/5) (GitHub, 2019-01-02, 6/10): Why an event tap monitor flagged this process and how its developer responded.
+1. [Reikey keeps detecting "ViewBridgeAuxiliary"](https://github.com/objective-see/ReiKey/issues/5) (GitHub, 2019-01-02): Why an event tap monitor flagged this process and how its developer responded.
 
 ## Not known yet
 

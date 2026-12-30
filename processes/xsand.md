@@ -36,17 +36,19 @@ launchd runs it as root through the com.apple.xsan job and keeps it alive; the m
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.xsand`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Filesystems/acfs.fs/Contents/bin/xsand && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.xsand"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Filesystems/acfs.fs/Contents/bin/xsand`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -94,12 +96,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [If your Xsan volume doesn't automatically mount at startup](https://support.apple.com/en-us/HT205706) (support.apple.com, 2023-10-19, 7/10): Covers startup mount failures on El Capitan and Sierra, including how to delay Xsan startup.
-2. [Xsan volume may not mount, fsmpm may not run after migrating from Mac OS X v10.6 to OS X Lion](https://support.apple.com/en-la/101025) (support.apple.com, 2023-08-10, 6/10): Apple's archived article that names xsand and gives the steps to enable Xsan after a migration to Lion.
-3. [About Xsan configuration profiles](https://support.apple.com/HT205333) (support.apple.com, 2023-10-19, 5/10): Describes every key in the two Xsan payloads.
-4. [About Xsan in macOS Server 5.11.1 and macOS Server 5.12](https://support.apple.com/en-ca/101843) (support.apple.com, 2025-03-21, 4/10): Explains the move from macOS Server to built-in xsanctl, and StorNext 7 compatibility.
+1. [If your Xsan volume doesn't automatically mount at startup](https://support.apple.com/en-us/HT205706) (support.apple.com, 2023-10-19): Covers startup mount failures on El Capitan and Sierra, including how to delay Xsan startup.
+2. [Xsan volume may not mount, fsmpm may not run after migrating from Mac OS X v10.6 to OS X Lion](https://support.apple.com/en-la/101025) (support.apple.com, 2023-08-10): Apple's archived article that names xsand and gives the steps to enable Xsan after a migration to Lion.
+3. [About Xsan configuration profiles](https://support.apple.com/HT205333) (support.apple.com, 2023-10-19): Describes every key in the two Xsan payloads.
+4. [About Xsan in macOS Server 5.11.1 and macOS Server 5.12](https://support.apple.com/en-ca/101843) (support.apple.com, 2025-03-21): Explains the move from macOS Server to built-in xsanctl, and StorNext 7 compatibility.
 
 ## Not known yet
 

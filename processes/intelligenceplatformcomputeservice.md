@@ -35,11 +35,13 @@ This XPC service in the private IntelligencePlatformCompute framework has no man
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.intelligenceplatform.IntelligencePlatformComputeService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/IntelligencePlatformCompute.framework/Versions/A/XPCServices/IntelligencePlatformComputeService.xpc/Contents/MacOS/IntelligencePlatformComputeService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.intelligenceplatform.IntelligencePlatformComputeService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/IntelligencePlatformCompute.framework/Versions/A/XPCServices/IntelligencePlatformComputeService.xpc/Contents/MacOS/IntelligencePlatformComputeService`.
 
 ## What it costs
 
@@ -89,10 +91,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [IntelligencePlatformComputeService App quit unexpectedly error](https://web.archive.org/web/20261114065529/https://discussions.apple.com/thread/255240268) (Apple Community, archived copy, 6/10): Repeated crash alerts after an upgrade to Sonoma 14.1.
-2. [After update to Sequoia excessive write to SSD from one process](https://forums.macrumors.com/threads/after-update-to-sequoia-excessive-write-to-ssd-from-one-process.2439559) (MacRumors Forums, 5/10): User report of heavy disk writes, with a reply listing the databases the process had open.
+1. [IntelligencePlatformComputeService App quit unexpectedly error](https://web.archive.org/web/20261114065529/https://discussions.apple.com/thread/255240268) (Apple Community, archived copy): Repeated crash alerts after an upgrade to Sonoma 14.1.
+2. [After update to Sequoia excessive write to SSD from one process](https://forums.macrumors.com/threads/after-update-to-sequoia-excessive-write-to-ssd-from-one-process.2439559) (MacRumors Forums): User report of heavy disk writes, with a reply listing the databases the process had open.
 
 ## Not known yet
 

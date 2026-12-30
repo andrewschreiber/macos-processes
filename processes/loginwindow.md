@@ -34,11 +34,13 @@ launchd starts it as the final part of system initialization. It also handles fa
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.loginwindow`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.loginwindow"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/loginwindow.app/Contents/MacOS/loginwindow`.
 
 ## What it costs
 
@@ -54,7 +56,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Force quitting a user's loginwindow logs that user out at once and closes apps without saving, so data can be lost (reported in 2015). ([reported](https://osxdaily.com/?p=53606))
 - The login window, Force Quit window, and normal logout, restart, and shutdown probably depend on it. ([inferred](https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/Lifecycle.html))
@@ -122,12 +124,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [The Life Cycle of a Daemon](https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/Lifecycle.html) (Apple Developer, 7/10): Apple's older but detailed account of login, session setup, and how logout ends user processes.
-2. [Login Window device management payload settings](https://support.apple.com/guide/deployment/dep2a822b29/web) (Apple Support, 6/10): For admins: lists the login window options for device management, including access lists and scripts.
-3. [loginwindow does more than log you in](https://eclecticlight.co/2023/03/18/loginwindow-does-more-than-log-you-in/) (The Eclectic Light Company, 2023-03-18, 5/10): Follows the process from startup to shutdown; the author answers questions about high resource use in the comments.
-4. [Logging in and out in Sierra's log](https://eclecticlight.co/2017/08/12/logging-in-and-out-in-sierras-log) (The Eclectic Light Company, 2017-08-12, 5/10): Shows the log messages for each stage of logout and login, based on macOS Sierra.
+1. [The Life Cycle of a Daemon](https://developer.apple.com/library/mac/documentation/MacOSX/Conceptual/BPSystemStartup/Chapters/Lifecycle.html) (Apple Developer): Apple's older but detailed account of login, session setup, and how logout ends user processes.
+2. [Login Window device management payload settings](https://support.apple.com/guide/deployment/dep2a822b29/web) (Apple Support): For admins: lists the login window options for device management, including access lists and scripts.
+3. [loginwindow does more than log you in](https://eclecticlight.co/2023/03/18/loginwindow-does-more-than-log-you-in/) (The Eclectic Light Company, 2023-03-18): Follows the process from startup to shutdown; the author answers questions about high resource use in the comments.
+4. [Logging in and out in Sierra's log](https://eclecticlight.co/2017/08/12/logging-in-and-out-in-sierras-log) (The Eclectic Light Company, 2017-08-12): Shows the log messages for each stage of logout and login, based on macOS Sierra.
 
 ## Not known yet
 

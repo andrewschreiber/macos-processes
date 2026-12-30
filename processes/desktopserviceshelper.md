@@ -36,17 +36,19 @@ It takes requests over the Mach service com.apple.DesktopServicesHelper and also
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.DesktopServicesHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/DesktopServicesPriv.framework/Resources/DesktopServicesHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.DesktopServicesHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/DesktopServicesPriv.framework/Resources/DesktopServicesHelper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -93,12 +95,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [kernel: let Finder copy apps into /Applications on a macOS guest](https://github.com/tiann/iDroid/pull/3215) (GitHub, 2026-12-17, 9/10): For builders of macOS guests: system calls that made Finder app copies fail, found by tracing this helper.
-2. [macOS research spike: detection, attribution, response (do not merge)](https://github.com/vulnix0x4/a-better-antivirus/pull/13) (GitHub, 2026-11-21, 8/10): Tests on macOS 15 and 26 that trace a Finder copy to the script that asked.
-3. [DesktopServicesHelper appears to delete or unlink the source file before the ESF auth event deadline is reached](https://developer.apple.com/forums/thread/811022) (Apple Developer Forums, 2025-12, 7/10): An Apple engineer on copy timeouts, SMB and how security tools should treat Finder copies. No confirmed cause.
-4. [\[Intake\] On macOS with ClearanceKit 5 application tamper protection enabled, copying a ve](https://github.com/Ikalus1988/MisakaNet/issues/3297) (GitHub, 2026-10-15, 4/10): A Finder app copy blocked by a security tool, with the exception used and later checks.
+1. [kernel: let Finder copy apps into /Applications on a macOS guest](https://github.com/tiann/iDroid/pull/3215) (GitHub, 2026-12-17): For builders of macOS guests: system calls that made Finder app copies fail, found by tracing this helper.
+2. [macOS research spike: detection, attribution, response (do not merge)](https://github.com/vulnix0x4/a-better-antivirus/pull/13) (GitHub, 2026-11-21): Tests on macOS 15 and 26 that trace a Finder copy to the script that asked.
+3. [DesktopServicesHelper appears to delete or unlink the source file before the ESF auth event deadline is reached](https://developer.apple.com/forums/thread/811022) (Apple Developer Forums, 2025-12): An Apple engineer on copy timeouts, SMB and how security tools should treat Finder copies. No confirmed cause.
+4. [\[Intake\] On macOS with ClearanceKit 5 application tamper protection enabled, copying a ve](https://github.com/Ikalus1988/MisakaNet/issues/3297) (GitHub, 2026-10-15): A Finder app copy blocked by a security tool, with the exception used and later checks.
 
 ## Not known yet
 

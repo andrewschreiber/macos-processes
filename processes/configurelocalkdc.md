@@ -36,17 +36,19 @@ The Local KDC (LKDC) handles Kerberos sign-in between Macs without a company dir
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/configureLocalKDC && echo "signed by Apple"
+codesign -v -R='anchor apple' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/configureLocalKDC`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -80,13 +82,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Mounting a Mac's SMB share from Linux without gutting the Mac's security](https://dev.to/tmlr/mounting-a-macs-smb-share-from-linux-without-gutting-the-macs-security-4ih5) (DEV Community, 2026-07-08, 6/10): Shows with command output how SMB logins use the Local KDC, without naming this tool.
-2. [Apple Shares Fix for File Sharing Issues Following macOS High Sierra Security Update](https://www.macrumors.com/2017/11/29/apple-macos-high-sierra-file-sharing-fix/) (MacRumors, 2017-11-29, 6/10): Repeats Apple's repair steps and notes the later revised security update.
-3. [Forum thread on cloned Macs that share a Local KDC](https://www.afp548.com/?p=371929) (AFP548, 2008-03-18, 6/10): Shows how cloned images copy the LKDC identity and how admins created a new one on 10.5 and 10.6.
-4. [How Fix File Sharing in macOS High Sierra After Installing the Root Bug Security Update](https://osxdaily.com/2017/11/29/fix-file-sharing-macos-high-sierra-security-update/) (OS X Daily, 2017-11-29, 4/10): Says the repair applied only to 10.13.1; a commenter reports a later patch fixed File Sharing.
-5. [Security Update 2017-001 (Root Password Patch) may Break Self Service when using SMB](https://community.jamf.com/general-discussions-2/security-update-2017-001-root-password-patch-may-break-self-service-when-using-smb-15165) (Jamf Nation, 2017, 4/10): One admin suggests running the command by policy on patched Macs. Another says the fix did not seem to work.
+1. [Mounting a Mac's SMB share from Linux without gutting the Mac's security](https://dev.to/tmlr/mounting-a-macs-smb-share-from-linux-without-gutting-the-macs-security-4ih5) (DEV Community, 2026-07-08): Shows with command output how SMB logins use the Local KDC, without naming this tool.
+2. [Apple Shares Fix for File Sharing Issues Following macOS High Sierra Security Update](https://www.macrumors.com/2017/11/29/apple-macos-high-sierra-file-sharing-fix/) (MacRumors, 2017-11-29): Repeats Apple's repair steps and notes the later revised security update.
+3. [Forum thread on cloned Macs that share a Local KDC](https://www.afp548.com/?p=371929) (AFP548, 2008-03-18): Shows how cloned images copy the LKDC identity and how admins created a new one on 10.5 and 10.6.
+4. [How Fix File Sharing in macOS High Sierra After Installing the Root Bug Security Update](https://osxdaily.com/2017/11/29/fix-file-sharing-macos-high-sierra-security-update/) (OS X Daily, 2017-11-29): Says the repair applied only to 10.13.1; a commenter reports a later patch fixed File Sharing.
+5. [Security Update 2017-001 (Root Password Patch) may Break Self Service when using SMB](https://community.jamf.com/general-discussions-2/security-update-2017-001-root-password-patch-may-break-self-service-when-using-smb-15165) (Jamf Nation, 2017): One admin suggests running the command by policy on patched Macs. Another says the fix did not seem to work.
 
 ## Not known yet
 

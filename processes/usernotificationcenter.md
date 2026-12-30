@@ -36,17 +36,19 @@ Apple's CFUserNotification interface lets processes without their own windows sh
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.UserNotificationCenter`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/UserNotificationCenter.app/Contents/MacOS/UserNotificationCenter && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.UserNotificationCenter"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/UserNotificationCenter.app/Contents/MacOS/UserNotificationCenter`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -82,13 +84,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[BUG\] macOS: headless print-mode CLI requests Desktop access at startup; one unanswered prompt blocks every new Claude Code process](https://github.com/anthropics/claude-code/issues/107839) (GitHub, 2026-11-06, 8/10): Log timeline on macOS 27.2 of a prompt, the tccd response and the processes that waited for it.
-2. [VU\#315856: Apple UserNotificationCenter privilege escalation vulnerability](https://kb.cert.org/vuls/id/315856) (CERT/CC, 2007-02-19, 6/10): Advisory for the 2007 flaw, of historical interest only.
-3. [fix(cua-driver): refuse input to macOS security and consent prompts](https://github.com/trycua/cua/pull/7338) (GitHub, 2026-11-11, 5/10): Shows which processes own system prompts on macOS 26, and that this one also shows crash alerts.
-4. [Dummy mirroring: unable to click macOS notifications / cannot right-click-on-desktop ability when running installers](https://github.com/waydabber/BetterDisplay/discussions/672) (GitHub, 2022-06-01, 5/10): Two macOS 12.4 users describe dead permission dialogs and killing this process, with tccd log lines.
-5. [Mac: the Photos question is asked once per launch, so a second one can't get stuck on screen](https://github.com/TheIdeaPlace/MyPhotoLibraryDescribed/pull/189) (GitHub, 2026-10-14, 4/10): A developer describes a stuck Photos prompt, two possible causes, and how restarting this process cleared it.
+1. [\[BUG\] macOS: headless print-mode CLI requests Desktop access at startup; one unanswered prompt blocks every new Claude Code process](https://github.com/anthropics/claude-code/issues/107839) (GitHub, 2026-11-06): Log timeline on macOS 27.2 of a prompt, the tccd response and the processes that waited for it.
+2. [VU\#315856: Apple UserNotificationCenter privilege escalation vulnerability](https://kb.cert.org/vuls/id/315856) (CERT/CC, 2007-02-19): Advisory for the 2007 flaw, of historical interest only.
+3. [fix(cua-driver): refuse input to macOS security and consent prompts](https://github.com/trycua/cua/pull/7338) (GitHub, 2026-11-11): Shows which processes own system prompts on macOS 26, and that this one also shows crash alerts.
+4. [Dummy mirroring: unable to click macOS notifications / cannot right-click-on-desktop ability when running installers](https://github.com/waydabber/BetterDisplay/discussions/672) (GitHub, 2022-06-01): Two macOS 12.4 users describe dead permission dialogs and killing this process, with tccd log lines.
+5. [Mac: the Photos question is asked once per launch, so a second one can't get stuck on screen](https://github.com/TheIdeaPlace/MyPhotoLibraryDescribed/pull/189) (GitHub, 2026-10-14): A developer describes a stuck Photos prompt, two possible causes, and how restarting this process cleared it.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ No Apple page found names this process. It links the SpatialPreviewServices fram
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.remotespatialpreviewd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/spatialpreviewd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.remotespatialpreviewd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/spatialpreviewd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -90,12 +92,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Discover the Spatial Preview framework](https://developer.apple.com/videos/play/wwdc2026/282/) (Apple Developer, 2026, 7/10): Apple on device selection, live sessions, scene optimization and SharePlay.
-2. [SpatialPreviewSample project from Spatial Preview framework is unable to stream to Vision Pro](https://developer.apple.com/forums/thread/831263?answerId=893898022) (Apple Developer Forums, 2026-06, 6/10): A failed Spatial Preview connection, Apple engineers' replies, and the VPN that caused it.
-3. [Mac spatial preview feature: Supported with Blender?](https://developer.apple.com/forums/thread/833230) (Apple Developer Forums, 2026-06, 6/10): 3D app support, and a report of heavy scenes arriving as a placeholder cube.
-4. [View content from your Mac on Apple Vision Pro](https://support.apple.com/en-in/guide/preview/878c98c007b1/mac) (Apple Support, 6/10): Steps for starting, changing and ending a session in Preview.
+1. [Discover the Spatial Preview framework](https://developer.apple.com/videos/play/wwdc2026/282/) (Apple Developer, 2026): Apple on device selection, live sessions, scene optimization and SharePlay.
+2. [SpatialPreviewSample project from Spatial Preview framework is unable to stream to Vision Pro](https://developer.apple.com/forums/thread/831263?answerId=893898022) (Apple Developer Forums, 2026-06): A failed Spatial Preview connection, Apple engineers' replies, and the VPN that caused it.
+3. [Mac spatial preview feature: Supported with Blender?](https://developer.apple.com/forums/thread/833230) (Apple Developer Forums, 2026-06): 3D app support, and a report of heavy scenes arriving as a placeholder cube.
+4. [View content from your Mac on Apple Vision Pro](https://support.apple.com/en-in/guide/preview/878c98c007b1/mac) (Apple Support): Steps for starting, changing and ending a session in Preview.
 
 ## Not known yet
 

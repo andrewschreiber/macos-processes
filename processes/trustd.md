@@ -36,11 +36,13 @@ It runs as a system daemon under the \_trustd account and as an agent for the lo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.trustd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/trustd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.trustd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/trustd`.
 
 ## What it costs
 
@@ -113,13 +115,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Mac trustd high CPU](https://lapcatsoftware.com/articles/trustd.html) (lapcatsoftware.com, 2021-05-11, 6/10): A developer traces a CPU spike and lists the macOS versions he tested.
-2. [Apple Server Outage Makes Mac Apps Hang on Launch](https://mjtsai.com/blog/2020/11/13/apple-server-outage-makes-mac-apps-hang-on-launch) (mjtsai.com, 2020-11-13, 6/10): Expert comments on the 2020 outage, including what trustd does and does not send to Apple.
-3. [High CPU Use From trustd](https://mjtsai.com/blog/2021/08/24/high-cpu-use-from-trustd) (mjtsai.com, 2021-08-24, 5/10): Reader comments add file locations by macOS version and one case where the database was not the cause.
-4. [macOS Codex Desktop repeatedly invalidates code signature and triggers syspolicyd/trustd high CPU](https://github.com/openai/codex/issues/28583) (github.com, 2026-06-16, 4/10): Shows codesign and spctl results beside the CPU load. A second user also reports high CPU with the app open.
-5. [AMFI: checking file integrity on your Mac](https://eclecticlight.co/2018/12/29/amfi-checking-file-integrity-on-your-mac/) (eclecticlight.co, 2018-12-29, 4/10): Explains how amfid and trustd work together when macOS checks code.
+1. [Mac trustd high CPU](https://lapcatsoftware.com/articles/trustd.html) (lapcatsoftware.com, 2021-05-11): A developer traces a CPU spike and lists the macOS versions he tested.
+2. [Apple Server Outage Makes Mac Apps Hang on Launch](https://mjtsai.com/blog/2020/11/13/apple-server-outage-makes-mac-apps-hang-on-launch) (mjtsai.com, 2020-11-13): Expert comments on the 2020 outage, including what trustd does and does not send to Apple.
+3. [High CPU Use From trustd](https://mjtsai.com/blog/2021/08/24/high-cpu-use-from-trustd) (mjtsai.com, 2021-08-24): Reader comments add file locations by macOS version and one case where the database was not the cause.
+4. [macOS Codex Desktop repeatedly invalidates code signature and triggers syspolicyd/trustd high CPU](https://github.com/openai/codex/issues/28583) (github.com, 2026-06-16): Shows codesign and spctl results beside the CPU load. A second user also reports high CPU with the app open.
+5. [AMFI: checking file integrity on your Mac](https://eclecticlight.co/2018/12/29/amfi-checking-file-integrity-on-your-mac/) (eclecticlight.co, 2018-12-29): Explains how amfid and trustd work together when macOS checks code.
 
 ## Not known yet
 

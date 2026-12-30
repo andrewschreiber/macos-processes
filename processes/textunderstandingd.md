@@ -36,11 +36,13 @@ This launchd agent runs as the logged-in user and registers services for documen
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.textunderstandingd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/textunderstandingd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.textunderstandingd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/textunderstandingd`.
 
 ## What it costs
 
@@ -92,11 +94,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What is /usr/libexec/textunderstandingd on macOS?](https://web.archive.org/web/20261120124226/https://discussions.apple.com/thread/256035512) (Apple Community, 2025, archived copy, 5/10): A user asks about its memory use, about 148 MB, on macOS 15.4. Replies link it to Apple Intelligence.
-2. [Joe on X: turning off Siri and Apple Intelligence on macOS 27](https://x.com/J0EBKK/status/2124057810551906464) (X, 5/10): One user saw it in Activity Monitor after updating to macOS 27.
-3. [textunderstandingd(8)](https://manp.gs/mac/8/textunderstandingd) (manp.gs, 2024-10-08, 4/10): Web copy of the man page, the only Apple description found.
+1. [What is /usr/libexec/textunderstandingd on macOS?](https://web.archive.org/web/20261120124226/https://discussions.apple.com/thread/256035512) (Apple Community, 2025, archived copy): A user asks about its memory use, about 148 MB, on macOS 15.4. Replies link it to Apple Intelligence.
+2. [Joe on X: turning off Siri and Apple Intelligence on macOS 27](https://x.com/J0EBKK/status/2124057810551906464) (X): One user saw it in Activity Monitor after updating to macOS 27.
+3. [textunderstandingd(8)](https://manp.gs/mac/8/textunderstandingd) (manp.gs, 2024-10-08): Web copy of the man page, the only Apple description found.
 
 ## Not known yet
 

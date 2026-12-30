@@ -34,17 +34,19 @@ Apple's macOS 27 guide names Bluetooth Setup Assistant as the tool for pairing B
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.BluetoothSetupAssistant`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/BluetoothSetupAssistant.app/Contents/MacOS/BluetoothSetupAssistant && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.BluetoothSetupAssistant"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/BluetoothSetupAssistant.app/Contents/MacOS/BluetoothSetupAssistant`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -91,10 +93,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Use macOS Recovery on a Mac with Apple silicon](https://support.apple.com/en-gb/guide/mac-help/mchl82829c17/mac) (support.apple.com, 6/10): Apple's full steps for starting in Recovery and pairing Bluetooth input devices.
-2. [Stop Bluetooth Setup Assistant on Mac Mini with no keyboard or mouse](https://www.donovanbrown.com/post/Stop-Bluetooth-Setup-Assistant-on-Mac-Mini-with-no-keyboard-or-mouse) (donovanbrown.com, 2016-06-07, 4/10): Steps to stop the dialog on a Mac mini used over VNC, for older macOS.
+1. [Use macOS Recovery on a Mac with Apple silicon](https://support.apple.com/en-gb/guide/mac-help/mchl82829c17/mac) (support.apple.com): Apple's full steps for starting in Recovery and pairing Bluetooth input devices.
+2. [Stop Bluetooth Setup Assistant on Mac Mini with no keyboard or mouse](https://www.donovanbrown.com/post/Stop-Bluetooth-Setup-Assistant-on-Mac-Mini-with-no-keyboard-or-mouse) (donovanbrown.com, 2016-06-07): Steps to stop the dialog on a Mac mini used over VNC, for older macOS.
 
 ## Not known yet
 

@@ -34,11 +34,13 @@ Part of Apple's version of Heimdal, a Kerberos implementation, it also handles N
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.GSSCred`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/GSS.framework/Helpers/GSSCred && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.GSSCred"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/GSS.framework/Helpers/GSSCred`.
 
 ## What it costs
 
@@ -54,7 +56,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Apps and commands that use the system credential store would probably not find, save or renew Kerberos tickets. (inferred)
 - Single sign-on to company websites and file servers using those tickets would probably fail or ask for a password. (inferred)
@@ -94,9 +96,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Heimdal lib/heimcred/server.m](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/lib/heimcred/server.m) (GitHub (apple-oss-distributions), 6/10): Apple's daemon source, showing its sandbox, preferences, credential types and session cleanup.
+1. [Heimdal lib/heimcred/server.m](https://raw.githubusercontent.com/apple-oss-distributions/Heimdal/main/lib/heimcred/server.m) (GitHub (apple-oss-distributions)): Apple's daemon source, showing its sandbox, preferences, credential types and session cleanup.
 
 ## Not known yet
 

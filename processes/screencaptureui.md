@@ -36,17 +36,19 @@ It runs as a launchd agent for the logged-in user; Apple's manual page says it h
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.screencaptureui`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/screencaptureui.app/Contents/MacOS/screencaptureui && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.screencaptureui"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/screencaptureui.app/Contents/MacOS/screencaptureui`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -97,11 +99,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [ShotPin: keep macOS screenshots pinned in the corner](https://github.com/DeweyMarco/shotpin) (GitHub, 7/10): Undocumented preference that keeps the native thumbnail on screen longer, reported as verified on macOS 26.6.
-2. [Mac screenshot floating thumbnail pro tip](https://cloudy.dev/code/mac-screenshot-floating-thumbnail-pro-tip/) (Tim's Tech Thoughts, 2023-01-25, 4/10): Tip on making the thumbnail stay for 30 seconds instead of 5.
-3. [macos-screencapture-fix](https://github.com/churris-x/macos-screencapture-fix) (GitHub, 4/10): Workaround for a thumbnail setting that keeps turning itself back on; names this agent as a possible cause to test.
+1. [ShotPin: keep macOS screenshots pinned in the corner](https://github.com/DeweyMarco/shotpin) (GitHub): Undocumented preference that keeps the native thumbnail on screen longer, reported as verified on macOS 26.6.
+2. [Mac screenshot floating thumbnail pro tip](https://cloudy.dev/code/mac-screenshot-floating-thumbnail-pro-tip/) (Tim's Tech Thoughts, 2023-01-25): Tip on making the thumbnail stay for 30 seconds instead of 5.
+3. [macos-screencapture-fix](https://github.com/churris-x/macos-screencapture-fix) (GitHub): Workaround for a thumbnail setting that keeps turning itself back on; names this agent as a possible cause to test.
 
 ## Not known yet
 

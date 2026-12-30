@@ -34,11 +34,13 @@ This app extension inside Apple's Home app links WidgetKit, HomeKit, AppIntents 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Home.HomeWidget.Interactive`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Home.app/Contents/PlugIns/HomeWidget.appex/Contents/MacOS/HomeWidget && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Home.HomeWidget.Interactive"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Home.app/Contents/PlugIns/HomeWidget.appex/Contents/MacOS/HomeWidget`.
 
 ## What it costs
 
@@ -86,10 +88,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS Home app widget being hobbled](https://forums.macrumors.com/threads/macos-home-app-widget-being-hobbled.2445898) (MacRumors Forums, 2024-12, 5/10): A user reports the Mac Home widget lost HomePod and TV controls after macOS 15.1.
-2. [Home User Guide: Home widgets on Mac](https://support.apple.com/guide/home/hme6db81f25b/8.0/mac/14.0) (Apple Support, 5/10): Apple's steps for adding Home widgets to the desktop and Notification Center, which work without opening Home.
+1. [macOS Home app widget being hobbled](https://forums.macrumors.com/threads/macos-home-app-widget-being-hobbled.2445898) (MacRumors Forums, 2024-12): A user reports the Mac Home widget lost HomePod and TV controls after macOS 15.1.
+2. [Home User Guide: Home widgets on Mac](https://support.apple.com/guide/home/hme6db81f25b/8.0/mac/14.0) (Apple Support): Apple's steps for adding Home widgets to the desktop and Notification Center, which work without opening Home.
 
 ## Not known yet
 

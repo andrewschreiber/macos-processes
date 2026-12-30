@@ -36,24 +36,26 @@ Its entitlements allow it to open Wi-Fi driver interfaces in the kernel. Its lau
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.wifiFirmwareLoader`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/wifiFirmwareLoader && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.wifiFirmwareLoader"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/wifiFirmwareLoader`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 | Memory, login screen | 1.5 to 1.6 MB (3 runs) |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Wi-Fi would probably not work after startup, because the chip would not receive its firmware. (inferred)
 
@@ -91,9 +93,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Cannot load patched firmware for 4355c0 (Issue \#212)](https://github.com/seemoo-lab/nexmon/issues/212) (github.com, 2018-04-19, 4/10): Shows this process's log lines while loading firmware, including a failed load; unresolved.
+1. [Cannot load patched firmware for 4355c0 (Issue \#212)](https://github.com/seemoo-lab/nexmon/issues/212) (github.com, 2018-04-19): Shows this process's log lines while loading firmware, including a failed load; unresolved.
 
 ## Not known yet
 

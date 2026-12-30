@@ -35,17 +35,19 @@ Apple's manual page calls it the IOKit node caching daemon, after the macOS fram
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ionodecache`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/ionodecache && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ionodecache"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/ionodecache`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -79,10 +81,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [ionodecache: CPU \>100% on Sierra](https://web.archive.org/web/20261119180512/https://discussions.apple.com/thread/7676338) (Apple Community, 2016, archived copy, 6/10): Users trace the high CPU use to USB sharing software and compare fixes.
-2. [How-to: fix ionodecache hogging CPU and memory on macOS Sierra.](https://www.isay.ro/how-to-fix-ionodecache-hogging-cpu-and-memory-on-macos-sierra/) (isay.ro, 2016-09-26, 5/10): One user's manual removal of USB Network Gate. It deletes system-level files, so read it with care.
+1. [ionodecache: CPU \>100% on Sierra](https://web.archive.org/web/20261119180512/https://discussions.apple.com/thread/7676338) (Apple Community, 2016, archived copy): Users trace the high CPU use to USB sharing software and compare fixes.
+2. [How-to: fix ionodecache hogging CPU and memory on macOS Sierra.](https://www.isay.ro/how-to-fix-ionodecache-hogging-cpu-and-memory-on-macos-sierra/) (isay.ro, 2016-09-26): One user's manual removal of USB Network Gate. It deletes system-level files, so read it with care.
 
 ## Not known yet
 

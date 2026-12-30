@@ -36,11 +36,13 @@ It is a per-user launchd agent that launchd restarts if it exits, and its job re
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.controlcenter`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.controlcenter"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/ControlCenter.app/Contents/MacOS/ControlCenter`.
 
 ## What it costs
 
@@ -113,13 +115,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Menubar icon hidden on macOS Tahoe 26.5: NSStatusItem frame pushed off-screen (y=-17)](https://github.com/jundot/omlx/issues/1497) (GitHub, 2026-05-28, 8/10): A menu bar icon placed off-screen after the update to macOS 26.5.
-2. [macOS 26.5 / CodexBar 0.29.1: ControlCenter still turns CodexBar into an ephemeral status item even though "Allow in the Menu Bar" is enabled](https://github.com/steipete/CodexBar/issues/1169) (GitHub, 2026-05-26, 8/10): Logs and a test app show how Control Center can hide a third-party icon.
-3. [Control Center in macOS Always Using CPU](https://mjtsai.com/blog/2023/10/04/control-center-in-macos-always-using-cpu/) (mjtsai.com, 2023-10-04, 8/10): Developer measurements that trace constant CPU use to the menu bar clock options.
-4. [macOS 26 menu bar extra is created but off-screen](https://github.com/nextcloud/desktop/issues/10575) (GitHub, 2026-08-10, 6/10): Several users report the same missing icon and list steps that did not help.
-5. [Why is Control Center on Monterey listening on ports?](https://developer.apple.com/forums/thread/682332) (Apple Developer Forums, 6/10): The original discussion of ports 5000 and 7000 and AirPlay Receiver.
+1. [Menubar icon hidden on macOS Tahoe 26.5: NSStatusItem frame pushed off-screen (y=-17)](https://github.com/jundot/omlx/issues/1497) (GitHub, 2026-05-28): A menu bar icon placed off-screen after the update to macOS 26.5.
+2. [macOS 26.5 / CodexBar 0.29.1: ControlCenter still turns CodexBar into an ephemeral status item even though "Allow in the Menu Bar" is enabled](https://github.com/steipete/CodexBar/issues/1169) (GitHub, 2026-05-26): Logs and a test app show how Control Center can hide a third-party icon.
+3. [Control Center in macOS Always Using CPU](https://mjtsai.com/blog/2023/10/04/control-center-in-macos-always-using-cpu/) (mjtsai.com, 2023-10-04): Developer measurements that trace constant CPU use to the menu bar clock options.
+4. [macOS 26 menu bar extra is created but off-screen](https://github.com/nextcloud/desktop/issues/10575) (GitHub, 2026-08-10): Several users report the same missing icon and list steps that did not help.
+5. [Why is Control Center on Monterey listening on ports?](https://developer.apple.com/forums/thread/682332) (Apple Developer Forums): The original discussion of ports 5000 and 7000 and AirPlay Receiver.
 
 ## Not known yet
 

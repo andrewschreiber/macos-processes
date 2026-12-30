@@ -36,17 +36,19 @@ It opens from System Settings \> General \> About \> System Report, or by holdin
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.SystemProfiler`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Applications/Utilities/System Information.app/Contents/MacOS/System Information' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.SystemProfiler"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Utilities/System Information.app/Contents/MacOS/System Information`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -92,12 +94,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Get system information about your Mac](https://support.apple.com/guide/mac-help/syspr35536) (Apple Support, 7/10): Apple's steps for opening, shortening, printing, saving and sending the report.
-2. [Software bug related to the "system info" Mac especially "frameworks" tab](https://web.archive.org/web/20261119161433/https://discussions.apple.com/thread/256109286) (Apple Support Community, archived copy, 5/10): A user report of stalling on macOS Sequoia 15.6.
-3. [A brief history of System Information and Gestalt](https://eclecticlight.co/2024/09/28/a-brief-history-of-system-information-and-gestalt/) (The Eclectic Light Company, 2024-09-28, 4/10): Traces the app from the classic Mac OS to today.
-4. [Mines of information](https://eclecticlight.co/2024/02/03/mines-of-information/) (The Eclectic Light Company, 2024-02-03, 4/10): Where to find data missing from System Information, including system\_profiler and its localized output.
+1. [Get system information about your Mac](https://support.apple.com/guide/mac-help/syspr35536) (Apple Support): Apple's steps for opening, shortening, printing, saving and sending the report.
+2. [Software bug related to the "system info" Mac especially "frameworks" tab](https://web.archive.org/web/20261119161433/https://discussions.apple.com/thread/256109286) (Apple Support Community, archived copy): A user report of stalling on macOS Sequoia 15.6.
+3. [A brief history of System Information and Gestalt](https://eclecticlight.co/2024/09/28/a-brief-history-of-system-information-and-gestalt/) (The Eclectic Light Company, 2024-09-28): Traces the app from the classic Mac OS to today.
+4. [Mines of information](https://eclecticlight.co/2024/02/03/mines-of-information/) (The Eclectic Light Company, 2024-02-03): Where to find data missing from System Information, including system\_profiler and its localized output.
 
 ## Not known yet
 

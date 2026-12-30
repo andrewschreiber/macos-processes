@@ -36,17 +36,19 @@ It is the main macOS spell server, according to a security researcher, and runs 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.AppleSpell`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Services/AppleSpell.service/Contents/MacOS/AppleSpell && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.AppleSpell"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Services/AppleSpell.service/Contents/MacOS/AppleSpell`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -105,12 +107,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [DirtyDict: Escaping the macOS Sandbox and wrecking havoc](https://wts.dev/posts/dirtydict/) (wts.dev, 2025-12-18, 6/10): Explains how several spell server flaws relate and how Apple patched each one.
-2. [WebKit bug 122329](https://bugs.webkit.org/show_bug.cgi?id=122329) (WebKit Bugzilla, 2013-10-04, 6/10): WebKit tests preflighted the spell checker before each test. Launches timed out while launchservicesd was busy with AppleSpell registrations.
-3. [How to unlearn spelling of a word on macOS in 2026?](https://talk.tidbits.com/t/how-to-unlearn-spelling-of-a-word-on-macos-in-2026/33899) (TidBITS Talk, 2026-07-29, 4/10): Users compare old and new learned word files and test which takes effect.
-4. [How to Unlearn Misspellings and Sync Your User Dictionary in OS X](https://tidbits.com/2016/02/03/how-to-unlearn-misspellings-and-sync-your-user-dictionary-in-os-x/) (TidBITS, 2016-02-03, 4/10): Covers editing and copying the older learned word list, with comments on language-specific files.
+1. [DirtyDict: Escaping the macOS Sandbox and wrecking havoc](https://wts.dev/posts/dirtydict/) (wts.dev, 2025-12-18): Explains how several spell server flaws relate and how Apple patched each one.
+2. [WebKit bug 122329](https://bugs.webkit.org/show_bug.cgi?id=122329) (WebKit Bugzilla, 2013-10-04): WebKit tests preflighted the spell checker before each test. Launches timed out while launchservicesd was busy with AppleSpell registrations.
+3. [How to unlearn spelling of a word on macOS in 2026?](https://talk.tidbits.com/t/how-to-unlearn-spelling-of-a-word-on-macos-in-2026/33899) (TidBITS Talk, 2026-07-29): Users compare old and new learned word files and test which takes effect.
+4. [How to Unlearn Misspellings and Sync Your User Dictionary in OS X](https://tidbits.com/2016/02/03/how-to-unlearn-misspellings-and-sync-your-user-dictionary-in-os-x/) (TidBITS, 2016-02-03): Covers editing and copying the older learned word list, with comments on language-specific files.
 
 ## Not known yet
 

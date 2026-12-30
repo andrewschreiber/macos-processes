@@ -34,11 +34,13 @@ This sandboxed extension inside Batteries.app in CoreServices links WidgetKit, S
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Batteries.BatteriesAvocadoWidgetExtension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/Batteries.app/Contents/PlugIns/BatteriesAvocadoWidgetExtension.appex/Contents/MacOS/BatteriesAvocadoWidgetExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Batteries.BatteriesAvocadoWidgetExtension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Batteries.app/Contents/PlugIns/BatteriesAvocadoWidgetExtension.appex/Contents/MacOS/BatteriesAvocadoWidgetExtension`.
 
 ## What it costs
 
@@ -78,9 +80,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Add a battery widget on Mac](https://support.apple.com/guide/beats/aside/devc39088582/web) (support.apple.com, 4/10): Apple's steps to add, move and remove the widget, without naming this process.
+1. [Add a battery widget on Mac](https://support.apple.com/guide/beats/aside/devc39088582/web) (support.apple.com): Apple's steps to add, move and remove the widget, without naming this process.
 
 ## Not known yet
 

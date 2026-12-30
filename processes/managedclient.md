@@ -34,11 +34,13 @@ Apple's man page says not to run it by hand. It has four launchd jobs, all runni
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ManagedClient`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/ManagedClient.app/Contents/MacOS/ManagedClient && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ManagedClient"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/ManagedClient.app/Contents/MacOS/ManagedClient`.
 
 ## What it costs
 
@@ -110,12 +112,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [managed settings pushed through dscl are not appearing in /Library/Managed Preferences/ empty on Sequoia](https://developer.apple.com/forums/thread/767845) (Apple Developer Forums, 2024-11, 6/10): Three users report missing managed preferences on macOS 15, with log excerpts. No Apple reply or fix.
-2. [Process "ManagedClient" RAM usage?](https://web.archive.org/web/20261118113459/https://discussions.apple.com/thread/253960358) (Apple Community, archived copy, 6/10): Admins trace the memory growth to a Hub version and report which update ended it.
-3. [A Deep Dive into macOS MDM](https://www.readkong.com/page/a-deep-dive-into-macos-mdm-jesse-endahl-fleetsmith-max-5606736) (readkong.com (Black Hat USA 2018 slides), 2018-08-09, 4/10): Shows which enrollment steps belong to ManagedClient, cloudconfigurationd and mdmclient.
-4. [Configuration Profiles documentation: Logging](https://mosen.github.io/profiledocs/troubleshooting/logging.html) (mosen.github.io, 4/10): Lists debug logging commands and log filters for profile installation and certificate payloads.
+1. [managed settings pushed through dscl are not appearing in /Library/Managed Preferences/ empty on Sequoia](https://developer.apple.com/forums/thread/767845) (Apple Developer Forums, 2024-11): Three users report missing managed preferences on macOS 15, with log excerpts. No Apple reply or fix.
+2. [Process "ManagedClient" RAM usage?](https://web.archive.org/web/20261118113459/https://discussions.apple.com/thread/253960358) (Apple Community, archived copy): Admins trace the memory growth to a Hub version and report which update ended it.
+3. [A Deep Dive into macOS MDM](https://www.readkong.com/page/a-deep-dive-into-macos-mdm-jesse-endahl-fleetsmith-max-5606736) (readkong.com (Black Hat USA 2018 slides), 2018-08-09): Shows which enrollment steps belong to ManagedClient, cloudconfigurationd and mdmclient.
+4. [Configuration Profiles documentation: Logging](https://mosen.github.io/profiledocs/troubleshooting/logging.html) (mosen.github.io): Lists debug logging commands and log filters for profile installation and certificate payloads.
 
 ## Not known yet
 

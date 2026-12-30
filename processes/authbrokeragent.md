@@ -36,17 +36,19 @@ Apple's man page calls it the proxy credential daemon, with no configuration opt
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.cfnetwork.AuthBrokerAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CFNetwork.framework/Versions/A/Support/AuthBrokerAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.cfnetwork.AuthBrokerAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CFNetwork.framework/Versions/A/Support/AuthBrokerAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -95,12 +97,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [AuthBrokerAgent State Reset on SetupAssistant Conclusion](https://developer.apple.com/forums/thread/828859) (Apple Developer Forums, 2026, 7/10): Logs show why proxy prompts stay suppressed after Setup Assistant until a restart; macOS version not stated.
-2. [WebProcess doesn't use AuthBrokerAgent for proxy credentials](https://bugs.webkit.org/show_bug.cgi?id=71964) (WebKit Bugzilla, 2011-11-09, 7/10): A WebKit engineer explains the agent's role and the dialogs seen when WebKit did not use it.
-3. [AuthBrokerAgent](https://web.archive.org/web/20261116233003/https://discussions.apple.com/thread/3458072) (Apple Community, archived copy, 5/10): A user traces high CPU use to Reeder, then to one message in Mail.
-4. [AuthBrokerAgent constant pop ups in Big Sur](https://community.jamf.com/general-discussions-2/authbrokeragent-constant-pop-ups-in-big-sur-22960) (Jamf Nation, 4/10): Admins describe proxy password prompts that return even after choosing Always Allow.
+1. [AuthBrokerAgent State Reset on SetupAssistant Conclusion](https://developer.apple.com/forums/thread/828859) (Apple Developer Forums, 2026): Logs show why proxy prompts stay suppressed after Setup Assistant until a restart; macOS version not stated.
+2. [WebProcess doesn't use AuthBrokerAgent for proxy credentials](https://bugs.webkit.org/show_bug.cgi?id=71964) (WebKit Bugzilla, 2011-11-09): A WebKit engineer explains the agent's role and the dialogs seen when WebKit did not use it.
+3. [AuthBrokerAgent](https://web.archive.org/web/20261116233003/https://discussions.apple.com/thread/3458072) (Apple Community, archived copy): A user traces high CPU use to Reeder, then to one message in Mail.
+4. [AuthBrokerAgent constant pop ups in Big Sur](https://community.jamf.com/general-discussions-2/authbrokeragent-constant-pop-ups-in-big-sur-22960) (Jamf Nation): Admins describe proxy password prompts that return even after choosing Always Allow.
 
 ## Not known yet
 

@@ -34,17 +34,19 @@ It runs as a launchd agent for the logged-in user, not as root, links Apple's pr
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.tvremoted`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/tvremoted && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.tvremoted"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/tvremoted`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -92,10 +94,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [An agent's iPhone simulator sets off a macOS Local Network prompt for \`tvremoted\`](https://github.com/KellamA/pi2/issues/1286) (GitHub, 2026-12-03, 7/10): Traces a Local Network prompt to a simulator's tvremoted and describes how the project stopped it.
-2. [Run the daemons iOS keeps asking for](https://github.com/Developing-Gamer/agent-sim/pull/175) (GitHub, 2026-12-23, 5/10): Measures what the iOS Remote app does without tvremoted, on simulated iPhones, not Macs.
+1. [An agent's iPhone simulator sets off a macOS Local Network prompt for \`tvremoted\`](https://github.com/KellamA/pi2/issues/1286) (GitHub, 2026-12-03): Traces a Local Network prompt to a simulator's tvremoted and describes how the project stopped it.
+2. [Run the daemons iOS keeps asking for](https://github.com/Developing-Gamer/agent-sim/pull/175) (GitHub, 2026-12-23): Measures what the iOS Remote app does without tvremoted, on simulated iPhones, not Macs.
 
 ## Not known yet
 

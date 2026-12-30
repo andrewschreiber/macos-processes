@@ -36,17 +36,19 @@ Variables it loads can be used in Apache's parameterized config files. In Apple'
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/httpd-wrapper && echo "signed by Apple"
+codesign -v -R='anchor apple' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/httpd-wrapper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -93,12 +95,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [httpd-wrapper.rb](https://raw.githubusercontent.com/apple-oss-distributions/apache/main/httpd-wrapper.rb) (Apple open source on GitHub, 6/10): Full source, with every metric, the hourly limit, and error handling. May differ from your macOS version.
-2. [How to start Apache automatically on macOS boot](https://www.simplified.guide/apache/macos-start-on-boot) (simplified.guide, 5/10): How to enable the job, test the config, and read the launchd state.
-3. [org.apache.httpd.plist](https://raw.githubusercontent.com/apple-oss-distributions/apache/main/org.apache.httpd.plist) (Apple open source on GitHub, 4/10): Apple's published launchd job, with its disabled default, arguments and environment variables.
-4. [APPL-14-002008 - The macOS system must disable the built-in web server](https://www.tenable.com/audits/items/DISA_STIG_Apple_macOS_14_Sonoma_v2r4.audit:6e6d79e44af675e133aa588801092d7f) (Tenable, 4/10): For admins: the DISA STIG rule requiring this job to be disabled on macOS 14.
+1. [httpd-wrapper.rb](https://raw.githubusercontent.com/apple-oss-distributions/apache/main/httpd-wrapper.rb) (Apple open source on GitHub): Full source, with every metric, the hourly limit, and error handling. May differ from your macOS version.
+2. [How to start Apache automatically on macOS boot](https://www.simplified.guide/apache/macos-start-on-boot) (simplified.guide): How to enable the job, test the config, and read the launchd state.
+3. [org.apache.httpd.plist](https://raw.githubusercontent.com/apple-oss-distributions/apache/main/org.apache.httpd.plist) (Apple open source on GitHub): Apple's published launchd job, with its disabled default, arguments and environment variables.
+4. [APPL-14-002008 - The macOS system must disable the built-in web server](https://www.tenable.com/audits/items/DISA_STIG_Apple_macOS_14_Sonoma_v2r4.audit:6e6d79e44af675e133aa588801092d7f) (Tenable): For admins: the DISA STIG rule requiring this job to be disabled on macOS 14.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ A root daemon run by launchd; Apple's man page says it has no configuration opti
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.wifip2pd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/wifip2pd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.wifip2pd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/wifip2pd`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.wifip2pd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -106,10 +108,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [MT7922 + AMD + 26.7.3: AirDrop data never flows over awdl0](https://github.com/Dino-VN/MtkWireless/issues/10) (GitHub, 2026-11-21, 9/10): Traces an AirDrop failure to missing awdl0 network entries with a third-party driver, not Apple Wi-Fi hardware.
-2. [Apple Watch Auto Unlock: what is missing, and a plan to find out](https://github.com/retropineaple/ForbiddenItlwm/issues/85) (GitHub, 2026-11-20, 8/10): Shows wifip2pd logs about the awdl0 MAC address on a Mac with a third-party Wi-Fi driver.
+1. [MT7922 + AMD + 26.7.3: AirDrop data never flows over awdl0](https://github.com/Dino-VN/MtkWireless/issues/10) (GitHub, 2026-11-21): Traces an AirDrop failure to missing awdl0 network entries with a third-party driver, not Apple Wi-Fi hardware.
+2. [Apple Watch Auto Unlock: what is missing, and a plan to find out](https://github.com/retropineaple/ForbiddenItlwm/issues/85) (GitHub, 2026-11-20): Shows wifip2pd logs about the awdl0 MAC address on a Mac with a third-party Wi-Fi driver.
 
 ## Not known yet
 

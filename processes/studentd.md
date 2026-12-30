@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user and is kept alive; Apple's man pag
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.studentd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/studentd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.studentd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/studentd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -112,12 +114,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Back to school: studentd and Classroom in Mojave 10.14.4](https://eclecticlight.co/2019/04/01/back-to-school-studentd-and-classroom-in-mojave-10-14-4/) (The Eclectic Light Company, 2019-04-01, 7/10): Details its files, log messages, certificate and behavior on a Mac not used with Classroom.
-2. [Mojave 10.14.4's strange new security certificate](https://eclecticlight.co/2019/03/30/mojave-10-14-4s-strange-new-security-certificate/) (The Eclectic Light Company, 2019-03-30, 7/10): Traces an unexpected login keychain certificate to studentd; comments report what happened after removal.
-3. [studentd and its self-signed certificate are permanent fixtures in Mojave](https://eclecticlight.co/2019/07/24/studentd-and-its-self-signed-certificate-are-permanent-fixtures-in-mojave/) (The Eclectic Light Company, 2019-07-24, 4/10): macOS 10.14.6 follow-up, concluding that it is meant to run on every Mojave Mac.
-4. [Classroom Teacher App only showing 1 student at at time on Add](https://community.jamf.com/t5/jamf-pro/classroom-teacher-app-only-showing-1-student-at-at-time-on-add/td-p/217426) (Jamf Nation, 4/10): An admin links duplicate student entries on cloned Macs to copied studentd files.
+1. [Back to school: studentd and Classroom in Mojave 10.14.4](https://eclecticlight.co/2019/04/01/back-to-school-studentd-and-classroom-in-mojave-10-14-4/) (The Eclectic Light Company, 2019-04-01): Details its files, log messages, certificate and behavior on a Mac not used with Classroom.
+2. [Mojave 10.14.4's strange new security certificate](https://eclecticlight.co/2019/03/30/mojave-10-14-4s-strange-new-security-certificate/) (The Eclectic Light Company, 2019-03-30): Traces an unexpected login keychain certificate to studentd; comments report what happened after removal.
+3. [studentd and its self-signed certificate are permanent fixtures in Mojave](https://eclecticlight.co/2019/07/24/studentd-and-its-self-signed-certificate-are-permanent-fixtures-in-mojave/) (The Eclectic Light Company, 2019-07-24): macOS 10.14.6 follow-up, concluding that it is meant to run on every Mojave Mac.
+4. [Classroom Teacher App only showing 1 student at at time on Add](https://community.jamf.com/t5/jamf-pro/classroom-teacher-app-only-showing-1-student-at-at-time-on-add/td-p/217426) (Jamf Nation): An admin links duplicate student entries on cloned Macs to copied studentd files.
 
 ## Not known yet
 

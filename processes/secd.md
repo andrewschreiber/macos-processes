@@ -36,11 +36,13 @@ This per-user launchd agent, which Apple's man page calls the "centralised keych
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.secd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/secd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.secd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/secd`.
 
 ## What it costs
 
@@ -115,12 +117,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [accountsd and secd high CPU usage on Catalina](https://waal70blog.wordpress.com/2019/12/16/accountsd-and-secd-high-cpu-usage-on-catalina/comment-page-1/) (waal70blog, 2019-12-16, 7/10): Many commenters report results. The fix deletes the local keychain folder and can lose saved passwords, so back up first.
-2. [iCloud Keychain database grows when 2-factor enabled](https://developer.apple.com/forums/thread/105722) (Apple Developer Forums, 2018-07, 6/10): Log lines and database sizes from a case where secd used a full CPU. No replies.
-3. [Comment on secd CPU and disk use](https://news.ycombinator.com/item?id=39451494) (Hacker News, 2024-02-21, 5/10): Reports heavy disk writes and warns that deleting the keychain folder also wipes local items such as Touch ID configuration.
-4. [Mac OS Sierra and secd hogging CPU](https://bloovis.github.io/bloovis.com/posts/2018-02-15-macos-secd) (bloovis.com, 2018-02-15, 4/10): High CPU that ended after changing the iCloud Keychain option.
+1. [accountsd and secd high CPU usage on Catalina](https://waal70blog.wordpress.com/2019/12/16/accountsd-and-secd-high-cpu-usage-on-catalina/comment-page-1/) (waal70blog, 2019-12-16): Many commenters report results. The fix deletes the local keychain folder and can lose saved passwords, so back up first.
+2. [iCloud Keychain database grows when 2-factor enabled](https://developer.apple.com/forums/thread/105722) (Apple Developer Forums, 2018-07): Log lines and database sizes from a case where secd used a full CPU. No replies.
+3. [Comment on secd CPU and disk use](https://news.ycombinator.com/item?id=39451494) (Hacker News, 2024-02-21): Reports heavy disk writes and warns that deleting the keychain folder also wipes local items such as Touch ID configuration.
+4. [Mac OS Sierra and secd hogging CPU](https://bloovis.github.io/bloovis.com/posts/2018-02-15-macos-secd) (bloovis.com, 2018-02-15): High CPU that ended after changing the iCloud Keychain option.
 
 ## Not known yet
 

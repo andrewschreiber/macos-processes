@@ -34,11 +34,13 @@ A developer who examined the daemon says it owns the camera's image signal proce
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.appleh13camerad`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/appleh13camerad && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.appleh13camerad"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/appleh13camerad`.
 
 ## What it costs
 
@@ -95,10 +97,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Disabling FaceTime HD camera post-processing on macOS](https://gist.github.com/breitburg/9e88c6bd500902dfda6662b1dc658a59) (GitHub Gist, 2026-10-19, 9/10): Explains why the picture softens, with commands, measurements and undo steps.
-2. [apple-m2-air-camera.log](https://gist.github.com/iaguis/c29a38146cba6add71ca0024ddc40170) (GitHub Gist, 2023-08-30, 5/10): Long raw log of the daemon starting, powering the camera and registering it. Useful to compare with your own log.
+1. [Disabling FaceTime HD camera post-processing on macOS](https://gist.github.com/breitburg/9e88c6bd500902dfda6662b1dc658a59) (GitHub Gist, 2026-10-19): Explains why the picture softens, with commands, measurements and undo steps.
+2. [apple-m2-air-camera.log](https://gist.github.com/iaguis/c29a38146cba6add71ca0024ddc40170) (GitHub Gist, 2023-08-30): Long raw log of the daemon starting, powering the camera and registering it. Useful to compare with your own log.
 
 ## Not known yet
 

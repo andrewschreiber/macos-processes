@@ -36,11 +36,13 @@ The root daemon of the RunningBoard subsystem mainly supervises ordinary Mac app
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.runningboardd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/runningboardd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.runningboardd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/runningboardd`.
 
 ## What it costs
 
@@ -98,13 +100,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What does RunningBoard do? 2 Managed apps](https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/) (The Eclectic Light Company, 2025-07-15, 8/10): Log evidence for Catalyst and iPad app limits, and the high CPU reports.
-2. [What does RunningBoard do? 5 Log insights](https://eclecticlight.co/2025/08/07/what-does-runningboard-do-5-log-insights/) (The Eclectic Light Company, 2025-08-07, 7/10): Log search terms for app launches and extension runs, useful for investigators.
-3. [What does RunningBoard do? 4 Assertions](https://eclecticlight.co/2025/07/31/what-does-runningboard-do-4-assertions/) (The Eclectic Light Company, 2025-07-31, 7/10): How to read assertion IDs and their effect on memory priority.
-4. [What does RunningBoard do? 1 App launching](https://eclecticlight.co/2025/07/10/what-does-runningboard-do-1-app-launching/) (The Eclectic Light Company, 2025-07-10, 7/10): Follows an app launch through the log and explains alarming but normal entries.
-5. [Whodunnit? The housekeeper that killed an app](https://eclecticlight.co/2022/06/22/whodunnit-the-housekeeper-that-killed-an-app/) (The Eclectic Light Company, 2022-06-22, 7/10): Case study of a force-quit app whose crash report named RunningBoard.
+1. [What does RunningBoard do? 2 Managed apps](https://eclecticlight.co/2025/07/15/what-does-runningboard-do-2-managed-apps/) (The Eclectic Light Company, 2025-07-15): Log evidence for Catalyst and iPad app limits, and the high CPU reports.
+2. [What does RunningBoard do? 5 Log insights](https://eclecticlight.co/2025/08/07/what-does-runningboard-do-5-log-insights/) (The Eclectic Light Company, 2025-08-07): Log search terms for app launches and extension runs, useful for investigators.
+3. [What does RunningBoard do? 4 Assertions](https://eclecticlight.co/2025/07/31/what-does-runningboard-do-4-assertions/) (The Eclectic Light Company, 2025-07-31): How to read assertion IDs and their effect on memory priority.
+4. [What does RunningBoard do? 1 App launching](https://eclecticlight.co/2025/07/10/what-does-runningboard-do-1-app-launching/) (The Eclectic Light Company, 2025-07-10): Follows an app launch through the log and explains alarming but normal entries.
+5. [Whodunnit? The housekeeper that killed an app](https://eclecticlight.co/2022/06/22/whodunnit-the-housekeeper-that-killed-an-app/) (The Eclectic Light Company, 2022-06-22): Case study of a force-quit app whose crash report named RunningBoard.
 
 ## Not known yet
 

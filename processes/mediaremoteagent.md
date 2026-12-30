@@ -34,11 +34,13 @@ launchd keeps this launch agent alive; one third-party article calls it a smalle
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mediaremoteagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoteagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mediaremoteagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MediaRemote.framework/Support/mediaremoteagent`.
 
 ## What it costs
 
@@ -71,9 +73,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [mediaremoted on Mac: MediaRemote Explained, Is It Safe?](https://www.netmute.com/blog/what-is-mediaremoted-mac) (netmute.com, 2026-12-06, 5/10): Covers mediaremoted, with signing and network checks on macOS 26.6; the publisher sells a Mac firewall.
+1. [mediaremoted on Mac: MediaRemote Explained, Is It Safe?](https://www.netmute.com/blog/what-is-mediaremoted-mac) (netmute.com, 2026-12-06): Covers mediaremoted, with signing and network checks on macOS 26.6; the publisher sells a Mac firewall.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ It runs as the logged-in user, offers the Mach service com.apple.accessibility.M
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.accessibility.MotionTrackingAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AccessibilitySharedSupport.framework/Versions/Current/Support/MotionTrackingAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.accessibility.MotionTrackingAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AccessibilitySharedSupport.framework/Versions/Current/Support/MotionTrackingAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -92,9 +94,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [MotionTrackingAgent(8)](https://manp.gs/mac/8/MotionTrackingAgent) (manp.gs, 6/10): Online copy of Apple's man page.
+1. [MotionTrackingAgent(8)](https://manp.gs/mac/8/MotionTrackingAgent) (manp.gs): Online copy of Apple's man page.
 
 ## Not known yet
 

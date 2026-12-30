@@ -36,17 +36,19 @@ launchd normally starts nfsd as root. It needs the exports file /etc/exports, an
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.nfsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /sbin/nfsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.nfsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/sbin/nfsd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -99,13 +101,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Vagrant issue 13364: NFS synced folders fail on macOS Sonoma 14.4](https://www.github.com/hashicorp/vagrant/issues/13364) (GitHub, 2024-03-14, 9/10): Explains why Vagrant could not restart nfsd after macOS 14.4, with workarounds and the fix.
-2. [Kernel panic using Vagrant synced folders via NFS beginning with macOS 15.4](https://developer.apple.com/forums/thread/787220) (Apple Developer Forums, 2025-06, 8/10): An Apple engineer ties the panic to kernel mbuf management, not NFS itself.
-3. [NFS shares seem to die after 5 mins on Sequoia 15.5](https://developer.apple.com/forums/thread/786323) (Apple Developer Forums, 2025-05, 7/10): Describes the idle hang with timing tests. A later post reports it on macOS 26.1.
-4. [NFS.CONF(5)](https://leancrew.com/all-this/man/man5/nfs.conf.html) (leancrew.com, 6/10): macOS 15.2 man page copy listing every NFS server setting.
-5. [Revisiting Docker for Mac's performance with NFS volumes](https://www.jeffgeerling.com/blog/2020/revisiting-docker-macs-performance-nfs-volumes/) (jeffgeerling.com, 2020-03-13, 4/10): Shows how and why a developer sets up nfsd for Docker volumes.
+1. [Vagrant issue 13364: NFS synced folders fail on macOS Sonoma 14.4](https://www.github.com/hashicorp/vagrant/issues/13364) (GitHub, 2024-03-14): Explains why Vagrant could not restart nfsd after macOS 14.4, with workarounds and the fix.
+2. [Kernel panic using Vagrant synced folders via NFS beginning with macOS 15.4](https://developer.apple.com/forums/thread/787220) (Apple Developer Forums, 2025-06): An Apple engineer ties the panic to kernel mbuf management, not NFS itself.
+3. [NFS shares seem to die after 5 mins on Sequoia 15.5](https://developer.apple.com/forums/thread/786323) (Apple Developer Forums, 2025-05): Describes the idle hang with timing tests. A later post reports it on macOS 26.1.
+4. [NFS.CONF(5)](https://leancrew.com/all-this/man/man5/nfs.conf.html) (leancrew.com): macOS 15.2 man page copy listing every NFS server setting.
+5. [Revisiting Docker for Mac's performance with NFS volumes](https://www.jeffgeerling.com/blog/2020/revisiting-docker-macs-performance-nfs-volumes/) (jeffgeerling.com, 2020-03-13): Shows how and why a developer sets up nfsd for Docker volumes.
 
 ## Not known yet
 

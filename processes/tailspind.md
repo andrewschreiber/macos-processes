@@ -34,23 +34,25 @@ launchd runs tailspind as root, and Apple's man page says only tailspin(1) shoul
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.tailspind`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/tailspind && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.tailspind"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/tailspind`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.tailspind`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -93,11 +95,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [tailspin(1) General Commands Manual](https://keith.github.io/xcode-man-pages/tailspin.1.html) (keith.github.io, 2016-06-22, 6/10): Mirror of Apple's man page with every subcommand, sampling option and filter setting.
-2. [42803599: spindump and tailspind run constantly and eat up all CPU](https://github.com/lionheart/openradar-mirror/issues/20195) (github.com, 2018-08-01, 4/10): Copy of the macOS 10.14 beta bug report to Apple about constant CPU use.
-3. [Idle Lightroom Classic - high CPU usage Mac](https://community.adobe.com/t5/lightroom-classic-discussions/idle-lightroom-classic-high-cpu-usage-mac/td-p/9761077) (community.adobe.com, 2018-03-11, 4/10): One user blames spindump and tailspind for idle Lightroom load. The original poster did not see the same.
+1. [tailspin(1) General Commands Manual](https://keith.github.io/xcode-man-pages/tailspin.1.html) (keith.github.io, 2016-06-22): Mirror of Apple's man page with every subcommand, sampling option and filter setting.
+2. [42803599: spindump and tailspind run constantly and eat up all CPU](https://github.com/lionheart/openradar-mirror/issues/20195) (github.com, 2018-08-01): Copy of the macOS 10.14 beta bug report to Apple about constant CPU use.
+3. [Idle Lightroom Classic - high CPU usage Mac](https://community.adobe.com/t5/lightroom-classic-discussions/idle-lightroom-classic-high-cpu-usage-mac/td-p/9761077) (community.adobe.com, 2018-03-11): One user blames spindump and tailspind for idle Lightroom load. The original poster did not see the same.
 
 ## Not known yet
 

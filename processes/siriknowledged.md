@@ -36,11 +36,13 @@ This per-user launchd agent has no man page or Apple description that we found, 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.siriknowledged`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/siriknowledged && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.siriknowledged"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/siriknowledged`.
 
 ## What it costs
 
@@ -92,10 +94,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Siri detected as running on Mac](https://uca.teamdynamix.com/TDClient/1923/Portal/KB/PrintArticle?ID=172600) (University of Central Arkansas, 2026-04-23, 4/10): University help desk steps for when LockDown Browser detects Siri on a Mac, including force quitting siriknowledged.
-2. [siriknowledged crashing anyone seen this](https://forums.macrumors.com/threads/siriknowledged-crashing-anyone-seen-this.2051122) (MacRumors Forums, 4/10): An old user report of repeated High Sierra crashes, with no confirmed cause found.
+1. [Siri detected as running on Mac](https://uca.teamdynamix.com/TDClient/1923/Portal/KB/PrintArticle?ID=172600) (University of Central Arkansas, 2026-04-23): University help desk steps for when LockDown Browser detects Siri on a Mac, including force quitting siriknowledged.
+2. [siriknowledged crashing anyone seen this](https://forums.macrumors.com/threads/siriknowledged-crashing-anyone-seen-this.2051122) (MacRumors Forums): An old user report of repeated High Sierra crashes, with no confirmed cause found.
 
 ## Not known yet
 

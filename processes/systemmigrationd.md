@@ -36,11 +36,13 @@ It runs as root, offers several Mach services and only accepts callers with a pr
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.installandsetup.systemmigrationd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SystemMigration.framework/Resources/systemmigrationd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.installandsetup.systemmigrationd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SystemMigration.framework/Resources/systemmigrationd`.
 
 ## What it costs
 
@@ -107,11 +109,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [New macOS vulnerability, Migraine, could bypass System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/) (Microsoft Security Blog, 2023-05-30, 9/10): Explains how requests reach the daemon, why its child processes matter, and what defenders can watch for.
-2. [Ejecting external drive](https://www.mac-forums.com/threads/ejecting-external-drive.380385/) (Mac-Forums, 2026-06-27, 6/10): Users compare when it returns after a restart and whether macOS 26.5 updates changed the eject problem.
-3. [Why do I have to "Force Eject" my Time Machine backup?](https://www.mac-forums.com/threads/why-do-i-have-to-force-eject-my-time-machine-backup.380328/) (Mac-Forums, 2026-05-22, 4/10): One user's step-by-step tests of a Time Machine drive kept busy by the daemon.
+1. [New macOS vulnerability, Migraine, could bypass System Integrity Protection](https://www.microsoft.com/en-us/security/blog/2023/05/30/new-macos-vulnerability-migraine-could-bypass-system-integrity-protection/) (Microsoft Security Blog, 2023-05-30): Explains how requests reach the daemon, why its child processes matter, and what defenders can watch for.
+2. [Ejecting external drive](https://www.mac-forums.com/threads/ejecting-external-drive.380385/) (Mac-Forums, 2026-06-27): Users compare when it returns after a restart and whether macOS 26.5 updates changed the eject problem.
+3. [Why do I have to "Force Eject" my Time Machine backup?](https://www.mac-forums.com/threads/why-do-i-have-to-force-eject-my-time-machine-backup.380328/) (Mac-Forums, 2026-05-22): One user's step-by-step tests of a Time Machine drive kept busy by the daemon.
 
 ## Not known yet
 

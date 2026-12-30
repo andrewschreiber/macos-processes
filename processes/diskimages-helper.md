@@ -36,17 +36,19 @@ It sits inside DiskImages.framework, which hdiutil uses, but the hdiutil man pag
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.diskimages-helper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/DiskImages.framework/Resources/diskimages-helper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.diskimages-helper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/DiskImages.framework/Resources/diskimages-helper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -90,12 +92,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [CI: macOS DMG packaging keeps hitting hdiutil / diskimages-helper races (verify EAGAIN, eject teardown, create 'Resource busy')](https://github.com/teng-lin/patina-iptv/issues/1244) (github.com, 2026-12-18, 8/10): Build failures on a macOS 15 runner where the helper still held the image, and the changes tried.
-2. [1114833 - \[steeplechase\] Mac leaves hanging diskimages-helper processes](https://bugzilla.mozilla.org/show_bug.cgi?id=1114833) (bugzilla.mozilla.org, 7/10): Traces leftover helpers to a script that unmounted images without detaching them.
-3. [Dismal write performance of Disk Images](https://eclecticlight.co/2022/07/07/dismal-write-performance-of-disk-images/) (eclecticlight.co, 2022-07-07, 6/10): Compares threads and CPU use of both helpers during write tests.
-4. [Why are Disk Images so slow at writing?](https://eclecticlight.co/2022/07/05/why-are-disk-images-so-slow-at-writing/) (eclecticlight.co, 2022-07-05, 4/10): Measures the helper during writes to encrypted and unencrypted disk images.
+1. [CI: macOS DMG packaging keeps hitting hdiutil / diskimages-helper races (verify EAGAIN, eject teardown, create 'Resource busy')](https://github.com/teng-lin/patina-iptv/issues/1244) (github.com, 2026-12-18): Build failures on a macOS 15 runner where the helper still held the image, and the changes tried.
+2. [1114833 - \[steeplechase\] Mac leaves hanging diskimages-helper processes](https://bugzilla.mozilla.org/show_bug.cgi?id=1114833) (bugzilla.mozilla.org): Traces leftover helpers to a script that unmounted images without detaching them.
+3. [Dismal write performance of Disk Images](https://eclecticlight.co/2022/07/07/dismal-write-performance-of-disk-images/) (eclecticlight.co, 2022-07-07): Compares threads and CPU use of both helpers during write tests.
+4. [Why are Disk Images so slow at writing?](https://eclecticlight.co/2022/07/05/why-are-disk-images-so-slow-at-writing/) (eclecticlight.co, 2022-07-05): Measures the helper during writes to encrypted and unencrypted disk images.
 
 ## Not known yet
 

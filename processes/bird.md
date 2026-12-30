@@ -36,11 +36,13 @@ Apple's manual calls bird one of the daemons behind Documents in the Cloud, with
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.bird`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.bird"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/iCloudDriveCore.framework/Versions/A/Support/bird`.
 
 ## What it costs
 
@@ -114,13 +116,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [iCloud Drive, File Provider and FPCK](https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/) (The Eclectic Light Company, 2026-12-04, 7/10): Tests File Provider check and repair commands on iCloud Drive and shows their limits.
-2. [How to fix problems with iCloud and iCloud Drive](https://eclecticlight.co/2023/07/24/how-to-fix-problems-with-icloud-and-icloud-drive/) (The Eclectic Light Company, 2023-07-24, 5/10): Fixes for stuck iCloud Drive sync, from moving files to turning iCloud off, with risks.
-3. [Diagnosing iCloud problems using brctl, sync budgets and throttles](https://eclecticlight.co/2018/04/12/diagnosing-icloud-problems-using-brctl-sync-budgets-and-throttles/) (The Eclectic Light Company, 2018-04-12, 5/10): Shows a brctl diagnose report, including sync budgets that may slow uploads.
-4. [Inside iCloud Drive: Downloading](https://eclecticlight.co/2018/04/04/inside-icloud-drive-downloading/) (The Eclectic Light Company, 2018-04-04, 5/10): Follows one iCloud Drive download through the log, showing what bird and cloudd each do.
-5. [How does iCloud work? Plus a new version of Cirrus](https://eclecticlight.co/2023/07/17/how-does-icloud-work-plus-a-new-version-of-cirrus/) (The Eclectic Light Company, 2023-07-17, 4/10): Explains how iCloud Drive and CloudKit differ, including their log entries.
+1. [iCloud Drive, File Provider and FPCK](https://eclecticlight.co/2026/12/04/icloud-drive-file-provider-and-fpck/) (The Eclectic Light Company, 2026-12-04): Tests File Provider check and repair commands on iCloud Drive and shows their limits.
+2. [How to fix problems with iCloud and iCloud Drive](https://eclecticlight.co/2023/07/24/how-to-fix-problems-with-icloud-and-icloud-drive/) (The Eclectic Light Company, 2023-07-24): Fixes for stuck iCloud Drive sync, from moving files to turning iCloud off, with risks.
+3. [Diagnosing iCloud problems using brctl, sync budgets and throttles](https://eclecticlight.co/2018/04/12/diagnosing-icloud-problems-using-brctl-sync-budgets-and-throttles/) (The Eclectic Light Company, 2018-04-12): Shows a brctl diagnose report, including sync budgets that may slow uploads.
+4. [Inside iCloud Drive: Downloading](https://eclecticlight.co/2018/04/04/inside-icloud-drive-downloading/) (The Eclectic Light Company, 2018-04-04): Follows one iCloud Drive download through the log, showing what bird and cloudd each do.
+5. [How does iCloud work? Plus a new version of Cirrus](https://eclecticlight.co/2023/07/17/how-does-icloud-work-plus-a-new-version-of-cirrus/) (The Eclectic Light Company, 2023-07-17): Explains how iCloud Drive and CloudKit differ, including their log entries.
 
 ## Not known yet
 

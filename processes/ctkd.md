@@ -36,11 +36,13 @@ Part of Apple's CryptoTokenKit framework, it lets apps use keys and certificates
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ctkd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CryptoTokenKit.framework/ctkd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ctkd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CryptoTokenKit.framework/ctkd`.
 
 ## What it costs
 
@@ -111,11 +113,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 7.5.0: systray stops working after wake. Helper keeps reusing a PC/SC connection invalidated by a card reset](https://github.com/Yubico/yubioath-flutter/issues/2317) (GitHub (Yubico), 2026-12-14, 8/10): Logs show ctkd and Yubico Authenticator competing for a YubiKey after wake on macOS 27.2.1.
-2. [CryptoTokenKit not working on Ventura](https://developer.apple.com/forums/thread/717504) (Apple Developer Forums, 2022-10, 7/10): Long thread with Apple replies and a bundle ID fix confirmed by the original poster.
-3. [TKTokenDriverConfiguration becomes permanently unusable after ctkd process restart](https://developer.apple.com/forums/thread/820940) (Apple Developer Forums, 2026, 6/10): What a token app loses when ctkd restarts, and one developer's workaround.
+1. [macOS 7.5.0: systray stops working after wake. Helper keeps reusing a PC/SC connection invalidated by a card reset](https://github.com/Yubico/yubioath-flutter/issues/2317) (GitHub (Yubico), 2026-12-14): Logs show ctkd and Yubico Authenticator competing for a YubiKey after wake on macOS 27.2.1.
+2. [CryptoTokenKit not working on Ventura](https://developer.apple.com/forums/thread/717504) (Apple Developer Forums, 2022-10): Long thread with Apple replies and a bundle ID fix confirmed by the original poster.
+3. [TKTokenDriverConfiguration becomes permanently unusable after ctkd process restart](https://developer.apple.com/forums/thread/820940) (Apple Developer Forums, 2026): What a token app loses when ctkd restarts, and one developer's workaround.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ This XPC service in Apple's AudioToolbox framework holds a private entitlement n
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.audio.SandboxHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.audio.SandboxHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/AudioToolbox.framework/XPCServices/com.apple.audio.SandboxHelper.xpc/Contents/MacOS/com.apple.audio.SandboxHelper`.
 
 ## What it costs
 
@@ -81,12 +83,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Audio Units: Restoring original GarageBand 10 security settings](https://developer.apple.com/forums/thread/715292) (Apple Developer Forums, 2022-09, 4/10): Shows the dialog text and what a Monterey user tried to undo the choice. No fix was found.
-2. [\[macOS\] Deny mach-lookup to the service 'com.apple.audio.SandboxHelper' in the WebContent process](https://bugs.webkit.org/show_bug.cgi?id=220978) (WebKit Bugzilla, 2021-01-26, 4/10): Shows how WebKit limits web content access.
-3. [\[macOS\] Create sandbox extension for audio service when Media in GPU process is not enabled](https://bugs.webkit.org/show_bug.cgi?id=219540) (WebKit Bugzilla, 2020-12-04, 4/10): The earlier WebKit change, with developer discussion of the sandbox rule.
-4. [Anyone making "Sandbox-Safe" Audio Units?](https://www.kvraudio.com/forum/viewtopic.php?p=5537749) (KVR Audio, 2013-10-25, 4/10): Gives the reset command, which the poster says came from Apple.
+1. [Audio Units: Restoring original GarageBand 10 security settings](https://developer.apple.com/forums/thread/715292) (Apple Developer Forums, 2022-09): Shows the dialog text and what a Monterey user tried to undo the choice. No fix was found.
+2. [\[macOS\] Deny mach-lookup to the service 'com.apple.audio.SandboxHelper' in the WebContent process](https://bugs.webkit.org/show_bug.cgi?id=220978) (WebKit Bugzilla, 2021-01-26): Shows how WebKit limits web content access.
+3. [\[macOS\] Create sandbox extension for audio service when Media in GPU process is not enabled](https://bugs.webkit.org/show_bug.cgi?id=219540) (WebKit Bugzilla, 2020-12-04): The earlier WebKit change, with developer discussion of the sandbox rule.
+4. [Anyone making "Sandbox-Safe" Audio Units?](https://www.kvraudio.com/forum/viewtopic.php?p=5537749) (KVR Audio, 2013-10-25): Gives the reset command, which the poster says came from Apple.
 
 ## Not known yet
 

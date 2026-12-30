@@ -36,17 +36,19 @@ Its man page calls it a user agent that takes no arguments and should not be lau
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.gputoolsserviced`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/gputoolsserviced && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.gputoolsserviced"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/gputoolsserviced`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -84,9 +86,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [gpucapture(1) General Commands Manual](https://keith.github.io/xcode-man-pages/gpucapture.1.html) (keith.github.io, 5/10): Copy of the Xcode man page, with how processes connect and which environment variables enable capture.
+1. [gpucapture(1) General Commands Manual](https://keith.github.io/xcode-man-pages/gpucapture.1.html) (keith.github.io): Copy of the Xcode man page, with how processes connect and which environment variables enable capture.
 
 ## Not known yet
 

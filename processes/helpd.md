@@ -36,11 +36,13 @@ Apple's man page calls helpd an agent that manages software documentation and sa
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.helpd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/HelpData.framework/Versions/A/Resources/helpd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.helpd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/HelpData.framework/Versions/A/Resources/helpd`.
 
 ## What it costs
 
@@ -96,11 +98,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How help works and how it doesn't](https://eclecticlight.co/2023/05/11/how-help-works-and-how-it-doesnt/) (The Eclectic Light Company, 2023-05-11, 9/10): Follows a Help book from install to display and explains why help fails for new or updated apps.
-2. [How High Sierra has changed Help](https://eclecticlight.co/2018/04/17/how-high-sierra-has-changed-help/) (The Eclectic Light Company, 2018-04-17, 5/10): Compares helpd in Sierra and High Sierra, with log entries and cache contents.
-3. [A brief history of help](https://eclecticlight.co/2025/01/18/a-brief-history-of-help/) (The Eclectic Light Company, 2025-01-18, 4/10): Traces the history of Mac help up to the Tips app in Sequoia.
+1. [How help works and how it doesn't](https://eclecticlight.co/2023/05/11/how-help-works-and-how-it-doesnt/) (The Eclectic Light Company, 2023-05-11): Follows a Help book from install to display and explains why help fails for new or updated apps.
+2. [How High Sierra has changed Help](https://eclecticlight.co/2018/04/17/how-high-sierra-has-changed-help/) (The Eclectic Light Company, 2018-04-17): Compares helpd in Sierra and High Sierra, with log entries and cache contents.
+3. [A brief history of help](https://eclecticlight.co/2025/01/18/a-brief-history-of-help/) (The Eclectic Light Company, 2025-01-18): Traces the history of Mac help up to the Tips app in Sequoia.
 
 ## Not known yet
 

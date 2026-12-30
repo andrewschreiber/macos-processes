@@ -36,11 +36,13 @@ This system extension inside the CoreMediaIO framework is run by launchd as a da
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.cmio.uvcassistantextension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/UVCAssistant.systemextension/Contents/MacOS/UVCAssistant && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.cmio.uvcassistantextension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreMediaIO.framework/Versions/A/Resources/UVCAssistant.systemextension/Contents/MacOS/UVCAssistant`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.cmio.uvcassistantextension`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -101,13 +103,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [UVCAssistant caps 10 Gb/s UVC Bulk capture at ~477-540 MB/s (38-43 fps on 4K60 NV12)](https://developer.apple.com/forums/thread/867343) (Apple Developer Forums, 2026, 8/10): Measurements by format and USB controller, a Linux comparison, and a suspected cause. No reply from Apple when read.
-2. [Mac - Accessing an Orbbec Femto Mega requires sudo](https://github.com/orbbec/OrbbecSDK_v2/issues/124) (GitHub, 2025-12-15, 7/10): Why software that needs direct USB access to a camera can fail, with the vendor's reply.
-3. [No webcam is detected after updating to macOS 12.0.1](https://github.com/showmewebcam/showmewebcam/issues/164) (GitHub, 2021-10-27, 7/10): Logs for a rejected DIY webcam, and the firmware change that restored detection.
-4. [Built-in USB webcam is detected by macOS Tahoe, but Photo Booth displays a black preview](https://github.com/steelbrain/reims-vgpu/issues/156) (GitHub, 2026-11-15, 6/10): Stream setup logs for a webcam passed through to a macOS virtual machine.
-5. [95% CPU usage on MAC with Elgato HD60s+](https://obsproject.com/forum/threads/95-cpu-usage-on-mac-with-elgato-hd60s.149845/latest) (OBS Forums, 2021-11-02, 5/10): Several capture card owners describe the CPU load, up to macOS 14. No confirmed fix.
+1. [UVCAssistant caps 10 Gb/s UVC Bulk capture at ~477-540 MB/s (38-43 fps on 4K60 NV12)](https://developer.apple.com/forums/thread/867343) (Apple Developer Forums, 2026): Measurements by format and USB controller, a Linux comparison, and a suspected cause. No reply from Apple when read.
+2. [Mac - Accessing an Orbbec Femto Mega requires sudo](https://github.com/orbbec/OrbbecSDK_v2/issues/124) (GitHub, 2025-12-15): Why software that needs direct USB access to a camera can fail, with the vendor's reply.
+3. [No webcam is detected after updating to macOS 12.0.1](https://github.com/showmewebcam/showmewebcam/issues/164) (GitHub, 2021-10-27): Logs for a rejected DIY webcam, and the firmware change that restored detection.
+4. [Built-in USB webcam is detected by macOS Tahoe, but Photo Booth displays a black preview](https://github.com/steelbrain/reims-vgpu/issues/156) (GitHub, 2026-11-15): Stream setup logs for a webcam passed through to a macOS virtual machine.
+5. [95% CPU usage on MAC with Elgato HD60s+](https://obsproject.com/forum/threads/95-cpu-usage-on-mac-with-elgato-hd60s.149845/latest) (OBS Forums, 2021-11-02): Several capture card owners describe the CPU load, up to macOS 14. No confirmed fix.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ This XPC service in Apple's private IMTranscoding framework links ImageIO and ha
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.imtranscoding.IMTranscoderAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/IMTranscoding.framework/XPCServices/IMTranscoderAgent.xpc/Contents/MacOS/IMTranscoderAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.imtranscoding.IMTranscoderAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/IMTranscoding.framework/XPCServices/IMTranscoderAgent.xpc/Contents/MacOS/IMTranscoderAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -76,11 +78,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [A deep dive into an NSO zero-click iMessage exploit](https://projectzero.google/2021/12/a-deep-dive-into-nso-zero-click.html) (Google Project Zero, 2021-12-15, 7/10): Explains how it handled received GIF files on iOS and what Apple changed.
-2. [FORCEDENTRY: NSO Group iMessage Zero-Click Exploit Captured in the Wild](https://citizenlab.ca/2021/09/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/) (Citizen Lab, 2021-09-13, 7/10): Original report linking its crashes to malicious attachments, with affected Mac versions.
-3. [FORCEDENTRY: Sandbox Escape](https://projectzero.google/2022/03/forcedentry-sandbox-escape.html) (Google Project Zero, 2022-03-31, 5/10): Covers its iOS sandbox and how attackers escaped it.
+1. [A deep dive into an NSO zero-click iMessage exploit](https://projectzero.google/2021/12/a-deep-dive-into-nso-zero-click.html) (Google Project Zero, 2021-12-15): Explains how it handled received GIF files on iOS and what Apple changed.
+2. [FORCEDENTRY: NSO Group iMessage Zero-Click Exploit Captured in the Wild](https://citizenlab.ca/2021/09/forcedentry-nso-group-imessage-zero-click-exploit-captured-in-the-wild/) (Citizen Lab, 2021-09-13): Original report linking its crashes to malicious attachments, with affected Mac versions.
+3. [FORCEDENTRY: Sandbox Escape](https://projectzero.google/2022/03/forcedentry-sandbox-escape.html) (Google Project Zero, 2022-03-31): Covers its iOS sandbox and how attackers escaped it.
 
 ## Not known yet
 

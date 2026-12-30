@@ -36,11 +36,13 @@ Runs as root as part of the private CoreSymbolication framework; an Apple engine
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.coresymbolicationd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreSymbolication.framework/coresymbolicationd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.coresymbolicationd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreSymbolication.framework/coresymbolicationd`.
 
 ## What it costs
 
@@ -82,7 +84,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## launchd jobs
 
-- `com.apple.coresymbolicationd` (daemon), session: [object Object]: `/System/Library/LaunchDaemons/com.apple.coresymbolicationd.plist`
+- `com.apple.coresymbolicationd` (daemon), session: System (behind a feature flag): `/System/Library/LaunchDaemons/com.apple.coresymbolicationd.plist`
 
 ## Security history
 
@@ -90,13 +92,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [ci(macos): remove the symbol cache of coresymbolicationd in the nightly of a bare agent](https://github.com/oven-sh/bun/pull/49830) (GitHub (oven-sh/bun), 2026-12-12, 10/10): Cache sizes per host, growth per crash, and what each symbolscache command removes.
-2. [symcache-prune](https://github.com/adriancmurray/symcache-prune) (GitHub, 2026, 7/10): Growth figures from a macOS 27.3 beta Mac, listing what the author did not verify.
-3. [How do I remove symbols completely from the system?](https://developer.apple.com/forums/thread/652737) (Apple Developer Forums, 7/10): An Apple engineer explains the shared cache and names symbolscache as the tool to remove its entries.
-4. [A test that crashes on purpose fills the disk with macOS's symbol cache, about 16 GB a week on the CI Mac](https://github.com/getcmdr/cmdr/issues/2205) (GitHub (getcmdr/cmdr), 2026-12-22, 6/10): How one team traced the growth to a single crashing test.
-5. [Name the macOS symbol cache in the low disk warning and the disk-full skill](https://github.com/danwright32/claude-config/pull/648) (GitHub, 2026-10-04, 4/10): Another full disk report, with a 194 GB cache that normal checks could not see.
+1. [ci(macos): remove the symbol cache of coresymbolicationd in the nightly of a bare agent](https://github.com/oven-sh/bun/pull/49830) (GitHub (oven-sh/bun), 2026-12-12): Cache sizes per host, growth per crash, and what each symbolscache command removes.
+2. [symcache-prune](https://github.com/adriancmurray/symcache-prune) (GitHub, 2026): Growth figures from a macOS 27.3 beta Mac, listing what the author did not verify.
+3. [How do I remove symbols completely from the system?](https://developer.apple.com/forums/thread/652737) (Apple Developer Forums): An Apple engineer explains the shared cache and names symbolscache as the tool to remove its entries.
+4. [A test that crashes on purpose fills the disk with macOS's symbol cache, about 16 GB a week on the CI Mac](https://github.com/getcmdr/cmdr/issues/2205) (GitHub (getcmdr/cmdr), 2026-12-22): How one team traced the growth to a single crashing test.
+5. [Name the macOS symbol cache in the low disk warning and the disk-full skill](https://github.com/danwright32/claude-config/pull/648) (GitHub, 2026-10-04): Another full disk report, with a 194 GB cache that normal checks could not see.
 
 ## Not known yet
 

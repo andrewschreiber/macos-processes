@@ -36,11 +36,13 @@ The per-user counterpart of the system daemon remotemanagementd, it fetches user
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.RemoteManagementAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/RemoteManagement.framework/RemoteManagementAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.RemoteManagementAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework/RemoteManagementAgent`.
 
 ## What it costs
 
@@ -105,10 +107,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [WDAC for macOS? App Control on macOS 27 with Intune](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/) (intuneirl.com, 2026-10-01, 7/10): App Control test on macOS 27. Briefly notes when the user agent ignores a system declaration and fetches a user one.
-2. [Reading DDM logging on macOS Sequoia](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/) (Der Flounder, 2025-08-19, 6/10): Gives log commands for declarative management and a long sample showing this agent starting.
+1. [WDAC for macOS? App Control on macOS 27 with Intune](https://intuneirl.com/wdac-for-macos-app-control-on-macos-27-with-intune/) (intuneirl.com, 2026-10-01): App Control test on macOS 27. Briefly notes when the user agent ignores a system declaration and fetches a user one.
+2. [Reading DDM logging on macOS Sequoia](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/) (Der Flounder, 2025-08-19): Gives log commands for declarative management and a long sample showing this agent starting.
 
 ## Not known yet
 

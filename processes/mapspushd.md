@@ -36,17 +36,19 @@ Apple's man page calls it the Maps application services daemon, doing auxiliary 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Maps.mapspushd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/mapspushd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Maps.mapspushd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/mapspushd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -100,10 +102,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [mapspushd eating CPU time](https://web.archive.org/web/20261116232856/https://discussions.apple.com/thread/254901512) (Apple Community, 2023, archived copy, 6/10): A user's account of high CPU on several Macs with macOS 13.4, and the change after 13.5.
-2. [Why is the core service "mapspushd" contacting various (web)adresses? What's that service for?](https://web.archive.org/web/20261119140114/https://discussions.apple.com/thread/7025815) (Apple Community, 2015, archived copy, 5/10): A firewall user asks about its connections and looks at Location Services as a possible cause.
+1. [mapspushd eating CPU time](https://web.archive.org/web/20261116232856/https://discussions.apple.com/thread/254901512) (Apple Community, 2023, archived copy): A user's account of high CPU on several Macs with macOS 13.4, and the change after 13.5.
+2. [Why is the core service "mapspushd" contacting various (web)adresses? What's that service for?](https://web.archive.org/web/20261119140114/https://discussions.apple.com/thread/7025815) (Apple Community, 2015, archived copy): A firewall user asks about its connections and looks at Location Services as a possible cause.
 
 ## Not known yet
 

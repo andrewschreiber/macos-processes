@@ -36,17 +36,19 @@ launchd can start it when a client connects, and it runs as the \_lp user. Apple
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.cups-lpd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/cups/daemon/cups-lpd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.cups-lpd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/cups/daemon/cups-lpd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -90,9 +92,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [lpr on mac os x: printing from mac os 9](https://harvey.nu/lpr_on_mac_osx.html) (harvey.nu, 5/10): Shows an old LPD setup on Mac OS X 10.2 and 10.4 and a fix for garbled print jobs.
+1. [lpr on mac os x: printing from mac os 9](https://harvey.nu/lpr_on_mac_osx.html) (harvey.nu): Shows an old LPD setup on Mac OS X 10.2 and 10.4 and a fix for garbled print jobs.
 
 ## Not known yet
 

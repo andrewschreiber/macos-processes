@@ -34,11 +34,13 @@ This launchd agent starts at load, links the CoreDuetSync and PeopleSuggester fr
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.knowledge-agent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/knowledge-agent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.knowledge-agent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/knowledge-agent`.
 
 ## What it costs
 
@@ -88,9 +90,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [System report: services are taking up all the memory](https://gist.github.com/trebolcinco/bb55b6dfe7261091a04d1edccdfb768d) (GitHub Gist, 2023-06-19, 5/10): One user's macOS 13.4 system report with repeated high CPU events for this process, without cause or fix.
+1. [System report: services are taking up all the memory](https://gist.github.com/trebolcinco/bb55b6dfe7261091a04d1edccdfb768d) (GitHub Gist, 2023-06-19): One user's macOS 13.4 system report with repeated high CPU events for this process, without cause or fix.
 
 ## Not known yet
 

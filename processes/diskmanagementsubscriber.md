@@ -36,11 +36,13 @@ It is an XPC service in Apple's private RemoteManagement framework, part of decl
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.remotemanagement.DiskManagementSubscriber`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/DiskManagementSubscriber.xpc/Contents/MacOS/DiskManagementSubscriber && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.remotemanagement.DiskManagementSubscriber"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/DiskManagementSubscriber.xpc/Contents/MacOS/DiskManagementSubscriber`.
 
 ## What it costs
 
@@ -98,10 +100,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Reading DDM logging on macOS Sequoia](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/) (Der Flounder, 2025-08-19, 6/10): Shows real log lines from this process and the command to find them.
-2. [Blueprint using disk management policy payload does not allow external USB drives to mount](https://community.jamf.com/general-discussions-2/blueprint-using-disk-management-policy-payload-does-not-allow-external-usb-drives-to-mount-57494) (Jamf Nation, 2026-01-21, 5/10): Several admins find that ReadOnly stops USB drives from mounting. Covers the configuration, not the process by name.
+1. [Reading DDM logging on macOS Sequoia](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/) (Der Flounder, 2025-08-19): Shows real log lines from this process and the command to find them.
+2. [Blueprint using disk management policy payload does not allow external USB drives to mount](https://community.jamf.com/general-discussions-2/blueprint-using-disk-management-policy-payload-does-not-allow-external-usb-drives-to-mount-57494) (Jamf Nation, 2026-01-21): Several admins find that ReadOnly stops USB drives from mounting. Covers the configuration, not the process by name.
 
 ## Not known yet
 

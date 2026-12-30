@@ -36,17 +36,19 @@ This per-user launchd agent offers Mach services named for personal context, per
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Archetype.textcontextd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/textcontextd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Archetype.textcontextd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/textcontextd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -76,9 +78,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [feat: 11 macOS 27 labels in their sections (0.14.0)](https://github.com/OleksandrKrupko/mac-os-debloat/pull/30) (GitHub, 2026-10-12, 5/10): Lists the job as new in macOS 27.0 and reports group tests in virtual machines, none specific to textcontextd.
+1. [feat: 11 macOS 27 labels in their sections (0.14.0)](https://github.com/OleksandrKrupko/mac-os-debloat/pull/30) (GitHub, 2026-10-12): Lists the job as new in macOS 27.0 and reports group tests in virtual machines, none specific to textcontextd.
 
 ## Not known yet
 

@@ -34,11 +34,13 @@ Apple's man page calls it the I/O User Interface Launch Agent, which runs in the
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.IOUIAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/IOUIAgent.app/Contents/MacOS/IOUIAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.IOUIAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/IOUIAgent.app/Contents/MacOS/IOUIAgent`.
 
 ## What it costs
 
@@ -96,9 +98,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [USB ports on Apple Silicon Macs: Accessory Security and liquid detection](https://eclecticlight.co/2025/03/13/usb-ports-on-apple-silicon-macs-accessory-security-and-liquid-detection/) (The Eclectic Light Company, 2025-03-13, 6/10): Walks through an accessory approval log, including the IOUIAgent entry, and explains the separate liquid detection check.
+1. [USB ports on Apple Silicon Macs: Accessory Security and liquid detection](https://eclecticlight.co/2025/03/13/usb-ports-on-apple-silicon-macs-accessory-security-and-liquid-detection/) (The Eclectic Light Company, 2025-03-13): Walks through an accessory approval log, including the IOUIAgent entry, and explains the separate liquid detection check.
 
 ## Not known yet
 

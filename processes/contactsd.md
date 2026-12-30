@@ -34,11 +34,13 @@ A launchd agent inside Contacts.framework, it runs as the logged-in user, offers
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.contactsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/Contacts.framework/Support/contactsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.contactsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/Contacts.framework/Support/contactsd`.
 
 ## What it costs
 
@@ -105,11 +107,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Contacts Framework CPU Loop (M1 Max / Exchange)](https://developer.apple.com/forums/thread/809986) (Apple Developer Forums, 7/10): A developer's report of the Office 365 CPU loop on macOS 26.1.
-2. [contactsd causing high CPU and memory usage](https://web.archive.org/web/20261116091246/https://discussions.apple.com/thread/254322136) (Apple Community, archived copy, 6/10): A long thread on the load after the Ventura upgrade, with users' account sync tests.
-3. [Script that pauses contactsd while Contacts is in front](https://gist.github.com/mcculley/62704c36351fd5d8f67c5299a245279e) (GitHub Gist, 2022-11-18, 5/10): Describes the effect of a very large address book. The script freezes the process, so treat it as background reading.
+1. [Contacts Framework CPU Loop (M1 Max / Exchange)](https://developer.apple.com/forums/thread/809986) (Apple Developer Forums): A developer's report of the Office 365 CPU loop on macOS 26.1.
+2. [contactsd causing high CPU and memory usage](https://web.archive.org/web/20261116091246/https://discussions.apple.com/thread/254322136) (Apple Community, archived copy): A long thread on the load after the Ventura upgrade, with users' account sync tests.
+3. [Script that pauses contactsd while Contacts is in front](https://gist.github.com/mcculley/62704c36351fd5d8f67c5299a245279e) (GitHub Gist, 2022-11-18): Describes the effect of a very large address book. The script freezes the process, so treat it as background reading.
 
 ## Not known yet
 

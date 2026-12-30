@@ -34,11 +34,13 @@ This XPC service in Apple's private IMDPersistence framework has entitlements fo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.imdpersistence.IMDPersistenceAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/IMDPersistence.framework/XPCServices/IMDPersistenceAgent.xpc/Contents/MacOS/IMDPersistenceAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.imdpersistence.IMDPersistenceAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/IMDPersistence.framework/XPCServices/IMDPersistenceAgent.xpc/Contents/MacOS/IMDPersistenceAgent`.
 
 ## What it costs
 
@@ -94,10 +96,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Why my macOS Messages badge lied to me (and the one-line fix)](https://blog.alexbeals.com/posts/macos-broken-messages-notification-badge) (Vox Silva, 2026-04-30, 8/10): Explains how Messages, imagent and this process divide the work, and traces a wrong unread badge.
-2. [Messages in the Cloud eats my M1 MBP (Sonoma)](https://talk.tidbits.com/t/messages-in-the-cloud-eats-my-m1-mbp-sonoma/25444) (TidBITS Talk, 2023-11-17, 5/10): Users compare long Messages in iCloud syncs after moving to Sonoma, and what they tried.
+1. [Why my macOS Messages badge lied to me (and the one-line fix)](https://blog.alexbeals.com/posts/macos-broken-messages-notification-badge) (Vox Silva, 2026-04-30): Explains how Messages, imagent and this process divide the work, and traces a wrong unread badge.
+2. [Messages in the Cloud eats my M1 MBP (Sonoma)](https://talk.tidbits.com/t/messages-in-the-cloud-eats-my-m1-mbp-sonoma/25444) (TidBITS Talk, 2023-11-17): Users compare long Messages in iCloud syncs after moving to Sonoma, and what they tried.
 
 ## Not known yet
 

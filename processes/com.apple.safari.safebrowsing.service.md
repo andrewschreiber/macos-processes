@@ -36,11 +36,13 @@ This launch agent runs as the logged-in user. Developers who studied it report t
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Safari.SafeBrowsing`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/com.apple.Safari.SafeBrowsing.Service && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Safari.SafeBrowsing"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SafariSafeBrowsing.framework/com.apple.Safari.SafeBrowsing.Service`.
 
 ## What it costs
 
@@ -102,12 +104,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Sliccy Browser for Mac doesn't warn about fraudulent websites](https://github.com/ai-ecoverse/sliccy-browser/issues/82) (GitHub, 2026-12-28, 10/10): Shows sandbox log lines and tests when an app is refused access.
-2. [safecurl](https://github.com/pmarkowsky/safecurl) (GitHub, 2026, 7/10): Explains lookups, from reverse engineering on macOS 27.2.
-3. [safebrowsing: Look up domains or URLs with the Safe Browsing service on macOS](https://github.com/melomac/safebrowsing) (GitHub, 2026, 7/10): Covers update timing, providers, the relay to Apple, and use by xprotectd.
-4. [fix(core): on the Mac, pages in Safari's engine ask Apple's site-safety service about no site](https://github.com/MartinPTielemans/ilo/pull/2328) (GitHub, 2026-11-10, 6/10): Traces a lookup from a WebKit app and names the controlling WebKit preference.
+1. [Sliccy Browser for Mac doesn't warn about fraudulent websites](https://github.com/ai-ecoverse/sliccy-browser/issues/82) (GitHub, 2026-12-28): Shows sandbox log lines and tests when an app is refused access.
+2. [safecurl](https://github.com/pmarkowsky/safecurl) (GitHub, 2026): Explains lookups, from reverse engineering on macOS 27.2.
+3. [safebrowsing: Look up domains or URLs with the Safe Browsing service on macOS](https://github.com/melomac/safebrowsing) (GitHub, 2026): Covers update timing, providers, the relay to Apple, and use by xprotectd.
+4. [fix(core): on the Mac, pages in Safari's engine ask Apple's site-safety service about no site](https://github.com/MartinPTielemans/ilo/pull/2328) (GitHub, 2026-11-10): Traces a lookup from a WebKit app and names the controlling WebKit preference.
 
 ## Not known yet
 

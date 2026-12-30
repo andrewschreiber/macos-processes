@@ -36,17 +36,19 @@ It is not an FTP server that shares files from the Mac. Apple's man page says it
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ftp-proxy`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/ftp-proxy && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ftp-proxy"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/ftp-proxy`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -90,10 +92,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[Freeswitch-users\] ftp-proxy interferes with event\_socket on mac os x 10.8.5](https://lists.freeswitch.org/pipermail/freeswitch-users/2013-October/100619.html) (lists.freeswitch.org, 2013-10-16, 6/10): Traces a port 8021 conflict to this job and avoids it by changing the other program's port.
-2. [FTP-PROXY(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/ftp-proxy.8.html) (keith.github.io, 5/10): Copy of the macOS man page, with all options, a pf redirect example and known limits.
+1. [\[Freeswitch-users\] ftp-proxy interferes with event\_socket on mac os x 10.8.5](https://lists.freeswitch.org/pipermail/freeswitch-users/2013-October/100619.html) (lists.freeswitch.org, 2013-10-16): Traces a port 8021 conflict to this job and avoids it by changing the other program's port.
+2. [FTP-PROXY(8) System Manager's Manual](https://keith.github.io/xcode-man-pages/ftp-proxy.8.html) (keith.github.io): Copy of the macOS man page, with all options, a pf redirect example and known limits.
 
 ## Not known yet
 

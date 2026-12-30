@@ -36,17 +36,19 @@ This launchd daemon runs as root; one analysis lists the loginwindow state Start
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sessionlogoutd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/sessionlogoutd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sessionlogoutd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/sessionlogoutd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -90,12 +92,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Complete the macOS ULS predicate: named GUI logout and SSH noise gate](https://github.com/wazuh/wazuh/issues/39233) (GitHub (wazuh), 2026-09-14, 9/10): For defenders: which log messages name the user, how noisy it is, and changes between macOS versions.
-2. [Fast user switching: how it works and when to use it](https://eclecticlight.co/2023/03/22/fast-user-switching-how-it-works-and-when-to-use-it/) (The Eclectic Light Company, 2023-03-22, 5/10): Lists the loginwindow logout states in order, including this daemon's start.
-3. [macOS restarting/logging out when screen locked](https://timnash.co.uk/macos-restarting-logging-out-when-screen-locked/) (Tim Nash, 2020-02-27, 4/10): Log search for this process that traced surprise logouts to the inactivity setting.
-4. [AUE\_LOGOUT](https://docs.jamf.com/de/compliance-reporter/documentation/AUE_LOGOUT.html) (Jamf, 4/10): Sample audit record of a logout, with the process path, signer and parent process.
+1. [Complete the macOS ULS predicate: named GUI logout and SSH noise gate](https://github.com/wazuh/wazuh/issues/39233) (GitHub (wazuh), 2026-09-14): For defenders: which log messages name the user, how noisy it is, and changes between macOS versions.
+2. [Fast user switching: how it works and when to use it](https://eclecticlight.co/2023/03/22/fast-user-switching-how-it-works-and-when-to-use-it/) (The Eclectic Light Company, 2023-03-22): Lists the loginwindow logout states in order, including this daemon's start.
+3. [macOS restarting/logging out when screen locked](https://timnash.co.uk/macos-restarting-logging-out-when-screen-locked/) (Tim Nash, 2020-02-27): Log search for this process that traced surprise logouts to the inactivity setting.
+4. [AUE\_LOGOUT](https://docs.jamf.com/de/compliance-reporter/documentation/AUE_LOGOUT.html) (Jamf): Sample audit record of a logout, with the process path, signer and parent process.
 
 ## Not known yet
 

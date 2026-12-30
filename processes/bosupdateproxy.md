@@ -36,23 +36,25 @@ It is a launchd daemon inside Apple's private BridgeOSSoftwareUpdate framework, 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.bosUpdateProxy`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/BridgeOSSoftwareUpdate.framework/Support/bosUpdateProxy && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.bosUpdateProxy"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/BridgeOSSoftwareUpdate.framework/Support/bosUpdateProxy`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.bridgeOSUpdateProxy`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -87,11 +89,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [J's Entitlement DataBase](https://newosxbook.com/ent.php?exec=bosUpdateProxy&osVer=MacOS15) (newosxbook.com, 6/10): Lists the macOS 15 entitlements.
-2. [What is bosUpdateProxy uploading?](https://web.archive.org/web/20261116204039/https://discussions.apple.com/thread/254928961) (discussions.apple.com, archived copy, 4/10): Users discuss large amounts of sent data, with no confirmed cause.
-3. [What is "bosUpdateProxy" process in Activity Monitor and why are there many packets sent? Can I fix this?](https://web.archive.org/web/20261113190722/https://discussions.apple.com/thread/250607874) (discussions.apple.com, archived copy, 4/10): Another user reports many sent packets.
+1. [J's Entitlement DataBase](https://newosxbook.com/ent.php?exec=bosUpdateProxy&osVer=MacOS15) (newosxbook.com): Lists the macOS 15 entitlements.
+2. [What is bosUpdateProxy uploading?](https://web.archive.org/web/20261116204039/https://discussions.apple.com/thread/254928961) (discussions.apple.com, archived copy): Users discuss large amounts of sent data, with no confirmed cause.
+3. [What is "bosUpdateProxy" process in Activity Monitor and why are there many packets sent? Can I fix this?](https://web.archive.org/web/20261113190722/https://discussions.apple.com/thread/250607874) (discussions.apple.com, archived copy): Another user reports many sent packets.
 
 ## Not known yet
 

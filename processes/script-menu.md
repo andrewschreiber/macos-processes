@@ -36,17 +36,19 @@ It runs as the logged-in user; launchd starts it when its job loads and keeps it
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ScriptMenuApp`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/Script Menu.app/Contents/MacOS/Script Menu' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ScriptMenuApp"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Script Menu.app/Contents/MacOS/Script Menu`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -97,13 +99,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Enable Script menu by AppleScript in Catalina](https://developer.apple.com/forums/thread/125448) (Apple Developer Forums, 2019-11, 6/10): For admins: the old AppleScript Utility way to enable the menu times out on Catalina.
-2. [AppleScript Drop-down Menu Hangs when Connected via AFP](https://macscripter.net/t/applescript-drop-down-menu-hangs-when-connected-via-afp/68426) (MacScripter, 2015-01-08, 6/10): Traces a menu hang to server aliases in the Scripts folder.
-3. [Missing Script Icon](https://www.macscripter.net/viewtopic.php?pid=204720) (MacScripter, 2020-12-02, 5/10): Covers an intermittent icon on Catalina and what helped the poster.
-4. [Using the Systemwide Script Menu](https://developer.apple.com/library/mac/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/UsetheSystem-WideScriptMenu.html) (Apple Developer Documentation Archive, 2016-06-13, 5/10): Explains per-app script folders and the menu's Shift and Option key shortcuts.
-5. [Access scripts using the Script menu](https://support.apple.com/guide/script-editor/scpedt27975/mac) (Apple Support, 5/10): Apple's current steps to turn on the menu and add scripts.
+1. [Enable Script menu by AppleScript in Catalina](https://developer.apple.com/forums/thread/125448) (Apple Developer Forums, 2019-11): For admins: the old AppleScript Utility way to enable the menu times out on Catalina.
+2. [AppleScript Drop-down Menu Hangs when Connected via AFP](https://macscripter.net/t/applescript-drop-down-menu-hangs-when-connected-via-afp/68426) (MacScripter, 2015-01-08): Traces a menu hang to server aliases in the Scripts folder.
+3. [Missing Script Icon](https://www.macscripter.net/viewtopic.php?pid=204720) (MacScripter, 2020-12-02): Covers an intermittent icon on Catalina and what helped the poster.
+4. [Using the Systemwide Script Menu](https://developer.apple.com/library/mac/documentation/LanguagesUtilities/Conceptual/MacAutomationScriptingGuide/UsetheSystem-WideScriptMenu.html) (Apple Developer Documentation Archive, 2016-06-13): Explains per-app script folders and the menu's Shift and Option key shortcuts.
+5. [Access scripts using the Script menu](https://support.apple.com/guide/script-editor/scpedt27975/mac) (Apple Support): Apple's current steps to turn on the menu and add scripts.
 
 ## Not known yet
 

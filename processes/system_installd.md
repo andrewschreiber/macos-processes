@@ -36,11 +36,13 @@ It is a launchd daemon that runs as root and belongs to the private PackageKit f
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.system_installd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/PackageKit.framework/Resources/system_installd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.system_installd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/PackageKit.framework/Resources/system_installd`.
 
 ## What it costs
 
@@ -100,13 +102,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Finding vulnerabilities in Apple packages](https://www.iru.com/blog/finding-vulnerabilities-in-apple-packages) (Iru, 2025-09-09, 8/10): Covers flaws in Apple's own packages and Apple's lists limiting their install scripts.
-2. [Microsoft finds new macOS vulnerability, Shrootless, that could bypass System Integrity Protection](https://www.microsoft.com/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/) (Microsoft Security Blog, 2021-10-28, 8/10): Explains the SIP entitlement, its inheritance by child processes, and what Microsoft detects.
-3. [A Technical Analysis of CVE-2022-22583 and CVE-2022-32800](https://www.trendmicro.com/en/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html) (Trend Micro, 2022-12-21, 7/10): Shows how the install sandbox is stored and how Apple's patch separated it from installd.
-4. [CVE-2019-8561: A Hard-to-Banish PackageKit Framework Vulnerability](https://trendmicro.com/en_us/research/22/k/cve-2019-8561-a-hard-to-banish-packagekit-framework-vulnerabilit.html) (Trend Micro, 2022-11-11, 7/10): Describes install signature checks and a PackageKit flaw Apple addressed again in macOS 13.
-5. [How your Mac can download an old ‘security’ update by accident](https://eclecticlight.co/2018/01/17/how-your-mac-can-download-an-old-security-update-by-accident/) (The Eclectic Light Company, 2018-01-17, 6/10): Walks through real log lines from an unexpected Apple package install.
+1. [Finding vulnerabilities in Apple packages](https://www.iru.com/blog/finding-vulnerabilities-in-apple-packages) (Iru, 2025-09-09): Covers flaws in Apple's own packages and Apple's lists limiting their install scripts.
+2. [Microsoft finds new macOS vulnerability, Shrootless, that could bypass System Integrity Protection](https://www.microsoft.com/security/blog/2021/10/28/microsoft-finds-new-macos-vulnerability-shrootless-that-could-bypass-system-integrity-protection/) (Microsoft Security Blog, 2021-10-28): Explains the SIP entitlement, its inheritance by child processes, and what Microsoft detects.
+3. [A Technical Analysis of CVE-2022-22583 and CVE-2022-32800](https://www.trendmicro.com/en/research/22/l/a-technical-analysis-of-cve-2022-22583-and-cve-2022-32800.html) (Trend Micro, 2022-12-21): Shows how the install sandbox is stored and how Apple's patch separated it from installd.
+4. [CVE-2019-8561: A Hard-to-Banish PackageKit Framework Vulnerability](https://trendmicro.com/en_us/research/22/k/cve-2019-8561-a-hard-to-banish-packagekit-framework-vulnerabilit.html) (Trend Micro, 2022-11-11): Describes install signature checks and a PackageKit flaw Apple addressed again in macOS 13.
+5. [How your Mac can download an old ‘security’ update by accident](https://eclecticlight.co/2018/01/17/how-your-mac-can-download-an-old-security-update-by-accident/) (The Eclectic Light Company, 2018-01-17): Walks through real log lines from an unexpected Apple package install.
 
 ## Not known yet
 

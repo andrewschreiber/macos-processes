@@ -36,17 +36,19 @@ Part of WebKit, it runs as a launch agent for the logged-in user.
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.webpushd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Cryptexes/App/usr/libexec/webpushd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.webpushd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Cryptexes/App/usr/libexec/webpushd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -98,13 +100,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [iOS web app: a question's notification doesn't always arrive](https://github.com/T0mSIlver/starbridge/issues/1363) (github.com, 2026-10-12, 9/10): Log lines and a fix for a web app whose Safari subscriptions were removed after three silent pushes.
-2. [STP webpushd should not reuse system webpushd launchd label](https://bugs.webkit.org/show_bug.cgi?id=307710) (bugs.webkit.org, 2026-02-12, 8/10): How the Safari Technology Preview copy of webpushd could break Web Push in system Safari. Marked fixed.
-3. [Crash in WebPushD::Connection::connectionReceivedEvent() from XPC reestablishment after webpushd interruption](https://bugs.webkit.org/show_bug.cgi?id=316362) (bugs.webkit.org, 2026-06-04, 5/10): The crash signature seen after webpushd is interrupted, and the WebKit commit that fixed it.
-4. [Meet Web Push](https://webkit.org/?p=12945) (webkit.org, 2022-06-07, 5/10): The WebKit team's announcement, with rules websites must follow to keep a subscription.
-5. [Improve webpushd sandbox](https://bugs.webkit.org/show_bug.cgi?id=240110) (bugs.webkit.org, 2022-05-04, 5/10): Operations the Mac sandbox should allow, useful to defenders who judge its behavior.
+1. [iOS web app: a question's notification doesn't always arrive](https://github.com/T0mSIlver/starbridge/issues/1363) (github.com, 2026-10-12): Log lines and a fix for a web app whose Safari subscriptions were removed after three silent pushes.
+2. [STP webpushd should not reuse system webpushd launchd label](https://bugs.webkit.org/show_bug.cgi?id=307710) (bugs.webkit.org, 2026-02-12): How the Safari Technology Preview copy of webpushd could break Web Push in system Safari. Marked fixed.
+3. [Crash in WebPushD::Connection::connectionReceivedEvent() from XPC reestablishment after webpushd interruption](https://bugs.webkit.org/show_bug.cgi?id=316362) (bugs.webkit.org, 2026-06-04): The crash signature seen after webpushd is interrupted, and the WebKit commit that fixed it.
+4. [Meet Web Push](https://webkit.org/?p=12945) (webkit.org, 2022-06-07): The WebKit team's announcement, with rules websites must follow to keep a subscription.
+5. [Improve webpushd sandbox](https://bugs.webkit.org/show_bug.cgi?id=240110) (bugs.webkit.org, 2022-05-04): Operations the Mac sandbox should allow, useful to defenders who judge its behavior.
 
 ## Not known yet
 

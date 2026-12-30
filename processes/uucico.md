@@ -34,17 +34,19 @@ In master mode it calls a remote system; in slave mode, the default, it accepts 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.uucico`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/uucico && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.uucico"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/uucico`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -93,12 +95,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [The macOS system must disable Unix-to-Unix Copy Protocol (UUCP) service](https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277089) (STIG Viewer, 2026, 6/10): Audit commands that check whether the service is enabled or running on macOS 26, with the compliance reason.
-2. [apple-oss-distributions/uucp](https://github.com/apple-oss-distributions/uucp) (GitHub, 5/10): Apple's published UUCP source, including the launchd job and default configuration files.
-3. [UUCP on macOS / \*BSD](https://classiccmp.org/pipermail/cctech/2020-July/044809.html) (classiccmp.org cctech list, 2020-07-01, 4/10): Explains the launchd route for a UUCP node and a configuration file protection problem in macOS 10.14 and 10.15.
-4. [UUCP on macOS / \*BSD](https://classiccmp.org/pipermail/cctech/2020-June/044746.html) (classiccmp.org cctech list, 2020-06-28, 4/10): First-hand report of failed UUCP calls over SSH on a Mac, comparing binary permissions with Linux.
+1. [The macOS system must disable Unix-to-Unix Copy Protocol (UUCP) service](https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277089) (STIG Viewer, 2026): Audit commands that check whether the service is enabled or running on macOS 26, with the compliance reason.
+2. [apple-oss-distributions/uucp](https://github.com/apple-oss-distributions/uucp) (GitHub): Apple's published UUCP source, including the launchd job and default configuration files.
+3. [UUCP on macOS / \*BSD](https://classiccmp.org/pipermail/cctech/2020-July/044809.html) (classiccmp.org cctech list, 2020-07-01): Explains the launchd route for a UUCP node and a configuration file protection problem in macOS 10.14 and 10.15.
+4. [UUCP on macOS / \*BSD](https://classiccmp.org/pipermail/cctech/2020-June/044746.html) (classiccmp.org cctech list, 2020-06-28): First-hand report of failed UUCP calls over SSH on a Mac, comparing binary permissions with Linux.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ A launchd agent for the logged-in user, it offers services for general context, 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.intelligenceflow.intelligencecontextd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/IntelligenceFlowContextRuntime.framework/Versions/A/intelligencecontextd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.intelligenceflow.intelligencecontextd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/IntelligenceFlowContextRuntime.framework/Versions/A/intelligencecontextd`.
 
 ## What it costs
 
@@ -82,10 +84,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [intelligenceplatformd High CPU on macOS Tahoe](https://coreguard.app/insights/apple-intelligence-daemons-mac/) (coreguard.app, 2026-07-11, 5/10): Compares the related intelligence daemons, by the vendor of a Mac health monitor.
-2. [intelligencecontextd(8) man page](https://keith.github.io/xcode-man-pages/intelligencecontextd.8.html) (keith.github.io, 4/10): Online copy of Apple's man page.
+1. [intelligenceplatformd High CPU on macOS Tahoe](https://coreguard.app/insights/apple-intelligence-daemons-mac/) (coreguard.app, 2026-07-11): Compares the related intelligence daemons, by the vendor of a Mac health monitor.
+2. [intelligencecontextd(8) man page](https://keith.github.io/xcode-man-pages/intelligencecontextd.8.html) (keith.github.io): Online copy of Apple's man page.
 
 ## Not known yet
 

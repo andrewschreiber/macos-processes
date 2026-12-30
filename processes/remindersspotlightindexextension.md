@@ -34,11 +34,13 @@ This sandboxed app extension inside Reminders.app, not a launchd job, links Core
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.reminders.spotlightindexextension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Reminders.app/Contents/PlugIns/RemindersSpotlightIndexExtension.appex/Contents/MacOS/RemindersSpotlightIndexExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.reminders.spotlightindexextension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Reminders.app/Contents/PlugIns/RemindersSpotlightIndexExtension.appex/Contents/MacOS/RemindersSpotlightIndexExtension`.
 
 ## What it costs
 
@@ -79,7 +81,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

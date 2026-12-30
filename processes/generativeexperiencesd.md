@@ -34,11 +34,13 @@ It runs as an agent for the logged-in user, with entitlements for model inferenc
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.GenerativeFunctions.generativeexperiencesd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/GenerativeExperiencesRuntime.framework/Versions/A/generativeexperiencesd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.GenerativeFunctions.generativeexperiencesd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/GenerativeExperiencesRuntime.framework/Versions/A/generativeexperiencesd`.
 
 ## What it costs
 
@@ -103,13 +105,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fix: take generativeexperiencesd and agentstored out of balanced (0.14.1)](https://github.com/OleksandrKrupko/mac-os-debloat/pull/32) (GitHub, 2026-11-19, 10/10): Measures the Siri AI retry loop with different agents disabled and explains its cause.
-2. [Siri AI stuck at high CPU when generativeexperiencesd is disabled (macOS 27)](https://github.com/OleksandrKrupko/mac-os-debloat/issues/31) (GitHub, 2026-11-09, 9/10): The original report on macOS 27.2, with the reporter's fix.
-3. [ci: Suppress the Apple Intelligence banner before UI tests](https://github.com/peatedapp/peated-ios/pull/71) (GitHub, 2026-10-20, 6/10): For iOS simulator image builders: why the Apple Intelligence banner appears after first boot.
-4. [Unlocking Apple's Private Cloud Compute: An Analysis of Privacy-Preserving Artificial Intelligence](https://arxiv.org/html/2605.24239) (arXiv, 2026-05-22, 6/10): Traces requests from this daemon to privatecloudcomputed, mainly on macOS 15.5.
-5. [fix(mobile): keep store screenshots free of system banners and show dictation](https://github.com/pingdotgg/t3code/pull/9548) (GitHub, 2026-09-04, 5/10): A second, separate account of the iOS 26 simulator readiness banner, with a log line.
+1. [fix: take generativeexperiencesd and agentstored out of balanced (0.14.1)](https://github.com/OleksandrKrupko/mac-os-debloat/pull/32) (GitHub, 2026-11-19): Measures the Siri AI retry loop with different agents disabled and explains its cause.
+2. [Siri AI stuck at high CPU when generativeexperiencesd is disabled (macOS 27)](https://github.com/OleksandrKrupko/mac-os-debloat/issues/31) (GitHub, 2026-11-09): The original report on macOS 27.2, with the reporter's fix.
+3. [ci: Suppress the Apple Intelligence banner before UI tests](https://github.com/peatedapp/peated-ios/pull/71) (GitHub, 2026-10-20): For iOS simulator image builders: why the Apple Intelligence banner appears after first boot.
+4. [Unlocking Apple's Private Cloud Compute: An Analysis of Privacy-Preserving Artificial Intelligence](https://arxiv.org/html/2605.24239) (arXiv, 2026-05-22): Traces requests from this daemon to privatecloudcomputed, mainly on macOS 15.5.
+5. [fix(mobile): keep store screenshots free of system banners and show dictation](https://github.com/pingdotgg/t3code/pull/9548) (GitHub, 2026-09-04): A second, separate account of the iOS 26 simulator readiness banner, with a log line.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ WebKit developers created it mainly for security, so that a compromised page pro
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.WebKit.GPU`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.WebKit.GPU"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.GPU.xpc/Contents/MacOS/com.apple.WebKit.GPU`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -90,13 +92,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS/iPadOS 26 memory leak in com.apple.Webkit.GPU process when running simple WebGPU app](https://bugs.webkit.org/show_bug.cgi?id=303203) (WebKit Bugzilla, 2025-11-27, 10/10): A WebKit developer finds the leak's cause; a later comment covers a case the first fix missed.
-2. [GPU process spins in infinite IPC retry loop after peer port dies (MACH\_SEND\_INVALID\_DEST), causing persistent UI stutter](https://bugs.webkit.org/show_bug.cgi?id=323998) (WebKit Bugzilla, 2026-09-11, 9/10): Log messages, error counts and analysis of the retry loop, with the landed fix.
-3. [REGRESSION (STP - ToT): 2.3x memory use increase on Figma](https://bugs.webkit.org/show_bug.cgi?id=269302) (WebKit Bugzilla, 2024-02-13, 7/10): Developers discuss why memory can appear under the GPU process.
-4. [Safari tab freeze and gpu process crash when calling canvas function drawimage/getimagedata/setimagedata from high resolution getUserMedia stream with several background tabs](https://bugs.webkit.org/show_bug.cgi?id=256366) (WebKit Bugzilla, 2023-05-05, 7/10): Traces a crash with camera video and canvas to image memory kept too long.
-5. [Regression: User-friendly name for the GPUProcess no longer gets set](https://bugs.webkit.org/show_bug.cgi?id=258600) (WebKit Bugzilla, 2023-06-27, 6/10): Confirms that both names refer to the same process.
+1. [macOS/iPadOS 26 memory leak in com.apple.Webkit.GPU process when running simple WebGPU app](https://bugs.webkit.org/show_bug.cgi?id=303203) (WebKit Bugzilla, 2025-11-27): A WebKit developer finds the leak's cause; a later comment covers a case the first fix missed.
+2. [GPU process spins in infinite IPC retry loop after peer port dies (MACH\_SEND\_INVALID\_DEST), causing persistent UI stutter](https://bugs.webkit.org/show_bug.cgi?id=323998) (WebKit Bugzilla, 2026-09-11): Log messages, error counts and analysis of the retry loop, with the landed fix.
+3. [REGRESSION (STP - ToT): 2.3x memory use increase on Figma](https://bugs.webkit.org/show_bug.cgi?id=269302) (WebKit Bugzilla, 2024-02-13): Developers discuss why memory can appear under the GPU process.
+4. [Safari tab freeze and gpu process crash when calling canvas function drawimage/getimagedata/setimagedata from high resolution getUserMedia stream with several background tabs](https://bugs.webkit.org/show_bug.cgi?id=256366) (WebKit Bugzilla, 2023-05-05): Traces a crash with camera video and canvas to image memory kept too long.
+5. [Regression: User-friendly name for the GPUProcess no longer gets set](https://bugs.webkit.org/show_bug.cgi?id=258600) (WebKit Bugzilla, 2023-06-27): Confirms that both names refer to the same process.
 
 ## Not known yet
 

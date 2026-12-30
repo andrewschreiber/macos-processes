@@ -36,17 +36,19 @@ Security.framework asks ocspd for this data while it verifies a certificate. ocs
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ocspd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/ocspd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ocspd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/ocspd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -87,10 +89,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [CERT/CC Vulnerability Note VU\#811384](https://kb.cert.org/vuls/id/811384) (kb.cert.org, 6/10): Covers CVE-2006-4409, an old revocation checking flaw Apple fixed in ocspd.
-2. [OS X Mavericks Bug Consumes A Lot Of Bandwidth \[UPDATED x2\]](https://itnerd.blog/2013/12/12/os-x-mavericks-bug-consumes-a-lot-of-bandwidth/) (itnerd.blog, 2013-12-12, 5/10): First-hand account of heavy ocspd downloads, with possible causes and a workaround.
+1. [CERT/CC Vulnerability Note VU\#811384](https://kb.cert.org/vuls/id/811384) (kb.cert.org): Covers CVE-2006-4409, an old revocation checking flaw Apple fixed in ocspd.
+2. [OS X Mavericks Bug Consumes A Lot Of Bandwidth \[UPDATED x2\]](https://itnerd.blog/2013/12/12/os-x-mavericks-bug-consumes-a-lot-of-bandwidth/) (itnerd.blog, 2013-12-12): First-hand account of heavy ocspd downloads, with possible causes and a workaround.
 
 ## Not known yet
 

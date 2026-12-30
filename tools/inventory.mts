@@ -33,6 +33,9 @@ const SYSTEM = /^\/(System\/|usr\/(libexec|sbin|bin)\/|sbin\/|bin\/|Library\/App
 // launchd is the one process there that no launchd job starts.
 const TOOL_DIR = /^\/(usr\/bin|usr\/sbin|bin|sbin(?!\/launchd$))\//
 
+/** Some values depend on a feature flag: {"#IfFeatureFlagEnabled": flag, "#Then": value}. */
+const flat = (v: unknown): string => typeof v === 'object' && v !== null && '#Then' in v ? `${(v as Record<string, unknown>)['#Then']} (behind a feature flag)` : String(v)
+
 const jobs = new Map<string, Job[]>()
 const unresolved: string[] = []
 for (const [dir, kind] of [['/System/Library/LaunchDaemons', 'daemon'], ['/System/Library/LaunchAgents', 'agent'], ['/System/Library/LaunchAngels', 'angel'],
@@ -55,12 +58,12 @@ for (const [dir, kind] of [['/System/Library/LaunchDaemons', 'daemon'], ['/Syste
     if (!prog || !prog.startsWith('/')) { unresolved.push(plist); return }
     const session = p.LimitLoadToSessionType
     const job: Job = {
-      label: String(p.Label ?? basename(file, '.plist')), kind, user: (p.UserName as string | undefined) ?? (kind === 'daemon' ? 'root' : null),
+      label: String(p.Label ?? basename(file, '.plist')), kind, user: (p.UserName === undefined ? null : flat(p.UserName)) ?? (kind === 'daemon' ? 'root' : null),
       runAtLoad: p.RunAtLoad === true, keepAlive: typeof p.KeepAlive === 'object' ? 'conditional' : p.KeepAlive === true, sockets: Object.keys((p.Sockets as object | undefined) ?? {}).sort(),
       onDemand: p.RunAtLoad !== true && (p.KeepAlive === undefined || p.KeepAlive === false),
       startInterval: typeof p.StartInterval === 'number' ? p.StartInterval : null, calendar: p.StartCalendarInterval !== undefined,
       machServices: Object.keys((p.MachServices as object | undefined) ?? {}).sort(),
-      sessionTypes: session === undefined ? [] : [session].flat().map(String), plist,
+      sessionTypes: session === undefined ? [] : [session].flat().map(flat), plist,
       // IOKit classes whose appearance starts the job, and the hardware that launchd loads it on.
       waitsFor: [...new Set(Object.values((p.LaunchEvents as Record<string, Record<string, Record<string, unknown>>> | undefined)?.['com.apple.iokit.matching'] ?? {})
         .flatMap(m => [m.IOProviderClass ?? m.IOClass ?? []].flat() as string[]))].sort(),

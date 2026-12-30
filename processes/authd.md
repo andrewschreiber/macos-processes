@@ -36,11 +36,13 @@ This XPC service in Security.framework evaluates the rule for a named right, suc
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.authd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.authd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/Security.framework/Versions/A/XPCServices/authd.xpc/Contents/MacOS/authd`.
 
 ## What it costs
 
@@ -96,12 +98,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [SecurityAgent taking focus for plugin in macOS 26.1](https://developer.apple.com/forums/thread/807112) (Apple Developer Forums, 2025, 8/10): Long thread on focus stealing, with a reproduction and replies from Apple's support engineer.
-2. [SecurityAgent stealing keyboard focus on macOS 26 Tahoe — confirmed chain via exec logs](https://developer.apple.com/forums/thread/836061) (Apple Developer Forums, 2026, 7/10): How one admin traced repeated requests to a management agent.
-3. [ZDI-17-356](https://zerodayinitiative.com/advisories/ZDI-17-356) (Zero Day Initiative, 2017-05-18, 6/10): Advisory tying CVE-2017-2535, listed by Apple under Security, to authd.
-4. [Adding a new security right](https://developer.apple.com/forums/thread/86537) (Apple Developer Forums, 2017, 6/10): Apple's support engineer on custom rights, inspecting the database and its documentation limits.
+1. [SecurityAgent taking focus for plugin in macOS 26.1](https://developer.apple.com/forums/thread/807112) (Apple Developer Forums, 2025): Long thread on focus stealing, with a reproduction and replies from Apple's support engineer.
+2. [SecurityAgent stealing keyboard focus on macOS 26 Tahoe — confirmed chain via exec logs](https://developer.apple.com/forums/thread/836061) (Apple Developer Forums, 2026): How one admin traced repeated requests to a management agent.
+3. [ZDI-17-356](https://zerodayinitiative.com/advisories/ZDI-17-356) (Zero Day Initiative, 2017-05-18): Advisory tying CVE-2017-2535, listed by Apple under Security, to authd.
+4. [Adding a new security right](https://developer.apple.com/forums/thread/86537) (Apple Developer Forums, 2017): Apple's support engineer on custom rights, inspecting the database and its documentation limits.
 
 ## Not known yet
 

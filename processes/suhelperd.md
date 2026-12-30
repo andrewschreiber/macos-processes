@@ -34,11 +34,13 @@ Apple's man page says it has no user interface; other update processes reach it 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.suhelperd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/Software Update.app/Contents/Resources/suhelperd' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.suhelperd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Software Update.app/Contents/Resources/suhelperd`.
 
 ## What it costs
 
@@ -100,10 +102,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [kernel, fwprep, app: fix macOS Software Update and Command Line Tools install](https://github.com/tiann/iDroid/pull/2913) (GitHub, 2026-12-17, 8/10): Earlier, unmerged work on the same failure, tested on a macOS 27.2.1 guest.
-2. [macOS: softwareupdate downloads again (suhelperd kept on demand)](https://github.com/tiann/iDroid/pull/4293) (GitHub, 2026-12-21, 7/10): Log lines, cause and merged fix for a VM guest where removing suhelperd broke every update download.
+1. [kernel, fwprep, app: fix macOS Software Update and Command Line Tools install](https://github.com/tiann/iDroid/pull/2913) (GitHub, 2026-12-17): Earlier, unmerged work on the same failure, tested on a macOS 27.2.1 guest.
+2. [macOS: softwareupdate downloads again (suhelperd kept on demand)](https://github.com/tiann/iDroid/pull/4293) (GitHub, 2026-12-21): Log lines, cause and merged fix for a VM guest where removing suhelperd broke every update download.
 
 ## Not known yet
 

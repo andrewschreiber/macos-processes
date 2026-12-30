@@ -36,17 +36,19 @@ Apple's archived guide describes one engine and one truth database per user acco
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.syncserver`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/SyncServices.framework/Versions/Current/Resources/SyncServer.app/Contents/MacOS/SyncServer && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.syncserver"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/SyncServices.framework/Versions/Current/Resources/SyncServer.app/Contents/MacOS/SyncServer`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -93,11 +95,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [SyncServer quit unexpectedly](https://talk.tidbits.com/t/syncserver-quit-unexpectedly/11313) (talk.tidbits.com, 2020-03-11, 5/10): One Mojave user saw this crash at nearly every wake until a macOS reinstall.
-2. [Sync Services Programming Guide: Sync Services Overview](https://developer.apple.com/library/ios/DOCUMENTATION/Cocoa/Conceptual/SyncServices/Articles/SyncOverview.html) (developer.apple.com, 2011-07-06, 5/10): Apple's archived overview of the engine, sync modes, snapshots and conflict handling.
-3. [syncserver lagging, itunes not syncing contacts with iphone](https://macosx.com/threads/syncserver-lagging-itunes-not-syncing-contacts-with-iphone.309240/) (macosx.com, 2009-07-21, 4/10): Shows the timeout error from a failed reset, with no fix.
+1. [SyncServer quit unexpectedly](https://talk.tidbits.com/t/syncserver-quit-unexpectedly/11313) (talk.tidbits.com, 2020-03-11): One Mojave user saw this crash at nearly every wake until a macOS reinstall.
+2. [Sync Services Programming Guide: Sync Services Overview](https://developer.apple.com/library/ios/DOCUMENTATION/Cocoa/Conceptual/SyncServices/Articles/SyncOverview.html) (developer.apple.com, 2011-07-06): Apple's archived overview of the engine, sync modes, snapshots and conflict handling.
+3. [syncserver lagging, itunes not syncing contacts with iphone](https://macosx.com/threads/syncserver-lagging-itunes-not-syncing-contacts-with-iphone.309240/) (macosx.com, 2009-07-21): Shows the timeout error from a failed reset, with no fix.
 
 ## Not known yet
 

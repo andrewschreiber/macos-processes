@@ -34,11 +34,13 @@ This launchd agent runs as the logged-in user, not root, and links Apple Account
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.iCloudNotificationAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/iCloudNotification.framework/iCloudNotificationAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.iCloudNotificationAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/iCloudNotification.framework/iCloudNotificationAgent`.
 
 ## What it costs
 
@@ -85,9 +87,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [ISITZEN — iCloudNotificationAgent](https://www.isitzen.com/work/2020/12/icloudnotificationagent) (isitzen.com, 2020-12-02, 4/10): First-hand report of high memory use on an Intel MacBook Pro with Big Sur, with no fix.
+1. [ISITZEN — iCloudNotificationAgent](https://www.isitzen.com/work/2020/12/icloudnotificationagent) (isitzen.com, 2020-12-02): First-hand report of high memory use on an Intel MacBook Pro with Big Sur, with no fix.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ Apple's man page calls it a daemon with no configuration options that users shou
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CVMCompiler`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/3600/CVMCompiler && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CVMCompiler"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/OpenGL.framework/Versions/A/Libraries/3600/CVMCompiler`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -84,11 +86,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [CVE-2021-30724: CVMServer Vulnerability in macOS and iOS](https://www.trendmicro.com/en_us/research/21/f/CVE-2021-30724_CVMServer_Vulnerability_in_macOS_and_iOS.html) (Trend Micro, 2021-06, 6/10): Security research on the parent service; says CVMCompiler had the same flaw and was fixed.
-2. [687810 - CVMCompiler consumes high CPU usage, Nightly freezes.](https://bugzilla.mozilla.org/show_bug.cgi?id=687810) (Mozilla Bugzilla, 2011, 5/10): A user reports that Firefox Nightly froze and made CVMCompiler use high CPU on Mac OS X 10.7.1. Closed as incomplete.
-3. [SideFX forum thread on Houdini 15 running slowly with CVMCompiler](https://www.sidefx.com/forum/topic/42966) (SideFX Forum, 2016-01-11, 4/10): A vendor's staff member explains why the process appears and suggests an OpenGL profiler.
+1. [CVE-2021-30724: CVMServer Vulnerability in macOS and iOS](https://www.trendmicro.com/en_us/research/21/f/CVE-2021-30724_CVMServer_Vulnerability_in_macOS_and_iOS.html) (Trend Micro, 2021-06): Security research on the parent service; says CVMCompiler had the same flaw and was fixed.
+2. [687810 - CVMCompiler consumes high CPU usage, Nightly freezes.](https://bugzilla.mozilla.org/show_bug.cgi?id=687810) (Mozilla Bugzilla, 2011): A user reports that Firefox Nightly froze and made CVMCompiler use high CPU on Mac OS X 10.7.1. Closed as incomplete.
+3. [SideFX forum thread on Houdini 15 running slowly with CVMCompiler](https://www.sidefx.com/forum/topic/42966) (SideFX Forum, 2016-01-11): A vendor's staff member explains why the process appears and suggests an OpenGL profiler.
 
 ## Not known yet
 

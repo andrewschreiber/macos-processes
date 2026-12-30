@@ -36,11 +36,13 @@ Programs register for named events and receive them by Mach message, signal, fil
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.notifyd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/notifyd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.notifyd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/notifyd`.
 
 ## What it costs
 
@@ -94,12 +96,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Apple Libnotify/notifyd Stack Overflow (CVE-2026-64739) — Discovered by ThreatBook XGPT](https://threatbook.io/blog/apple-libnotify-cve-2026-64739) (threatbook.io, 2026-07-28, 9/10): The finder's account of the notifyd flaw, its limits, and each system's fixed version.
-2. [Libnotify: notifyd/notifyd.c](https://github.com/apple-oss-distributions/Libnotify/blob/main/notifyd/notifyd.c) (github.com, 6/10): Apple's source code for posting events, counting clients and writing status reports.
-3. [Libnotify: notify.3 man page](https://raw.githubusercontent.com/apple-oss-distributions/Libnotify/main/notify.3) (raw.githubusercontent.com, 5/10): Apple's manual: delivery methods, naming rules, merged events and queue limits.
-4. [Known Issues And Fixes](https://github.com/IBM/mac-ibm-notifications/wiki/Known-Issues-And-Fixes) (github.com, 2023-08-01, 4/10): Full deployment workflow for admins whose IBM Notifier alerts fail right after profile installation.
+1. [Apple Libnotify/notifyd Stack Overflow (CVE-2026-64739) — Discovered by ThreatBook XGPT](https://threatbook.io/blog/apple-libnotify-cve-2026-64739) (threatbook.io, 2026-07-28): The finder's account of the notifyd flaw, its limits, and each system's fixed version.
+2. [Libnotify: notifyd/notifyd.c](https://github.com/apple-oss-distributions/Libnotify/blob/main/notifyd/notifyd.c) (github.com): Apple's source code for posting events, counting clients and writing status reports.
+3. [Libnotify: notify.3 man page](https://raw.githubusercontent.com/apple-oss-distributions/Libnotify/main/notify.3) (raw.githubusercontent.com): Apple's manual: delivery methods, naming rules, merged events and queue limits.
+4. [Known Issues And Fixes](https://github.com/IBM/mac-ibm-notifications/wiki/Known-Issues-And-Fixes) (github.com, 2023-08-01): Full deployment workflow for admins whose IBM Notifier alerts fail right after profile installation.
 
 ## Not known yet
 

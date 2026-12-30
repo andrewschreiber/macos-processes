@@ -36,11 +36,13 @@ Apple's man page says it is not meant to be invoked directly; a launchd agent jo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mbuseragent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/Setup Assistant.app/Contents/Resources/mbuseragent' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mbuseragent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Setup Assistant.app/Contents/Resources/mbuseragent`.
 
 ## What it costs
 
@@ -97,9 +99,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [mbuseragent(8) man page, macOS Mojave](https://unix.com/man-page/mojave/8/mbuseragent/) (unix.com, 4/10): Apple's short man page, from the Mojave set.
+1. [mbuseragent(8) man page, macOS Mojave](https://unix.com/man-page/mojave/8/mbuseragent/) (unix.com): Apple's short man page, from the Mojave set.
 
 ## Not known yet
 

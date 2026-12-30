@@ -36,17 +36,19 @@ The launchd job org.net-snmp.snmpd runs it as root and keeps it alive. Nagios do
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/snmpd && echo "signed by Apple"
+codesign -v -R='anchor apple' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/snmpd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -89,13 +91,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How to Install and Configure SNMP on macOS Monterey for Nagios Monitoring](https://library.nagios.com/?p=53776) (Nagios Library, 2025-03-28, 6/10): Covers setup, local tests, firewall steps and Nagios configuration, but omits the command that starts the job.
-2. [Starting snmpd on OS X El Capitan (article in Japanese)](https://qiita.com/butada/items/40f1f35c32570de21981) (Qiita, 2016-04-19, 5/10): Shows start, test and stop commands with 5.6.2.1 sample output.
-3. [snmpd.conf(5)](https://manpages.debian.org/unstable/snmpd/snmpd.conf.5.en.html) (Debian Manpages, 5/10): Explains each configuration directive. Debian ships a different version, so details and paths can differ.
-4. [How do I activate SNMP on macOS to monitor it with PRTG?](https://helpdesk.paessler.com/en/support/solutions/articles/76000042360-how-do-i-activate-snmp-on-macos-to-monitor-it-with-prtg) (Paessler, 2025-09-09, 4/10): Shows the snmpconf setup assistant and PRTG sensors. Paessler no longer maintains it, and some steps look old.
-5. [\#1744 hrStorage erroneous results and hangs in Mac OS X](https://sourceforge.net/p/net-snmp/bugs/1744/) (SourceForge, 2006-12-31, 4/10): Old but detailed report of storage queries that hang snmpd or return wrong values.
+1. [How to Install and Configure SNMP on macOS Monterey for Nagios Monitoring](https://library.nagios.com/?p=53776) (Nagios Library, 2025-03-28): Covers setup, local tests, firewall steps and Nagios configuration, but omits the command that starts the job.
+2. [Starting snmpd on OS X El Capitan (article in Japanese)](https://qiita.com/butada/items/40f1f35c32570de21981) (Qiita, 2016-04-19): Shows start, test and stop commands with 5.6.2.1 sample output.
+3. [snmpd.conf(5)](https://manpages.debian.org/unstable/snmpd/snmpd.conf.5.en.html) (Debian Manpages): Explains each configuration directive. Debian ships a different version, so details and paths can differ.
+4. [How do I activate SNMP on macOS to monitor it with PRTG?](https://helpdesk.paessler.com/en/support/solutions/articles/76000042360-how-do-i-activate-snmp-on-macos-to-monitor-it-with-prtg) (Paessler, 2025-09-09): Shows the snmpconf setup assistant and PRTG sensors. Paessler no longer maintains it, and some steps look old.
+5. [\#1744 hrStorage erroneous results and hangs in Mac OS X](https://sourceforge.net/p/net-snmp/bugs/1744/) (SourceForge, 2006-12-31): Old but detailed report of storage queries that hang snmpd or return wrong values.
 
 ## Not known yet
 

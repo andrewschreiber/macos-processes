@@ -36,17 +36,19 @@ It is a per-user launchd agent inside Apple's private CommerceKit framework and 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.storelegacy`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/storelegacy && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.storelegacy"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/storelegacy`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -79,9 +81,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Mac App Store Receipt Validation](https://ohanaware.com/blog/202151/Mac-App-Store-Receipt-Validation.html) (ohanaware.com, 2021-12-18, 5/10): A developer connects the damaged app message to a failed receipt renewal and shows the log entry.
+1. [Mac App Store Receipt Validation](https://ohanaware.com/blog/202151/Mac-App-Store-Receipt-Validation.html) (ohanaware.com, 2021-12-18): A developer connects the damaged app message to a failed receipt renewal and shows the log entry.
 
 ## Not known yet
 

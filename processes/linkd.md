@@ -34,11 +34,13 @@ Apple's man page also calls this per-user launchd agent AppIntentsDaemon. It off
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.linkd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/linkd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.linkd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/linkd`.
 
 ## What it costs
 
@@ -80,10 +82,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Unable to find AppShortcutProvider](https://developer.apple.com/forums/thread/792640) (Apple Developer Forums, 6/10): Shows linkd log errors when an app's shortcuts do not appear on macOS Tahoe.
-2. [fwprep: siriactionsd and linkd on demand, so Control widgets make their intents](https://github.com/tiann/iDroid/pull/1113) (GitHub, 2026-12-12, 5/10): Traces the Control widget crashes on modified iPadOS, not macOS, to the disabled services.
+1. [Unable to find AppShortcutProvider](https://developer.apple.com/forums/thread/792640) (Apple Developer Forums): Shows linkd log errors when an app's shortcuts do not appear on macOS Tahoe.
+2. [fwprep: siriactionsd and linkd on demand, so Control widgets make their intents](https://github.com/tiann/iDroid/pull/1113) (GitHub, 2026-12-12): Traces the Control widget crashes on modified iPadOS, not macOS, to the disabled services.
 
 ## Not known yet
 

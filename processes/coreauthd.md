@@ -36,11 +36,13 @@ Apple says apps using the LocalAuthentication framework receive only a success o
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.coreauthd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.coreauthd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/LocalAuthentication.framework/Support/coreauthd`.
 
 ## What it costs
 
@@ -101,11 +103,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Touch ID missing from the sudo prompt, only the Apple Watch is offered](https://github.com/mostpinkest/pam-watchid/issues/9) (GitHub, 2026-10-31, 8/10): macOS 27.0.1 logs show how a request made as root can lose the Touch ID option.
-2. [first call evaluatePolicy fails after logon](https://developer.apple.com/forums/thread/131437) (Apple Developer Forums, 2020, 6/10): Logs of a prompt timing out after logout and login on macOS 10.15.4; Apple's engineer asked for a bug report.
-3. [AUE\_AUTH\_USER](https://docs.jamf.com/de/compliance-reporter/documentation/AUE_AUTH_USER.html) (Jamf Compliance Reporter documentation, 5/10): Sample audit record for defenders: a successful Touch ID authentication logged under coreauthd on macOS 10.15.
+1. [Touch ID missing from the sudo prompt, only the Apple Watch is offered](https://github.com/mostpinkest/pam-watchid/issues/9) (GitHub, 2026-10-31): macOS 27.0.1 logs show how a request made as root can lose the Touch ID option.
+2. [first call evaluatePolicy fails after logon](https://developer.apple.com/forums/thread/131437) (Apple Developer Forums, 2020): Logs of a prompt timing out after logout and login on macOS 10.15.4; Apple's engineer asked for a bug report.
+3. [AUE\_AUTH\_USER](https://docs.jamf.com/de/compliance-reporter/documentation/AUE_AUTH_USER.html) (Jamf Compliance Reporter documentation): Sample audit record for defenders: a successful Touch ID authentication logged under coreauthd on macOS 10.15.
 
 ## Not known yet
 

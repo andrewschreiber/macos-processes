@@ -36,11 +36,13 @@ This sandboxed app extension inside AirPlay Receiver.app, not a launchd job, lin
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.airplay.receiver.AirPlayReceiverWidget`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/AirPlay Receiver.app/Contents/PlugIns/AirPlayReceiverWidgetExtension.appex/Contents/MacOS/AirPlayReceiverWidgetExtension' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.airplay.receiver.AirPlayReceiverWidget"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/AirPlay Receiver.app/Contents/PlugIns/AirPlayReceiverWidgetExtension.appex/Contents/MacOS/AirPlayReceiverWidgetExtension`.
 
 ## What it costs
 
@@ -77,10 +79,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Une application AirPlay dédiée en préparation sur macOS 27.3](https://consomac.fr/news-25089-une-application-airplay-dediee-en-preparation-sur-macos-27.3.html) (consomac.fr, 2026-11-13, 5/10): In French. Covers the parent app, hidden and unfinished in the beta. A December 8 update says the 27.3 RC includes it.
-2. [Apple Is Building a New AirPlay Receiver App for Mac](https://www.iphoneincanada.ca/2026/11/12/apple-airplay-receiver-app-macos-27-3/) (iphoneincanada.ca, 2026-11-12, 5/10): Describes the parent app's window, Dock icon and About box from a video clip.
+1. [Une application AirPlay dédiée en préparation sur macOS 27.3](https://consomac.fr/news-25089-une-application-airplay-dediee-en-preparation-sur-macos-27.3.html) (consomac.fr, 2026-11-13): In French. Covers the parent app, hidden and unfinished in the beta. A December 8 update says the 27.3 RC includes it.
+2. [Apple Is Building a New AirPlay Receiver App for Mac](https://www.iphoneincanada.ca/2026/11/12/apple-airplay-receiver-app-macos-27-3/) (iphoneincanada.ca, 2026-11-12): Describes the parent app's window, Dock icon and About box from a video clip.
 
 ## Not known yet
 

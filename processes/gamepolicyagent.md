@@ -36,17 +36,19 @@ launchd starts this per-user agent, and Apple's man page says users should not l
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.GamePolicyAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/GamePolicyAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.GamePolicyAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/GamePolicyAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -94,13 +96,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [gui/mac: Game Mode on the GUI makes other apps' audio crackle while it is frontmost](https://github.com/seedds/nxnative/issues/4227) (GitHub, 2026-12-19, 9/10): Shows how an app's category can trigger Game Mode and disturb background audio.
-2. [Help: turn off Game Mode when controls stop for a moment](https://github.com/AsherJN/recall/pull/84) (GitHub, 2026-11-26, 8/10): Measures input stalls with Game Mode on and off, with this process's dropped event counts on macOS 27.2.
-3. [What does Game Mode do?](https://eclecticlight.co/2023/10/17/what-does-game-mode-do/) (The Eclectic Light Company, 2023-10-17, 6/10): Walks through the log as a game enters and leaves Game Mode, including this agent's messages.
-4. [Use Game Mode](https://support.apple.com/en-us/105118) (Apple Support, 6/10): Apple's Game Mode requirements and on/off steps for each macOS version.
-5. [Gamely README](https://github.com/rocavence/Gamely-app/blob/main/README.en.md) (GitHub, 5/10): Explains how a third-party app detects Game Mode from the unified log.
+1. [gui/mac: Game Mode on the GUI makes other apps' audio crackle while it is frontmost](https://github.com/seedds/nxnative/issues/4227) (GitHub, 2026-12-19): Shows how an app's category can trigger Game Mode and disturb background audio.
+2. [Help: turn off Game Mode when controls stop for a moment](https://github.com/AsherJN/recall/pull/84) (GitHub, 2026-11-26): Measures input stalls with Game Mode on and off, with this process's dropped event counts on macOS 27.2.
+3. [What does Game Mode do?](https://eclecticlight.co/2023/10/17/what-does-game-mode-do/) (The Eclectic Light Company, 2023-10-17): Walks through the log as a game enters and leaves Game Mode, including this agent's messages.
+4. [Use Game Mode](https://support.apple.com/en-us/105118) (Apple Support): Apple's Game Mode requirements and on/off steps for each macOS version.
+5. [Gamely README](https://github.com/rocavence/Gamely-app/blob/main/README.en.md) (GitHub): Explains how a third-party app detects Game Mode from the unified log.
 
 ## Not known yet
 

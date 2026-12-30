@@ -36,11 +36,13 @@ It runs as a per-user agent that starts at login and that launchd keeps alive. I
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.corespeechd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.corespeechd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreSpeech.framework/corespeechd`.
 
 ## What it costs
 
@@ -109,12 +111,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [FB26117356: Siri triggers itself during "Siri" wake-word enrollment (satBeingTrained = 0) and renders corrupted compact UI](https://developer.apple.com/forums/thread/867003) (Apple Developer Forums, 2026-12-25, 7/10): Unified log excerpts that show how the process handles voice training and trigger checks on macOS 27.3.1.
-2. [High CPU usage due to coreaudiod and corespeechd processes on macOS](https://github.com/godotengine/godot/issues/118375) (GitHub, 2026-04-10, 6/10): A recent case of CPU use following an open app, which a second user could not reproduce.
-3. [Mac mini sucks (power)](https://www.ursecta.com/2019/01/19/mac-mini-sucks-power/) (ursecta.com, 2019-01-19, 6/10): Power measurements of the CPU peaks, and a Siri on and off workaround that a commenter confirmed.
-4. [corespeechd is sending a massive amount to data to Internet. Why?](https://web.archive.org/web/20261116184158/https://discussions.apple.com/thread/8643914) (Apple Community, archived copy, 5/10): Long user thread on unexplained network traffic, with mixed results from Siri settings changes.
+1. [FB26117356: Siri triggers itself during "Siri" wake-word enrollment (satBeingTrained = 0) and renders corrupted compact UI](https://developer.apple.com/forums/thread/867003) (Apple Developer Forums, 2026-12-25): Unified log excerpts that show how the process handles voice training and trigger checks on macOS 27.3.1.
+2. [High CPU usage due to coreaudiod and corespeechd processes on macOS](https://github.com/godotengine/godot/issues/118375) (GitHub, 2026-04-10): A recent case of CPU use following an open app, which a second user could not reproduce.
+3. [Mac mini sucks (power)](https://www.ursecta.com/2019/01/19/mac-mini-sucks-power/) (ursecta.com, 2019-01-19): Power measurements of the CPU peaks, and a Siri on and off workaround that a commenter confirmed.
+4. [corespeechd is sending a massive amount to data to Internet. Why?](https://web.archive.org/web/20261116184158/https://discussions.apple.com/thread/8643914) (Apple Community, archived copy): Long user thread on unexplained network traffic, with mixed results from Siri settings changes.
 
 ## Not known yet
 

@@ -34,11 +34,13 @@ An Apple engineer says it basically just handles requests, so other parts of mac
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mobileassetd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/mobileassetd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mobileassetd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/mobileassetd`.
 
 ## What it costs
 
@@ -54,7 +56,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Siri voices, Apple Intelligence models and similar assets would probably not download or update. (inferred)
 - macOS updates would probably stall or fail, because softwareupdated waits for its asset check. ([inferred](https://eclecticlight.co/2026/03/09/how-macos-26-tahoe-updates-3-catalogues-and-preparing-to-download/))
@@ -111,13 +113,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Confirmed (\#304): Apple Intelligence download block profile stalls macOS 27.3 Software Update at ~6.43 GB](https://github.com/jithin-sabu/purge-app/issues/570) (GitHub, 2026-12-16, 9/10): Log evidence of blocked model downloads stalling an update, and the fix.
-2. [Stop asset downloads by default and build a missing dyld cache before boot](https://github.com/koji-1009/boot-simctl/pull/11) (GitHub, 2026-12-05, 8/10): Measures iOS Simulator asset downloads, boot time and CPU with its copy stopped and running.
-3. [Demonstrating causal connections using the log](https://eclecticlight.co/2023/01/20/demonstrating-causal-connections-using-the-log/) (The Eclectic Light Company, 2023-01-20, 8/10): Traces a catalog download in the log to a Quick Look request.
-4. [How macOS 26 Tahoe updates: 3 Catalogues and preparing to download](https://eclecticlight.co/2026/03/09/how-macos-26-tahoe-updates-3-catalogues-and-preparing-to-download/) (The Eclectic Light Company, 2026-03-09, 7/10): Follows an update's log and shows where the asset check fits.
-5. [\`mobileassetd\` network activity](https://developer.apple.com/forums/thread/830210) (Apple Developer Forums, 2026-06, 6/10): An Apple engineer on whether a VM image build can wait for downloads to finish.
+1. [Confirmed (\#304): Apple Intelligence download block profile stalls macOS 27.3 Software Update at ~6.43 GB](https://github.com/jithin-sabu/purge-app/issues/570) (GitHub, 2026-12-16): Log evidence of blocked model downloads stalling an update, and the fix.
+2. [Stop asset downloads by default and build a missing dyld cache before boot](https://github.com/koji-1009/boot-simctl/pull/11) (GitHub, 2026-12-05): Measures iOS Simulator asset downloads, boot time and CPU with its copy stopped and running.
+3. [Demonstrating causal connections using the log](https://eclecticlight.co/2023/01/20/demonstrating-causal-connections-using-the-log/) (The Eclectic Light Company, 2023-01-20): Traces a catalog download in the log to a Quick Look request.
+4. [How macOS 26 Tahoe updates: 3 Catalogues and preparing to download](https://eclecticlight.co/2026/03/09/how-macos-26-tahoe-updates-3-catalogues-and-preparing-to-download/) (The Eclectic Light Company, 2026-03-09): Follows an update's log and shows where the asset check fits.
+5. [\`mobileassetd\` network activity](https://developer.apple.com/forums/thread/830210) (Apple Developer Forums, 2026-06): An Apple engineer on whether a VM image build can wait for downloads to finish.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ This system daemon runs as the \_rmd user and handles declarative device managem
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.remotemanagementd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/RemoteManagement.framework/remotemanagementd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.remotemanagementd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework/remotemanagementd`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - The Mac would probably stop fetching new or changed declarations. (inferred)
 - Status reports would probably stop, leaving the management server with old information about the Mac. (inferred)
@@ -102,10 +104,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Reading DDM logging on macOS Sequoia](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/) (Der Flounder, 2025-08-19, 7/10): Shows log output for a blank push, a sync and a status report, with the filters to find them.
-2. [remotemanagementd(1) mojave man page](https://www.unix.com/man-page/mojave/1/remotemanagementd/) (unix.com, 2017-10-12, 5/10): The older man page, which describes an MDM Version 2 client.
+1. [Reading DDM logging on macOS Sequoia](https://derflounder.wordpress.com/2025/08/19/reading-ddm-logging-on-macos-sequoia/) (Der Flounder, 2025-08-19): Shows log output for a blank push, a sync and a status report, with the filters to find them.
+2. [remotemanagementd(1) mojave man page](https://www.unix.com/man-page/mojave/1/remotemanagementd/) (unix.com, 2017-10-12): The older man page, which describes an MDM Version 2 client.
 
 ## Not known yet
 

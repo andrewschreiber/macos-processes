@@ -34,11 +34,13 @@ A second service name and an entitlement of its per-user launchd agent refer to 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.spotlightknowledged.updater`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/spotlightknowledged.updater && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.spotlightknowledged.updater"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/spotlightknowledged.updater`.
 
 ## What it costs
 
@@ -88,10 +90,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [trim-s1.list: note why spotlightknowledged must stay enabled](https://github.com/Scion-Project/scion-kernel/pull/579) (GitHub, 2026-12-11, 7/10): Covers iOS 27, not macOS. Settings lookups failed while the service was disabled; a timing bug explained the rapid retries.
-2. [What to do with a hot Mac](https://eclecticlight.co/2026/06/26/what-to-do-with-a-hot-mac/) (The Eclectic Light Company, 2026-06-26, 4/10): Comments include a user's high CPU report and Howard Oakley's reply on what the process does.
+1. [trim-s1.list: note why spotlightknowledged must stay enabled](https://github.com/Scion-Project/scion-kernel/pull/579) (GitHub, 2026-12-11): Covers iOS 27, not macOS. Settings lookups failed while the service was disabled; a timing bug explained the rapid retries.
+2. [What to do with a hot Mac](https://eclecticlight.co/2026/06/26/what-to-do-with-a-hot-mac/) (The Eclectic Light Company, 2026-06-26): Comments include a user's high CPU report and Howard Oakley's reply on what the process does.
 
 ## Not known yet
 

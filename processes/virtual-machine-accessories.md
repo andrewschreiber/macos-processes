@@ -36,17 +36,19 @@ It is an app inside Apple's AccessoryAccess framework, and launchd runs it as an
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.accessoryaccess.uiagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/Frameworks/AccessoryAccess.framework/Resources/Virtual Machine Accessories.app/Contents/MacOS/Virtual Machine Accessories' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.accessoryaccess.uiagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/AccessoryAccess.framework/Resources/Virtual Machine Accessories.app/Contents/MacOS/Virtual Machine Accessories`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -85,13 +87,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Expand the capabilities of your Virtualization app - WWDC26](https://developer.apple.com/videos/play/wwdc2026/224/) (Apple Developer, 2026, 9/10): Apple demonstrates the menu with a USB drive and explains when it appears.
-2. [Pass USB devices through to VMs on macOS 27 (Pull Request \#1419)](https://github.com/openai/tart/pull/1419) (GitHub, 2026-11-07, 8/10): Tested on macOS 27.2. Covers menu rows, remembered assignments, signing requirements and untested cases.
-3. [USB devices - MacVisor Docs](https://scaleninja.com/docs/macvisor/usb/) (MacVisor Docs, 2026-12-14, 7/10): Steps for a stuck attach, including on Macs reached only over SSH.
-4. [vz: add USB passthrough of host devices (Pull Request \#5790)](https://github.com/lima-vm/lima/pull/5790) (GitHub, 2026-11-11, 6/10): Shows the menu step for a command-line tool, where you select the terminal app.
-5. [Accessory Access](https://developer.apple.com/documentation/accessoryaccess.md) (Apple Developer Documentation, 2026, 6/10): Apple's reference for the parent framework.
+1. [Expand the capabilities of your Virtualization app - WWDC26](https://developer.apple.com/videos/play/wwdc2026/224/) (Apple Developer, 2026): Apple demonstrates the menu with a USB drive and explains when it appears.
+2. [Pass USB devices through to VMs on macOS 27 (Pull Request \#1419)](https://github.com/openai/tart/pull/1419) (GitHub, 2026-11-07): Tested on macOS 27.2. Covers menu rows, remembered assignments, signing requirements and untested cases.
+3. [USB devices - MacVisor Docs](https://scaleninja.com/docs/macvisor/usb/) (MacVisor Docs, 2026-12-14): Steps for a stuck attach, including on Macs reached only over SSH.
+4. [vz: add USB passthrough of host devices (Pull Request \#5790)](https://github.com/lima-vm/lima/pull/5790) (GitHub, 2026-11-11): Shows the menu step for a command-line tool, where you select the terminal app.
+5. [Accessory Access](https://developer.apple.com/documentation/accessoryaccess.md) (Apple Developer Documentation, 2026): Apple's reference for the parent framework.
 
 ## Not known yet
 

@@ -34,17 +34,19 @@ This Apple app bundle in CoreServices is started by launchd as an angel job runn
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Sharing.AirDropUI`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/AirDropUI.app/Contents/MacOS/AirDropUI && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Sharing.AirDropUI"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/AirDropUI.app/Contents/MacOS/AirDropUI`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -87,7 +89,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

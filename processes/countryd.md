@@ -36,11 +36,13 @@ It caches incoming country codes and combines the Mac's own estimate with those 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.countryd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/countryd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.countryd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/countryd`.
 
 ## What it costs
 
@@ -81,9 +83,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [iOS 16 can restrict features based on location](https://9to5mac.com/2023/04/25/ios-16-restrict-features-based-on-location/) (9to5Mac, 2023-04-25, 4/10): Early report on countryd in iOS code, its inputs, and its likely use for regulators' rules.
+1. [iOS 16 can restrict features based on location](https://9to5mac.com/2023/04/25/ios-16-restrict-features-based-on-location/) (9to5Mac, 2023-04-25): Early report on countryd in iOS code, its inputs, and its likely use for regulators' rules.
 
 ## Not known yet
 

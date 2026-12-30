@@ -36,11 +36,13 @@ A September 2026 analysis on macOS 27.0 describes it as part of Biome, Apple's o
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.SetStoreUpdateService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CascadeSets.framework/Versions/A/XPCServices/SetStoreUpdateService.xpc/Contents/MacOS/SetStoreUpdateService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.SetStoreUpdateService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CascadeSets.framework/Versions/A/XPCServices/SetStoreUpdateService.xpc/Contents/MacOS/SetStoreUpdateService`.
 
 ## What it costs
 
@@ -83,11 +85,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Ghostty, agent spinners, and the Spotlight loop on macOS 27](https://ark.marianposaceanu.com/ghostty-macos-27-spotlight-title-loop) (ark.marianposaceanu.com, 2026-09-19, 9/10): Traces the refused donations with logs and compares several workarounds.
-2. [J's Entitlement DataBase](https://newosxbook.com/ent.php?exec=SetStoreUpdateService&osVer=iOS18) (newosxbook.com, 5/10): Lists the iOS 18 entitlements, including the Biome and Cascade services it may look up.
-3. [What is setstoreupdateservice and why do I have dozens running?](https://talk.tidbits.com/t/what-is-setstoreupdateservice-and-why-do-i-have-dozens-running/34244) (TidBITS Talk, 2026-09-26, 4/10): A second user sees dozens of copies. Quitting Alfred and PopClip did not solve it.
+1. [Ghostty, agent spinners, and the Spotlight loop on macOS 27](https://ark.marianposaceanu.com/ghostty-macos-27-spotlight-title-loop) (ark.marianposaceanu.com, 2026-09-19): Traces the refused donations with logs and compares several workarounds.
+2. [J's Entitlement DataBase](https://newosxbook.com/ent.php?exec=SetStoreUpdateService&osVer=iOS18) (newosxbook.com): Lists the iOS 18 entitlements, including the Biome and Cascade services it may look up.
+3. [What is setstoreupdateservice and why do I have dozens running?](https://talk.tidbits.com/t/what-is-setstoreupdateservice-and-why-do-i-have-dozens-running/34244) (TidBITS Talk, 2026-09-26): A second user sees dozens of copies. Quitting Alfred and PopClip did not solve it.
 
 ## Not known yet
 

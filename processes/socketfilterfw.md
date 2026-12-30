@@ -36,11 +36,13 @@ The launchd job com.apple.alf runs it as root and keeps it alive. Since macOS 15
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ALF.ApplicationFirewall`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/ApplicationFirewall/socketfilterfw && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ALF.ApplicationFirewall"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/ApplicationFirewall/socketfilterfw`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Per-app rules, block all incoming connections and stealth mode would probably not be enforced. (inferred)
 - Scripts and management tools that use this command to read or change the firewall would probably fail if it is missing. (inferred)
@@ -111,13 +113,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Where are 'socketfilterfw' changes being stored in macOS 15?](https://developer.apple.com/forums/thread/760135) (Apple Developer Forums, 2024-07, 7/10): An Apple engineer explains why the settings location is not published and cannot be watched.
-2. [What's new for enterprise in macOS Sequoia](https://support.apple.com/en-us/121011) (Apple Support, 7/10): Apple's enterprise notes for macOS 15, with firewall changes in 15.0 and fixes in 15.2 and 15.3.
-3. [macOS Firewall Regressions in Sequoia](https://mjtsai.com/blog/2024/09/18/macos-firewall-regressions-in-sequoia/) (Michael Tsai, 2024-09-18, 6/10): Many reports of uneditable rules and blocked DNS on early macOS 15.
-4. [Firefox blocked by macOS firewall after upgrading to macOS 15 Sequoia with firewall enabled](https://bugzilla.mozilla.org/show_bug.cgi?id=1919173) (Mozilla Bugzilla, 6/10): Follows one blocked app from first report to workarounds and macOS 15.0.1.
-5. [Xcode Clobbered by socketfilterfw at Launch](https://mjtsai.com/blog/2016/07/01/xcode-clobbered-by-socketfilterfw-at-launch/) (Michael Tsai, 2016-07-01, 5/10): An old account of the slow Xcode launch, what users tried, and a likely cause.
+1. [Where are 'socketfilterfw' changes being stored in macOS 15?](https://developer.apple.com/forums/thread/760135) (Apple Developer Forums, 2024-07): An Apple engineer explains why the settings location is not published and cannot be watched.
+2. [What's new for enterprise in macOS Sequoia](https://support.apple.com/en-us/121011) (Apple Support): Apple's enterprise notes for macOS 15, with firewall changes in 15.0 and fixes in 15.2 and 15.3.
+3. [macOS Firewall Regressions in Sequoia](https://mjtsai.com/blog/2024/09/18/macos-firewall-regressions-in-sequoia/) (Michael Tsai, 2024-09-18): Many reports of uneditable rules and blocked DNS on early macOS 15.
+4. [Firefox blocked by macOS firewall after upgrading to macOS 15 Sequoia with firewall enabled](https://bugzilla.mozilla.org/show_bug.cgi?id=1919173) (Mozilla Bugzilla): Follows one blocked app from first report to workarounds and macOS 15.0.1.
+5. [Xcode Clobbered by socketfilterfw at Launch](https://mjtsai.com/blog/2016/07/01/xcode-clobbered-by-socketfilterfw-at-launch/) (Michael Tsai, 2016-07-01): An old account of the slow Xcode launch, what users tried, and a likely cause.
 
 ## Not known yet
 

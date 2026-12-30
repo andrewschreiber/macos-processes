@@ -36,11 +36,13 @@ Apple's man page calls this per-user agent the "Biome operation graph execution 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.BiomeAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/BiomeStreams.framework/Support/BiomeAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.BiomeAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/BiomeStreams.framework/Support/BiomeAgent`.
 
 ## What it costs
 
@@ -101,12 +103,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [BiomeAgent on Mac: What It Is and Why CPU Is High](https://trythrum.app/processes/biomeagent/) (Thrum, 2026-11-19, 7/10): Lists its scheduled tasks and Terminal commands to inspect it. The publisher sells a CPU monitor.
-2. [New macOS Artifact Discovered](https://unit42.paloaltonetworks.com/new-macos-artifact-discovered/) (Unit 42, Palo Alto Networks, 2026-06-12, 7/10): Shows what a Biome stream records on macOS 26 and how examiners read it. Does not name BiomeAgent.
-3. [BiomeAgent - High CPU usage (macOS Tahoe)](https://ihowto.tips/en/activitiy-monitor/biomeagent-high-cpu-usage.html) (iHowTo.Tips, 2025-10-20, 7/10): One user's account of high CPU on an Intel iMac, and what helped.
-4. [Biome isn't about biometrics, but suggestions](https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/) (The Eclectic Light Company, 2022-06-27, 4/10): Maps Biome executables, launchd jobs, folders and stream names in Monterey.
+1. [BiomeAgent on Mac: What It Is and Why CPU Is High](https://trythrum.app/processes/biomeagent/) (Thrum, 2026-11-19): Lists its scheduled tasks and Terminal commands to inspect it. The publisher sells a CPU monitor.
+2. [New macOS Artifact Discovered](https://unit42.paloaltonetworks.com/new-macos-artifact-discovered/) (Unit 42, Palo Alto Networks, 2026-06-12): Shows what a Biome stream records on macOS 26 and how examiners read it. Does not name BiomeAgent.
+3. [BiomeAgent - High CPU usage (macOS Tahoe)](https://ihowto.tips/en/activitiy-monitor/biomeagent-high-cpu-usage.html) (iHowTo.Tips, 2025-10-20): One user's account of high CPU on an Intel iMac, and what helped.
+4. [Biome isn't about biometrics, but suggestions](https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/) (The Eclectic Light Company, 2022-06-27): Maps Biome executables, launchd jobs, folders and stream names in Monterey.
 
 ## Not known yet
 

@@ -34,11 +34,13 @@ Apple's man page lists cloudphotod, mstreamd and photoanalysisd as related agent
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.photolibraryd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/PhotoLibraryServices.framework/Versions/A/Support/photolibraryd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.photolibraryd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/PhotoLibraryServices.framework/Versions/A/Support/photolibraryd`.
 
 ## What it costs
 
@@ -106,9 +108,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Sonoma Photos.app 14.0 and 14.1 very slow, photolibraryd using 40 GB of memory](https://web.archive.org/web/20261116111044/https://discussions.apple.com/thread/255232066) (Apple Community, archived copy, 6/10): User reports of extreme memory use, and one user's result after removing the Syndication library.
+1. [Sonoma Photos.app 14.0 and 14.1 very slow, photolibraryd using 40 GB of memory](https://web.archive.org/web/20261116111044/https://discussions.apple.com/thread/255232066) (Apple Community, archived copy): User reports of extreme memory use, and one user's result after removing the Syndication library.
 
 ## Not known yet
 

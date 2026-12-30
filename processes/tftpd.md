@@ -36,17 +36,19 @@ launchd starts it from /System/Library/LaunchDaemons/tftp.plist, and Apple's man
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.tftpd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/tftpd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.tftpd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/tftpd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -89,13 +91,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [The macOS system must disable Trivial File Transfer Protocol (TFTP) service](https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277108) (stigviewer.com, 2026-02-11, 7/10): Security baseline rule for macOS 26, with a check script and commands to turn the service off.
-2. [How to enable tftpd or tftp service on OS X](https://jackalltrade.blogspot.com/2016/07/how-to-enable-tftpd-or-tftp-service-on.html) (jackalltrade.blogspot.com, 2016-07-07, 5/10): Covers starting, testing with a local file and stopping the service on OS X 10.11.5.
-3. [Enabling tftpd on Mac OS X Snow Leopard](https://keremerkan.dev/posts/enabling-tftpd-on-macos-x-snow-leopard) (keremerkan.dev, 2009-07-08, 5/10): Older guide that separates turning it on once from turning it on at every boot.
-4. [TFTPD(8) System Manager's Manual](https://leancrew.com/all-this/man/man8/tftpd.html) (leancrew.com, 5/10): Web copy of the man page, with all options, supported RFCs and file size limits.
-5. [Using the Built-In macOS FTP, TFTP, SFTP, and HTTP Servers](https://tunnelsup.com/using-the-built-in-macos-ftp-tftp-sftp-and-http-servers) (tunnelsup.com, 2016-10-21, 4/10): Short commands to start and stop this and other file servers of that era.
+1. [The macOS system must disable Trivial File Transfer Protocol (TFTP) service](https://www.stigviewer.com/stigs/apple_macos_26_tahoe/2026-02-11/finding/V-277108) (stigviewer.com, 2026-02-11): Security baseline rule for macOS 26, with a check script and commands to turn the service off.
+2. [How to enable tftpd or tftp service on OS X](https://jackalltrade.blogspot.com/2016/07/how-to-enable-tftpd-or-tftp-service-on.html) (jackalltrade.blogspot.com, 2016-07-07): Covers starting, testing with a local file and stopping the service on OS X 10.11.5.
+3. [Enabling tftpd on Mac OS X Snow Leopard](https://keremerkan.dev/posts/enabling-tftpd-on-macos-x-snow-leopard) (keremerkan.dev, 2009-07-08): Older guide that separates turning it on once from turning it on at every boot.
+4. [TFTPD(8) System Manager's Manual](https://leancrew.com/all-this/man/man8/tftpd.html) (leancrew.com): Web copy of the man page, with all options, supported RFCs and file size limits.
+5. [Using the Built-In macOS FTP, TFTP, SFTP, and HTTP Servers](https://tunnelsup.com/using-the-built-in-macos-ftp-tftp-sftp-and-http-servers) (tunnelsup.com, 2016-10-21): Short commands to start and stop this and other file servers of that era.
 
 ## Not known yet
 

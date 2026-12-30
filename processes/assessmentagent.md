@@ -36,11 +36,13 @@ This launchd agent is kept alive for the logged-in user, so its presence alone d
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.assessmentagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/assessmentagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.assessmentagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/assessmentagent`.
 
 ## What it costs
 
@@ -96,12 +98,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [WWDC 2026 session 230, on Automatic Assessment Configuration for macOS](https://developer.apple.com/videos/play/wwdc2026/230) (Apple Developer, 2026, 7/10): Covers macOS 27 options such as precondition checks, menu bar filtering and app launch limits. It does not name the process.
-2. [Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.assessmentagent"](https://developer.apple.com/forums/thread/710949) (Apple Developer Forums, 2022, 6/10): Full error log from a failed session on macOS 12.4, with the developer's own accepted fix.
-3. [Set up iPad and Mac to give tests and assessments](https://support.apple.com/en-az/101976) (Apple Support, 2026-07-09, 5/10): Apple's full list of disabled Mac features. It does not name the process.
-4. [AEAssessmentSession](https://developer.apple.com/documentation/automaticassessmentconfiguration/aeassessmentsession.md) (Apple Developer Documentation, 4/10): Explains how an app begins and ends a session and handles interruptions, without naming the process.
+1. [WWDC 2026 session 230, on Automatic Assessment Configuration for macOS](https://developer.apple.com/videos/play/wwdc2026/230) (Apple Developer, 2026): Covers macOS 27 options such as precondition checks, menu bar filtering and app launch limits. It does not name the process.
+2. [Error Domain=NSCocoaErrorDomain Code=4097 "connection to service named com.apple.assessmentagent"](https://developer.apple.com/forums/thread/710949) (Apple Developer Forums, 2022): Full error log from a failed session on macOS 12.4, with the developer's own accepted fix.
+3. [Set up iPad and Mac to give tests and assessments](https://support.apple.com/en-az/101976) (Apple Support, 2026-07-09): Apple's full list of disabled Mac features. It does not name the process.
+4. [AEAssessmentSession](https://developer.apple.com/documentation/automaticassessmentconfiguration/aeassessmentsession.md) (Apple Developer Documentation): Explains how an app begins and ends a session and handles interruptions, without naming the process.
 
 ## Not known yet
 

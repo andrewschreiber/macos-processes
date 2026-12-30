@@ -36,24 +36,26 @@ launchd starts warmd as root when the system loads its jobs and keeps it alive; 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.warmd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/warmd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.warmd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/warmd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 | Memory, login screen | 1.6 MB (4 runs) |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.warmd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -83,10 +85,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [man page warmd section 8](http://www.manpagez.com/man/8/warmd/osx-10.6.php) (manpagez.com, 2009-09-17, 5/10): The Mac OS X 10.6 man page, with an older job description and a reference to warmd\_agent.
-2. [warm daemon](https://community.jamf.com/t5/jamf-pro/warm-daemon/td-p/204801) (Jamf Nation, 2018-05-11, 4/10): Quotes an unattributed text on how warmd waits for warmd\_agent requests after launch.
+1. [man page warmd section 8](http://www.manpagez.com/man/8/warmd/osx-10.6.php) (manpagez.com, 2009-09-17): The Mac OS X 10.6 man page, with an older job description and a reference to warmd\_agent.
+2. [warm daemon](https://community.jamf.com/t5/jamf-pro/warm-daemon/td-p/204801) (Jamf Nation, 2018-05-11): Quotes an unattributed text on how warmd waits for warmd\_agent requests after launch.
 
 ## Not known yet
 

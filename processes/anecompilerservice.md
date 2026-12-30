@@ -34,17 +34,19 @@ This XPC service in Apple's private AppleNeuralEngine framework links the ANECom
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ANECompilerService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AppleNeuralEngine.framework/XPCServices/ANECompilerService.xpc/Contents/MacOS/ANECompilerService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ANECompilerService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AppleNeuralEngine.framework/XPCServices/ANECompilerService.xpc/Contents/MacOS/ANECompilerService`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -93,13 +95,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [large-v3-turbo AudioEncoder on M6: first ANE load takes 20+ min and writes tens of GB of swap (Apple ANE compiler bug)](https://github.com/argmaxinc/argmax-oss-swift/issues/560) (GitHub, 2026-11-04, 9/10): Measures a runaway compile on M6 that fills the disk, with a proposed cause and an alternative model.
-2. [Neural Engine compiler fails ("Graph traversal failure", Code=22) on a slice of a concat; the model silently falls back to the CPU](https://developer.apple.com/forums/thread/856356) (Apple Developer Forums, 2026-11, 9/10): How to watch the compiler's log, and which model pattern makes it fail on an M2 Pro.
-3. [iPhone 18 Pro: First Core ML load on Neural Engine up to 65× slower than on iPhone 17 Pro](https://developer.apple.com/forums/thread/850058) (Apple Developer Forums, 2026-10, 9/10): Load timings, M6 Mac results, and an Apple engineer's reply about improvement in iOS 27.2 Beta 4.
-4. [Dictation stalls ~30s when macOS purges the Core ML compiled model cache (recompile happens mid-dictation)](https://github.com/TypeWhisper/typewhisper-mac/issues/1605) (GitHub, 2026-10-15, 8/10): Links a dictation stall to a purged model cache on a Mac with about 11 GB free. The app has since been changed.
-5. [\[BUG\] client stuck on anecompilerservice execution](https://github.com/danielgatis/rembg/issues/677) (GitHub, 2024-10-07, 6/10): The same hang in a background removal tool on macOS 14.5. The reporter suspects onnxruntime.
+1. [large-v3-turbo AudioEncoder on M6: first ANE load takes 20+ min and writes tens of GB of swap (Apple ANE compiler bug)](https://github.com/argmaxinc/argmax-oss-swift/issues/560) (GitHub, 2026-11-04): Measures a runaway compile on M6 that fills the disk, with a proposed cause and an alternative model.
+2. [Neural Engine compiler fails ("Graph traversal failure", Code=22) on a slice of a concat; the model silently falls back to the CPU](https://developer.apple.com/forums/thread/856356) (Apple Developer Forums, 2026-11): How to watch the compiler's log, and which model pattern makes it fail on an M2 Pro.
+3. [iPhone 18 Pro: First Core ML load on Neural Engine up to 65× slower than on iPhone 17 Pro](https://developer.apple.com/forums/thread/850058) (Apple Developer Forums, 2026-10): Load timings, M6 Mac results, and an Apple engineer's reply about improvement in iOS 27.2 Beta 4.
+4. [Dictation stalls ~30s when macOS purges the Core ML compiled model cache (recompile happens mid-dictation)](https://github.com/TypeWhisper/typewhisper-mac/issues/1605) (GitHub, 2026-10-15): Links a dictation stall to a purged model cache on a Mac with about 11 GB free. The app has since been changed.
+5. [\[BUG\] client stuck on anecompilerservice execution](https://github.com/danielgatis/rembg/issues/677) (GitHub, 2024-10-07): The same hang in a background removal tool on macOS 14.5. The reporter suspects onnxruntime.
 
 ## Not known yet
 

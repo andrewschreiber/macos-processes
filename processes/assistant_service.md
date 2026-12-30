@@ -36,17 +36,19 @@ This launchd agent in Apple's private AssistantServices framework has Mach servi
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.assistant_service`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/Support/assistant_service && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.assistant_service"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AssistantServices.framework/Versions/A/Support/assistant_service`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -105,9 +107,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What Are assistant\_service and assistantd, and Why Are They Running on my Mac?](https://www.howtogeek.com/354897/what-are-assistant_service-and-assistantd-and-why-are-they-running-on-my-mac/) (How-To Geek, 2018-06-07, 5/10): Shows how the author tied both processes to Siri and Spotlight, and covers assistantd's Contacts access requests.
+1. [What Are assistant\_service and assistantd, and Why Are They Running on my Mac?](https://www.howtogeek.com/354897/what-are-assistant_service-and-assistantd-and-why-are-they-running-on-my-mac/) (How-To Geek, 2018-06-07): Shows how the author tied both processes to Siri and Spotlight, and covers assistantd's Contacts access requests.
 
 ## Not known yet
 

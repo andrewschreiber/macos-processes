@@ -34,11 +34,13 @@ launchd runs it as root, and it offers other processes the service com.apple.fin
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.findmy.findmybeaconingd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/findmybeaconingd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.findmy.findmybeaconingd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/findmybeaconingd`.
 
 ## What it costs
 
@@ -88,9 +90,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Apple's FindMy network](https://www.mennovanveenendaal.com/posts/Apple's-Find-My-network/) (mennovanveenendaal.com, 2026-07-01, 5/10): iOS 26.5 unified log analysis showing this process returning beaconing keys, next to searchpartyd and bluetoothd.
+1. [Apple's FindMy network](https://www.mennovanveenendaal.com/posts/Apple's-Find-My-network/) (mennovanveenendaal.com, 2026-07-01): iOS 26.5 unified log analysis showing this process returning beaconing keys, next to searchpartyd and bluetoothd.
 
 ## Not known yet
 

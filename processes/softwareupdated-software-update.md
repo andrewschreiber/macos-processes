@@ -36,11 +36,13 @@ launchd runs it as the \_softwareupdate user, and macOS 26 logs show several sta
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.softwareupdated`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/Software Update.app/Contents/Resources/softwareupdated' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.softwareupdated"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Software Update.app/Contents/Resources/softwareupdated`.
 
 ## What it costs
 
@@ -120,13 +122,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Why the macOS 26.4 update appears to freeze](https://eclecticlight.co/2026/03/30/why-the-macos-26-4-update-appears-to-freeze/) (The Eclectic Light Company, 2026-03-30, 9/10): Explains why the progress bar stalls during preparation.
-2. [How macOS 26 Tahoe updates: 2 Finite state machines](https://eclecticlight.co/2026/03/04/how-macos-26-tahoe-updates-2-finite-state-machines/) (The Eclectic Light Company, 2026-03-04, 8/10): Shows how to follow the state machines in the log and trace a failed update.
-3. [How macOS 26 Tahoe updates: 3 Catalogues and preparing to download](https://eclecticlight.co/2026/03/09/how-macos-26-tahoe-updates-3-catalogues-and-preparing-to-download/) (The Eclectic Light Company, 2026-03-09, 7/10): Details the update catalogs and the work split with mobileassetd.
-4. [Find an expected macOS or security data update](https://eclecticlight.co/2026/08/03/find-an-expected-macos-or-security-data-update/) (The Eclectic Light Company, 2026-08-03, 6/10): Lists causes and steps when an expected update does not appear.
-5. [Big Sur can't find updates](https://community.jamf.com/general-discussions-2/big-sur-can-t-find-updates-28223) (Jamf Nation, 2022-08-28, 6/10): In this 2022 thread, two admins report that restarting the daemon with this command fixed missing updates on Big Sur.
+1. [Why the macOS 26.4 update appears to freeze](https://eclecticlight.co/2026/03/30/why-the-macos-26-4-update-appears-to-freeze/) (The Eclectic Light Company, 2026-03-30): Explains why the progress bar stalls during preparation.
+2. [How macOS 26 Tahoe updates: 2 Finite state machines](https://eclecticlight.co/2026/03/04/how-macos-26-tahoe-updates-2-finite-state-machines/) (The Eclectic Light Company, 2026-03-04): Shows how to follow the state machines in the log and trace a failed update.
+3. [How macOS 26 Tahoe updates: 3 Catalogues and preparing to download](https://eclecticlight.co/2026/03/09/how-macos-26-tahoe-updates-3-catalogues-and-preparing-to-download/) (The Eclectic Light Company, 2026-03-09): Details the update catalogs and the work split with mobileassetd.
+4. [Find an expected macOS or security data update](https://eclecticlight.co/2026/08/03/find-an-expected-macos-or-security-data-update/) (The Eclectic Light Company, 2026-08-03): Lists causes and steps when an expected update does not appear.
+5. [Big Sur can't find updates](https://community.jamf.com/general-discussions-2/big-sur-can-t-find-updates-28223) (Jamf Nation, 2022-08-28): In this 2022 thread, two admins report that restarting the daemon with this command fixed missing updates on Big Sur.
 
 ## Not known yet
 

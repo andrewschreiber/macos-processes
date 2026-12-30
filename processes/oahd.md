@@ -36,11 +36,13 @@ oahd checks its cache for an ahead-of-time (AOT) translation and, if none exists
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.oahd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/rosetta/oahd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.oahd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/rosetta/oahd`.
 
 ## What it costs
 
@@ -104,13 +106,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Rosetta 2 on Apple silicon](https://computingforgeeks.com/rosetta-2-apple-silicon/) (ComputingForGeeks, 2026-11-26, 7/10): Tests on macOS 27.2.1 what is present before and after Rosetta is installed.
-2. [Rosetta 2 artifacts in macOS intrusions](https://cloud.google.com/blog/topics/threat-intelligence/rosetta2-artifacts-macos-intrusions/) (Google Cloud Blog (Mandiant), 2025-03-03, 7/10): Shows defenders how the cache, file events and logs reveal past runs of Intel binaries.
-3. [Project Champollion: Reverse-engineering Rosetta 2, part 1](https://ffri.github.io/ProjectChampollion/part1) (FFRI Security, 2021-02-19, 7/10): Explains how oahd and oahd-helper divide work and how cache folders are named.
-4. [Running Intel code on your M1 Mac: Rosetta 2 and OAH](https://eclecticlight.co/2021/01/22/running-intel-code-on-your-m1-mac-rosetta-2-and-oah/) (The Eclectic Light Company, 2021-01-22, 6/10): Shows a translation's log entries and timing; comments discuss cache size.
-5. [How to check if Rosetta2 is installed macOS 11.5](https://community.jamf.com/t5/jamf-pro/how-to-check-if-rosetta2-is-installed-macos-11-5/m-p/253078) (Jamf Nation, 2021-07-26, 4/10): Gives admins a script that checks for Rosetta by its running process.
+1. [Rosetta 2 on Apple silicon](https://computingforgeeks.com/rosetta-2-apple-silicon/) (ComputingForGeeks, 2026-11-26): Tests on macOS 27.2.1 what is present before and after Rosetta is installed.
+2. [Rosetta 2 artifacts in macOS intrusions](https://cloud.google.com/blog/topics/threat-intelligence/rosetta2-artifacts-macos-intrusions/) (Google Cloud Blog (Mandiant), 2025-03-03): Shows defenders how the cache, file events and logs reveal past runs of Intel binaries.
+3. [Project Champollion: Reverse-engineering Rosetta 2, part 1](https://ffri.github.io/ProjectChampollion/part1) (FFRI Security, 2021-02-19): Explains how oahd and oahd-helper divide work and how cache folders are named.
+4. [Running Intel code on your M1 Mac: Rosetta 2 and OAH](https://eclecticlight.co/2021/01/22/running-intel-code-on-your-m1-mac-rosetta-2-and-oah/) (The Eclectic Light Company, 2021-01-22): Shows a translation's log entries and timing; comments discuss cache size.
+5. [How to check if Rosetta2 is installed macOS 11.5](https://community.jamf.com/t5/jamf-pro/how-to-check-if-rosetta2-is-installed-macos-11-5/m-p/253078) (Jamf Nation, 2021-07-26): Gives admins a script that checks for Rosetta by its running process.
 
 ## Not known yet
 

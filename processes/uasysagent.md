@@ -36,17 +36,19 @@ A launchd job runs it as a root daemon from inside UnmountAssistantAgent.app, wh
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.UASysAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/UnmountAssistantAgent.app/Contents/Resources/UASysAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.UASysAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/UnmountAssistantAgent.app/Contents/Resources/UASysAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -79,11 +81,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Why can't I eject the destination volume after the backup task has completed?](https://bombich.com/kb/ccc5/why-cant-i-eject-destination-volume-after-backup-task-has-completed) (bombich.com, 2021-04-21, 6/10): Steps to find the blocking process in Console. Covers the parent app, not UASysAgent by name.
-2. [UnmountAssistantAgent(8)](https://manp.gs/mac/8/UnmountAssistantAgent) (manp.gs, 2017-04-20, 5/10): Apple's man page for the parent app, explaining the eject dialog and force option.
-3. [Disk not ejecting](https://groups.google.com/d/topic/comp.sys.mac.system/g747zXlE4FM) (groups.google.com, 2015-10-27, 5/10): Log lines from UASysAgent and UnmountAssistantAgent during a failed backup drive eject.
+1. [Why can't I eject the destination volume after the backup task has completed?](https://bombich.com/kb/ccc5/why-cant-i-eject-destination-volume-after-backup-task-has-completed) (bombich.com, 2021-04-21): Steps to find the blocking process in Console. Covers the parent app, not UASysAgent by name.
+2. [UnmountAssistantAgent(8)](https://manp.gs/mac/8/UnmountAssistantAgent) (manp.gs, 2017-04-20): Apple's man page for the parent app, explaining the eject dialog and force option.
+3. [Disk not ejecting](https://groups.google.com/d/topic/comp.sys.mac.system/g747zXlE4FM) (groups.google.com, 2015-10-27): Log lines from UASysAgent and UnmountAssistantAgent during a failed backup drive eject.
 
 ## Not known yet
 

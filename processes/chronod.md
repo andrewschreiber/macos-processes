@@ -36,11 +36,13 @@ chronod belongs to Apple's private ChronoCore framework, runs as an agent for th
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.chronod`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.chronod"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/ChronoCore.framework/Support/chronod`.
 
 ## What it costs
 
@@ -106,11 +108,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[macOS 26.5.2\] Sustained chronod disk writes while CodexBar widget reload state is active](https://github.com/steipete/CodexBar/issues/2369) (GitHub, 2026-07-21, 10/10): Measured write rates, database row counts, the reload loop, and a fix the reporter confirmed.
-2. [Widgets do not update or high disk writes](https://github.com/exelban/stats/issues/2733) (GitHub, 2025-09-30, 9/10): Several users' reports of disk writes across macOS 26 versions, with the Stats developer's replies.
-3. [What does RunningBoard do? 3 XPC services, chronod and widget timelines](https://eclecticlight.co/2025/07/21/what-does-runningboard-do-3-xpc-services-chronod-and-widget-timelines/) (The Eclectic Light Company, 2025-07-21, 6/10): Follows one widget update through the log, from session start to the next scheduled run.
+1. [\[macOS 26.5.2\] Sustained chronod disk writes while CodexBar widget reload state is active](https://github.com/steipete/CodexBar/issues/2369) (GitHub, 2026-07-21): Measured write rates, database row counts, the reload loop, and a fix the reporter confirmed.
+2. [Widgets do not update or high disk writes](https://github.com/exelban/stats/issues/2733) (GitHub, 2025-09-30): Several users' reports of disk writes across macOS 26 versions, with the Stats developer's replies.
+3. [What does RunningBoard do? 3 XPC services, chronod and widget timelines](https://eclecticlight.co/2025/07/21/what-does-runningboard-do-3-xpc-services-chronod-and-widget-timelines/) (The Eclectic Light Company, 2025-07-21): Follows one widget update through the log, from session start to the next scheduled run.
 
 ## Not known yet
 

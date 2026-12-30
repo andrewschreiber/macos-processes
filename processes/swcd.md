@@ -36,11 +36,13 @@ An app lists its domains in an entitlement, and each site names its apps in an a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.swcd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/swcd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.swcd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/swcd`.
 
 ## What it costs
 
@@ -102,11 +104,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Troubleshooting the Microsoft Enterprise SSO Extension plugin on Apple devices](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-mac-sso-extension-plugin) (Microsoft Learn, 2026-06-15, 5/10): Shows how to read swcd validation output and find TLS inspection problems on managed Macs.
-2. [Universal Links Revisited](https://lapcatsoftware.com/articles/universal-links2.html) (lapcatsoftware.com, 2023-01-16, 5/10): A Mac developer shows swcd connecting after an app install and how blocking it affects universal links.
-3. [macOS Platform single sign-on known issues and troubleshooting](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension) (Microsoft Learn, 2026-12-08, 4/10): Lists hosts to exempt from TLS inspection and the swcd reset after a system update.
+1. [Troubleshooting the Microsoft Enterprise SSO Extension plugin on Apple devices](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-mac-sso-extension-plugin) (Microsoft Learn, 2026-06-15): Shows how to read swcd validation output and find TLS inspection problems on managed Macs.
+2. [Universal Links Revisited](https://lapcatsoftware.com/articles/universal-links2.html) (lapcatsoftware.com, 2023-01-16): A Mac developer shows swcd connecting after an app install and how blocking it affects universal links.
+3. [macOS Platform single sign-on known issues and troubleshooting](https://learn.microsoft.com/en-us/entra/identity/devices/troubleshoot-macos-platform-single-sign-on-extension) (Microsoft Learn, 2026-12-08): Lists hosts to exempt from TLS inspection and the swcd reset after a system update.
 
 ## Not known yet
 

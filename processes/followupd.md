@@ -36,11 +36,13 @@ This launchd agent runs as the logged-in user and is reached through the Mach se
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.followupd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreFollowUp.framework/Versions/A/Support/followupd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.followupd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreFollowUp.framework/Versions/A/Support/followupd`.
 
 ## What it costs
 
@@ -79,10 +81,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How a macOS bug could have allowed for a serious phishing attack against users](https://rambo.codes/posts/2022-03-15-how-a-macos-bug-could-have-allowed-for-a-serious-phishing-attack-against-users) (rambo.codes, 2022-03-15, 8/10): The researcher's account of the flaw, fixes and reporting timeline.
-2. [CoreFollowUp Phishing](https://mjtsai.com/blog/2022/03/29/corefollowup-phishing) (mjtsai.com, 2022-03-29, 5/10): Research excerpts, with links to related macOS security posts.
+1. [How a macOS bug could have allowed for a serious phishing attack against users](https://rambo.codes/posts/2022-03-15-how-a-macos-bug-could-have-allowed-for-a-serious-phishing-attack-against-users) (rambo.codes, 2022-03-15): The researcher's account of the flaw, fixes and reporting timeline.
+2. [CoreFollowUp Phishing](https://mjtsai.com/blog/2022/03/29/corefollowup-phishing) (mjtsai.com, 2022-03-29): Research excerpts, with links to related macOS security posts.
 
 ## Not known yet
 

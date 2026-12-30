@@ -36,11 +36,13 @@ An XPC service in Apple's private RemoteManagement framework, its entitlements m
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.remotemanagement.ManagedConfigurationFilesSubscriber`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/ManagedConfigurationFilesSubscriber.xpc/Contents/MacOS/ManagedConfigurationFilesSubscriber && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.remotemanagement.ManagedConfigurationFilesSubscriber"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/RemoteManagement.framework/XPCServices/ManagedConfigurationFilesSubscriber.xpc/Contents/MacOS/ManagedConfigurationFilesSubscriber`.
 
 ## What it costs
 
@@ -94,11 +96,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Service Configuration Files: The Superpower We Didn't Realize We Have](https://community.jamf.com/tech-thoughts-180/service-configuration-files-the-superpower-we-didn-t-realize-we-have-58779) (Jamf Community, 2026-08-20, 6/10): Extending managed files to third-party tools, with storage path, permissions and caveats.
-2. [Viewing online file analysis results for 'ManagedConfigurationFilesSubscriber'](https://hybrid-analysis.com/sample/c57f5656d99d49682f458a12c85c304cff2b9ad9a33660d974f18ab476d62424/6897d81f95ae904e390a96ac) (Hybrid Analysis, 2025-08-09, 5/10): Sandbox report on a copy of this binary: clean verdict and extracted strings.
-3. [How to configure service configuration files](https://simplemdm.com/blog/how-to-configure-service-configuration-files/) (SimpleMDM, 2024-05-01, 5/10): Building the zip, choosing the service identifier and checking the declaration on the Mac.
+1. [Service Configuration Files: The Superpower We Didn't Realize We Have](https://community.jamf.com/tech-thoughts-180/service-configuration-files-the-superpower-we-didn-t-realize-we-have-58779) (Jamf Community, 2026-08-20): Extending managed files to third-party tools, with storage path, permissions and caveats.
+2. [Viewing online file analysis results for 'ManagedConfigurationFilesSubscriber'](https://hybrid-analysis.com/sample/c57f5656d99d49682f458a12c85c304cff2b9ad9a33660d974f18ab476d62424/6897d81f95ae904e390a96ac) (Hybrid Analysis, 2025-08-09): Sandbox report on a copy of this binary: clean verdict and extracted strings.
+3. [How to configure service configuration files](https://simplemdm.com/blog/how-to-configure-service-configuration-files/) (SimpleMDM, 2024-05-01): Building the zip, choosing the service identifier and checking the declaration on the Mac.
 
 ## Not known yet
 

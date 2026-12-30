@@ -36,11 +36,13 @@ Researchers who reverse-engineered offline finding in 2021 reported that searchp
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.icloud.searchpartyuseragent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/searchpartyuseragent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.icloud.searchpartyuseragent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/searchpartyuseragent`.
 
 ## What it costs
 
@@ -114,11 +116,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [searchpartyd on Mac: What It Is and Why It Goes Online](https://www.netmute.com/blog/what-is-searchpartyd-mac) (NetMute, 2026-12-06, 7/10): Log observations from a macOS 26.6 Mac. The publisher sells a Mac firewall, so weigh its blocking advice accordingly.
-2. [Stop searchpartyuseragent from draining your Mac's CPU](https://semicolons.org/en/rolandsaven/stop-searchpartyuseragent-from-draining-your-macs-cpu/) (semicolons.org, 2024-11-17, 6/10): One user's long CPU investigation. Its workaround turns off SIP, which the author warns weakens security.
-3. [Who Can Find My Devices? Security and Privacy of Apple's Crowd-Sourced Bluetooth Location Tracking System](https://ar5iv.labs.arxiv.org/html/2103.02282) (arXiv (ar5iv), 2021, 5/10): Technical study of Apple's offline finding: keys, Bluetooth advertisements, servers, security and privacy.
+1. [searchpartyd on Mac: What It Is and Why It Goes Online](https://www.netmute.com/blog/what-is-searchpartyd-mac) (NetMute, 2026-12-06): Log observations from a macOS 26.6 Mac. The publisher sells a Mac firewall, so weigh its blocking advice accordingly.
+2. [Stop searchpartyuseragent from draining your Mac's CPU](https://semicolons.org/en/rolandsaven/stop-searchpartyuseragent-from-draining-your-macs-cpu/) (semicolons.org, 2024-11-17): One user's long CPU investigation. Its workaround turns off SIP, which the author warns weakens security.
+3. [Who Can Find My Devices? Security and Privacy of Apple's Crowd-Sourced Bluetooth Location Tracking System](https://ar5iv.labs.arxiv.org/html/2103.02282) (arXiv (ar5iv), 2021): Technical study of Apple's offline finding: keys, Bluetooth advertisements, servers, security and privacy.
 
 ## Not known yet
 

@@ -34,17 +34,19 @@ launchd runs it under its own system account, \_appinstalld, and Apple's man pag
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.appinstalld`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MobileInstallation.framework/Support/appinstalld && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.appinstalld"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MobileInstallation.framework/Support/appinstalld`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -91,9 +93,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Xcode install failure log attached to an Apple Developer Forums post](https://developer.apple.com/forums/content/attachment/6240df7a-dc5e-43b4-9caf-d36af674997b) (developer.apple.com, 2025-07-28, 5/10): Full Xcode error log for an iOS app that failed to install on macOS 15.5.
+1. [Xcode install failure log attached to an Apple Developer Forums post](https://developer.apple.com/forums/content/attachment/6240df7a-dc5e-43b4-9caf-d36af674997b) (developer.apple.com, 2025-07-28): Full Xcode error log for an iOS app that failed to install on macOS 15.5.
 
 ## Not known yet
 

@@ -33,11 +33,13 @@ This XPC service has no launchd job of its own, and Apple's Core Audio guide des
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.audio.AudioConverterService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/AudioToolbox.framework/XPCServices/AudioConverterService.xpc/Contents/MacOS/AudioConverterService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.audio.AudioConverterService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/AudioToolbox.framework/XPCServices/AudioConverterService.xpc/Contents/MacOS/AudioConverterService`.
 
 ## What it costs
 
@@ -70,7 +72,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

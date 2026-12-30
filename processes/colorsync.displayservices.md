@@ -34,11 +34,13 @@ This launchd daemon runs as root; its man page says it serves WindowServer throu
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.colorsync`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/colorsync.displayservices && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.colorsync"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/colorsync.displayservices`.
 
 ## What it costs
 
@@ -94,12 +96,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [UI test monitors pile up in macOS and slow the Mac down](https://github.com/AmrAbuElyazid/Hop-browser/issues/112) (GitHub, 2026-12-26, 10/10): Measured case of high CPU, traced to the test tool, with a way to remove the stale monitors.
-2. [Repeated \`agent\_display\` calls can slow down ColorSync on macOS](https://github.com/trycua/cua/issues/9513) (GitHub, 2026-12-12, 9/10): Stack samples and timings before and after stale registrations were removed. A second user confirms that registrations persist.
-3. [macOS 27: host health always unknown (ColorSync services not running) and display safety latches permanently](https://github.com/ParthJadhav/SpaceO/issues/36) (GitHub, 2026-10-03, 7/10): Shows that monitoring tools should not assume this process is always running.
-4. [Test pipeline: One leased virtual display per phase, with orphan drain and ColorSync settling](https://github.com/jdrly/swtor-on-mac/issues/56) (GitHub, 2026-10-25, 4/10): Shows heavy logging and CPU use after virtual display churn, and a pipeline that waits for ColorSync to settle.
+1. [UI test monitors pile up in macOS and slow the Mac down](https://github.com/AmrAbuElyazid/Hop-browser/issues/112) (GitHub, 2026-12-26): Measured case of high CPU, traced to the test tool, with a way to remove the stale monitors.
+2. [Repeated \`agent\_display\` calls can slow down ColorSync on macOS](https://github.com/trycua/cua/issues/9513) (GitHub, 2026-12-12): Stack samples and timings before and after stale registrations were removed. A second user confirms that registrations persist.
+3. [macOS 27: host health always unknown (ColorSync services not running) and display safety latches permanently](https://github.com/ParthJadhav/SpaceO/issues/36) (GitHub, 2026-10-03): Shows that monitoring tools should not assume this process is always running.
+4. [Test pipeline: One leased virtual display per phase, with orphan drain and ColorSync settling](https://github.com/jdrly/swtor-on-mac/issues/56) (GitHub, 2026-10-25): Shows heavy logging and CPU use after virtual display churn, and a pipeline that waits for ColorSync to settle.
 
 ## Not known yet
 

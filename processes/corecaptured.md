@@ -36,11 +36,13 @@ This root daemon belongs to Apple's CoreCapture logging framework, which, accord
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.corecaptured`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/corecaptured && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.corecaptured"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/corecaptured`.
 
 ## What it costs
 
@@ -53,7 +55,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.corecaptured`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -99,10 +101,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [User Manual for the Apple CoreCapture Framework](https://ar5iv.arxiv.org/html/1808.07353) (arXiv (ar5iv), 2018, 5/10): Explains capture triggers and each log file's contents, for the framework rather than the daemon by name.
-2. [spontaneous wifi failure os x.txt](https://gist.github.com/mengwong/fa0284d1cce59e9ec89409ca22a4465f) (GitHub Gist, 2016-06-25, 4/10): Shows a full log of the daemon during a Broadcom Wi-Fi driver reset, but no fix.
+1. [User Manual for the Apple CoreCapture Framework](https://ar5iv.arxiv.org/html/1808.07353) (arXiv (ar5iv), 2018): Explains capture triggers and each log file's contents, for the framework rather than the daemon by name.
+2. [spontaneous wifi failure os x.txt](https://gist.github.com/mengwong/fa0284d1cce59e9ec89409ca22a4465f) (GitHub Gist, 2016-06-25): Shows a full log of the daemon during a Broadcom Wi-Fi driver reset, but no fix.
 
 ## Not known yet
 

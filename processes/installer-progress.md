@@ -36,23 +36,25 @@ Posted logs show it tracking named phases by percentage, including Boot 1, Langu
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Installer-Progress`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/Installer Progress.app/Contents/MacOS/Installer Progress' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Installer-Progress"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Installer Progress.app/Contents/MacOS/Installer Progress`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.InstallerProgress`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -83,11 +85,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macos11.3b5install.log](https://gist.github.com/trodemaster/d97ea7803e3be9ff1b5af810e202822e) (gist.github.com, 2021-03-28, 4/10): Full macOS 11.3 beta install log showing the process moving through its phases.
-2. [system.log from 11-29-2018](https://gist.github.com/catbeardprime/ec18889e037aef85e550e39b027d4cc2) (gist.github.com, 2018-11-29, 4/10): Startup log showing loginwindow calling the process and registering boot phases.
-3. [macOS 10.13.3 Update FAIL](https://gist.github.com/johngrimes/3822c94c60c6c5babc6d42c2dff9fd89) (gist.github.com, 2018, 4/10): Log of a failed update; its crash report names macOS Installer, not this process.
+1. [macos11.3b5install.log](https://gist.github.com/trodemaster/d97ea7803e3be9ff1b5af810e202822e) (gist.github.com, 2021-03-28): Full macOS 11.3 beta install log showing the process moving through its phases.
+2. [system.log from 11-29-2018](https://gist.github.com/catbeardprime/ec18889e037aef85e550e39b027d4cc2) (gist.github.com, 2018-11-29): Startup log showing loginwindow calling the process and registering boot phases.
+3. [macOS 10.13.3 Update FAIL](https://gist.github.com/johngrimes/3822c94c60c6c5babc6d42c2dff9fd89) (gist.github.com, 2018): Log of a failed update; its crash report names macOS Installer, not this process.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ Apple's published source for older versions says it exists because the main secu
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.security.cloudkeychainproxy3`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/Security.framework/Versions/A/Resources/CloudKeychainProxy.bundle/Contents/MacOS/CloudKeychainProxy && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.security.cloudkeychainproxy3"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/Security.framework/Versions/A/Resources/CloudKeychainProxy.bundle/Contents/MacOS/CloudKeychainProxy`.
 
 ## What it costs
 
@@ -99,9 +101,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [CloudKeychainProxy problems](https://developer.apple.com/forums/thread/121858) (Apple Developer Forums, 2019-08, 5/10): First-hand reports of the leak on Mojave and Catalina, with a 2023 follow-up but no reply from Apple staff.
+1. [CloudKeychainProxy problems](https://developer.apple.com/forums/thread/121858) (Apple Developer Forums, 2019-08): First-hand reports of the leak on Mojave and Catalina, with a 2023 follow-up but no reply from Apple staff.
 
 ## Not known yet
 

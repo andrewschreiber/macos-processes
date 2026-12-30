@@ -36,11 +36,13 @@ This launchd daemon runs as root, starts at load, and is one of two LaunchServic
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.launchservicesd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/launchservicesd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.launchservicesd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/launchservicesd`.
 
 ## What it costs
 
@@ -101,13 +103,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Stuck Sparkle updater causes macOS launchservicesd to leak GBs of memory on long-running sessions](https://github.com/Beingpax/VoiceInk/issues/760) (GitHub, 2026-06-08, 9/10): Two memory growth cases. A later comment has a detailed heap analysis on macOS 27.0.1.
-2. [\[Bug\] Computer Use spawn storm exhausts launchservicesd and triggers WindowServer watchdog kernel panic on macOS 26.5](https://github.com/openai/codex/issues/38760) (GitHub, 2026-08-15, 8/10): Shows how one app's helper loop can exhaust the daemon, with spin report evidence and app versions.
-3. [\[Bug\]: ElectronMain abort()s in \_RegisterApplication when launchservicesd is unreachable (macOS 26)](https://github.com/electron/electron/issues/52815) (GitHub, 2026-08-14, 8/10): Crash stack and reproduction for developers who run GUI apps in sandboxes.
-4. [launchservicesd grows unbounded (CopyProcessByPid session-mismatch spin) on macOS 15.7.x (FB23457397)](https://developer.apple.com/forums/thread/838403) (Apple Developer Forums, 2026, 8/10): Apple's engineer confirms the memory bug and explains why a fix is hard, with logs and memory maps.
-5. [LSAPPINFO(8)](https://keith.github.io/xcode-man-pages/lsappinfo.8.html) (keith.github.io, 4/10): The lsappinfo man page, with all options.
+1. [Stuck Sparkle updater causes macOS launchservicesd to leak GBs of memory on long-running sessions](https://github.com/Beingpax/VoiceInk/issues/760) (GitHub, 2026-06-08): Two memory growth cases. A later comment has a detailed heap analysis on macOS 27.0.1.
+2. [\[Bug\] Computer Use spawn storm exhausts launchservicesd and triggers WindowServer watchdog kernel panic on macOS 26.5](https://github.com/openai/codex/issues/38760) (GitHub, 2026-08-15): Shows how one app's helper loop can exhaust the daemon, with spin report evidence and app versions.
+3. [\[Bug\]: ElectronMain abort()s in \_RegisterApplication when launchservicesd is unreachable (macOS 26)](https://github.com/electron/electron/issues/52815) (GitHub, 2026-08-14): Crash stack and reproduction for developers who run GUI apps in sandboxes.
+4. [launchservicesd grows unbounded (CopyProcessByPid session-mismatch spin) on macOS 15.7.x (FB23457397)](https://developer.apple.com/forums/thread/838403) (Apple Developer Forums, 2026): Apple's engineer confirms the memory bug and explains why a fix is hard, with logs and memory maps.
+5. [LSAPPINFO(8)](https://keith.github.io/xcode-man-pages/lsappinfo.8.html) (keith.github.io): The lsappinfo man page, with all options.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ Part of Apple's private CoreParsec framework, not the Parsec remote desktop app,
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.parsec-fbf`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreParsec.framework/parsec-fbf && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.parsec-fbf"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreParsec.framework/parsec-fbf`.
 
 ## What it costs
 
@@ -90,9 +92,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [parsec-fbf agent prevents Idle Sleep (automatic) on macOS Catalina 10.15.2](https://www.insanelymac.com/forum/topic/342000-parsec-fbf-agent-prevents-idle-sleep-automatic-on-macos-catalina-10152/) (InsanelyMac, 2020-01-03, 5/10): Shows how to spot the flush task blocking idle sleep. Hackintosh forum; its workaround disables the agent.
+1. [parsec-fbf agent prevents Idle Sleep (automatic) on macOS Catalina 10.15.2](https://www.insanelymac.com/forum/topic/342000-parsec-fbf-agent-prevents-idle-sleep-automatic-on-macos-catalina-10152/) (InsanelyMac, 2020-01-03): Shows how to spot the flush task blocking idle sleep. Hackintosh forum; its workaround disables the agent.
 
 ## Not known yet
 

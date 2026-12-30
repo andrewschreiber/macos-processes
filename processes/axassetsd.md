@@ -34,11 +34,13 @@ This per-user agent starts at login, registers two Mach services for accessibili
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.accessibility.axassetsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AXAssetLoader.framework/Support/axassetsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.accessibility.axassetsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AXAssetLoader.framework/Support/axassetsd`.
 
 ## What it costs
 
@@ -92,11 +94,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [VoiceGarden macOS network spike](https://github.com/openassistive/VoiceGarden-AVSynth/blob/main/tests/macos-network-spike/README.md) (GitHub, 8/10): Test notes on an axassetsd crash caused by a speech extension with a network entitlement, and what avoided it.
-2. [VoiceGarden-AVSynth](https://github.com/openassistive/VoiceGarden-AVSynth) (GitHub, 7/10): How to tell an axassetsd crash from slow voice discovery when testing a speech extension.
-3. [docs: warn that the system service cannot use downloaded macOS voices](https://github.com/dokterbob/macos-speech-server/pull/33) (GitHub, 2026-09-14, 4/10): Why a system service sees fewer voices than a logged-in user, with voice counts.
+1. [VoiceGarden macOS network spike](https://github.com/openassistive/VoiceGarden-AVSynth/blob/main/tests/macos-network-spike/README.md) (GitHub): Test notes on an axassetsd crash caused by a speech extension with a network entitlement, and what avoided it.
+2. [VoiceGarden-AVSynth](https://github.com/openassistive/VoiceGarden-AVSynth) (GitHub): How to tell an axassetsd crash from slow voice discovery when testing a speech extension.
+3. [docs: warn that the system service cannot use downloaded macOS voices](https://github.com/dokterbob/macos-speech-server/pull/33) (GitHub, 2026-09-14): Why a system service sees fewer voices than a logged-in user, with voice counts.
 
 ## Not known yet
 

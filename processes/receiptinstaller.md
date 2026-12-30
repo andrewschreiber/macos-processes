@@ -34,17 +34,19 @@ Part of Apple's private CommerceKit framework, it is run as root by launchd unde
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ReceiptInstaller`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/ReceiptInstaller && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ReceiptInstaller"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CommerceKit.framework/Versions/A/Resources/ReceiptInstaller`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -87,10 +89,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Verify receipt Failed: networkError, Issue \#604](https://github.com/bizz84/SwiftyStoreKit/issues/604) (GitHub, 2020-12-18, 6/10): Full error text, and two later users who fixed it by moving the build folder.
-2. [App Store Debugging Receipt](https://forum.xojo.com/t/app-store-debugging-receipt/56806) (Xojo Programming Forum, 2020-09-08, 5/10): A Catalina storeuid log showing the staging folder and the failure on a separate volume.
+1. [Verify receipt Failed: networkError, Issue \#604](https://github.com/bizz84/SwiftyStoreKit/issues/604) (GitHub, 2020-12-18): Full error text, and two later users who fixed it by moving the build folder.
+2. [App Store Debugging Receipt](https://forum.xojo.com/t/app-store-debugging-receipt/56806) (Xojo Programming Forum, 2020-09-08): A Catalina storeuid log showing the staging folder and the failure on a separate volume.
 
 ## Not known yet
 

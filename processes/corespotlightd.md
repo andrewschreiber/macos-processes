@@ -36,11 +36,13 @@ Each app decides what to index, separately from the regular Spotlight file index
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.corespotlightd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.corespotlightd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreServices.framework/Versions/A/Frameworks/Metadata.framework/Versions/A/Support/corespotlightd`.
 
 ## What it costs
 
@@ -103,13 +105,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Core Spotlight in action: Notes and Contacts](https://eclecticlight.co/2026/07/08/core-spotlight-in-action-notes-and-contacts/) (The Eclectic Light Company, 2026-07-08, 7/10): Uses macOS 26.5.2 log entries to show that Notes uses the process and Contacts seems not to.
-2. [Spotlight and iCloud Drive headbang in the CPU mosh pit](https://sixcolors.com/post/2026/06/spotlight-and-icloud-drive-headbang-in-the-cpu-mosh-pit/) (Six Colors, 2026-06-15, 7/10): Traces one case from the usual index reset to a single iCloud Pages file.
-3. [Runaway Spotlight With Pages Document on iCloud Drive](https://mjtsai.com/blog/2025/12/02/runaway-spotlight-with-pages-document-on-icloud-drive/) (Michael Tsai, 2025-12-02, 7/10): Collects many users' reports and workarounds, with more in the comments.
-4. [macOS Tahoe freezing and crashing on a MacBook Pro: a fix](https://www.macworld.com/article/2999630/macos-tahoe-freezing-crashing-macbook-pro-fix.html) (Macworld, 2025-12-19, 6/10): First-hand account of macOS 26.1 freezes that stopped after changing two Spotlight switches.
-5. [Spotlight and Core Spotlight are different](https://eclecticlight.co/2026/07/04/spotlight-and-core-spotlight-are-different/) (The Eclectic Light Company, 2026-07-04, 5/10): Explains why repairs for the regular Spotlight index are unlikely to fix Core Spotlight problems.
+1. [Core Spotlight in action: Notes and Contacts](https://eclecticlight.co/2026/07/08/core-spotlight-in-action-notes-and-contacts/) (The Eclectic Light Company, 2026-07-08): Uses macOS 26.5.2 log entries to show that Notes uses the process and Contacts seems not to.
+2. [Spotlight and iCloud Drive headbang in the CPU mosh pit](https://sixcolors.com/post/2026/06/spotlight-and-icloud-drive-headbang-in-the-cpu-mosh-pit/) (Six Colors, 2026-06-15): Traces one case from the usual index reset to a single iCloud Pages file.
+3. [Runaway Spotlight With Pages Document on iCloud Drive](https://mjtsai.com/blog/2025/12/02/runaway-spotlight-with-pages-document-on-icloud-drive/) (Michael Tsai, 2025-12-02): Collects many users' reports and workarounds, with more in the comments.
+4. [macOS Tahoe freezing and crashing on a MacBook Pro: a fix](https://www.macworld.com/article/2999630/macos-tahoe-freezing-crashing-macbook-pro-fix.html) (Macworld, 2025-12-19): First-hand account of macOS 26.1 freezes that stopped after changing two Spotlight switches.
+5. [Spotlight and Core Spotlight are different](https://eclecticlight.co/2026/07/04/spotlight-and-core-spotlight-are-different/) (The Eclectic Light Company, 2026-07-04): Explains why repairs for the regular Spotlight index are unlikely to fix Core Spotlight problems.
 
 ## Not known yet
 

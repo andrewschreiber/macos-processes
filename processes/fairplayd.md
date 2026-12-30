@@ -34,11 +34,13 @@ It runs as the hidden user \_fpsd, with entitlements for FairPlay kernel drivers
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.fairplayd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreFP.framework/Versions/A/fairplayd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.fairplayd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreFP.framework/Versions/A/fairplayd`.
 
 ## What it costs
 
@@ -53,7 +55,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.fairplayd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -101,9 +103,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Fix: iOS apps won't launch / do nothing when clicked on Apple Silicon Macs](https://github.com/Nishikinonakai/fix-ios-apps-not-launching-on-apple-silicon-mac) (GitHub, 2026, 7/10): Log lines, cause, full commands and rollback for a corrupt FairPlay database; does not name fairplayd.
+1. [Fix: iOS apps won't launch / do nothing when clicked on Apple Silicon Macs](https://github.com/Nishikinonakai/fix-ios-apps-not-launching-on-apple-silicon-mac) (GitHub, 2026): Log lines, cause, full commands and rollback for a corrupt FairPlay database; does not name fairplayd.
 
 ## Not known yet
 

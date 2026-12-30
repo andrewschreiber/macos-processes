@@ -36,17 +36,19 @@ launchd runs it as an agent for the logged-in user, under the job com.apple.reve
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.reversetemplated`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/reversetemplated && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.reversetemplated"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreSuggestions.framework/Versions/A/Support/reversetemplated`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -88,12 +90,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. ["reversetemplated" won't stop running](https://web.archive.org/web/20261118113555/https://discussions.apple.com/thread/253981483) (Apple Community, archived copy, 4/10): A user reports very high CPU use with no obvious trigger app.
-2. [reversetemplated occupying CPU on Macbook…](https://web.archive.org/web/20261118123902/https://discussions.apple.com/thread/254587053) (Apple Community, archived copy, 4/10): Another user reports high CPU use on a MacBook.
-3. [what's the 'reversedtemplate' process ?](https://web.archive.org/web/20261118034406/https://discussions.apple.com/thread/250082967) (Apple Community, archived copy, 4/10): A user reports more than 2 GB of memory use. A reply corrects the name and quotes the man page.
-4. [Reversetemplated process quits](https://web.archive.org/web/20261119081924/https://discussions.apple.com/thread/7887388) (Apple Community, archived copy, 4/10): An older thread about the process quitting, not high CPU use.
+1. ["reversetemplated" won't stop running](https://web.archive.org/web/20261118113555/https://discussions.apple.com/thread/253981483) (Apple Community, archived copy): A user reports very high CPU use with no obvious trigger app.
+2. [reversetemplated occupying CPU on Macbook…](https://web.archive.org/web/20261118123902/https://discussions.apple.com/thread/254587053) (Apple Community, archived copy): Another user reports high CPU use on a MacBook.
+3. [what's the 'reversedtemplate' process ?](https://web.archive.org/web/20261118034406/https://discussions.apple.com/thread/250082967) (Apple Community, archived copy): A user reports more than 2 GB of memory use. A reply corrects the name and quotes the man page.
+4. [Reversetemplated process quits](https://web.archive.org/web/20261119081924/https://discussions.apple.com/thread/7887388) (Apple Community, archived copy): An older thread about the process quitting, not high CPU use.
 
 ## Not known yet
 

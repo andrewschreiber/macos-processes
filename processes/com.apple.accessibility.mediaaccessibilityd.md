@@ -36,11 +36,13 @@ Its program is an XPC bundle inside Apple's MediaAccessibility framework, which 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.accessibility.mediaaccessibilityd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/MediaAccessibility.framework/Versions/A/XPCServices/com.apple.accessibility.mediaaccessibilityd.xpc/Contents/MacOS/com.apple.accessibility.mediaaccessibilityd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.accessibility.mediaaccessibilityd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/MediaAccessibility.framework/Versions/A/XPCServices/com.apple.accessibility.mediaaccessibilityd.xpc/Contents/MacOS/com.apple.accessibility.mediaaccessibilityd`.
 
 ## What it costs
 
@@ -72,9 +74,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [The media accessibility service is not an XPC service](https://bugs.webkit.org/show_bug.cgi?id=223699) (WebKit Bugzilla, 2021-03-24, 4/10): Reports that WebKit's sandbox rules listed it under the wrong type.
+1. [The media accessibility service is not an XPC service](https://bugs.webkit.org/show_bug.cgi?id=223699) (WebKit Bugzilla, 2021-03-24): Reports that WebKit's sandbox rules listed it under the wrong type.
 
 ## Not known yet
 

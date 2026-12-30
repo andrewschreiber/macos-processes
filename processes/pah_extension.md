@@ -36,17 +36,19 @@ It is sandboxed and links Apple's InputMethodKit and TextInput frameworks. No Ap
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.PressAndHold`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/Input Methods/PressAndHold.app/Contents/PlugIns/PAH_Extension.appex/Contents/MacOS/PAH_Extension' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.PressAndHold"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Input Methods/PressAndHold.app/Contents/PlugIns/PAH_Extension.appex/Contents/MacOS/PAH_Extension`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -82,11 +84,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Enter characters with accent marks on Mac](https://support.apple.com/guide/mac-help/enter-characters-with-accent-marks-on-mac-mh27474/mac) (support.apple.com, 6/10): Apple's accent menu instructions, noting that accent marks are not available in all apps.
-2. [Holding down keys: accents or repeat?](https://eclecticlight.co/2016/03/30/holding-down-keys-accents-or-repeat/) (eclecticlight.co, 2016-03-30, 4/10): Explains accents versus key repeat, and why the change needs a new login.
-3. [Custom characters in the accent popup on OS X](https://georgegarside.com/blog/macos/custom-characters-accent-popup-osx/) (georgegarside.com, 2015-01-05, 4/10): Shows where older macOS versions stored the accent lists. Comments cover later versions that made the files read-only.
+1. [Enter characters with accent marks on Mac](https://support.apple.com/guide/mac-help/enter-characters-with-accent-marks-on-mac-mh27474/mac) (support.apple.com): Apple's accent menu instructions, noting that accent marks are not available in all apps.
+2. [Holding down keys: accents or repeat?](https://eclecticlight.co/2016/03/30/holding-down-keys-accents-or-repeat/) (eclecticlight.co, 2016-03-30): Explains accents versus key repeat, and why the change needs a new login.
+3. [Custom characters in the accent popup on OS X](https://georgegarside.com/blog/macos/custom-characters-accent-popup-osx/) (georgegarside.com, 2015-01-05): Shows where older macOS versions stored the accent lists. Comments cover later versions that made the files read-only.
 
 ## Not known yet
 

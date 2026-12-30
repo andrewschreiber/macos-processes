@@ -34,17 +34,19 @@ This DriverKit extension ships with macOS, and users report that macOS picks it 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.DriverKit.AppleUserECM`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/DriverExtensions/com.apple.DriverKit.AppleUserECM.dext/com.apple.DriverKit.AppleUserECM && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.DriverKit.AppleUserECM"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/DriverExtensions/com.apple.DriverKit.AppleUserECM.dext/com.apple.DriverKit.AppleUserECM`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -80,13 +82,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [usb-ethernet-watchdog](https://github.com/krzysztof-grobelny/usb-ethernet-watchdog) (GitHub, 2026-12, 9/10): Explains the inactive link after sleep, lists failed fixes, and offers a script that reconnects the adapter.
-2. [rtl8153-macos-legacy-ecm-workaround](https://github.com/AmeerJ97/rtl8153-macos-legacy-ecm-workaround) (GitHub, 9/10): Documents a driver start failure on macOS 26.5. Its workaround changes the Mac's boot security policy, so read the warnings.
-3. [Regression / Feature Request: Jumbo Frame (MTU 9000) support missing in AppleUserECM for RTL8156 2.5G USB adapters](https://developer.apple.com/forums/thread/821356) (Apple Developer Forums, 2026-04, 8/10): An Apple engineer discusses the MTU limit and entitlements for a custom driver.
-4. [realtek-rtl-8153-driver-osx-info.md](https://gist.github.com/MadLittleMods/3005bb13f7e7178e1eaa9f054cc547b0) (GitHub Gist, 6/10): Long comment thread comparing adapters and drivers, with conflicting speed reports for this one.
-5. [SLOW Ethernet on Apple Silicon MacBooks (M1 and M2) - TBT3-UDZ](https://support.plugable.com/t/slow-ethernet-on-apple-silicon-macbooks-m1-and-m2/24501) (Plugable Support, 2024-06-06, 5/10): A user measures 450 to 500 Mbps through a dock on three Macs. The dock maker replies.
+1. [usb-ethernet-watchdog](https://github.com/krzysztof-grobelny/usb-ethernet-watchdog) (GitHub, 2026-12): Explains the inactive link after sleep, lists failed fixes, and offers a script that reconnects the adapter.
+2. [rtl8153-macos-legacy-ecm-workaround](https://github.com/AmeerJ97/rtl8153-macos-legacy-ecm-workaround) (GitHub): Documents a driver start failure on macOS 26.5. Its workaround changes the Mac's boot security policy, so read the warnings.
+3. [Regression / Feature Request: Jumbo Frame (MTU 9000) support missing in AppleUserECM for RTL8156 2.5G USB adapters](https://developer.apple.com/forums/thread/821356) (Apple Developer Forums, 2026-04): An Apple engineer discusses the MTU limit and entitlements for a custom driver.
+4. [realtek-rtl-8153-driver-osx-info.md](https://gist.github.com/MadLittleMods/3005bb13f7e7178e1eaa9f054cc547b0) (GitHub Gist): Long comment thread comparing adapters and drivers, with conflicting speed reports for this one.
+5. [SLOW Ethernet on Apple Silicon MacBooks (M1 and M2) - TBT3-UDZ](https://support.plugable.com/t/slow-ethernet-on-apple-silicon-macbooks-m1-and-m2/24501) (Plugable Support, 2024-06-06): A user measures 450 to 500 Mbps through a dock on three Macs. The dock maker replies.
 
 ## Not known yet
 

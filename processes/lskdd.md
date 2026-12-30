@@ -36,11 +36,13 @@ It is a system daemon in Apple's private CoreLSKD framework and runs as the hidd
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.lskdd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreLSKD.framework/Versions/A/lskdd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.lskdd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreLSKD.framework/Versions/A/lskdd`.
 
 ## What it costs
 
@@ -94,12 +96,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [image: disable Apple Music HLS streaming via noHLS preference](https://github.com/yzddmr6/onepluspad-2pro-macos/pull/1053) (GitHub, 2026-12-28, 9/10): Traces an Apple Music stall through lskdd to device activation, with error codes.
-2. [lskdd (FairPlay) fails and restarts every 10 seconds, causing a small stutter each time](https://github.com/Cam396/ProjectMalum/issues/45) (GitHub, 2026-12-22, 8/10): Ties the restart loop to window stutter on macOS 27.2.1, with launchd output and an undo step.
-3. [fwprep: disable com.apple.lskdd so HLS does not wedge mediaplaybackd](https://github.com/tiann/iDroid/pull/2733) (GitHub, 2026-12-16, 5/10): Describes an exit code 92 crash loop on Android hardware that hung HLS video, such as on Twitter/X.
-4. [\[macOS\] Issue sandbox extension to the WebContent process for com.apple.lskdd](https://bugs.webkit.org/show_bug.cgi?id=218920) (WebKit Bugzilla, 2020-11-13, 4/10): Shows WebKit treats it as a media service and planned to limit web content's access.
+1. [image: disable Apple Music HLS streaming via noHLS preference](https://github.com/yzddmr6/onepluspad-2pro-macos/pull/1053) (GitHub, 2026-12-28): Traces an Apple Music stall through lskdd to device activation, with error codes.
+2. [lskdd (FairPlay) fails and restarts every 10 seconds, causing a small stutter each time](https://github.com/Cam396/ProjectMalum/issues/45) (GitHub, 2026-12-22): Ties the restart loop to window stutter on macOS 27.2.1, with launchd output and an undo step.
+3. [fwprep: disable com.apple.lskdd so HLS does not wedge mediaplaybackd](https://github.com/tiann/iDroid/pull/2733) (GitHub, 2026-12-16): Describes an exit code 92 crash loop on Android hardware that hung HLS video, such as on Twitter/X.
+4. [\[macOS\] Issue sandbox extension to the WebContent process for com.apple.lskdd](https://bugs.webkit.org/show_bug.cgi?id=218920) (WebKit Bugzilla, 2020-11-13): Shows WebKit treats it as a media service and planned to limit web content's access.
 
 ## Not known yet
 

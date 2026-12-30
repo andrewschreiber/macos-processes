@@ -34,11 +34,13 @@ Stored inside the System Settings app, it has a launchd job that runs as the log
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.systemsettingsagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Applications/System Settings.app/Contents/Resources/systemsettingsagent' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.systemsettingsagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/System Settings.app/Contents/Resources/systemsettingsagent`.
 
 ## What it costs
 
@@ -77,9 +79,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [M4 맥미니인데 systemsettingsagent 이 프로세스가 CPU를 많이 잡아 먹는데요..](https://www.clien.net/service/board/cm_mac/18885328) (Clien, 2024-12-29, 5/10): Korean thread with one user's high CPU case, how it ended, and a long, unconfirmed list of fixes.
+1. [M4 맥미니인데 systemsettingsagent 이 프로세스가 CPU를 많이 잡아 먹는데요..](https://www.clien.net/service/board/cm_mac/18885328) (Clien, 2024-12-29): Korean thread with one user's high CPU case, how it ended, and a long, unconfirmed list of fixes.
 
 ## Not known yet
 

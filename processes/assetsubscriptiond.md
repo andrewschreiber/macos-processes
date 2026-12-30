@@ -36,11 +36,13 @@ It runs as root, offers one service, com.apple.siri.uaf.subscription.service, an
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.assetsubscriptiond`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/assetsubscriptiond && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.assetsubscriptiond"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/assetsubscriptiond`.
 
 ## What it costs
 
@@ -96,10 +98,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fix: send Apple Intelligence requests through siriknowledged when macOS 27.3 refuses them (\#343)](https://github.com/jithin-sabu/purge-app/pull/418) (GitHub, 2026-11-19, 8/10): Quotes log lines and describes the caller signing requirement reported in macOS 27.3 beta 1. Uses private Apple services.
-2. [Keep Apple Intelligence removal working across macOS versions](https://github.com/jithin-sabu/purge-app/issues/387) (GitHub, 2026-11-16, 5/10): Shows the subscription database's location and its model catalog rows on macOS 27.0.
+1. [fix: send Apple Intelligence requests through siriknowledged when macOS 27.3 refuses them (\#343)](https://github.com/jithin-sabu/purge-app/pull/418) (GitHub, 2026-11-19): Quotes log lines and describes the caller signing requirement reported in macOS 27.3 beta 1. Uses private Apple services.
+2. [Keep Apple Intelligence removal working across macOS versions](https://github.com/jithin-sabu/purge-app/issues/387) (GitHub, 2026-11-16): Shows the subscription database's location and its model catalog rows on macOS 27.0.
 
 ## Not known yet
 

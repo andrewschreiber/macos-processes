@@ -36,17 +36,19 @@ Its man page describes a normal mode for a logged-in user's session and a login 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.PlatformSSO.PlatformSSOUIAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/PlatformSSO.framework/Support/PlatformSSOUIAgent.app/Contents/MacOS/PlatformSSOUIAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.PlatformSSO.PlatformSSOUIAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/PlatformSSO.framework/Support/PlatformSSOUIAgent.app/Contents/MacOS/PlatformSSOUIAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -104,12 +106,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [translate PlatformSSOUIAgent: the login window comes with "Name and password"](https://github.com/summythq/anathema/pull/549) (GitHub, 2026-12-24, 9/10): For VM builders: explains a login window hang on build 26C62 when this agent cannot run.
-2. [macOS 27.0.1: Fingerprint recognised but screen unlock fails with Platform SSO](https://github.com/immurok/app-macos/issues/13) (GitHub, 2026-11-22, 7/10): Logs show how the agent's Lock Screen window affects a third-party unlock app. The cause is still a hypothesis.
-3. [macOS 27 gives no password-change UI on forced password expiry — permanent lockout](https://developer.apple.com/forums/thread/847116) (Apple Developer Forums, 2026-09, 7/10): Detailed lockout report with Microsoft Entra ID, including what the admin ruled out; no replies when checked.
-4. [Platform Single Sign-on for Mac](https://support.apple.com/guide/deployment/platform-sso-for-mac-dep7bbb05313/web) (Apple Support, 7/10): Apple's full guide to sign-in methods, registration, network needs and version requirements; it does not name the agent.
+1. [translate PlatformSSOUIAgent: the login window comes with "Name and password"](https://github.com/summythq/anathema/pull/549) (GitHub, 2026-12-24): For VM builders: explains a login window hang on build 26C62 when this agent cannot run.
+2. [macOS 27.0.1: Fingerprint recognised but screen unlock fails with Platform SSO](https://github.com/immurok/app-macos/issues/13) (GitHub, 2026-11-22): Logs show how the agent's Lock Screen window affects a third-party unlock app. The cause is still a hypothesis.
+3. [macOS 27 gives no password-change UI on forced password expiry — permanent lockout](https://developer.apple.com/forums/thread/847116) (Apple Developer Forums, 2026-09): Detailed lockout report with Microsoft Entra ID, including what the admin ruled out; no replies when checked.
+4. [Platform Single Sign-on for Mac](https://support.apple.com/guide/deployment/platform-sso-for-mac-dep7bbb05313/web) (Apple Support): Apple's full guide to sign-in methods, registration, network needs and version requirements; it does not name the agent.
 
 ## Not known yet
 

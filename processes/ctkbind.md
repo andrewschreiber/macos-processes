@@ -34,17 +34,19 @@ ctkbind is an app inside Apple's CryptoTokenKit framework. A launchd agent runs 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ctkbind`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CryptoTokenKit.framework/ctkbind.app/Contents/MacOS/ctkbind && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ctkbind"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CryptoTokenKit.framework/ctkbind.app/Contents/MacOS/ctkbind`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -97,12 +99,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Smart card integration in macOS Sierra: CryptoTokenKit plugin](https://ludovicrousseau.blogspot.com/2018/09/smart-card-integration-in-macos-sierra.html) (Ludovic Rousseau's blog, 2018-09-12, 5/10): Shows the pairing dialog and how to restore it after choosing Do not show again. Does not name ctkbind.
-2. [Smart card logon for macOS](https://idmanagement.gov/implement/scl-macos) (IDManagement.gov, 5/10): US government guide to pairing PIV cards, with a manual command if no prompt appears.
-3. [sc\_auth(8)](https://keith.github.io/xcode-man-pages/sc_auth.8.html) (keith.github.io, 4/10): Manual page for sc\_auth, which lists, adds and removes pairings and controls the pairing dialog.
-4. [Apple deployment guide: smart card use on Mac](https://support.apple.com/guide/deployment/depc705651a9/web) (Apple Support, 4/10): Apple's steps for pairing a card with a local account, and for the alternative without pairing.
+1. [Smart card integration in macOS Sierra: CryptoTokenKit plugin](https://ludovicrousseau.blogspot.com/2018/09/smart-card-integration-in-macos-sierra.html) (Ludovic Rousseau's blog, 2018-09-12): Shows the pairing dialog and how to restore it after choosing Do not show again. Does not name ctkbind.
+2. [Smart card logon for macOS](https://idmanagement.gov/implement/scl-macos) (IDManagement.gov): US government guide to pairing PIV cards, with a manual command if no prompt appears.
+3. [sc\_auth(8)](https://keith.github.io/xcode-man-pages/sc_auth.8.html) (keith.github.io): Manual page for sc\_auth, which lists, adds and removes pairings and controls the pairing dialog.
+4. [Apple deployment guide: smart card use on Mac](https://support.apple.com/guide/deployment/depc705651a9/web) (Apple Support): Apple's steps for pairing a card with a local account, and for the alternative without pairing.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ launchd runs it as root under the job com.apple.oahd-root-helper; Howard Oakley 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.oahd-root-helper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/rosetta/oahd-root-helper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.oahd-root-helper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/rosetta/oahd-root-helper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -79,11 +81,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Explainer: Rosetta 2](https://eclecticlight.co/2022/12/10/explainer-rosetta-2/) (The Eclectic Light Company, 2022-12-10, 6/10): Shows log messages for cached and new translations, and where Rosetta's parts are stored.
-2. [Rosetta 2 artifacts in macOS intrusions](https://cloud.google.com/blog/topics/threat-intelligence/rosetta2-artifacts-macos-intrusions/) (Google Cloud Threat Intelligence, 2025-03-03, 5/10): How defenders can find past Intel program runs from Rosetta cache files and FSEvents.
-3. [Apple Platform Security: Rosetta 2 on a Mac with Apple silicon](https://support.apple.com/guide/security/secebb113be1/web) (Apple Support, 2021-02-18, 5/10): Apple on how translated code is signed, stored and kept from other processes.
+1. [Explainer: Rosetta 2](https://eclecticlight.co/2022/12/10/explainer-rosetta-2/) (The Eclectic Light Company, 2022-12-10): Shows log messages for cached and new translations, and where Rosetta's parts are stored.
+2. [Rosetta 2 artifacts in macOS intrusions](https://cloud.google.com/blog/topics/threat-intelligence/rosetta2-artifacts-macos-intrusions/) (Google Cloud Threat Intelligence, 2025-03-03): How defenders can find past Intel program runs from Rosetta cache files and FSEvents.
+3. [Apple Platform Security: Rosetta 2 on a Mac with Apple silicon](https://support.apple.com/guide/security/secebb113be1/web) (Apple Support, 2021-02-18): Apple on how translated code is signed, stored and kept from other processes.
 
 ## Not known yet
 

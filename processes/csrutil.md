@@ -36,17 +36,19 @@ Anyone can read the SIP state with csrutil status in a normal session, but turni
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.csrutil`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/bin/csrutil && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.csrutil"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/bin/csrutil`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -94,13 +96,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Controlling System Integrity Protection using csrutil: a reference](https://eclecticlight.co/2024/08/21/controlling-system-integrity-protection-using-csrutil-a-reference/) (The Eclectic Light Company, 2024-08-21, 8/10): Lists csrutil options, what each SIP feature covers, and which combinations bring up a warning.
-2. [Contents of a LocalPolicy file for a Mac with Apple silicon](https://support.apple.com/guide/security/contents-a-localpolicy-file-mac-apple-silicon-secc745a0845/web) (Apple Platform Security, 7/10): Apple explains each SIP field csrutil can change on Apple silicon.
-3. [Proper Approach to Programmatically Determine SIP State](https://developer.apple.com/forums/thread/783186) (Apple Developer Forums, 2025-05, 6/10): An Apple engineer's advice on detecting SIP from apps.
-4. [When SIP status is unknown, SilentKnight and silnite can be foxed](https://eclecticlight.co/2022/10/18/when-sip-status-is-unknown-silentknight-and-silnite-can-be-foxed/) (The Eclectic Light Company, 2022-10-18, 6/10): A case where csrutil kept reporting an unknown status after SIP was enabled in Recovery, and what cleared it.
-5. [Suspicious SIP Check by macOS Application](https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/macos/discovery_suspicious_sip_check) (Elastic, 6/10): A detection rule for apps that run csrutil status, with false positives.
+1. [Controlling System Integrity Protection using csrutil: a reference](https://eclecticlight.co/2024/08/21/controlling-system-integrity-protection-using-csrutil-a-reference/) (The Eclectic Light Company, 2024-08-21): Lists csrutil options, what each SIP feature covers, and which combinations bring up a warning.
+2. [Contents of a LocalPolicy file for a Mac with Apple silicon](https://support.apple.com/guide/security/contents-a-localpolicy-file-mac-apple-silicon-secc745a0845/web) (Apple Platform Security): Apple explains each SIP field csrutil can change on Apple silicon.
+3. [Proper Approach to Programmatically Determine SIP State](https://developer.apple.com/forums/thread/783186) (Apple Developer Forums, 2025-05): An Apple engineer's advice on detecting SIP from apps.
+4. [When SIP status is unknown, SilentKnight and silnite can be foxed](https://eclecticlight.co/2022/10/18/when-sip-status-is-unknown-silentknight-and-silnite-can-be-foxed/) (The Eclectic Light Company, 2022-10-18): A case where csrutil kept reporting an unknown status after SIP was enabled in Recovery, and what cleared it.
+5. [Suspicious SIP Check by macOS Application](https://www.elastic.co/docs/reference/security/prebuilt-rules/rules/macos/discovery_suspicious_sip_check) (Elastic): A detection rule for apps that run csrutil status, with false positives.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ This AppKit XPC service appears as Open and Save Panel Service. Choosing a folde
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.appkit.xpc.openAndSavePanelService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/AppKit.framework/Versions/C/XPCServices/com.apple.appkit.xpc.openAndSavePanelService.xpc/Contents/MacOS/com.apple.appkit.xpc.openAndSavePanelService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.appkit.xpc.openAndSavePanelService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/AppKit.framework/Versions/C/XPCServices/com.apple.appkit.xpc.openAndSavePanelService.xpc/Contents/MacOS/com.apple.appkit.xpc.openAndSavePanelService`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -90,12 +92,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 26.1 – Severe lag in Open/Save panels when iCloud Drive root contains any items (FileProvider v3 regression)](https://developer.apple.com/forums/thread/806709) (Apple Developer Forums, 9/10): Covers the 26.1 slowdown, a workaround, and an Apple engineer's reply.
-2. [OpenAndSavePanelService freezes and uses substantial CPU (~88%)](https://discourse.devontechnologies.com/t/openandsavepanelservice-freezes-and-uses-substantial-cpu-88/56642) (DEVONtechnologies Community, 2020-06-16, 7/10): Long troubleshooting thread on Catalina. Two users linked slow or frozen panels to very large numbers of DEVONthink tags.
-3. [Privacy: protected folders](https://eclecticlight.co/2026/04/07/privacy-protected-folders/) (The Eclectic Light Company, 2026-04-07, 6/10): Explains how user intent differs from privacy controls on protected folders.
-4. [Bug 1578907](https://bugzilla.mozilla.org/show_bug.cgi?id=1578907) (Mozilla Bugzilla, 2019, 6/10): Shows how Firefox fixed a sandboxed process that could not reach the service.
+1. [macOS 26.1 – Severe lag in Open/Save panels when iCloud Drive root contains any items (FileProvider v3 regression)](https://developer.apple.com/forums/thread/806709) (Apple Developer Forums): Covers the 26.1 slowdown, a workaround, and an Apple engineer's reply.
+2. [OpenAndSavePanelService freezes and uses substantial CPU (~88%)](https://discourse.devontechnologies.com/t/openandsavepanelservice-freezes-and-uses-substantial-cpu-88/56642) (DEVONtechnologies Community, 2020-06-16): Long troubleshooting thread on Catalina. Two users linked slow or frozen panels to very large numbers of DEVONthink tags.
+3. [Privacy: protected folders](https://eclecticlight.co/2026/04/07/privacy-protected-folders/) (The Eclectic Light Company, 2026-04-07): Explains how user intent differs from privacy controls on protected folders.
+4. [Bug 1578907](https://bugzilla.mozilla.org/show_bug.cgi?id=1578907) (Mozilla Bugzilla, 2019): Shows how Firefox fixed a sandboxed process that could not reach the service.
 
 ## Not known yet
 

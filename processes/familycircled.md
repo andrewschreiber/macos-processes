@@ -34,11 +34,13 @@ This per-user launchd agent sits inside Apple's private FamilyCircle framework a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.familycircled`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/FamilyCircle.framework/Versions/A/Resources/familycircled && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.familycircled"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/FamilyCircle.framework/Versions/A/Resources/familycircled`.
 
 ## What it costs
 
@@ -53,7 +55,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Probably Family settings, family invitations, and any app or service that asks it for family member data. (inferred)
 - Probably age range requests through com.apple.family.ageRange.xpc. (inferred)
@@ -98,9 +100,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [com.apple.familycircled - inframac](https://inframac.run/services/com.apple.familycircled) (inframac.run, 6/10): Launchd session details and one memory observation from a server on macOS 27.2.1.
+1. [com.apple.familycircled - inframac](https://inframac.run/services/com.apple.familycircled) (inframac.run): Launchd session details and one memory observation from a server on macOS 27.2.1.
 
 ## Not known yet
 

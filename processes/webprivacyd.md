@@ -36,11 +36,13 @@ Apple's man page says that it has no configuration options and that users should
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.webprivacyd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/WebPrivacy.framework/webprivacyd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.webprivacyd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/WebPrivacy.framework/webprivacyd`.
 
 ## What it costs
 
@@ -83,10 +85,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Bug 260569 - \[iOS 17+, Sonoma\] REGRESSION (267051@main): Safari no longer responds to WebPrivacy list changes](https://bugs.webkit.org/show_bug.cgi?id=260569) (WebKit Bugzilla, 2023-08-22, 7/10): Shows that Safari is meant to react to WebPrivacy list changes, and records a fixed bug that broke this.
-2. [Bug 324589 - Block requests with a WebPrivacy provided content rule list instead of a network process check](https://bugs.webkit.org/show_bug.cgi?id=324589) (WebKit Bugzilla, 2026-09-18, 4/10): Records a 2026 change in how WebKit blocks requests with WebPrivacy data, without naming the daemon.
+1. [Bug 260569 - \[iOS 17+, Sonoma\] REGRESSION (267051@main): Safari no longer responds to WebPrivacy list changes](https://bugs.webkit.org/show_bug.cgi?id=260569) (WebKit Bugzilla, 2023-08-22): Shows that Safari is meant to react to WebPrivacy list changes, and records a fixed bug that broke this.
+2. [Bug 324589 - Block requests with a WebPrivacy provided content rule list instead of a network process check](https://bugs.webkit.org/show_bug.cgi?id=324589) (WebKit Bugzilla, 2026-09-18): Records a 2026 change in how WebKit blocks requests with WebPrivacy data, without naming the daemon.
 
 ## Not known yet
 

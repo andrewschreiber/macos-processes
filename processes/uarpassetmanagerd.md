@@ -34,11 +34,13 @@ It is a system daemon that runs as the \_accessoryupdater user, links Apple's Mo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.uarpassetmanagerd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/uarpassetmanagerd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.uarpassetmanagerd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/uarpassetmanagerd`.
 
 ## What it costs
 
@@ -54,7 +56,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.uarpassetmanagerd`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -108,12 +110,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Workaround for the AirPods Pro 3 firmware update bug](https://gist.github.com/pdfux/a957cb9f192935b462d71412ae35c384) (GitHub Gist, 2026-12-30, 8/10): Shows how to confirm the repeated updates in Mac logs and gives a reversible profile workaround.
-2. [AirPods Pro 3 Consuming GBs of System Data](https://mjtsai.com/blog/2026/12/29/airpods-pro-3-consuming-gbs-of-system-data/) (Michael Tsai, 2026-12-29, 8/10): Collects reports on the storage problem, its cause, and workarounds, with source links.
-3. [AirPods Pro 3 storage bug](https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/) (MacRumors, 2026-12-28, 8/10): Summarizes a developer's log analysis of the rejected firmware copies, for iPhone only.
-4. [airpods-fw: macOS CLI to inspect AirPods firmware and request Apple's accessory-update scan](https://github.com/mooons/airpods-fw) (GitHub, 2026-09, 7/10): Explains the scan trigger, firmware catalogs, and which daemons to watch in the logs.
+1. [Workaround for the AirPods Pro 3 firmware update bug](https://gist.github.com/pdfux/a957cb9f192935b462d71412ae35c384) (GitHub Gist, 2026-12-30): Shows how to confirm the repeated updates in Mac logs and gives a reversible profile workaround.
+2. [AirPods Pro 3 Consuming GBs of System Data](https://mjtsai.com/blog/2026/12/29/airpods-pro-3-consuming-gbs-of-system-data/) (Michael Tsai, 2026-12-29): Collects reports on the storage problem, its cause, and workarounds, with source links.
+3. [AirPods Pro 3 storage bug](https://www.macrumors.com/2026/12/28/airpods-pro-3-storage-bug/) (MacRumors, 2026-12-28): Summarizes a developer's log analysis of the rejected firmware copies, for iPhone only.
+4. [airpods-fw: macOS CLI to inspect AirPods firmware and request Apple's accessory-update scan](https://github.com/mooons/airpods-fw) (GitHub, 2026-09): Explains the scan trigger, firmware catalogs, and which daemons to watch in the logs.
 
 ## Not known yet
 

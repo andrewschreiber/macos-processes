@@ -34,11 +34,13 @@ This launchd agent runs as the logged-in user and takes messages from other syst
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.coreservices.uiagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.coreservices.uiagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/CoreServicesUIAgent.app/Contents/MacOS/CoreServicesUIAgent`.
 
 ## What it costs
 
@@ -113,11 +115,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How to Fix CoreServicesUIAgent Stuck Verifying on Mac](https://osxdaily.com/2022/10/14/how-to-fix-coreservicesuiagent-stuck-verifying-on-mac/) (OS X Daily, 2022-10-14, 6/10): Steps for a stuck verifying window; reader comments confirm the force quit.
-2. [CoreServicesUIAgent internals](https://knight.sc/reverse%20engineering/2019/12/24/coreservicesuiagent-internals.html) (knight.sc, 2019-12-24, 6/10): Lists each message handler, its callers and which ones sandboxed apps may use, as of macOS 10.15.2.
-3. [fix(cli): prefer standalone headless Chromium on macOS to avoid MDM default-browser prompt](https://github.com/wakamenori/agent-whiteboard/pull/21) (GitHub, 2026-12-25, 5/10): Shows how a managed Chrome default browser policy can trigger prompts during automated screenshots, and one way to avoid them.
+1. [How to Fix CoreServicesUIAgent Stuck Verifying on Mac](https://osxdaily.com/2022/10/14/how-to-fix-coreservicesuiagent-stuck-verifying-on-mac/) (OS X Daily, 2022-10-14): Steps for a stuck verifying window; reader comments confirm the force quit.
+2. [CoreServicesUIAgent internals](https://knight.sc/reverse%20engineering/2019/12/24/coreservicesuiagent-internals.html) (knight.sc, 2019-12-24): Lists each message handler, its callers and which ones sandboxed apps may use, as of macOS 10.15.2.
+3. [fix(cli): prefer standalone headless Chromium on macOS to avoid MDM default-browser prompt](https://github.com/wakamenori/agent-whiteboard/pull/21) (GitHub, 2026-12-25): Shows how a managed Chrome default browser policy can trigger prompts during automated screenshots, and one way to avoid them.
 
 ## Not known yet
 

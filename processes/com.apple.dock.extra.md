@@ -36,11 +36,13 @@ This XPC service inside Dock.app is reserved for Apple-signed apps, a security r
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.dock.extra`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/Dock.app/Contents/XPCServices/com.apple.dock.extra.xpc/Contents/MacOS/com.apple.dock.extra && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.dock.extra"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Dock.app/Contents/XPCServices/com.apple.dock.extra.xpc/Contents/MacOS/com.apple.dock.extra`.
 
 ## What it costs
 
@@ -83,10 +85,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Accessing sensitive call data on macOS (CVE-2021-30673)](https://joshparnham.com/2023/08/accessing-sensitive-call-data-on-macos-cve-2021-30673/) (joshparnham.com, 2023-08-27, 8/10): Explains the split between Apple and non-Apple plug-in processes, by the researcher credited with the CVE.
-2. [Beyond the good ol' LaunchAgents - 32 - Dock Tile Plugins](https://theevilbit.github.io/beyond/beyond_0032) (theevilbit.github.io, 2023-09-29, 6/10): Covers the sibling process for non-Apple plug-ins and why defenders should watch Dock tile plug-ins.
+1. [Accessing sensitive call data on macOS (CVE-2021-30673)](https://joshparnham.com/2023/08/accessing-sensitive-call-data-on-macos-cve-2021-30673/) (joshparnham.com, 2023-08-27): Explains the split between Apple and non-Apple plug-in processes, by the researcher credited with the CVE.
+2. [Beyond the good ol' LaunchAgents - 32 - Dock Tile Plugins](https://theevilbit.github.io/beyond/beyond_0032) (theevilbit.github.io, 2023-09-29): Covers the sibling process for non-Apple plug-ins and why defenders should watch Dock tile plug-ins.
 
 ## Not known yet
 

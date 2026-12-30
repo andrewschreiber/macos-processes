@@ -36,17 +36,19 @@ This Apple launch agent in the private People framework runs as the logged-in us
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.peopled`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/People.framework/peopled && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.peopled"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/People.framework/peopled`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -106,12 +108,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [peopled Pinning Your Mac's CPU on macOS Tahoe? It Is Usually the Contacts Widget](https://macos-tahoe.com/blog/peopled-contactsd-high-cpu-macos-tahoe-contacts-widget-callhistorydb-fix-2026/) (macos-tahoe.com, 2026-09-03, 9/10): Covers launch triggers, the sandbox profile, and dated forum reports with the results of each fix.
-2. [Can someone tell me what i'm looking at (please)](https://www.insanelymac.com/forum/topic/362626-can-someone-tell-me-what-im-looking-at-please) (insanelymac.com, 2026-04-09, 9/10): Has a macOS 26.4 process report and one user's trail to a Shortcuts automation.
-3. [peopled High CPU on Mac? Find What It Keeps Retrying](https://onnoah.app/fix/peopled-high-cpu/) (onnoah.app, 2026-09-15, 8/10): Shows how to tell a burst from a loop, with sample readings from a healthy Mac.
-4. [peopled Mac High CPU: Normal Churn or a Stuck Loop?](https://coreguard.app/insights/what-is-peopled-mac/) (coreguard.app, 2026-07-11, 6/10): Weighs forum reports and counterexamples, and explains why no single cause is proven.
+1. [peopled Pinning Your Mac's CPU on macOS Tahoe? It Is Usually the Contacts Widget](https://macos-tahoe.com/blog/peopled-contactsd-high-cpu-macos-tahoe-contacts-widget-callhistorydb-fix-2026/) (macos-tahoe.com, 2026-09-03): Covers launch triggers, the sandbox profile, and dated forum reports with the results of each fix.
+2. [Can someone tell me what i'm looking at (please)](https://www.insanelymac.com/forum/topic/362626-can-someone-tell-me-what-im-looking-at-please) (insanelymac.com, 2026-04-09): Has a macOS 26.4 process report and one user's trail to a Shortcuts automation.
+3. [peopled High CPU on Mac? Find What It Keeps Retrying](https://onnoah.app/fix/peopled-high-cpu/) (onnoah.app, 2026-09-15): Shows how to tell a burst from a loop, with sample readings from a healthy Mac.
+4. [peopled Mac High CPU: Normal Churn or a Stuck Loop?](https://coreguard.app/insights/what-is-peopled-mac/) (coreguard.app, 2026-07-11): Weighs forum reports and counterexamples, and explains why no single cause is proven.
 
 ## Not known yet
 

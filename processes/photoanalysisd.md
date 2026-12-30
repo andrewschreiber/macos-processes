@@ -36,11 +36,13 @@ It is a launchd agent that runs as the logged-in user, and The Eclectic Light Co
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.photoanalysisd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/PhotoAnalysis.framework/Versions/A/Support/photoanalysisd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.photoanalysisd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/PhotoAnalysis.framework/Versions/A/Support/photoanalysisd`.
 
 ## What it costs
 
@@ -103,11 +105,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Which tasks require mains power?](https://eclecticlight.co/2026/05/27/which-tasks-require-mains-power/) (The Eclectic Light Company, 2026-05-27, 9/10): Explains which background services wait for mains power on macOS 26.5, and why this one fills the E cores.
-2. [Does your MacBook Pro or Air need a lunchbreak?](https://eclecticlight.co/2025/01/27/does-your-macbook-pro-or-air-need-a-lunchbreak/) (The Eclectic Light Company, 2025-01-27, 5/10): Shows which services are restricted on battery, including two parts of photoanalysisd.
-3. [Is Apple scanning the images on my Mac?](https://eclecticlight.co/2022/10/07/is-apple-scanning-the-images-on-my-mac/) (The Eclectic Light Company, 2022-10-07, 5/10): Separates it from Visual Look Up and Spotlight image indexing, and covers privacy.
+1. [Which tasks require mains power?](https://eclecticlight.co/2026/05/27/which-tasks-require-mains-power/) (The Eclectic Light Company, 2026-05-27): Explains which background services wait for mains power on macOS 26.5, and why this one fills the E cores.
+2. [Does your MacBook Pro or Air need a lunchbreak?](https://eclecticlight.co/2025/01/27/does-your-macbook-pro-or-air-need-a-lunchbreak/) (The Eclectic Light Company, 2025-01-27): Shows which services are restricted on battery, including two parts of photoanalysisd.
+3. [Is Apple scanning the images on my Mac?](https://eclecticlight.co/2022/10/07/is-apple-scanning-the-images-on-my-mac/) (The Eclectic Light Company, 2022-10-07): Separates it from Visual Look Up and Spotlight image indexing, and covers privacy.
 
 ## Not known yet
 

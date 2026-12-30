@@ -36,17 +36,19 @@ This launchd agent offers a history service and a cloud history push service to 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.Safari.History`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Cryptexes/App/usr/libexec/com.apple.Safari.History && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.Safari.History"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Cryptexes/App/usr/libexec/com.apple.Safari.History`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -107,13 +109,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Safari v18.2 History Memory Problem](https://web.archive.org/web/20261114185631/https://discussions.apple.com/thread/255919479) (Apple Community, archived copy, 6/10): One user's M4 Mac mini tests: Safe Mode, database removal and extension reinstall.
-2. [Le processus com.apple.Safari.History sat…](https://web.archive.org/web/20261116230629/https://discussions.apple.com/thread/255247964) (Apple Community, archived copy, 6/10): French report from macOS 13.6.1 linking the load to Safari's iCloud sync.
-3. [com.apple.Safari.History CPU Usage](https://web.archive.org/web/20261116224432/https://discussions.apple.com/thread/251212116) (Apple Community, archived copy, 5/10): Long thread on high CPU use, with the workaround of moving the history files.
-4. [com.apple.Safari.History using large amounts of my CPU](https://web.archive.org/web/20261118100909/https://discussions.apple.com/thread/252521527) (Apple Community, archived copy, 4/10): More reports of high CPU use.
-5. [Safari history](https://kb-macfor-io.pages.dev/docs/browsers/safari/history) (macfor knowledge base, 4/10): Describes database tables and deletion records for examiners, without naming this process.
+1. [Safari v18.2 History Memory Problem](https://web.archive.org/web/20261114185631/https://discussions.apple.com/thread/255919479) (Apple Community, archived copy): One user's M4 Mac mini tests: Safe Mode, database removal and extension reinstall.
+2. [Le processus com.apple.Safari.History sat…](https://web.archive.org/web/20261116230629/https://discussions.apple.com/thread/255247964) (Apple Community, archived copy): French report from macOS 13.6.1 linking the load to Safari's iCloud sync.
+3. [com.apple.Safari.History CPU Usage](https://web.archive.org/web/20261116224432/https://discussions.apple.com/thread/251212116) (Apple Community, archived copy): Long thread on high CPU use, with the workaround of moving the history files.
+4. [com.apple.Safari.History using large amounts of my CPU](https://web.archive.org/web/20261118100909/https://discussions.apple.com/thread/252521527) (Apple Community, archived copy): More reports of high CPU use.
+5. [Safari history](https://kb-macfor-io.pages.dev/docs/browsers/safari/history) (macfor knowledge base): Describes database tables and deletion records for examiners, without naming this process.
 
 ## Not known yet
 

@@ -36,17 +36,19 @@ A launchd agent runs it as the logged-in user and offers the Mach service com.ap
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.FollowUpUI`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CoreFollowUp.framework/Versions/A/Resources/FollowUpUI.app/Contents/MacOS/FollowUpUI && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.FollowUpUI"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CoreFollowUp.framework/Versions/A/Resources/FollowUpUI.app/Contents/MacOS/FollowUpUI`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -71,10 +73,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How a macOS bug could have allowed for a serious phishing attack against users](https://www.rambo.codes/posts/2022-03-15-how-a-macos-bug-could-have-allowed-for-a-serious-phishing-attack-against-users) (rambo.codes, 2022-03-15, 7/10): Explains CoreFollowUp, its daemon and how macOS 12.3 fixed spoofed prompts. Does not name FollowUpUI.
-2. [J's Entitlement DataBase: com.apple.private.followup](https://newosxbook.com/ent.php?ent=com.apple.private.followup&osVer=MacOS18) (newosxbook.com, 5/10): Lists system programs with the same entitlement, including Apple Account, Family and software update components.
+1. [How a macOS bug could have allowed for a serious phishing attack against users](https://www.rambo.codes/posts/2022-03-15-how-a-macos-bug-could-have-allowed-for-a-serious-phishing-attack-against-users) (rambo.codes, 2022-03-15): Explains CoreFollowUp, its daemon and how macOS 12.3 fixed spoofed prompts. Does not name FollowUpUI.
+2. [J's Entitlement DataBase: com.apple.private.followup](https://newosxbook.com/ent.php?ent=com.apple.private.followup&osVer=MacOS18) (newosxbook.com): Lists system programs with the same entitlement, including Apple Account, Family and software update components.
 
 ## Not known yet
 

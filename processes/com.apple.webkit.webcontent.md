@@ -36,17 +36,19 @@ WebKit keeps pages in helper processes so that a hung page does not freeze the a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.WebKit.WebContent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.WebKit.WebContent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/WebKit.framework/Versions/A/XPCServices/com.apple.WebKit.WebContent.xpc/Contents/MacOS/com.apple.WebKit.WebContent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -89,13 +91,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [REGRESSION(313673@main): Stuck or hung WebProcess can indefinitely block the WebProcess from exiting](https://bugs.webkit.org/show_bug.cgi?id=325090) (WebKit Bugzilla, 2026-09-23, 9/10): Tracks the bug that kept a stuck process running after all windows closed, and its fix.
-2. [Fix runaway macOS WebKit WebContent memory and CPU leaks on teardown](https://github.com/nodelike/sikemux/pull/744) (GitHub, 2026-12-28, 7/10): For app developers: how closing a hung web view left the process running, with regression tests.
-3. [Gizmodo: 100% CPU and page doesn't fully load](https://bugs.webkit.org/show_bug.cgi?id=277795) (WebKit Bugzilla, 2024-08-08, 7/10): Shows how the load was traced to a single ad script.
-4. [REGRESSION (STP - ToT): 2.3x memory use increase on Figma](https://bugs.webkit.org/show_bug.cgi?id=269302) (WebKit Bugzilla, 2024-02-13, 7/10): Explains how graphics memory shifts between the GPU process and this one.
-5. [Do not give JIT-related entitlement to com.apple.WebKit.WebContent.CaptivePortal](https://bugs.webkit.org/show_bug.cgi?id=309057) (WebKit Bugzilla, 2026-03-03, 6/10): Covers the separate CaptivePortal variant, tied to Lockdown Mode, and its entitlements.
+1. [REGRESSION(313673@main): Stuck or hung WebProcess can indefinitely block the WebProcess from exiting](https://bugs.webkit.org/show_bug.cgi?id=325090) (WebKit Bugzilla, 2026-09-23): Tracks the bug that kept a stuck process running after all windows closed, and its fix.
+2. [Fix runaway macOS WebKit WebContent memory and CPU leaks on teardown](https://github.com/nodelike/sikemux/pull/744) (GitHub, 2026-12-28): For app developers: how closing a hung web view left the process running, with regression tests.
+3. [Gizmodo: 100% CPU and page doesn't fully load](https://bugs.webkit.org/show_bug.cgi?id=277795) (WebKit Bugzilla, 2024-08-08): Shows how the load was traced to a single ad script.
+4. [REGRESSION (STP - ToT): 2.3x memory use increase on Figma](https://bugs.webkit.org/show_bug.cgi?id=269302) (WebKit Bugzilla, 2024-02-13): Explains how graphics memory shifts between the GPU process and this one.
+5. [Do not give JIT-related entitlement to com.apple.WebKit.WebContent.CaptivePortal](https://bugs.webkit.org/show_bug.cgi?id=309057) (WebKit Bugzilla, 2026-03-03): Covers the separate CaptivePortal variant, tied to Lockdown Mode, and its entitlements.
 
 ## Not known yet
 

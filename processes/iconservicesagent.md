@@ -36,11 +36,13 @@ launchd runs it as a per-user agent and a root daemon, both offering the Mach se
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.iconservicesagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/iconservicesagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.iconservicesagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/iconservicesagent`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.iconservices.iconservicesagent`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -108,13 +110,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [\[macOS 26\] iconservicesagent crash-loops on a Metal assertion; any NSWorkspace file-icon request hangs forever](https://github.com/actions/runner-images/issues/14751) (GitHub, 2026-09-18, 10/10): Crash analysis for Intel macOS 26 VMs, with exact commands for two workarounds, each confirmed by other users.
-2. [\[macos-26-intel\] iconservicesagent crash-loops (SIGABRT in Metal shader loader), hanging IconServices XPC clients and xcodebuild macOS test attach](https://github.com/actions/runner-images/issues/14773) (GitHub, 2026-09-22, 9/10): Stall times, failed xcodebuild tests, and why purging the cache did not help. Closed as a duplicate of 14751.
-3. [ci(macos): disable iconservicesagent on the macOS 26 Intel runner](https://github.com/AlbrechtL/welle.io/pull/958) (GitHub, 2026-10-16, 8/10): Before and after timings for a Qt app on a CI runner with the agent disabled.
-4. [Bug: MeetingBar leaks system icon rendition caches until com.apple.iconservices.store fills the disk](https://github.com/leits/MeetingBar/issues/984) (GitHub, 2026-09-30, 8/10): Logs linking one app to an icon store of about 190 GB.
-5. [More Thoughts and Issues With macOS 26 Tahoe](https://warnercrocker.com/2025/10/17/more-thoughts-and-issues-with-macos-26-tahoe/) (Warner Crocker, 2025-10-17, 4/10): One user's account of the macOS 26 memory growth.
+1. [\[macOS 26\] iconservicesagent crash-loops on a Metal assertion; any NSWorkspace file-icon request hangs forever](https://github.com/actions/runner-images/issues/14751) (GitHub, 2026-09-18): Crash analysis for Intel macOS 26 VMs, with exact commands for two workarounds, each confirmed by other users.
+2. [\[macos-26-intel\] iconservicesagent crash-loops (SIGABRT in Metal shader loader), hanging IconServices XPC clients and xcodebuild macOS test attach](https://github.com/actions/runner-images/issues/14773) (GitHub, 2026-09-22): Stall times, failed xcodebuild tests, and why purging the cache did not help. Closed as a duplicate of 14751.
+3. [ci(macos): disable iconservicesagent on the macOS 26 Intel runner](https://github.com/AlbrechtL/welle.io/pull/958) (GitHub, 2026-10-16): Before and after timings for a Qt app on a CI runner with the agent disabled.
+4. [Bug: MeetingBar leaks system icon rendition caches until com.apple.iconservices.store fills the disk](https://github.com/leits/MeetingBar/issues/984) (GitHub, 2026-09-30): Logs linking one app to an icon store of about 190 GB.
+5. [More Thoughts and Issues With macOS 26 Tahoe](https://warnercrocker.com/2025/10/17/more-thoughts-and-issues-with-macos-26-tahoe/) (Warner Crocker, 2025-10-17): One user's account of the macOS 26 memory growth.
 
 ## Not known yet
 

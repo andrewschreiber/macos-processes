@@ -36,11 +36,13 @@ This per-user agent, kept alive by launchd, is not WindowServer. Eclectic Light 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.WindowManager`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.WindowManager"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/WindowManager.app/Contents/MacOS/WindowManager`.
 
 ## What it costs
 
@@ -97,13 +99,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Curious bugs in Help Viewer and Stage Manager](https://eclecticlight.co/2023/01/25/curious-bugs-in-help-viewer-and-stage-manager/) (The Eclectic Light Company, 2023-01-25, 7/10): Traces a Stage Manager stall in the log and gives a workaround.
-2. [Managing the Click wallpaper to reveal desktop setting in macOS Sonoma](https://derflounder.wordpress.com/2023/09/26/managing-the-click-wallpaper-to-reveal-desktop-setting-in-macos-sonoma/) (Der Flounder, 2023-09-26, 6/10): For admins: the com.apple.WindowManager preference key, its true and false values, and an enforcing profile.
-3. [How Stage Manager works in the log](https://eclecticlight.co/2023/01/19/how-stage-manager-works-in-the-log/) (The Eclectic Light Company, 2023-01-19, 6/10): Shows which log subsystems to watch and how they interact when windows change.
-4. [WindowManager Eating up Vast CPU Resources](https://web.archive.org/web/20261116233839/https://discussions.apple.com/thread/254842729) (Apple Community, 2023, archived copy, 6/10): A user traces high CPU use to hundreds of unwanted desktops.
-5. [nix-darwin: WindowManager.nix](https://github.com/nix-darwin/nix-darwin/blob/ae70586711ad0be3f5a17b542809c9bc190f207a/modules/system/defaults/WindowManager.nix) (GitHub, 4/10): Lists 12 preference keys for Stage Manager, tiling, desktop icons and widgets.
+1. [Curious bugs in Help Viewer and Stage Manager](https://eclecticlight.co/2023/01/25/curious-bugs-in-help-viewer-and-stage-manager/) (The Eclectic Light Company, 2023-01-25): Traces a Stage Manager stall in the log and gives a workaround.
+2. [Managing the Click wallpaper to reveal desktop setting in macOS Sonoma](https://derflounder.wordpress.com/2023/09/26/managing-the-click-wallpaper-to-reveal-desktop-setting-in-macos-sonoma/) (Der Flounder, 2023-09-26): For admins: the com.apple.WindowManager preference key, its true and false values, and an enforcing profile.
+3. [How Stage Manager works in the log](https://eclecticlight.co/2023/01/19/how-stage-manager-works-in-the-log/) (The Eclectic Light Company, 2023-01-19): Shows which log subsystems to watch and how they interact when windows change.
+4. [WindowManager Eating up Vast CPU Resources](https://web.archive.org/web/20261116233839/https://discussions.apple.com/thread/254842729) (Apple Community, 2023, archived copy): A user traces high CPU use to hundreds of unwanted desktops.
+5. [nix-darwin: WindowManager.nix](https://github.com/nix-darwin/nix-darwin/blob/ae70586711ad0be3f5a17b542809c9bc190f207a/modules/system/defaults/WindowManager.nix) (GitHub): Lists 12 preference keys for Stage Manager, tiling, desktop icons and widgets.
 
 ## Not known yet
 

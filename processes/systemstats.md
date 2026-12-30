@@ -36,11 +36,13 @@ Two launchd daemons run it as root: an analysis job that starts at load and is k
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.systemstats`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/systemstats && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.systemstats"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/systemstats`.
 
 ## What it costs
 
@@ -98,11 +100,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [System Stats \| Artemis](https://puffycid.github.io/artemis-api/docs/Artifacts/macOS%20Artifacts/systemstats) (puffycid.github.io, 2026-12-21, 7/10): Shows sample records parsed from the stats files and explains parsing limits.
-2. [systemstats memory leak since Monterey 12.3](https://web.archive.org/web/20261116220907/https://discussions.apple.com/thread/253874549) (discussions.apple.com, archived copy, 6/10): Several users compare memory growth across Macs and macOS versions, and how long workarounds lasted.
-3. [Resolving systemstats CPU Usage Issues Causing Sluggishness in OS X](https://osxdaily.com/2014/02/27/systemstats-cpu-use-slow-mac-os-x/) (osxdaily.com, 2014-02-27, 5/10): Covers the old high CPU problem, with varying triggers and results in comments, and advises against unloading the daemons.
+1. [System Stats \| Artemis](https://puffycid.github.io/artemis-api/docs/Artifacts/macOS%20Artifacts/systemstats) (puffycid.github.io, 2026-12-21): Shows sample records parsed from the stats files and explains parsing limits.
+2. [systemstats memory leak since Monterey 12.3](https://web.archive.org/web/20261116220907/https://discussions.apple.com/thread/253874549) (discussions.apple.com, archived copy): Several users compare memory growth across Macs and macOS versions, and how long workarounds lasted.
+3. [Resolving systemstats CPU Usage Issues Causing Sluggishness in OS X](https://osxdaily.com/2014/02/27/systemstats-cpu-use-slow-mac-os-x/) (osxdaily.com, 2014-02-27): Covers the old high CPU problem, with varying triggers and results in comments, and advises against unloading the daemons.
 
 ## Not known yet
 

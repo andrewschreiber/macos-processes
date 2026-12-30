@@ -14,7 +14,7 @@ read the numbers as "this process is small" or "this process is large", not as l
 Memory is the physical footprint. If a program runs several times, the copies are added up. Removing a process can free less
 than its footprint, because other processes take over shared parts.
 
-"Not running in our idle test" means that we saw no sign of the process in the first hour after startup. It can still run on other
+"Not running in our test VM" means that we saw no sign of the process in the first hour after startup. It can still run on other
 days or for other tasks. "Ran for a short time" means that launchd started it in that hour, and that it was gone at the end.
 
 ## Versions, and Macs against VMs

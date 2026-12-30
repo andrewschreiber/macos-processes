@@ -36,11 +36,13 @@ The System Configuration Daemon loads agents as bundles: IPConfiguration sets IP
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.configd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/configd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.configd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/configd`.
 
 ## What it costs
 
@@ -111,13 +113,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS 27.0/27.0.1: nstat\_idle\_check vs. flow-divert UDP socket close lock-order deadlock causes configd watchdog panic](https://developer.apple.com/forums/thread/853261) (Apple Developer Forums, 2026-10, 9/10): Panic analysis presenting configd as the victim of a kernel deadlock; an Apple engineer asks for a bug report.
-2. [macOS Tahoe: IPMonitor incorrectly re-ranks interfaces causing VPN DNS leaks](https://developer.apple.com/forums/thread/812271) (Apple Developer Forums, 2026-01, 9/10): Interface ranking logs, plus an Apple engineer on supported VPN designs and dynamic store writes.
-3. [DNS resolution failures in macOS 26 & 27](https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27) (wadetregaskis.com, 2026-10, 7/10): The DNS fault and its workarounds; comments discuss Microsoft Defender as a possible cause.
-4. [configd is locking up my machine constantly and spamming logs](https://developer.apple.com/forums/thread/744432) (Apple Developer Forums, 2024-01, 5/10): Details of high CPU and log flooding on macOS 14, with no replies.
-5. [configd: Fixing High CPU Usage Problems with the configd Process in Mac OS X](https://osxdaily.com/2013/09/30/configd-mac-os-x-fix/) (OS X Daily, 2013-09-30, 4/10): Older advice on finding the app, printer or network setup that keeps configd busy.
+1. [macOS 27.0/27.0.1: nstat\_idle\_check vs. flow-divert UDP socket close lock-order deadlock causes configd watchdog panic](https://developer.apple.com/forums/thread/853261) (Apple Developer Forums, 2026-10): Panic analysis presenting configd as the victim of a kernel deadlock; an Apple engineer asks for a bug report.
+2. [macOS Tahoe: IPMonitor incorrectly re-ranks interfaces causing VPN DNS leaks](https://developer.apple.com/forums/thread/812271) (Apple Developer Forums, 2026-01): Interface ranking logs, plus an Apple engineer on supported VPN designs and dynamic store writes.
+3. [DNS resolution failures in macOS 26 & 27](https://wadetregaskis.com/dns-resolution-failures-in-macos-26-27) (wadetregaskis.com, 2026-10): The DNS fault and its workarounds; comments discuss Microsoft Defender as a possible cause.
+4. [configd is locking up my machine constantly and spamming logs](https://developer.apple.com/forums/thread/744432) (Apple Developer Forums, 2024-01): Details of high CPU and log flooding on macOS 14, with no replies.
+5. [configd: Fixing High CPU Usage Problems with the configd Process in Mac OS X](https://osxdaily.com/2013/09/30/configd-mac-os-x-fix/) (OS X Daily, 2013-09-30): Older advice on finding the app, printer or network setup that keeps configd busy.
 
 ## Not known yet
 

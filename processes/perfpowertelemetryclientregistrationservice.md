@@ -35,11 +35,13 @@ This XPC service in Apple's private PowerLog framework links the private PerfPow
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.PerfPowerTelemetryClientRegistrationService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/PowerLog.framework/Versions/A/XPCServices/PerfPowerTelemetryClientRegistrationService.xpc/Contents/MacOS/PerfPowerTelemetryClientRegistrationService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.PerfPowerTelemetryClientRegistrationService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/PowerLog.framework/Versions/A/XPCServices/PerfPowerTelemetryClientRegistrationService.xpc/Contents/MacOS/PerfPowerTelemetryClientRegistrationService`.
 
 ## What it costs
 
@@ -68,9 +70,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [PerfPowerTelemetryClientRegistrationService is missing from my system](https://developer.apple.com/forums/thread/757239) (Apple Developer Forums, 5/10): A user reports it missing after upgrading to macOS 15 and iOS 18; we saw no answer.
+1. [PerfPowerTelemetryClientRegistrationService is missing from my system](https://developer.apple.com/forums/thread/757239) (Apple Developer Forums): A user reports it missing after upgrading to macOS 15 and iOS 18; we saw no answer.
 
 ## Not known yet
 

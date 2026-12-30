@@ -36,11 +36,13 @@ It runs as root, offers one Mach service, com.apple.trustdFileHelper, and per it
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.trustdFileHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/trustdFileHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.trustdFileHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/trustdFileHelper`.
 
 ## What it costs
 
@@ -87,10 +89,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [trustdFileHelper.m](https://github.com/apple-oss-distributions/Security/blob/main/trust/trustd/trustdFileHelper/trustdFileHelper.m) (github.com/apple-oss-distributions, 6/10): The helper's source, with every file it repairs or deletes.
-2. [trustdFileLocations.m](https://github.com/apple-oss-distributions/Security/blob/main/trust/trustd/trustdFileLocations.m) (github.com/apple-oss-distributions, 5/10): The exact file checks that decide whether the helper is called.
+1. [trustdFileHelper.m](https://github.com/apple-oss-distributions/Security/blob/main/trust/trustd/trustdFileHelper/trustdFileHelper.m) (github.com/apple-oss-distributions): The helper's source, with every file it repairs or deletes.
+2. [trustdFileLocations.m](https://github.com/apple-oss-distributions/Security/blob/main/trust/trustd/trustdFileLocations.m) (github.com/apple-oss-distributions): The exact file checks that decide whether the helper is called.
 
 ## Not known yet
 

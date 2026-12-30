@@ -36,17 +36,19 @@ This command-line tool also has a launchd job that runs as root; the man page do
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.xscertadmin`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/xscertadmin && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.xscertadmin"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/xscertadmin`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -76,9 +78,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Apple Support article 101266 (macOS Server 5.3 and earlier)](https://support.apple.com/en-la/101266) (support.apple.com, 2024-06-07, 7/10): Apple's full steps for checking which server tools may use the private keys.
+1. [Apple Support article 101266 (macOS Server 5.3 and earlier)](https://support.apple.com/en-la/101266) (support.apple.com, 2024-06-07): Apple's full steps for checking which server tools may use the private keys.
 
 ## Not known yet
 

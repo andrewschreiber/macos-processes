@@ -35,17 +35,19 @@ This root daemon, kept alive by launchd, offers the Mach service com.apple.alway
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.alwaysonexclavesd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/alwaysonexclavesd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.alwaysonexclavesd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/alwaysonexclavesd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -74,9 +76,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Secure Exclaves](https://security.apple.com/blog/secure-exclaves/) (security.apple.com, 2026-11, 4/10): Apple's background on exclaves, conclaves and their daemons; does not name this process.
+1. [Secure Exclaves](https://security.apple.com/blog/secure-exclaves/) (security.apple.com, 2026-11): Apple's background on exclaves, conclaves and their daemons; does not name this process.
 
 ## Not known yet
 

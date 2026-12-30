@@ -35,17 +35,19 @@ Its signing identifier places it in the CoreDevice family, and its only entitlem
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CoreDevice.RemotePairingDataVaultHelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /Library/Apple/System/Library/PrivateFrameworks/RemotePairing.framework/Versions/A/Resources/bin/RemotePairingDataVaultHelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CoreDevice.RemotePairingDataVaultHelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/Library/Apple/System/Library/PrivateFrameworks/RemotePairing.framework/Versions/A/Resources/bin/RemotePairingDataVaultHelper`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -74,9 +76,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Apple Signed Binary Blocked: RemotePairingDataVaultHelper](https://github.com/google/santa/issues/1309) (GitHub (google/santa), 2024-03-14, 6/10): Shows Santa blocking the helper, with codesign output; closed without a cause.
+1. [Apple Signed Binary Blocked: RemotePairingDataVaultHelper](https://github.com/google/santa/issues/1309) (GitHub (google/santa), 2024-03-14): Shows Santa blocking the helper, with codesign output; closed without a cause.
 
 ## Not known yet
 

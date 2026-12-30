@@ -34,17 +34,19 @@ It is one of the command names of the Postfix sendmail compatibility program, an
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sendmail`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/bin/newaliases && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sendmail"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/bin/newaliases`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -84,10 +86,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Why is postfix running on my Mac?](https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704) (TidBITS Talk, 2022-08, 4/10): Covers the Postfix launchd jobs and why the main Postfix process may start.
-2. [Mac OS X Manual Page For aliases(5)](https://leopard-adc.pepas.com/documentation/Darwin/Reference/ManPages/man5/aliases.5.html) (Apple Developer Connection mirror, 4/10): Explains the alias file format and the settings for which databases are updated.
+1. [Why is postfix running on my Mac?](https://talk.tidbits.com/t/why-is-postfix-running-on-my-mac/19704) (TidBITS Talk, 2022-08): Covers the Postfix launchd jobs and why the main Postfix process may start.
+2. [Mac OS X Manual Page For aliases(5)](https://leopard-adc.pepas.com/documentation/Darwin/Reference/ManPages/man5/aliases.5.html) (Apple Developer Connection mirror): Explains the alias file format and the settings for which databases are updated.
 
 ## Not known yet
 

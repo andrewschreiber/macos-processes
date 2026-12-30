@@ -36,11 +36,13 @@ It runs as a background agent for the logged-in user, separate from the Clock ap
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.mobiletimerd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MobileTimer.framework/Executables/mobiletimerd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.mobiletimerd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MobileTimer.framework/Executables/mobiletimerd`.
 
 ## What it costs
 
@@ -100,10 +102,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Five months later and the Clock app still has an obvious bug](https://eclecticlight.co/2026/04/17/five-months-later-and-the-clock-app-still-has-an-obvious-bug/) (The Eclectic Light Company, 2026-04-17, 10/10): Retests the bug on macOS 26.4.1, measures entry buildup, and discusses old entries returning.
-2. [How the Clock hoards timers until it breaks](https://eclecticlight.co/2025/11/14/how-the-clock-hoards-timers-until-it-breaks/) (The Eclectic Light Company, 2025-11-14, 10/10): Uses log extracts to trace an empty Timers view to the process being killed for memory use.
+1. [Five months later and the Clock app still has an obvious bug](https://eclecticlight.co/2026/04/17/five-months-later-and-the-clock-app-still-has-an-obvious-bug/) (The Eclectic Light Company, 2026-04-17): Retests the bug on macOS 26.4.1, measures entry buildup, and discusses old entries returning.
+2. [How the Clock hoards timers until it breaks](https://eclecticlight.co/2025/11/14/how-the-clock-hoards-timers-until-it-breaks/) (The Eclectic Light Company, 2025-11-14): Uses log extracts to trace an empty Timers view to the process being killed for memory use.
 
 ## Not known yet
 

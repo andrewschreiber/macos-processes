@@ -36,11 +36,13 @@ It is started at load and kept alive by launchd, and keeps versions in a hidden,
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.revisiond`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/GenerationalStorage.framework/Versions/A/Support/revisiond && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.revisiond"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/GenerationalStorage.framework/Versions/A/Support/revisiond`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.revisiond`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -112,13 +114,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [System-wide deadlock in removexattr from revisiond / APFS](https://developer.apple.com/forums/thread/819540?page=2) (developer.apple.com, 2026-03, 10/10): Has the spindump and Apple's explanation of the lock order bug fixed in macOS 26.4.
-2. [Managing macOS versioning and the .DocumentRevisions-V100 folder](https://eclecticlight.co/2025/09/08/managing-macos-versioning-and-the-documentrevisions-v100-folder/) (eclecticlight.co, 2025-09-08, 8/10): Explains the folder layout, growth and removing versions of large documents.
-3. [Rhino 7 Mac - .DocumentRevisions-V100 ChunkStorage reached 560 GB](https://discourse.mcneel.com/t/rhino-7-mac-documentrevisions-v100-chunkstorage-reached-560-gb/220925) (discourse.mcneel.com, 2026-07-16, 5/10): A case on macOS 26.5.1 where deleting versions inside the app did not free space.
-4. [Troubleshooting macOS versioning](https://eclecticlight.co/2021/09/06/troubleshooting-macos-versioning/) (eclecticlight.co, 2021-09-06, 5/10): Shows how to test versioning and compares ways to rebuild the database, with risks.
-5. [A short history of versions](https://eclecticlight.co/2024/04/04/a-short-history-of-versions/) (eclecticlight.co, 2024-04-04, 4/10): Traces versions since Lion, including APFS, Time Machine and iCloud Drive changes.
+1. [System-wide deadlock in removexattr from revisiond / APFS](https://developer.apple.com/forums/thread/819540?page=2) (developer.apple.com, 2026-03): Has the spindump and Apple's explanation of the lock order bug fixed in macOS 26.4.
+2. [Managing macOS versioning and the .DocumentRevisions-V100 folder](https://eclecticlight.co/2025/09/08/managing-macos-versioning-and-the-documentrevisions-v100-folder/) (eclecticlight.co, 2025-09-08): Explains the folder layout, growth and removing versions of large documents.
+3. [Rhino 7 Mac - .DocumentRevisions-V100 ChunkStorage reached 560 GB](https://discourse.mcneel.com/t/rhino-7-mac-documentrevisions-v100-chunkstorage-reached-560-gb/220925) (discourse.mcneel.com, 2026-07-16): A case on macOS 26.5.1 where deleting versions inside the app did not free space.
+4. [Troubleshooting macOS versioning](https://eclecticlight.co/2021/09/06/troubleshooting-macos-versioning/) (eclecticlight.co, 2021-09-06): Shows how to test versioning and compares ways to rebuild the database, with risks.
+5. [A short history of versions](https://eclecticlight.co/2024/04/04/a-short-history-of-versions/) (eclecticlight.co, 2024-04-04): Traces versions since Lion, including APFS, Time Machine and iCloud Drive changes.
 
 ## Not known yet
 

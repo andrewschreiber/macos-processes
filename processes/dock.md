@@ -34,11 +34,13 @@ Apple's man page says users should not run it manually; launchd starts it as the
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.dock`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/Dock.app/Contents/MacOS/Dock && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.dock"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Dock.app/Contents/MacOS/Dock`.
 
 ## What it costs
 
@@ -110,10 +112,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [When the Stars Align (Redux)](https://jorvik-software.pages.dev/notes/2026/04/11/when-the-stars-align-redux) (Jorvik Software, 2026-04-11, 8/10): A developer's tests of how the Dock tracks Spaces on one or several displays. Apple has not confirmed the cause.
-2. [Prevent changes to the Dock during macOS system updates](https://support.apple.com/en-us/100755) (Apple Support, 2023-08-25, 6/10): Apple's archived admin steps for keeping Dock contents unchanged through macOS updates.
+1. [When the Stars Align (Redux)](https://jorvik-software.pages.dev/notes/2026/04/11/when-the-stars-align-redux) (Jorvik Software, 2026-04-11): A developer's tests of how the Dock tracks Spaces on one or several displays. Apple has not confirmed the cause.
+2. [Prevent changes to the Dock during macOS system updates](https://support.apple.com/en-us/100755) (Apple Support, 2023-08-25): Apple's archived admin steps for keeping Dock contents unchanged through macOS updates.
 
 ## Not known yet
 

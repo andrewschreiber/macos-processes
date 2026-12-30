@@ -36,11 +36,13 @@ A launchd agent running as the logged-in user, it plans requests and picks tools
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.intelligenceflow.intelligenceflowd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/IntelligenceFlowRuntime.framework/Versions/A/intelligenceflowd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.intelligenceflow.intelligenceflowd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/IntelligenceFlowRuntime.framework/Versions/A/intelligenceflowd`.
 
 ## What it costs
 
@@ -106,9 +108,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [The new Siri is a tool-calling agent built on App Intents](https://petegoldsmith.com/blog/2026-06-12-siri-on-macos-golden-gate/) (petegoldsmith.com, 2026-06-12, 8/10): Traces a Siri request through the three processes, with captured connections and strings from a beta build.
+1. [The new Siri is a tool-calling agent built on App Intents](https://petegoldsmith.com/blog/2026-06-12-siri-on-macos-golden-gate/) (petegoldsmith.com, 2026-06-12): Traces a Siri request through the three processes, with captured connections and strings from a beta build.
 
 ## Not known yet
 

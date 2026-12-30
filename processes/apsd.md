@@ -36,11 +36,13 @@ launchd starts apsd, part of the ApplePushService framework, as root at load and
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.apsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/ApplePushService.framework/apsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.apsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/ApplePushService.framework/apsd`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Push notifications do not arrive, because they need a persistent connection to APNs. ([documented](https://support.apple.com/en-us/102266))
 - Device management cannot reach the Mac by push. In affected virtual machines, only the enrollment profile installed. ([reported](https://derflounder.wordpress.com/2026/09/15/enrolling-macos-golden-gate-27-0-0-virtual-machines-with-mdm-servers-does-not-work-correctly/))
@@ -107,13 +109,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Unable to enrol macOS 27 beta VMs in to Jamf](https://developer.apple.com/forums/thread/840500) (Apple Developer Forums, 2026, 10/10): Full log chain of the VM push failure, an Apple engineer's replies, and user reports on each release.
-2. [Enrolling macOS Golden Gate virtual machines with MDM servers now works as of 27.3.0](https://derflounder.wordpress.com/2026/12/16/enrolling-macos-golden-gate-virtual-machines-with-mdm-servers-now-works-as-of-27-3-0/) (Der Flounder, 2026-12-16, 9/10): Shows apsd logs from a working 27.3 VM next to the earlier failure.
-3. [Xcode / Apple Account sign-in fails in macOS 27.2 guest: apsd disabled in image, and apsd can't get a BAA identity](https://github.com/openai/tart/issues/1420) (GitHub, 2026-11-08, 9/10): For image builders: separates a disabled apsd job from the macOS bug and compares two guest versions.
-4. [\[Mac\] CloudKit CKQuerySubscription silent push notifications not arriving](https://developer.apple.com/forums/thread/816350) (Apple Developer Forums, 2026-02, 8/10): Silent CloudKit pushes stall on Macs since Sonoma. An Apple engineer calls it most likely a bug.
-5. [Push notification MacOS "discarded as device was offline"](https://developer.apple.com/forums/thread/803246) (Apple Developer Forums, 2025-10, 8/10): Apple staff confirm a somewhat known issue where apsd cannot hold its connection on some networks.
+1. [Unable to enrol macOS 27 beta VMs in to Jamf](https://developer.apple.com/forums/thread/840500) (Apple Developer Forums, 2026): Full log chain of the VM push failure, an Apple engineer's replies, and user reports on each release.
+2. [Enrolling macOS Golden Gate virtual machines with MDM servers now works as of 27.3.0](https://derflounder.wordpress.com/2026/12/16/enrolling-macos-golden-gate-virtual-machines-with-mdm-servers-now-works-as-of-27-3-0/) (Der Flounder, 2026-12-16): Shows apsd logs from a working 27.3 VM next to the earlier failure.
+3. [Xcode / Apple Account sign-in fails in macOS 27.2 guest: apsd disabled in image, and apsd can't get a BAA identity](https://github.com/openai/tart/issues/1420) (GitHub, 2026-11-08): For image builders: separates a disabled apsd job from the macOS bug and compares two guest versions.
+4. [\[Mac\] CloudKit CKQuerySubscription silent push notifications not arriving](https://developer.apple.com/forums/thread/816350) (Apple Developer Forums, 2026-02): Silent CloudKit pushes stall on Macs since Sonoma. An Apple engineer calls it most likely a bug.
+5. [Push notification MacOS "discarded as device was offline"](https://developer.apple.com/forums/thread/803246) (Apple Developer Forums, 2025-10): Apple staff confirm a somewhat known issue where apsd cannot hold its connection on some networks.
 
 ## Not known yet
 

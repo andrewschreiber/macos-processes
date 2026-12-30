@@ -36,11 +36,13 @@ It is a launchd daemon that runs as root in a sandbox. Security researchers repo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.osanalyticshelper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/osanalyticshelper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.osanalyticshelper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/osanalyticshelper`.
 
 ## What it costs
 
@@ -56,7 +58,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.osanalytics.osanalyticshelper`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it was still loaded after a restart. [Tested with 80 others](../METHOD.md).
 
@@ -108,7 +110,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## launchd jobs
 
-- `com.apple.osanalytics.osanalyticshelper` (daemon), session: [object Object]: `/System/Library/LaunchDaemons/com.apple.osanalytics.osanalyticshelper.plist`
+- `com.apple.osanalytics.osanalyticshelper` (daemon), session: System (behind a feature flag): `/System/Library/LaunchDaemons/com.apple.osanalytics.osanalyticshelper.plist`
 
 ## Security history
 
@@ -116,7 +118,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Discuss osanalyticshelper
 

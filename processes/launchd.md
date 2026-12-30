@@ -36,11 +36,13 @@ It reads property list files that describe each job and, where possible, starts 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.xpc.launchd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /sbin/launchd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.xpc.launchd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/sbin/launchd`.
 
 ## What it costs
 
@@ -110,13 +112,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How DAS starts up and loads 700 background activities](https://eclecticlight.co/2026/07/20/how-das-starts-up-and-loads-700-background-activities/) (The Eclectic Light Company, 2026-07-20, 7/10): Startup log timing on macOS 26.5.2, and why job schedules can differ from the property list.
-2. [Welcome to Tahoe's Launch Angels](https://eclecticlight.co/2025/10/03/welcome-to-tahoes-launch-angels/) (The Eclectic Light Company, 2025-10-03, 7/10): Compares daemons, agents and macOS 26 LaunchAngels, with their property lists.
-3. [MacOS services failed to start after reboot](https://developer.apple.com/forums/thread/743998) (Apple Developer Forums, 2024-01, 7/10): An Apple engineer reads a launchd log, suggests Background Task Management is blocking an agent, and proposes a restart test.
-4. [Q&A: Why are my logs filling with these messages?](https://eclecticlight.co/2015/04/02/qa-why-are-my-logs-filling-with-these-messages/) (The Eclectic Light Company, 2015-04-02, 6/10): Shows how to trace repeated respawn messages to their source.
-5. [Running software automatically using launchd](https://eclecticlight.co/2021/09/13/running-software-automatically-using-launchd/) (The Eclectic Light Company, 2021-09-13, 5/10): Explains the main job file keys and when to use an agent or a daemon.
+1. [How DAS starts up and loads 700 background activities](https://eclecticlight.co/2026/07/20/how-das-starts-up-and-loads-700-background-activities/) (The Eclectic Light Company, 2026-07-20): Startup log timing on macOS 26.5.2, and why job schedules can differ from the property list.
+2. [Welcome to Tahoe's Launch Angels](https://eclecticlight.co/2025/10/03/welcome-to-tahoes-launch-angels/) (The Eclectic Light Company, 2025-10-03): Compares daemons, agents and macOS 26 LaunchAngels, with their property lists.
+3. [MacOS services failed to start after reboot](https://developer.apple.com/forums/thread/743998) (Apple Developer Forums, 2024-01): An Apple engineer reads a launchd log, suggests Background Task Management is blocking an agent, and proposes a restart test.
+4. [Q&A: Why are my logs filling with these messages?](https://eclecticlight.co/2015/04/02/qa-why-are-my-logs-filling-with-these-messages/) (The Eclectic Light Company, 2015-04-02): Shows how to trace repeated respawn messages to their source.
+5. [Running software automatically using launchd](https://eclecticlight.co/2021/09/13/running-software-automatically-using-launchd/) (The Eclectic Light Company, 2021-09-13): Explains the main job file keys and when to use an agent or a daemon.
 
 ## Not known yet
 

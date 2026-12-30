@@ -36,23 +36,25 @@ It does not read the map files itself; /usr/sbin/automount does that and sets up
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.autofsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/autofsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.autofsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/autofsd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Automount points would probably not update after a network or directory change until someone ran automount by hand. (inferred)
 
@@ -88,10 +90,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Autofs: Automatically Mounting Network File Shares in Mac OS X (Markdown copy)](https://github.com/seamusdemora/seamusdemora.github.io/blob/master/AutoFS.md) (github.com, 2009-06, 6/10): Apple's 2009 paper on autofs maps, triggers and wildcards. It does not name autofsd.
-2. [autofsd.c in Apple's autofs source](https://github.com/apple-oss-distributions/autofs/blob/main/autofsd/autofsd.c) (github.com, 6/10): Apple's code shows which events trigger a run and which automount options are used.
+1. [Autofs: Automatically Mounting Network File Shares in Mac OS X (Markdown copy)](https://github.com/seamusdemora/seamusdemora.github.io/blob/master/AutoFS.md) (github.com, 2009-06): Apple's 2009 paper on autofs maps, triggers and wildcards. It does not name autofsd.
+2. [autofsd.c in Apple's autofs source](https://github.com/apple-oss-distributions/autofs/blob/main/autofsd/autofsd.c) (github.com): Apple's code shows which events trigger a run and which automount options are used.
 
 ## Not known yet
 

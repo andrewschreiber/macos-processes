@@ -36,11 +36,13 @@ launchd runs it as a user agent, whose service names refer to Sign in with Apple
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.akd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/Support/akd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.akd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AuthKit.framework/Versions/A/Support/akd`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Apple Account authentication, which iCloud, the App Store, Sign in with Apple and Handoff rely on. ([reported](https://www.sir-apfelot.de/was-ist-akd-und-warum-laeuft-dieser-prozess-auf-meinem-mac-61056/))
 
@@ -109,9 +111,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Excessive AKD failed logins on macOS in IDR](https://discuss.rapid7.com/t/excessive-akd-failed-logins-on-macos-in-idr/37831) (Rapid7 Discuss, 2024-05-28, 6/10): Admins compare akd failed-login alerts and discuss tuning the rule.
+1. [Excessive AKD failed logins on macOS in IDR](https://discuss.rapid7.com/t/excessive-akd-failed-logins-on-macos-in-idr/37831) (Rapid7 Discuss, 2024-05-28): Admins compare akd failed-login alerts and discuss tuning the rule.
 
 ## Not known yet
 

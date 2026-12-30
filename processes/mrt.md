@@ -36,17 +36,19 @@ Launchd runs com.apple.MRTd as root and com.apple.MRTa as the logged-in user, bo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.MRT`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /Library/Apple/System/Library/CoreServices/MRT.app/Contents/MacOS/MRT && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.MRT"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/Library/Apple/System/Library/CoreServices/MRT.app/Contents/MacOS/MRT`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -87,13 +89,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Why your Mac may not scan for malware](https://eclecticlight.co/2026/11/05/why-your-mac-may-not-scan-for-malware/) (The Eclectic Light Company, 2026-11-05, 7/10): MRT's current status and how its successor's scanning differs.
-2. [MRT and XProtect Remediator: an update](https://eclecticlight.co/2022/08/15/mrt-and-xprotect-remediator-an-update/) (The Eclectic Light Company, 2022-08-15, 7/10): Times MRT's startup scans from the log and compares them with XProtect Remediator's schedule.
-3. [MRT: what do we know about it?](https://eclecticlight.co/2020/10/23/mrt-what-do-we-know-about-it/) (The Eclectic Light Company, 2020-10-23, 7/10): The most detailed look at MRT's two modes, launchd jobs, and log entries.
-4. [What has happened with XProtect](https://eclecticlight.co/2026/09/16/what-has-happened-with-xprotect/) (The Eclectic Light Company, 2026-09-16, 5/10): Covers XProtect changes in macOS 27 and notes that the 2022 MRT is still installed.
-5. [Apple has pushed an update to MRT to remove Zoom's hidden web server](https://eclecticlight.co/2019/07/10/apple-has-pushed-an-update-to-mrt-to-remove-zooms-hidden-web-server/) (The Eclectic Light Company, 2019-07-10, 4/10): First known use of MRT against a vulnerable product instead of malware.
+1. [Why your Mac may not scan for malware](https://eclecticlight.co/2026/11/05/why-your-mac-may-not-scan-for-malware/) (The Eclectic Light Company, 2026-11-05): MRT's current status and how its successor's scanning differs.
+2. [MRT and XProtect Remediator: an update](https://eclecticlight.co/2022/08/15/mrt-and-xprotect-remediator-an-update/) (The Eclectic Light Company, 2022-08-15): Times MRT's startup scans from the log and compares them with XProtect Remediator's schedule.
+3. [MRT: what do we know about it?](https://eclecticlight.co/2020/10/23/mrt-what-do-we-know-about-it/) (The Eclectic Light Company, 2020-10-23): The most detailed look at MRT's two modes, launchd jobs, and log entries.
+4. [What has happened with XProtect](https://eclecticlight.co/2026/09/16/what-has-happened-with-xprotect/) (The Eclectic Light Company, 2026-09-16): Covers XProtect changes in macOS 27 and notes that the 2022 MRT is still installed.
+5. [Apple has pushed an update to MRT to remove Zoom's hidden web server](https://eclecticlight.co/2019/07/10/apple-has-pushed-an-update-to-mrt-to-remove-zooms-hidden-web-server/) (The Eclectic Light Company, 2019-07-10): First known use of MRT against a vulnerable product instead of malware.
 
 ## Not known yet
 

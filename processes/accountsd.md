@@ -36,11 +36,13 @@ It is a per-user agent inside Apple's Accounts framework. Apple says that framew
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.accountsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.accountsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/Accounts.framework/Versions/A/Support/accountsd`.
 
 ## What it costs
 
@@ -106,12 +108,12 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [NOT Fixed: accountsd using 400% CPU on MacOS Catalina 10.15.7 (19H2)](https://gist.github.com/l3nz/9fe151c0d398055b000d59b644f13c65) (GitHub Gist, 2020, 7/10): Log lines and weeks of user follow-ups on which workarounds lasted. Some replace system databases.
-2. [apple\_accounts table](https://fleetdm.com/tables/apple_accounts) (Fleet, 6/10): How admins can query the accounts database, plus a related change in macOS 27.
-3. [accountsd high CPU usage guide](https://www.macrumors.com/guide/accountsd) (MacRumors, 2020-10-01, 5/10): Overview of the 2020 issue and attempted workarounds, with cautions.
-4. [Catalina 10.15.7 Update: accountsd using 400% CPU if using iCloud or Mail](https://mrmacintosh.com/catalina-10-15-7-update-accountsd-using-400-if-using-icloud-mail/) (Mr. Macintosh, 2020-09-28, 5/10): An admin's running record of the Catalina 10.15.7 problem, with affected versions and attempted workarounds.
+1. [NOT Fixed: accountsd using 400% CPU on MacOS Catalina 10.15.7 (19H2)](https://gist.github.com/l3nz/9fe151c0d398055b000d59b644f13c65) (GitHub Gist, 2020): Log lines and weeks of user follow-ups on which workarounds lasted. Some replace system databases.
+2. [apple\_accounts table](https://fleetdm.com/tables/apple_accounts) (Fleet): How admins can query the accounts database, plus a related change in macOS 27.
+3. [accountsd high CPU usage guide](https://www.macrumors.com/guide/accountsd) (MacRumors, 2020-10-01): Overview of the 2020 issue and attempted workarounds, with cautions.
+4. [Catalina 10.15.7 Update: accountsd using 400% CPU if using iCloud or Mail](https://mrmacintosh.com/catalina-10-15-7-update-accountsd-using-400-if-using-icloud-mail/) (Mr. Macintosh, 2020-09-28): An admin's running record of the Catalina 10.15.7 problem, with affected versions and attempted workarounds.
 
 ## Not known yet
 

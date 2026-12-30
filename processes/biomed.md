@@ -35,11 +35,13 @@ Apple's man page calls it the "Biome operation graph execution daemon" and point
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.biomed`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/BiomeStreams.framework/Support/biomed && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.biomed"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/BiomeStreams.framework/Support/biomed`.
 
 ## What it costs
 
@@ -55,7 +57,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 **`launchctl disable`** (`com.apple.biomed`). With System Integrity Protection on, the command reported success, but the service was back after a restart. With it off, it stayed off. [Tested with 80 others](../METHOD.md).
 
@@ -90,11 +92,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Biome isn't about biometrics, but suggestions](https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/) (The Eclectic Light Company, 2022-06-27, 4/10): Explains Biome, its user-level processes and its stream folders, without naming biomed.
-2. [Apple Biome Forensics: Artifacts, Locations, and SEGB format](https://belkasoft.com/biome-forensics-artifacts) (Belkasoft, 4/10): Covers Biome storage locations, the SEGB format and record retention for investigators, without naming biomed.
-3. [biomed(8)](https://manp.gs/mac/8/biomed) (manp.gs, 4/10): Apple's man page for this daemon, online.
+1. [Biome isn't about biometrics, but suggestions](https://eclecticlight.co/2022/06/27/biome-isnt-about-biometrics-but-suggestions/) (The Eclectic Light Company, 2022-06-27): Explains Biome, its user-level processes and its stream folders, without naming biomed.
+2. [Apple Biome Forensics: Artifacts, Locations, and SEGB format](https://belkasoft.com/biome-forensics-artifacts) (Belkasoft): Covers Biome storage locations, the SEGB format and record retention for investigators, without naming biomed.
+3. [biomed(8)](https://manp.gs/mac/8/biomed) (manp.gs): Apple's man page for this daemon, online.
 
 ## Not known yet
 

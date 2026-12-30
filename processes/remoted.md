@@ -36,11 +36,13 @@ launchd runs it as root and keeps it alive; according to pymobiledevice3, local 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.remoted`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/remoted && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.remoted"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/remoted`.
 
 ## What it costs
 
@@ -96,11 +98,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Stop competing with remoted for the device's RSD connection](https://github.com/doronz88/pymobiledevice3/pull/1995) (GitHub, 2026-09-30, 10/10): Test results on why the iPhone connection drops and devicectl then loses device details.
-2. [Physical device: "CoreDevice service directory port was not found" when netstat hides sockets and \`log show\` takes \>8 s](https://github.com/cameroncooke/AXe/issues/91) (GitHub, 2026-11-12, 8/10): How to find the remoted connection to a device tunnel, and why netstat can hide it on macOS 27.2.1.
-3. [RemoteXPC notes in pymobiledevice3](https://github.com/doronz88/pymobiledevice3/blob/master/misc/RemoteXPC.md) (GitHub, 5/10): Protocol, pairing and tunnel steps between a Mac and an iPhone since iOS 17.
+1. [Stop competing with remoted for the device's RSD connection](https://github.com/doronz88/pymobiledevice3/pull/1995) (GitHub, 2026-09-30): Test results on why the iPhone connection drops and devicectl then loses device details.
+2. [Physical device: "CoreDevice service directory port was not found" when netstat hides sockets and \`log show\` takes \>8 s](https://github.com/cameroncooke/AXe/issues/91) (GitHub, 2026-11-12): How to find the remoted connection to a device tunnel, and why netstat can hide it on macOS 27.2.1.
+3. [RemoteXPC notes in pymobiledevice3](https://github.com/doronz88/pymobiledevice3/blob/master/misc/RemoteXPC.md) (GitHub): Protocol, pairing and tunnel steps between a Mac and an iPhone since iOS 17.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ This XPC service sits inside the ApplicationServices framework and runs the meth
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.hiservices-xpcservice`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/XPCServices/com.apple.hiservices-xpcservice.xpc/Contents/MacOS/com.apple.hiservices-xpcservice && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.hiservices-xpcservice"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/ApplicationServices.framework/Versions/A/Frameworks/HIServices.framework/Versions/A/XPCServices/com.apple.hiservices-xpcservice.xpc/Contents/MacOS/com.apple.hiservices-xpcservice`.
 
 ## What it costs
 
@@ -83,13 +85,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Back to XPC: Mapping Tahoe's Service Surface](https://mykalseceng.github.io/posts/back-to-xpc-mapping-tahoe/) (mykalseceng.github.io, 2026-05-11, 7/10): Shows request handling, operations and entitlements on macOS 26.4.
-2. [\[macOS\] Create sandbox extension to HI service when UniversalAccess zoom is enabled](https://bugs.webkit.org/show_bug.cgi?id=219592) (WebKit Bugzilla, 2020-12-07, 7/10): Names the exact accessibility Zoom call that needed this service.
-3. [\[macOS\] Deny mach-lookup to the service 'com.apple.hiservices-xpcservice' in the WebContent process](https://bugs.webkit.org/show_bug.cgi?id=220321) (WebKit Bugzilla, 2021-01-05, 6/10): Records the change that cut off web content processes from this service.
-4. [com.apple.hiservices-xpcservice (Not Responding)](https://developer.apple.com/forums/thread/113858) (Apple Developer Forums, 5/10): Long thread about the hang, with an Apple engineer's advice on diagnosing and reporting it.
-5. [M3 Air: Hiservices-xpcservice not responding after sleep](https://web.archive.org/web/20261116095204/https://discussions.apple.com/thread/256226674) (Apple Community, archived copy, 4/10): A user report that ties the hang to sleep on an Apple silicon laptop.
+1. [Back to XPC: Mapping Tahoe's Service Surface](https://mykalseceng.github.io/posts/back-to-xpc-mapping-tahoe/) (mykalseceng.github.io, 2026-05-11): Shows request handling, operations and entitlements on macOS 26.4.
+2. [\[macOS\] Create sandbox extension to HI service when UniversalAccess zoom is enabled](https://bugs.webkit.org/show_bug.cgi?id=219592) (WebKit Bugzilla, 2020-12-07): Names the exact accessibility Zoom call that needed this service.
+3. [\[macOS\] Deny mach-lookup to the service 'com.apple.hiservices-xpcservice' in the WebContent process](https://bugs.webkit.org/show_bug.cgi?id=220321) (WebKit Bugzilla, 2021-01-05): Records the change that cut off web content processes from this service.
+4. [com.apple.hiservices-xpcservice (Not Responding)](https://developer.apple.com/forums/thread/113858) (Apple Developer Forums): Long thread about the hang, with an Apple engineer's advice on diagnosing and reporting it.
+5. [M3 Air: Hiservices-xpcservice not responding after sleep](https://web.archive.org/web/20261116095204/https://discussions.apple.com/thread/256226674) (Apple Community, archived copy): A user report that ties the hang to sleep on an Apple silicon laptop.
 
 ## Not known yet
 

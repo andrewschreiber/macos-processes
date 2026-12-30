@@ -36,11 +36,13 @@ This per-user launchd agent in Apple's QuickLookThumbnailing framework is marked
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.quicklook.ThumbnailsAgent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/QuickLookThumbnailing.framework/Support/com.apple.quicklook.ThumbnailsAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.quicklook.ThumbnailsAgent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/QuickLookThumbnailing.framework/Support/com.apple.quicklook.ThumbnailsAgent`.
 
 ## What it costs
 
@@ -98,13 +100,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Cache Me Outside](https://objective-see.org/blog/blog_0x30.html) (Objective-See, 2018-06, 8/10): What the thumbnail cache records, when thumbnails are made, and how to clear it, as of 2018.
-2. [Tackle QuickLook problems](https://eclecticlight.co/2026/05/20/tackle-quicklook-problems/) (The Eclectic Light Company, 2026-05-20, 6/10): Help for wrong thumbnails, with log examples. Does not name this agent.
-3. [com.apple.quicklook.ThumbnailsAgent CPU CPU Usage](https://developer.apple.com/forums/thread/118440?page=2) (Apple Developer Forums, 2019-06, 5/10): Several users report high CPU use from Catalina beta to macOS 12.6, with triggers and workarounds.
-4. [Your encrypted photos revealed in macOS cache](https://www.securing.pl/your-encrypted-photos-revealed-in-macos-cache/) (Securing, 2018-06-19, 5/10): The original research on cached previews from encrypted volumes.
-5. [How QuickLook provides thumbnails and previews](https://eclecticlight.co/2026/05/18/how-quicklook-provides-thumbnails-and-previews/) (The Eclectic Light Company, 2026-05-18, 4/10): How recent macOS finds or creates a thumbnail, step by step. Does not name this agent.
+1. [Cache Me Outside](https://objective-see.org/blog/blog_0x30.html) (Objective-See, 2018-06): What the thumbnail cache records, when thumbnails are made, and how to clear it, as of 2018.
+2. [Tackle QuickLook problems](https://eclecticlight.co/2026/05/20/tackle-quicklook-problems/) (The Eclectic Light Company, 2026-05-20): Help for wrong thumbnails, with log examples. Does not name this agent.
+3. [com.apple.quicklook.ThumbnailsAgent CPU CPU Usage](https://developer.apple.com/forums/thread/118440?page=2) (Apple Developer Forums, 2019-06): Several users report high CPU use from Catalina beta to macOS 12.6, with triggers and workarounds.
+4. [Your encrypted photos revealed in macOS cache](https://www.securing.pl/your-encrypted-photos-revealed-in-macos-cache/) (Securing, 2018-06-19): The original research on cached previews from encrypted volumes.
+5. [How QuickLook provides thumbnails and previews](https://eclecticlight.co/2026/05/18/how-quicklook-provides-thumbnails-and-previews/) (The Eclectic Light Company, 2026-05-18): How recent macOS finds or creates a thumbnail, step by step. Does not name this agent.
 
 ## Not known yet
 

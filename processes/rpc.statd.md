@@ -34,17 +34,19 @@ It has two launchd services: statd, which works beside the lock daemon rpc.lockd
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.rpc`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/rpc.statd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.rpc"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/rpc.statd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -91,12 +93,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [NFS mount from macOS Big Sur fails when the server is not running rpc.statd (Japanese)](https://qiita.com/ajsai/items/57bf7ef422430f5d499c) (Qiita, 2021-01-03, 6/10): Full error on Big Sur 11.1 and the commands that start statd on a Raspbian server.
-2. [mount\_nfs(8) macOS man page](https://manp.gs/mac/8/mount_nfs) (manp.gs, 6/10): Lock options, the missing statd error, and checking a server with rpcinfo.
-3. [nfs.conf(5) macOS man page](https://leancrew.com/all-this/man/man5/nfs.conf.html) (leancrew.com, 4/10): Every nfs.statd option with its default.
-4. [rpc.lockd(8) macOS man page](https://leancrew.com/all-this/man/man8/rpc.lockd.html) (leancrew.com, 4/10): The lock daemon that starts statd, and when it runs and exits.
+1. [NFS mount from macOS Big Sur fails when the server is not running rpc.statd (Japanese)](https://qiita.com/ajsai/items/57bf7ef422430f5d499c) (Qiita, 2021-01-03): Full error on Big Sur 11.1 and the commands that start statd on a Raspbian server.
+2. [mount\_nfs(8) macOS man page](https://manp.gs/mac/8/mount_nfs) (manp.gs): Lock options, the missing statd error, and checking a server with rpcinfo.
+3. [nfs.conf(5) macOS man page](https://leancrew.com/all-this/man/man5/nfs.conf.html) (leancrew.com): Every nfs.statd option with its default.
+4. [rpc.lockd(8) macOS man page](https://leancrew.com/all-this/man/man8/rpc.lockd.html) (leancrew.com): The lock daemon that starts statd, and when it runs and exits.
 
 ## Not known yet
 

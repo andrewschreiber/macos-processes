@@ -36,23 +36,25 @@ This launchd agent runs as the logged-in user, not as root, and Apple's man page
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.screensharing.agent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/CoreServices/RemoteManagement/ScreensharingAgent.bundle/Contents/MacOS/ScreensharingAgent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.screensharing.agent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/RemoteManagement/ScreensharingAgent.bundle/Contents/MacOS/ScreensharingAgent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - Remote access to the user's session through Screen Sharing or Remote Management, according to the man page. (documented)
 - If it runs without the Screen Recording permission, viewers see only black. ([reported](https://github.com/sibson/vncdotool/pull/600))
@@ -109,12 +111,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Grant Screen Sharing screen capture and event posting on the macOS runner](https://github.com/sibson/vncdotool/pull/600) (GitHub, 2026-12-12, 10/10): Tests each permission separately on macOS 26.7, showing which fix black captures and ignored input.
-2. [fix(vz): grant Screen Sharing Screen Recording and input at the vz-macos bake](https://github.com/madarco/agentbox/pull/674) (GitHub, 2026-12-06, 10/10): For VM image builders: black screen cause on macOS 27.2.1, with log flags before and after the fix.
-3. [feat(doctor): flag Screen Sharing without agent TCC grants](https://github.com/vaclavik-xyz/noglass/pull/10) (GitHub, 2026-12-12, 6/10): Explains the "Screen Sharing is disabled" message after login and the log line that reveals it.
-4. [Enable remote management (full control) in Mojave??](https://community.jamf.com/general-discussions-2/enable-remote-management-full-control-in-mojave-13648/index3.html) (Jamf Nation, 2018-09-02, 6/10): Admins confirm a privacy profile that restores remote control on macOS 10.14.
+1. [Grant Screen Sharing screen capture and event posting on the macOS runner](https://github.com/sibson/vncdotool/pull/600) (GitHub, 2026-12-12): Tests each permission separately on macOS 26.7, showing which fix black captures and ignored input.
+2. [fix(vz): grant Screen Sharing Screen Recording and input at the vz-macos bake](https://github.com/madarco/agentbox/pull/674) (GitHub, 2026-12-06): For VM image builders: black screen cause on macOS 27.2.1, with log flags before and after the fix.
+3. [feat(doctor): flag Screen Sharing without agent TCC grants](https://github.com/vaclavik-xyz/noglass/pull/10) (GitHub, 2026-12-12): Explains the "Screen Sharing is disabled" message after login and the log line that reveals it.
+4. [Enable remote management (full control) in Mojave??](https://community.jamf.com/general-discussions-2/enable-remote-management-full-control-in-mojave-13648/index3.html) (Jamf Nation, 2018-09-02): Admins confirm a privacy profile that restores remote control on macOS 10.14.
 
 ## Not known yet
 

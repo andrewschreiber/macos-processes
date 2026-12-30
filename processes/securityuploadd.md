@@ -36,11 +36,13 @@ Apple split it out from the main keychain daemons so that they do not need netwo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.securityuploadd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/securityuploadd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.securityuploadd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/securityuploadd`.
 
 ## What it costs
 
@@ -104,11 +106,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [supd.m, Apple Security project source](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/supd/supd.m) (GitHub (apple-oss-distributions), 8/10): Shows the metrics groups, their required consents, the upload intervals and the server's off switch.
-2. [securityuploadd(8)](https://keith.github.io/xcode-man-pages/securityuploadd.8.html) (keith.github.io, 2017-10-10, 6/10): A readable copy of Apple's man page, with the reason for the separate process.
-3. [com.apple.securityuploadd.sb, sandbox profile](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/supd/com.apple.securityuploadd.sb) (GitHub (apple-oss-distributions), 6/10): Lists the files, preference domains and services it may use.
+1. [supd.m, Apple Security project source](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/supd/supd.m) (GitHub (apple-oss-distributions)): Shows the metrics groups, their required consents, the upload intervals and the server's off switch.
+2. [securityuploadd(8)](https://keith.github.io/xcode-man-pages/securityuploadd.8.html) (keith.github.io, 2017-10-10): A readable copy of Apple's man page, with the reason for the separate process.
+3. [com.apple.securityuploadd.sb, sandbox profile](https://raw.githubusercontent.com/apple-oss-distributions/Security/main/supd/com.apple.securityuploadd.sb) (GitHub (apple-oss-distributions)): Lists the files, preference domains and services it may use.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ Part of Apple's Core Spotlight framework, it runs as the logged-in user and has 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.spotlightknowledged`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.spotlightknowledged"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreSpotlight.framework/spotlightknowledged`.
 
 ## What it costs
 
@@ -95,11 +97,11 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [How Spotlight indexes in Golden Gate](https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/) (The Eclectic Light Company, 2026-10-20, 7/10): Timed log entries show its importer job's place in macOS 27 indexing.
-2. [spotlightknowledged high resource usages lead to fast battery drain and overheating](https://web.archive.org/web/20261119090715/https://discussions.apple.com/thread/256166110) (Apple Community, archived copy, 7/10): A macOS 26.0 case with about 27 GB of memory use, which ended after a clean reinstall.
-3. [High Memory Usage by spotlightknowledged on New MacBook Air M4 After macOS Tahoe Update – Normal or Fix Needed?](https://web.archive.org/web/20261116231733/https://discussions.apple.com/thread/256167358) (Apple Community, archived copy, 6/10): Another report of high memory use after the macOS 26 update.
+1. [How Spotlight indexes in Golden Gate](https://eclecticlight.co/2026/10/20/how-spotlight-indexes-in-golden-gate/) (The Eclectic Light Company, 2026-10-20): Timed log entries show its importer job's place in macOS 27 indexing.
+2. [spotlightknowledged high resource usages lead to fast battery drain and overheating](https://web.archive.org/web/20261119090715/https://discussions.apple.com/thread/256166110) (Apple Community, archived copy): A macOS 26.0 case with about 27 GB of memory use, which ended after a clean reinstall.
+3. [High Memory Usage by spotlightknowledged on New MacBook Air M4 After macOS Tahoe Update – Normal or Fix Needed?](https://web.archive.org/web/20261116231733/https://discussions.apple.com/thread/256167358) (Apple Community, archived copy): Another report of high memory use after the macOS 26 update.
 
 ## Not known yet
 

@@ -36,11 +36,13 @@ launchd starts it as a root daemon, not meant to be run by hand per its man page
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ValidUpdater`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/ValidUpdater && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ValidUpdater"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/ValidUpdater`.
 
 ## What it costs
 
@@ -90,12 +92,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [iPhone simulator: the certificate service doesn't update its revocation list mid-run (\#848)](https://github.com/itsMattGuenther/Linger/pull/862) (github.com, 2026-11-04, 5/10): Shows a background revocation update locking trustd's database and stalling certificate checks in an iPhone simulator.
-2. [Mac trustd high CPU](https://lapcatsoftware.com/articles/trustd.html) (lapcatsoftware.com, 2021-05-11, 5/10): Links high trustd CPU use to valid.apple.com and valid.sqlite3, and suggests bad revocation data as the cause.
-3. [SecRevocationDb.c](https://raw.githubusercontent.com/darlinghq/darling-security/master/trust/trustd/SecRevocationDb.c) (github.com, 5/10): Mirror of Apple's older trustd source, with database tables, update server and intervals.
-4. [High CPU Use From trustd](https://mjtsai.com/blog/2021/08/24/high-cpu-use-from-trustd) (mjtsai.com, 2021-08-24, 4/10): Summarizes the 2021 trustd problem, with reader comments on the database location.
+1. [iPhone simulator: the certificate service doesn't update its revocation list mid-run (\#848)](https://github.com/itsMattGuenther/Linger/pull/862) (github.com, 2026-11-04): Shows a background revocation update locking trustd's database and stalling certificate checks in an iPhone simulator.
+2. [Mac trustd high CPU](https://lapcatsoftware.com/articles/trustd.html) (lapcatsoftware.com, 2021-05-11): Links high trustd CPU use to valid.apple.com and valid.sqlite3, and suggests bad revocation data as the cause.
+3. [SecRevocationDb.c](https://raw.githubusercontent.com/darlinghq/darling-security/master/trust/trustd/SecRevocationDb.c) (github.com): Mirror of Apple's older trustd source, with database tables, update server and intervals.
+4. [High CPU Use From trustd](https://mjtsai.com/blog/2021/08/24/high-cpu-use-from-trustd) (mjtsai.com, 2021-08-24): Summarizes the 2021 trustd problem, with reader comments on the database location.
 
 ## Not known yet
 

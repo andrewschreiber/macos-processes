@@ -34,11 +34,13 @@ Its man page says the plugins include NEProvider app extensions from apps. It ru
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.neagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/neagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.neagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/neagent`.
 
 ## What it costs
 
@@ -92,9 +94,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Network Extension (App Extension) Not Launching](https://developer.apple.com/forums/thread/799336) (Apple Developer Forums, 2025, 7/10): Shows neagent log lines for an extension that fails to start, with an Apple engineer's packaging advice.
+1. [Network Extension (App Extension) Not Launching](https://developer.apple.com/forums/thread/799336) (Apple Developer Forums, 2025): Shows neagent log lines for an extension that fails to start, with an Apple engineer's packaging advice.
 
 ## Not known yet
 

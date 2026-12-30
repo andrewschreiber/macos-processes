@@ -36,11 +36,13 @@ Separate scanning modules, most aimed at one malware family, run in paired sets 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.XProtectFramework.XProtect`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.XProtectFramework.XProtect"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/Library/Apple/System/Library/CoreServices/XProtect.app/Contents/MacOS/XProtect`.
 
 ## What it costs
 
@@ -106,13 +108,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Why your Mac may not scan for malware](https://eclecticlight.co/2026/11/05/why-your-mac-may-not-scan-for-malware/) (The Eclectic Light Company, 2026-11-05, 9/10): Why scans are missed or cut short, with a log entry naming this process.
-2. [Last Week on My Mac: Does your laptop Mac get scanned for malware?](https://eclecticlight.co/2026/01/11/last-week-on-my-mac-does-your-laptop-mac-get-scanned-for-malware/) (The Eclectic Light Company, 2026-01-11, 8/10): The three scan schedules, scan timer and mains power rule on Tahoe.
-3. [Watch your background: Scheduling XProtect Remediator scans](https://eclecticlight.co/2025/02/05/watch-your-background-scheduling-xprotect-remediator-scans/) (The Eclectic Light Company, 2025-02-05, 8/10): How the system schedules and defers user and root scans.
-4. [Checking malware scans is very different in XProCheck version 2.0](https://eclecticlight.co/2026/12/21/checking-malware-scans-is-very-different-in-xprocheck-version-2-0/) (The Eclectic Light Company, 2026-12-21, 7/10): How to find past scan reports, even those no longer in the active log.
-5. [What has happened with XProtect](https://eclecticlight.co/2026/09/16/what-has-happened-with-xprotect/) (The Eclectic Light Company, 2026-09-16, 7/10): The different XProtect parts and what changed in macOS 27.
+1. [Why your Mac may not scan for malware](https://eclecticlight.co/2026/11/05/why-your-mac-may-not-scan-for-malware/) (The Eclectic Light Company, 2026-11-05): Why scans are missed or cut short, with a log entry naming this process.
+2. [Last Week on My Mac: Does your laptop Mac get scanned for malware?](https://eclecticlight.co/2026/01/11/last-week-on-my-mac-does-your-laptop-mac-get-scanned-for-malware/) (The Eclectic Light Company, 2026-01-11): The three scan schedules, scan timer and mains power rule on Tahoe.
+3. [Watch your background: Scheduling XProtect Remediator scans](https://eclecticlight.co/2025/02/05/watch-your-background-scheduling-xprotect-remediator-scans/) (The Eclectic Light Company, 2025-02-05): How the system schedules and defers user and root scans.
+4. [Checking malware scans is very different in XProCheck version 2.0](https://eclecticlight.co/2026/12/21/checking-malware-scans-is-very-different-in-xprocheck-version-2-0/) (The Eclectic Light Company, 2026-12-21): How to find past scan reports, even those no longer in the active log.
+5. [What has happened with XProtect](https://eclecticlight.co/2026/09/16/what-has-happened-with-xprotect/) (The Eclectic Light Company, 2026-09-16): The different XProtect parts and what changed in macOS 27.
 
 ## Not known yet
 

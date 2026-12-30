@@ -36,11 +36,13 @@ launchd starts it at login and keeps it alive, so its presence alone does not sh
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.amp.mediasharingd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AMPSharing.framework/Versions/A/Support/mediasharingd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.amp.mediasharingd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AMPSharing.framework/Versions/A/Support/mediasharingd`.
 
 ## What it costs
 
@@ -98,10 +100,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Mediasharingd pop-up](https://web.archive.org/web/20261116225741/https://discussions.apple.com/thread/252913330) (Apple Community, archived copy, 5/10): Users discuss saving a firewall choice to stop the prompt, with mixed results.
-2. [Importing Music Gives: Do you want the application "mediasharingd" to accept incoming connections?](https://web.archive.org/web/20261116204253/https://discussions.apple.com/thread/253126748) (Apple Community, archived copy, 4/10): A user saw the firewall prompt begin after importing MP3s into Music.
+1. [Mediasharingd pop-up](https://web.archive.org/web/20261116225741/https://discussions.apple.com/thread/252913330) (Apple Community, archived copy): Users discuss saving a firewall choice to stop the prompt, with mixed results.
+2. [Importing Music Gives: Do you want the application "mediasharingd" to accept incoming connections?](https://web.archive.org/web/20261116204253/https://discussions.apple.com/thread/253126748) (Apple Community, archived copy): A user saw the firewall prompt begin after importing MP3s into Music.
 
 ## Not known yet
 

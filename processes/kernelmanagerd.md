@@ -36,11 +36,13 @@ It is the kernel extension server, a root daemon that launchd starts at load. It
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.kernelmanagerd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/kernelmanagerd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.kernelmanagerd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/kernelmanagerd`.
 
 ## What it costs
 
@@ -114,13 +116,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [rebuild/restart extension loop after Sonoma 14.6.1 upgrade](https://github.com/macfuse/macfuse/issues/1033) (GitHub, 2024-09, 7/10): A repeating rebuild and restart prompt, with kmutil output. The macFUSE maintainer blames a macOS bug.
-2. [Managing kernel extensions](https://eclecticlight.co/2024/12/03/managing-kernel-extensions/) (The Eclectic Light Company, 2024-12-03, 6/10): Explains the three kernel collections and gives full steps to remove an orphaned kext.
-3. [Can't load KEXT in VMs on M1](https://developer.apple.com/forums/thread/713322) (Apple Developer Forums, 2022-08-29, 6/10): Daemon log lines from a failed kext build in macOS VMs, with later reports through macOS 14.4.1.
-4. [kernelmanagerd process using high CPU](https://appletoolbox.com/kernelmanagerd-process-using/) (AppleToolBox, 2020-11-17, 5/10): The author's own Big Sur case, plus reader comments naming more apps.
-5. [KernelManagerd Causing High CPU Usage & Battery Drain](https://macreports.com/kernelmanagerd-causing-high-cpu-usage-battery-drain/) (macReports, 2020-12-13, 4/10): Lists third-party apps that users tied to high CPU use after the Big Sur upgrade.
+1. [rebuild/restart extension loop after Sonoma 14.6.1 upgrade](https://github.com/macfuse/macfuse/issues/1033) (GitHub, 2024-09): A repeating rebuild and restart prompt, with kmutil output. The macFUSE maintainer blames a macOS bug.
+2. [Managing kernel extensions](https://eclecticlight.co/2024/12/03/managing-kernel-extensions/) (The Eclectic Light Company, 2024-12-03): Explains the three kernel collections and gives full steps to remove an orphaned kext.
+3. [Can't load KEXT in VMs on M1](https://developer.apple.com/forums/thread/713322) (Apple Developer Forums, 2022-08-29): Daemon log lines from a failed kext build in macOS VMs, with later reports through macOS 14.4.1.
+4. [kernelmanagerd process using high CPU](https://appletoolbox.com/kernelmanagerd-process-using/) (AppleToolBox, 2020-11-17): The author's own Big Sur case, plus reader comments naming more apps.
+5. [KernelManagerd Causing High CPU Usage & Battery Drain](https://macreports.com/kernelmanagerd-causing-high-cpu-usage-battery-drain/) (macReports, 2020-12-13): Lists third-party apps that users tied to high CPU use after the Big Sur upgrade.
 
 ## Not known yet
 

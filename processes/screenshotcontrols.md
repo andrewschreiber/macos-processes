@@ -36,11 +36,13 @@ It is not a launchd job; it links WidgetKit, SwiftUI and AppIntents, which fits 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.controls.screenshot`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Utilities/Screenshot.app/Contents/PlugIns/ScreenshotControls.appex/Contents/MacOS/ScreenshotControls && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.controls.screenshot"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Utilities/Screenshot.app/Contents/PlugIns/ScreenshotControls.appex/Contents/MacOS/ScreenshotControls`.
 
 ## What it costs
 
@@ -76,9 +78,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [10 Tips To Customize Control Center On Your Mac](https://macmost.com/10-tips-to-customize-control-center-on-your-mac.html) (MacMost, 2025-10-15, 5/10): Shows how to add Screenshot buttons and set their capture area, destination, timer and pointer. Does not name the process.
+1. [10 Tips To Customize Control Center On Your Mac](https://macmost.com/10-tips-to-customize-control-center-on-your-mac.html) (MacMost, 2025-10-15): Shows how to add Screenshot buttons and set their capture area, destination, timer and pointer. Does not name the process.
 
 ## Not known yet
 

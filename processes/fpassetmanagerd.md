@@ -35,11 +35,13 @@ It runs as \_fpsd and stores data under /private/var/db/fpsd. Strings in a macOS
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.fpassetmanagerd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/fpassetmanagerd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.fpassetmanagerd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/fpassetmanagerd`.
 
 ## What it costs
 
@@ -90,10 +92,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fpassetmanagerd.md, macOS 27.0 26A5378n vs 26A5388g](https://github.com/blacktop/ipsw-diffs/blob/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md) (GitHub (blacktop/ipsw-diffs), 8/10): Shows log messages, file paths, server addresses and XPC methods that changed between two beta builds.
-2. [fpassetmanagerd.md sandbox profile, iOS 27.0 24A5380h vs 24A5390f](https://raw.githubusercontent.com/blacktop/ipsw-diffs/main/iOS/27_0_24A5380h_vs_27_0_24A5390f/SANDBOX/Protobox-Autobox/fpassetmanagerd.md) (GitHub (blacktop/ipsw-diffs), 5/10): Shows sandbox rule changes for the iOS version, not the macOS profile.
+1. [fpassetmanagerd.md, macOS 27.0 26A5378n vs 26A5388g](https://github.com/blacktop/ipsw-diffs/blob/main/macOS/27_0_26A5378n_vs_27_0_26A5388g/MACHOS/filesystem/usr/libexec/fpassetmanagerd.md) (GitHub (blacktop/ipsw-diffs)): Shows log messages, file paths, server addresses and XPC methods that changed between two beta builds.
+2. [fpassetmanagerd.md sandbox profile, iOS 27.0 24A5380h vs 24A5390f](https://raw.githubusercontent.com/blacktop/ipsw-diffs/main/iOS/27_0_24A5380h_vs_27_0_24A5390f/SANDBOX/Protobox-Autobox/fpassetmanagerd.md) (GitHub (blacktop/ipsw-diffs)): Shows sandbox rule changes for the iOS version, not the macOS profile.
 
 ## Not known yet
 

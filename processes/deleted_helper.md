@@ -36,11 +36,13 @@ Its man page calls it the APFS purge daemon; it waits for purge messages from de
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.deleted_helper`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CacheDelete.framework/deleted_helper && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.deleted_helper"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CacheDelete.framework/deleted_helper`.
 
 ## What it costs
 
@@ -91,12 +93,12 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Caches and purging in macOS Tahoe](https://eclecticlight.co/2026/09/02/caches-and-purging-in-macos-tahoe/) (eclecticlight.co, 2026-09-02, 7/10): Shows log entries from a macOS 26 purge and explains urgency levels.
-2. [Where does macOS get its volume free space figures from?](https://eclecticlight.co/2023/04/27/where-does-macos-get-its-volume-free-space-figures-from/) (eclecticlight.co, 2023-04-27, 6/10): Follows a free space refresh step by step, including when deleted calls its helper.
-3. [Ventura space management: what gets purged and how?](https://eclecticlight.co/2023/04/19/ventura-space-management-what-gets-purged-and-how/) (eclecticlight.co, 2023-04-19, 6/10): Tests purging on a volume and shows the helper's log line with the result.
-4. [deleted\_helper(8)](https://keith.github.io/xcode-man-pages/deleted_helper.8.html) (keith.github.io, 2019-02-05, 4/10): Mirror of Apple's short man page, not found on macOS 27.3.
+1. [Caches and purging in macOS Tahoe](https://eclecticlight.co/2026/09/02/caches-and-purging-in-macos-tahoe/) (eclecticlight.co, 2026-09-02): Shows log entries from a macOS 26 purge and explains urgency levels.
+2. [Where does macOS get its volume free space figures from?](https://eclecticlight.co/2023/04/27/where-does-macos-get-its-volume-free-space-figures-from/) (eclecticlight.co, 2023-04-27): Follows a free space refresh step by step, including when deleted calls its helper.
+3. [Ventura space management: what gets purged and how?](https://eclecticlight.co/2023/04/19/ventura-space-management-what-gets-purged-and-how/) (eclecticlight.co, 2023-04-19): Tests purging on a volume and shows the helper's log line with the result.
+4. [deleted\_helper(8)](https://keith.github.io/xcode-man-pages/deleted_helper.8.html) (keith.github.io, 2019-02-05): Mirror of Apple's short man page, not found on macOS 27.3.
 
 ## Not known yet
 

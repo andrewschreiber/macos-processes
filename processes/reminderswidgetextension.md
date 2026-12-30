@@ -34,11 +34,13 @@ This sandboxed app extension inside Reminders.app links WidgetKit and SwiftUI, a
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.reminders.WidgetExtension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Reminders.app/Contents/PlugIns/RemindersWidgetExtension.appex/Contents/MacOS/RemindersWidgetExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.reminders.WidgetExtension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Reminders.app/Contents/PlugIns/RemindersWidgetExtension.appex/Contents/MacOS/RemindersWidgetExtension`.
 
 ## What it costs
 
@@ -87,9 +89,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Use Reminders widgets on Mac](https://support.apple.com/guide/reminders/use-reminders-widgets-remn83e1a96e/mac) (support.apple.com, 6/10): Apple's guide to the Reminders widgets and using several lists; it does not name the process.
+1. [Use Reminders widgets on Mac](https://support.apple.com/guide/reminders/use-reminders-widgets-remn83e1a96e/mac) (support.apple.com): Apple's guide to the Reminders widgets and using several lists; it does not name the process.
 
 ## Not known yet
 

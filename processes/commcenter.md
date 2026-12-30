@@ -36,11 +36,13 @@ It is a launchd agent for the logged-in user, kept alive even when no call is ac
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CommCenter`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreTelephony.framework/Support/CommCenter && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CommCenter"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreTelephony.framework/Support/CommCenter`.
 
 ## What it costs
 
@@ -98,11 +100,11 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [CommCenter and WiFi Calling](https://forums.macrumors.com/threads/commcenter-and-wifi-calling.1942351) (MacRumors Forums, 5/10): One user's battery drain and the FaceTime setting that stopped it.
-2. [El Capitan CommCenter quit unexpectedly?](https://web.archive.org/web/20261119122237/https://discussions.apple.com/thread/7520833) (Apple Community, archived copy, 5/10): Includes an OS X El Capitan crash report showing the same framework path.
-3. [CommCenter process sustained \>100% CPU Load](https://web.archive.org/web/20261117182601/https://discussions.apple.com/thread/251453589) (Apple Community, archived copy, 4/10): Reports sustained high CPU use, with no confirmed cause found.
+1. [CommCenter and WiFi Calling](https://forums.macrumors.com/threads/commcenter-and-wifi-calling.1942351) (MacRumors Forums): One user's battery drain and the FaceTime setting that stopped it.
+2. [El Capitan CommCenter quit unexpectedly?](https://web.archive.org/web/20261119122237/https://discussions.apple.com/thread/7520833) (Apple Community, archived copy): Includes an OS X El Capitan crash report showing the same framework path.
+3. [CommCenter process sustained \>100% CPU Load](https://web.archive.org/web/20261117182601/https://discussions.apple.com/thread/251453589) (Apple Community, archived copy): Reports sustained high CPU use, with no confirmed cause found.
 
 ## Not known yet
 

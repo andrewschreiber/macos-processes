@@ -36,17 +36,19 @@ This small XPC service starts when another process connects to it; Howard Oakley
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.CoreGraphics.CGPDFService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/Frameworks/CoreGraphics.framework/Versions/A/XPCServices/CGPDFService.xpc/Contents/MacOS/CGPDFService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.CoreGraphics.CGPDFService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/Frameworks/CoreGraphics.framework/Versions/A/XPCServices/CGPDFService.xpc/Contents/MacOS/CGPDFService`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -87,13 +89,13 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Why is my Mac working so hard after startup? What's CGPDFService?](https://eclecticlight.co/2024/02/07/why-is-my-mac-working-so-hard-after-startup-whats-cgpdfservice/) (The Eclectic Light Company, 2024-02-07, 9/10): Follows the process through the log and shows how it works with Spotlight, with ways to reduce the load.
-2. [CGPDFService](https://mjtsai.com/blog/2024/02/07/cgpdfservice/) (Michael Tsai, 2024-02-07, 6/10): Short summary, with comments on how hard it is to find the PDF at fault.
-3. [Since updating MacBook Air to Sonoma I had multiple processes called 'CGPDFService'](https://web.archive.org/web/20261116234305/https://discussions.apple.com/thread/255190277) (Apple Community, archived copy, 6/10): User reports of many copies after the update to macOS 14.
-4. [CGPDFService high CPU usage on macOS Tahoe](https://web.archive.org/web/20261119175557/https://discussions.apple.com/thread/256227109) (Apple Community, archived copy, 6/10): A report of high CPU use on macOS 26.
-5. [CGPDFService problem, sky high memory pressure and usage](https://web.archive.org/web/20261117004106/https://discussions.apple.com/thread/255441609) (Apple Community, archived copy, 4/10): User reports of very high memory use.
+1. [Why is my Mac working so hard after startup? What's CGPDFService?](https://eclecticlight.co/2024/02/07/why-is-my-mac-working-so-hard-after-startup-whats-cgpdfservice/) (The Eclectic Light Company, 2024-02-07): Follows the process through the log and shows how it works with Spotlight, with ways to reduce the load.
+2. [CGPDFService](https://mjtsai.com/blog/2024/02/07/cgpdfservice/) (Michael Tsai, 2024-02-07): Short summary, with comments on how hard it is to find the PDF at fault.
+3. [Since updating MacBook Air to Sonoma I had multiple processes called 'CGPDFService'](https://web.archive.org/web/20261116234305/https://discussions.apple.com/thread/255190277) (Apple Community, archived copy): User reports of many copies after the update to macOS 14.
+4. [CGPDFService high CPU usage on macOS Tahoe](https://web.archive.org/web/20261119175557/https://discussions.apple.com/thread/256227109) (Apple Community, archived copy): A report of high CPU use on macOS 26.
+5. [CGPDFService problem, sky high memory pressure and usage](https://web.archive.org/web/20261117004106/https://discussions.apple.com/thread/255441609) (Apple Community, archived copy): User reports of very high memory use.
 
 ## Not known yet
 

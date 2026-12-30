@@ -34,11 +34,13 @@ This root launchd daemon offers the Mach service com.apple.wallpaper.export, to 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.wallpaperexportd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/wallpaperexportd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.wallpaperexportd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/wallpaperexportd`.
 
 ## What it costs
 
@@ -72,10 +74,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [What is "wallpaperexportd" process on my …](https://web.archive.org/web/20261118133528/https://discussions.apple.com/thread/255684361) (discussions.apple.com, archived copy, 6/10): A Sonoma 14.5 iMac user asks about it. Search excerpt says Apple support called it legitimate; page not opened.
-2. [Wallpaper flicker](https://pastebin.com/F9WX6idN) (pastebin.com, 2024-07-31, 4/10): Raw system log of the daemon receiving and finishing a metadata request during a wallpaper flicker.
+1. [What is "wallpaperexportd" process on my …](https://web.archive.org/web/20261118133528/https://discussions.apple.com/thread/255684361) (discussions.apple.com, archived copy): A Sonoma 14.5 iMac user asks about it. Search excerpt says Apple support called it legitimate; page not opened.
+2. [Wallpaper flicker](https://pastebin.com/F9WX6idN) (pastebin.com, 2024-07-31): Raw system log of the daemon receiving and finishing a metadata request during a wallpaper flicker.
 
 ## Not known yet
 

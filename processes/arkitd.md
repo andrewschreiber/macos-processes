@@ -36,17 +36,19 @@ arkitd runs as a per-user launchd agent and links the private-looking ARKitDaemo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.arkitd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/arkitd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.arkitd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/arkitd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -82,9 +84,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Immersive space sometimes opens with a broken world origin (world anchors fail with error 200, recenter times out)](https://developer.apple.com/forums/thread/853835) (Apple Developer Forums, 2026-10, 5/10): Shows an arkitd error in visionOS 27 logs, with an Apple engineer's reply; covers Vision Pro, not the Mac.
+1. [Immersive space sometimes opens with a broken world origin (world anchors fail with error 200, recenter times out)](https://developer.apple.com/forums/thread/853835) (Apple Developer Forums, 2026-10): Shows an arkitd error in visionOS 27 logs, with an Apple engineer's reply; covers Vision Pro, not the Mac.
 
 ## Not known yet
 

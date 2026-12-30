@@ -36,17 +36,19 @@ launchd runs it as an agent for the logged-in user, which offers com.apple.testm
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.testmanagerd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/testmanagerd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.testmanagerd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/testmanagerd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -95,13 +97,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [テストを司るデーモンに会いに行く 〜隔離した仮想マシンでテストを通すまで〜](https://speakerdeck.com/player/2972ef0567874e1a8fce8e58bf3c4f83) (Speaker Deck, 2026-09-12, 8/10): Japanese slides tracing the invalidated connection error in a macOS VM to a missing graphical login session.
-2. [testmanagerd constantly requests password to enable UI Automation on macOS Monterey](https://developer.apple.com/forums/thread/693850) (Apple Developer Forums, 5/10): The repeated password prompt, the automationmodetool command, and a user who still got a timeout.
-3. [Excessive memory use by testmanagerd on M1/M2 systems](https://developer.apple.com/forums/thread/730007) (Apple Developer Forums, 5/10): Compares Intel and Apple silicon build Macs with the same software; no confirmed fix.
-4. [Retry a Mac job that failed without a test verdict once on GitHub's Macs](https://github.com/OA-Creation/moments-photo-memory/pull/438) (GitHub, 5/10): Timeouts on two test runners, where restarting testmanagerd did not help.
-5. [automationmodetool(1)](https://keith.github.io/xcode-man-pages/automationmodetool.1.html) (Xcode man pages (mirror), 5/10): Manual for the tool that decides whether UI testing needs a password; does not name testmanagerd.
+1. [テストを司るデーモンに会いに行く 〜隔離した仮想マシンでテストを通すまで〜](https://speakerdeck.com/player/2972ef0567874e1a8fce8e58bf3c4f83) (Speaker Deck, 2026-09-12): Japanese slides tracing the invalidated connection error in a macOS VM to a missing graphical login session.
+2. [testmanagerd constantly requests password to enable UI Automation on macOS Monterey](https://developer.apple.com/forums/thread/693850) (Apple Developer Forums): The repeated password prompt, the automationmodetool command, and a user who still got a timeout.
+3. [Excessive memory use by testmanagerd on M1/M2 systems](https://developer.apple.com/forums/thread/730007) (Apple Developer Forums): Compares Intel and Apple silicon build Macs with the same software; no confirmed fix.
+4. [Retry a Mac job that failed without a test verdict once on GitHub's Macs](https://github.com/OA-Creation/moments-photo-memory/pull/438) (GitHub): Timeouts on two test runners, where restarting testmanagerd did not help.
+5. [automationmodetool(1)](https://keith.github.io/xcode-man-pages/automationmodetool.1.html) (Xcode man pages (mirror)): Manual for the tool that decides whether UI testing needs a password; does not name testmanagerd.
 
 ## Not known yet
 

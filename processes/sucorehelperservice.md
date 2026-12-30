@@ -34,11 +34,13 @@ It has no launchd job, so it probably starts on request from a process that uses
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.sucore.SUCoreHelperService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/SoftwareUpdateCore.framework/Versions/A/XPCServices/SUCoreHelperService.xpc/Contents/MacOS/SUCoreHelperService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.sucore.SUCoreHelperService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/SoftwareUpdateCore.framework/Versions/A/XPCServices/SUCoreHelperService.xpc/Contents/MacOS/SUCoreHelperService`.
 
 ## What it costs
 
@@ -69,7 +71,7 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-We found none worth your time.
+We found no useful discussion yet.
 
 ## Not known yet
 

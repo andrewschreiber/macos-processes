@@ -36,11 +36,13 @@ An XPC service in Apple's private MobileSoftwareUpdate framework, it has entitle
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.MobileSoftwareUpdate.CleanupPreparePathService`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Versions/A/XPCServices/com.apple.MobileSoftwareUpdate.CleanupPreparePathService.xpc/Contents/MacOS/com.apple.MobileSoftwareUpdate.CleanupPreparePathService && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.MobileSoftwareUpdate.CleanupPreparePathService"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/MobileSoftwareUpdate.framework/Versions/A/XPCServices/com.apple.MobileSoftwareUpdate.CleanupPreparePathService.xpc/Contents/MacOS/com.apple.MobileSoftwareUpdate.CleanupPreparePathService`.
 
 ## What it costs
 
@@ -94,10 +96,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fwprep: remove macOS's update log at every boot](https://github.com/tiann/iDroid/pull/5643) (GitHub, 2026-12-28, 9/10): CPU measurements before and after, and an alternative fix that made things worse, for people who build VM images.
-2. [Update from MacOS 14.3 to 14.4 does not start](https://developer.apple.com/forums/thread/748403) (Apple Developer Forums, 2024-03, 5/10): Shows its log lines during a stuck update; the high CPU there belongs to UpdateBrainService.
+1. [fwprep: remove macOS's update log at every boot](https://github.com/tiann/iDroid/pull/5643) (GitHub, 2026-12-28): CPU measurements before and after, and an alternative fix that made things worse, for people who build VM images.
+2. [Update from MacOS 14.3 to 14.4 does not start](https://developer.apple.com/forums/thread/748403) (Apple Developer Forums, 2024-03): Shows its log lines during a stuck update; the high CPU there belongs to UpdateBrainService.
 
 ## Not known yet
 

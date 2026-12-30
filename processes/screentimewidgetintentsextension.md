@@ -34,11 +34,13 @@ This app extension inside Apple's Screen Time app in CoreServices, not a launchd
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetIntentsExtension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' '/System/Library/CoreServices/Screen Time.app/Contents/PlugIns/ScreenTimeWidgetIntentsExtension.appex/Contents/MacOS/ScreenTimeWidgetIntentsExtension' && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ScreenTimeWidgetApplication.ScreenTimeWidgetIntentsExtension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/CoreServices/Screen Time.app/Contents/PlugIns/ScreenTimeWidgetIntentsExtension.appex/Contents/MacOS/ScreenTimeWidgetIntentsExtension`.
 
 ## What it costs
 
@@ -73,9 +75,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Use Screen Time widgets in Notification Centre on Mac](https://support.apple.com/en-hk/guide/mac-help/mchl4caa1f5a/12.0/mac/12.0) (support.apple.com, 4/10): Apple's guide to the widgets this extension probably serves, including size and family member choices.
+1. [Use Screen Time widgets in Notification Centre on Mac](https://support.apple.com/en-hk/guide/mac-help/mchl4caa1f5a/12.0/mac/12.0) (support.apple.com): Apple's guide to the widgets this extension probably serves, including size and family member choices.
 
 ## Not known yet
 

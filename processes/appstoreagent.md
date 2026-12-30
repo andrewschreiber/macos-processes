@@ -36,11 +36,13 @@ It runs as the logged-in user, and launchd restarts it on demand. Its launchd jo
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.appstoreagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/AppStoreDaemon.framework/Support/appstoreagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.appstoreagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/AppStoreDaemon.framework/Support/appstoreagent`.
 
 ## What it costs
 
@@ -114,13 +116,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macos27-appstoreagent-cpu-fix](https://github.com/jerrymaxxx8/macos27-appstoreagent-cpu-fix) (GitHub, 2026, 10/10): Explains the weekly Arcade loop, how to check for it, and what changed after 27.0.1.
-2. [macOS 27: dasd 与 appstoreagent 因 ArcadeResetPO 调度死循环导致高 CPU 占用及规避方案](https://github.com/shelken/nix-config/issues/82) (GitHub, 2026-09-26, 9/10): Chinese issue with logs of appstoreagent rejecting a date set to 2099 and the loop resuming.
-3. [记一次 macOS appstoreagent 进程高 CPU 占用排查与解决](https://peanut996.com/macos-appstoreagent-high-cpu/) (peanut996.com, 2026-06-24, 9/10): Chinese write-up with a process sample that points to the ArcadeManager thread. Lists attempts that failed.
-4. [macOS Golden Gate 27.0 Beta 2: Fixing appstoreagent at 100% CPU with SIGSTOP](https://ye-yu.com/en/blog/macos-golden-gate-27-0-beta-2-fixing-appstoreagent-at-100-cpu-with-sigstop/) (YeYu, 2026-07-04, 8/10): Traces the beta 2 CPU problem to a missing database column. Its workaround suspends the agent.
-5. [High CPU usage due to processes "appstoreagent" and "dasd" exactly between midnight and 9 am](https://forums.macrumors.com/threads/high-cpu-usage-due-to-processes-appstoreagent-and-dasd-exactly-between-midnight-and-9-am.2490572/) (MacRumors Forums, 2026-09-27, 7/10): Thread on the overnight loop. One poster says 27.2 fixed it.
+1. [macos27-appstoreagent-cpu-fix](https://github.com/jerrymaxxx8/macos27-appstoreagent-cpu-fix) (GitHub, 2026): Explains the weekly Arcade loop, how to check for it, and what changed after 27.0.1.
+2. [macOS 27: dasd 与 appstoreagent 因 ArcadeResetPO 调度死循环导致高 CPU 占用及规避方案](https://github.com/shelken/nix-config/issues/82) (GitHub, 2026-09-26): Chinese issue with logs of appstoreagent rejecting a date set to 2099 and the loop resuming.
+3. [记一次 macOS appstoreagent 进程高 CPU 占用排查与解决](https://peanut996.com/macos-appstoreagent-high-cpu/) (peanut996.com, 2026-06-24): Chinese write-up with a process sample that points to the ArcadeManager thread. Lists attempts that failed.
+4. [macOS Golden Gate 27.0 Beta 2: Fixing appstoreagent at 100% CPU with SIGSTOP](https://ye-yu.com/en/blog/macos-golden-gate-27-0-beta-2-fixing-appstoreagent-at-100-cpu-with-sigstop/) (YeYu, 2026-07-04): Traces the beta 2 CPU problem to a missing database column. Its workaround suspends the agent.
+5. [High CPU usage due to processes "appstoreagent" and "dasd" exactly between midnight and 9 am](https://forums.macrumors.com/threads/high-cpu-usage-due-to-processes-appstoreagent-and-dasd-exactly-between-midnight-and-9-am.2490572/) (MacRumors Forums, 2026-09-27): Thread on the overnight loop. One poster says 27.2 fixed it.
 
 ## Not known yet
 

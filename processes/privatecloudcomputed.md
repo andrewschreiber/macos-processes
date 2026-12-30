@@ -36,11 +36,13 @@ According to a 2026 research paper, requests reach it only when the local models
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.privatecloudcomputed`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/PrivateCloudCompute.framework/privatecloudcomputed.app/Contents/MacOS/privatecloudcomputed && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.privatecloudcomputed"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/PrivateCloudCompute.framework/privatecloudcomputed.app/Contents/MacOS/privatecloudcomputed`.
 
 ## What it costs
 
@@ -103,13 +105,13 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Anonymous Request Routing](https://security.apple.com/documentation/private-cloud-compute/requestflow) (security.apple.com, 7/10): Apple's account of tokens, relays and rate limits, including the macOS 27 change.
-2. [Unlocking Apple's Private Cloud Compute: An Analysis of Privacy-Preserving Artificial Intelligence](https://arxiv.org/html/2605.24239v1) (arxiv.org, 2026, 6/10): Independent analysis on macOS 15.5 of the daemon, its tokens and the rate limits the authors met.
-3. [apple/security-pcc: Thimble](https://github.com/apple/security-pcc/tree/main/Thimble) (github.com, 2024-10-24, 6/10): Apple's published source code for the daemon.
-4. [I verified Apple's Private Cloud Compute from my own device export](https://dev.to/nagayu/i-verified-apples-private-cloud-compute-from-my-own-device-export-2hm3) (dev.to, 2026-07-27, 5/10): What an exported Apple Intelligence Report can and cannot prove about the cloud nodes.
-5. [Security research on Private Cloud Compute](https://security.apple.com/blog/pcc-security-research/) (security.apple.com, 2024-10-24, 5/10): Apple's announcement of the source code, with a short description of the daemon.
+1. [Anonymous Request Routing](https://security.apple.com/documentation/private-cloud-compute/requestflow) (security.apple.com): Apple's account of tokens, relays and rate limits, including the macOS 27 change.
+2. [Unlocking Apple's Private Cloud Compute: An Analysis of Privacy-Preserving Artificial Intelligence](https://arxiv.org/html/2605.24239v1) (arxiv.org, 2026): Independent analysis on macOS 15.5 of the daemon, its tokens and the rate limits the authors met.
+3. [apple/security-pcc: Thimble](https://github.com/apple/security-pcc/tree/main/Thimble) (github.com, 2024-10-24): Apple's published source code for the daemon.
+4. [I verified Apple's Private Cloud Compute from my own device export](https://dev.to/nagayu/i-verified-apples-private-cloud-compute-from-my-own-device-export-2hm3) (dev.to, 2026-07-27): What an exported Apple Intelligence Report can and cannot prove about the cloud nodes.
+5. [Security research on Private Cloud Compute](https://security.apple.com/blog/pcc-security-research/) (security.apple.com, 2024-10-24): Apple's announcement of the source code, with a short description of the daemon.
 
 ## Not known yet
 

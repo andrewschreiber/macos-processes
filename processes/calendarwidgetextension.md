@@ -34,11 +34,13 @@ It is an app extension inside Calendar.app, built with WidgetKit and SwiftUI. It
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.iCal.CalendarWidgetExtension`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Applications/Calendar.app/Contents/PlugIns/CalendarWidgetExtension.appex/Contents/MacOS/CalendarWidgetExtension && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.iCal.CalendarWidgetExtension"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Applications/Calendar.app/Contents/PlugIns/CalendarWidgetExtension.appex/Contents/MacOS/CalendarWidgetExtension`.
 
 ## What it costs
 
@@ -88,9 +90,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Calendar widget on Mac won't refresh](https://web.archive.org/web/20261116092240/https://discussions.apple.com/thread/255140948) (Apple Community, archived copy, 5/10): A user describes a workaround for a Calendar widget that stopped refreshing, naming this process.
+1. [Calendar widget on Mac won't refresh](https://web.archive.org/web/20261116092240/https://discussions.apple.com/thread/255140948) (Apple Community, archived copy): A user describes a workaround for a Calendar widget that stopped refreshing, naming this process.
 
 ## Not known yet
 

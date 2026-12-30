@@ -33,11 +33,13 @@ launchd runs it as root, with separate Mach services for configuration providers
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.deviceconfigurationd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/DeviceConfiguration.framework/Versions/A/deviceconfigurationd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.deviceconfigurationd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/DeviceConfiguration.framework/Versions/A/deviceconfigurationd`.
 
 ## What it costs
 
@@ -53,7 +55,7 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## What happens without it
 
-**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The image, a VM without a display, booted, stayed up and passed our checks (run programs, sudo, DNS, TLS). We did not test removing it alone.
+**Our test.** We removed it together with the rest of a group of 140 launchd jobs. The VM had no display. It booted, stayed up, ran programs, and passed checks of sudo, DNS and TLS; nothing else was checked. We did not test removing it alone.
 
 - A developer reports that on iPhone and iPad firmware, disabling this job and DeviceConfigurationAgent makes their configuration services unavailable, even on request. The effect on a Mac is not confirmed. ([reported](https://github.com/tiann/iDroid/pull/4110))
 
@@ -78,9 +80,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [fwprep: keep DeviceConfiguration services available on demand](https://github.com/tiann/iDroid/pull/4110) (GitHub, 2026-12-21, 5/10): Covers iOS, not macOS; discusses a possible but unproven link between the disabled job and a profile install failure.
+1. [fwprep: keep DeviceConfiguration services available on demand](https://github.com/tiann/iDroid/pull/4110) (GitHub, 2026-12-21): Covers iOS, not macOS; discusses a possible but unproven link between the disabled job and a profile install failure.
 
 ## Not known yet
 

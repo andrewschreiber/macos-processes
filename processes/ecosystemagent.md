@@ -36,17 +36,19 @@ It is the user-facing half of a pair. Its man page says it displays information 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.ecosystemagent`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/Ecosystem.framework/Support/ecosystemagent && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.ecosystemagent"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/Ecosystem.framework/Support/ecosystemagent`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -94,10 +96,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [macOS Tahoe 26.4 Beta 4: Rosetta deprecation warning not shown — bug or intended behavior?](https://developer.apple.com/forums/thread/818906) (Apple Developer Forums, 2026-03, 7/10): An Apple engineer names this process as the one to watch in the log. A user posts related ecosystemd log lines.
-2. [Disabling Rosetta awareness messages on macOS Tahoe](https://derflounder.wordpress.com/2026/03/25/disabling-rosetta-awareness-messages-on-macos-tahoe/) (Der Flounder, 2026-03-25, 6/10): Gives the preference domain, key and a sample profile for the Intel app message, without naming the process.
+1. [macOS Tahoe 26.4 Beta 4: Rosetta deprecation warning not shown — bug or intended behavior?](https://developer.apple.com/forums/thread/818906) (Apple Developer Forums, 2026-03): An Apple engineer names this process as the one to watch in the log. A user posts related ecosystemd log lines.
+2. [Disabling Rosetta awareness messages on macOS Tahoe](https://derflounder.wordpress.com/2026/03/25/disabling-rosetta-awareness-messages-on-macos-tahoe/) (Der Flounder, 2026-03-25): Gives the preference domain, key and a sample profile for the Intel app message, without naming the process.
 
 ## Not known yet
 

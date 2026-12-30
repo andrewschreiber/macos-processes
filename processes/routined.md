@@ -36,11 +36,13 @@ Apple's man page says it has no configuration and users should not run it manual
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.routined`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/routined && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.routined"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/routined`.
 
 ## What it costs
 
@@ -103,10 +105,10 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Routined crashing after 12.7.6 update](https://forums.macrumors.com/threads/routined-crashing-after-12-7-6-update.2438878/) (MacRumors Forums, 2024, 5/10): Several users discuss repeated crashes on Monterey, with mixed results from workarounds.
-2. [Routined has quit unexepectedly](https://web.archive.org/web/20261116092311/https://discussions.apple.com/thread/255751232) (Apple Community, archived copy, 4/10): Users discuss repeated crash notices and possible causes, none confirmed.
+1. [Routined crashing after 12.7.6 update](https://forums.macrumors.com/threads/routined-crashing-after-12-7-6-update.2438878/) (MacRumors Forums, 2024): Several users discuss repeated crashes on Monterey, with mixed results from workarounds.
+2. [Routined has quit unexepectedly](https://web.archive.org/web/20261116092311/https://discussions.apple.com/thread/255751232) (Apple Community, archived copy): Users discuss repeated crash notices and possible causes, none confirmed.
 
 ## Not known yet
 

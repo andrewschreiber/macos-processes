@@ -36,11 +36,13 @@ This launchd agent offers the Mach service com.apple.email.maild, links Apple's 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.email.maild`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/EmailDaemon.framework/Versions/A/maild && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.email.maild"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/EmailDaemon.framework/Versions/A/maild`.
 
 ## What it costs
 
@@ -85,10 +87,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [You've Got (0-click) Mail!](https://www.jamf.com/blog/youve-got-0-click-mail/) (Jamf, 2020-04-20, 6/10): Describes maild on iOS 13 and two iOS Mail flaws that the authors say do not affect macOS.
-2. [Maild issues](https://web.archive.org/web/20261118131438/https://discussions.apple.com/thread/255575129) (Apple Community, archived copy, 4/10): A Thunderbird user on macOS 14.4 asks why it always runs and returns after being stopped.
+1. [You've Got (0-click) Mail!](https://www.jamf.com/blog/youve-got-0-click-mail/) (Jamf, 2020-04-20): Describes maild on iOS 13 and two iOS Mail flaws that the authors say do not affect macOS.
+2. [Maild issues](https://web.archive.org/web/20261118131438/https://discussions.apple.com/thread/255575129) (Apple Community, archived copy): A Thunderbird user on macOS 14.4 asks why it always runs and returns after being stopped.
 
 ## Not known yet
 

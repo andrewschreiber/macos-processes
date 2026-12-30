@@ -36,17 +36,19 @@ It runs as root from the launchd job com.apple.racoon, and its entitlements incl
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.racoon`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/sbin/racoon && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.racoon"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/sbin/racoon`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -103,9 +105,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Workaround for disconnections of Cisco VPN in Mac OS X 10.6](https://heimlicher.pages.dev/technology/fix-cisco-vpn-disconnections-mac-os-x-10.6.0-10.6.3) (heimlicher.pages.dev, 2011-03-17, 4/10): Explains old drops at 48 to 60 minutes, shows the generated configuration, and says 10.6.4 fixed the problem.
+1. [Workaround for disconnections of Cisco VPN in Mac OS X 10.6](https://heimlicher.pages.dev/technology/fix-cisco-vpn-disconnections-mac-os-x-10.6.0-10.6.3) (heimlicher.pages.dev, 2011-03-17): Explains old drops at 48 to 60 minutes, shows the generated configuration, and says 10.6.4 fixed the problem.
 
 ## Not known yet
 

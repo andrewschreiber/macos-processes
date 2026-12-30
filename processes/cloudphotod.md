@@ -36,11 +36,13 @@ launchd runs this agent as the logged-in user, not as root, and its entitlements
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.cloudphotod`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/CloudPhotoLibrary.framework/Versions/A/Support//cloudphotod && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.cloudphotod"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/CloudPhotoLibrary.framework/Versions/A/Support//cloudphotod`.
 
 ## What it costs
 
@@ -109,9 +111,9 @@ From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Fix iCloud Photos stuck on "Syncing X items" caused by orphan Shared Library zone](https://gist.github.com/rmarinpa/c52c6582b4e781d238ffdc2649c008e0) (GitHub Gist, 2026-05-03, 10/10): Logs and cause of one sync loop. Its fix is unsupported, irreversible, and can lose photos if misused.
+1. [Fix iCloud Photos stuck on "Syncing X items" caused by orphan Shared Library zone](https://gist.github.com/rmarinpa/c52c6582b4e781d238ffdc2649c008e0) (GitHub Gist, 2026-05-03): Logs and cause of one sync loop. Its fix is unsupported, irreversible, and can lose photos if misused.
 
 ## Not known yet
 

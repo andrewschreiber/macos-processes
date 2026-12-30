@@ -36,17 +36,19 @@ This launchd agent runs as the logged-in user, not root, with Mach services for 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.previewsd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /System/Library/PrivateFrameworks/PreviewsOSSupport.framework/Support/previewsd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.previewsd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/System/Library/PrivateFrameworks/PreviewsOSSupport.framework/Support/previewsd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -81,9 +83,9 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Render standalone framework previews without previewsd](https://github.com/lynnswap/XcodeMCPKit/issues/346) (GitHub, 2026-10-15, 5/10): A third-party tool's developers describe rendering framework previews without this daemon, with XCPreviewAgent as Xcode's native host.
+1. [Render standalone framework previews without previewsd](https://github.com/lynnswap/XcodeMCPKit/issues/346) (GitHub, 2026-10-15): A third-party tool's developers describe rendering framework previews without this daemon, with XCPreviewAgent as Xcode's native host.
 
 ## Not known yet
 

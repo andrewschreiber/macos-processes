@@ -36,17 +36,19 @@ This root daemon is started by launchd at load and kept alive. It links Apple's 
 
 ## Is this the real one?
 
-The genuine one is at this path, signed by Apple as `com.apple.displaypolicyd`:
+The name proves nothing. Check the running process: take its PID from Activity Monitor and put it in place of `PID`:
 
 ```sh
-codesign -v -R='anchor apple' /usr/libexec/displaypolicyd && echo "signed by Apple"
+codesign -v -R='anchor apple and identifier "com.apple.displaypolicyd"' PID && echo "signed by Apple"
 ```
+
+Apple's file is at `/usr/libexec/displaypolicyd`.
 
 ## What it costs
 
 | Measurement | Result |
 |---|---|
-| Idle desktop | Not running in our idle test |
+| Idle desktop | Not running in our test VM |
 
 From test VMs, not limits for your Mac. [How we measured](../METHOD.md).
 
@@ -82,10 +84,10 @@ We found no Apple security entry that names it. There may be one.
 
 ## Discussion elsewhere
 
-Best first, scored on focus, evidence, resolution, recency and what it adds.
+Most useful first, by focus, evidence, resolution and how recent it is.
 
-1. [Blocking \`displaypolicyd\` on MacBookPro9,1 to allow GPU Switching](https://github.com/dortania/OpenCore-Legacy-Patcher/issues/116) (GitHub, 2021-03-24, 6/10): Patcher developers and testers discuss the graphics switching conflict. One tester confirms a later build works.
-2. [MacBook Pro Retina mid-2012 : Automatic GPU switching does not work](https://github.com/barrykn/big-sur-micropatcher/issues/25) (GitHub, 2020-08-22, 6/10): Compares behavior with the daemon stopped and started, and lists its open files on Mojave.
+1. [Blocking \`displaypolicyd\` on MacBookPro9,1 to allow GPU Switching](https://github.com/dortania/OpenCore-Legacy-Patcher/issues/116) (GitHub, 2021-03-24): Patcher developers and testers discuss the graphics switching conflict. One tester confirms a later build works.
+2. [MacBook Pro Retina mid-2012 : Automatic GPU switching does not work](https://github.com/barrykn/big-sur-micropatcher/issues/25) (GitHub, 2020-08-22): Compares behavior with the daemon stopped and started, and lists its open files on Mojave.
 
 ## Not known yet
 
